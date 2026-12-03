@@ -2,6 +2,7 @@ import asyncio
 import contextlib
 import http.client
 from http.cookies import SimpleCookie
+from uuid import uuid4
 import json
 import os
 import ssl
@@ -93,6 +94,36 @@ def check_public_demo_scope():
         body=b'{"shift_id":9999999}',
     )
     assert status == 404, "public demo archive start"
+
+    def command(session, action, revision=0, **terms):
+        return request(
+            API, "/api/demo/command/", method="POST",
+            headers={**headers, "Content-Type": "application/json"},
+            body=json.dumps({"session": session, "request_id": str(uuid4()), "revision": revision,
+                             "action": action, **terms}).encode(),
+        )
+
+    for action in ("bid", "accept"):
+        session = str(uuid4())
+        status, _, body = request(API, f"/api/demo/feed/{session}/", method="PUT", headers=headers)
+        assert status == 200
+        state = json.loads(body)["state"]
+        order = state["feed_ids"][0]
+        price = state["orders"][order]["fare"]
+        status, _, _ = command(session, "earnings_step", state["revision"])
+        assert status == 409, "public confirmation requires a pending offer"
+        status, _, _ = command(session, "recommend", state["revision"])
+        assert status == 403, "public command allowlist"
+        terms = {"value": price - 10} if action == "bid" else {"expected_fare": price}
+        status, _, body = command(session, action, state["revision"], order=order, **terms)
+        assert status == 200
+        state = json.loads(body)["state"]
+        assert state["earnings"]["offer"] == {"order": order, "price": terms.get("value", price)}
+        status, _, body = command(session, "earnings_step", state["revision"])
+        assert status == 200
+        state = json.loads(body)["state"]
+        assert state["stage"] == "pickup" and state["order"] == order
+
 
 async def check_websocket():
     url = f"wss://{API}/ws/health/"

@@ -712,7 +712,19 @@ def demo_command(request):
     serializer.is_valid(raise_exception=True)
     data = serializer.validated_data
     fields = ("action", "order", "text", "value", "expected_fare", "district", "period", "weekday", "hour")
-    return Response(run_demo(data, {key: data[key] for key in fields if key in data}))
+    command = {key: data[key] for key in fields if key in data}
+    if request.headers.get("X-Drivee-Public-Demo") != "1":
+        return Response(run_demo(data, command))
+    if data["action"] not in ("bid", "accept", "earnings_step"):
+        return Response({"detail": "Эта команда недоступна в публичном демо."}, status=403)
+    with transaction.atomic():
+        ride = DemoRide.objects.select_for_update().filter(pk=data["session"], state__has_key="replay").first()
+        if ride is None or ride.state["replay"].get("archive"):
+            return Response({"detail": "Смена не найдена."}, status=404)
+        if (data["action"] == "earnings_step" and not ride.state["earnings"].get("offer")
+                and ride.last_request != data["request_id"]):
+            return Response({"detail": "Нет отклика для подтверждения."}, status=409)
+        return Response(run_demo(data, command))
 
 
 @extend_schema(exclude=True)
@@ -867,7 +879,7 @@ def replay_snapshot(request, session):
         data = form.validated_data
         with transaction.atomic():
             ride = DemoRide.objects.select_for_update().filter(pk=session, state__has_key="replay").first()
-            if ride is None:
+            if ride is None or (request.headers.get("X-Drivee-Public-Demo") == "1" and ride.state["replay"].get("archive")):
                 return Response(status=404)
             now = time.time()
             state = ride.state
