@@ -152,6 +152,7 @@ def check_public_demo_scope():
          "Content-Type: text/csv\r\n\r\n").encode() + (fixture / f"{name}.csv").read_bytes() + b"\r\n"
         for name in ("orders", "feed_snapshots", "smart_notifications")
     ) + f"--{boundary}--\r\n".encode()
+    upload = upload.replace(f"--{boundary}--".encode(), (f'--{boundary}\r\nContent-Disposition: form-data; name="defer_start"\r\n\r\nfalse\r\n--{boundary}--').encode())
     upload_headers = {"Content-Type": f"multipart/form-data; boundary={boundary}"}
     for public in (False, True):
         status, _, body = request(API, "/api/demo/replay/final/", method="POST",

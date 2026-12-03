@@ -181,7 +181,7 @@ class DemoCommandRequest(DemoContext):
     action = serializers.ChoiceField(choices=[
         *ACTIONS, "shift_income", "restore", "send_passenger", "resume", "earnings_step", "earnings_stop",
         "smart_enable", "smart_disable", "notice_skip", "cancel_trip", "request_finish", "dismiss_trip_prompt",
-        "shift_pause", "break_later",
+        "shift_pause", "shift_close", "break_later",
     ])
     order = serializers.RegexField(r"^(?:market|theatre|[0-9]+)$", max_length=24, required=False)
     value = serializers.IntegerField(required=False)
