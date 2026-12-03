@@ -715,7 +715,10 @@ def demo_command(request):
     command = {key: data[key] for key in fields if key in data}
     if request.headers.get("X-Drivee-Public-Demo") != "1":
         return Response(run_demo(data, command))
-    if data["action"] not in ("bid", "accept", "earnings_step"):
+    if data["action"] not in (
+        "bid", "accept", "earnings_step",
+        "arrive", "start", "request_finish", "dismiss_trip_prompt", "finish",
+    ):
         return Response({"detail": "Эта команда недоступна в публичном демо."}, status=403)
     with transaction.atomic():
         ride = DemoRide.objects.select_for_update().filter(pk=data["session"], state__has_key="replay").first()

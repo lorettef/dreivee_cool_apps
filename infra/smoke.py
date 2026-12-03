@@ -124,6 +124,23 @@ def check_public_demo_scope():
         state = json.loads(body)["state"]
         assert state["stage"] == "pickup" and state["order"] == order
 
+        for transition, expected_stage in (("arrive", "waiting"), ("start", "trip")):
+            status, _, body = command(session, transition, state["revision"], order=order)
+            assert status == 200 and json.loads(body)["state"]["stage"] == expected_stage, transition
+            state = json.loads(body)["state"]
+
+        for action, expected_prompt in (("request_finish", "finish"), ("dismiss_trip_prompt", None),
+                                        ("request_finish", "finish")):
+            status, _, body = command(session, action, state["revision"])
+            assert status == 200
+            state = json.loads(body)["state"]
+            assert state["stage"] == "trip" and state.get("trip_prompt") == expected_prompt
+        status, _, body = command(session, "finish", state["revision"], order=order)
+        assert status == 200
+        state = json.loads(body)["state"]
+        assert state["stage"] == "completed" and order in state["completed_trips"]
+        assert state["completed_fares"][order] == terms.get("value", price)
+
 
 async def check_websocket():
     url = f"wss://{API}/ws/health/"
