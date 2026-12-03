@@ -24,9 +24,9 @@ const states = {
   },
 };
 
-export function BackendStatus() {
+export function BackendStatus({ apiOrigin }: { apiOrigin: string }) {
   const { data, isError, isFetching, isPending, refetch } = useGetHealth({
-    client: { baseURL: process.env.NEXT_PUBLIC_API_ORIGIN },
+    client: { baseURL: apiOrigin },
     query: { retry: false, networkMode: "always" },
   });
 

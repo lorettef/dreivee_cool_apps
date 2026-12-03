@@ -41,6 +41,15 @@ def check_http():
     status, _, body = request(FRONTEND, "/")
     assert status == 200 and f'href="{API_DOCS}"'.encode() in body, (status, "frontend Swagger link")
 
+
+    for public_frontend, public_api in (
+        ("prod2.drive-assist.ru", "api2.drive-assist.ru"),
+        ("ru.drive-assist.ru", "api-ru.drive-assist.ru"),
+    ):
+        status, _, body = request(FRONTEND, "/", headers={"X-Drivee-Public-Host": public_frontend})
+        assert status == 200 and f'href="https://{public_api}/api/docs/"'.encode() in body
+        assert API_DOCS.encode() not in body, "public frontend must not link to Production 1"
+
     status, headers, _ = request(FRONTEND, "/", https=False)
     assert status in (301, 307, 308) and headers["Location"] == f"{FRONTEND_ORIGIN}/", (
         status, "HTTP to HTTPS redirect"
