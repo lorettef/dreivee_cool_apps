@@ -645,10 +645,6 @@ export function VoiceRecorder({ apiOrigin, replaySession, settingsLinks, startFr
 
   return (
     <div ref={workspace} className="demo-workspace">
-      {replaySession && ride.workState !== "ended" &&
-        <button type="button" className="docs-link" disabled={statusPending || ride.onRide || !!mode?.offer}
-          onClick={() => void changeWorkStatus("shift_close")}>Закончить смену</button>}
-      {shiftReport && <p role="status">{shiftReport}</p>}
       <svg width="0" height="0" className="absolute pointer-events-none" aria-hidden="true" focusable="false">
         <defs>
           <radialGradient id="drive-avatar-light" cx="36%" cy="30%" r="83%">
@@ -813,6 +809,13 @@ export function VoiceRecorder({ apiOrigin, replaySession, settingsLinks, startFr
           </Dialog.Root>}
         </div>
       </div>
+      {replaySession && (ride.workState !== "ended" || shiftReport) &&
+        <div className="col-span-full">
+          {ride.workState !== "ended" && <button type="button" className="docs-link"
+            disabled={statusPending || ride.onRide || !!mode?.offer}
+            onClick={() => void changeWorkStatus("shift_close")}>Закончить смену</button>}
+          {shiftReport && <p role="status">{shiftReport}</p>}
+        </div>}
       {ride.error && <p role="alert">{ride.error}</p>}
     </div>
   );
