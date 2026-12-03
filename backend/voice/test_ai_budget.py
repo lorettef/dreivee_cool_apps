@@ -18,7 +18,7 @@ from .rag.core import Document
 from .rag import embeddings
 
 
-@patch.dict("os.environ", {"DRIVEE_AI_LIVE_EGRESS": "1"})
+@patch.dict("os.environ", {"DRIVEE_AI_LIVE_EGRESS": "1", "DRIVEE_AI_BUDGET_REQUIRED": "1"})
 class AIRequestBudgetTests(TransactionTestCase):
     def opened(self, maximum, **limits):
         run = AIRequestBudget.objects.create(pk=uuid4(), maximum=maximum, limits=limits)
@@ -185,6 +185,23 @@ class AIRequestBudgetTests(TransactionTestCase):
         vosk.assert_called_once_with(b"audio")
         run.refresh_from_db()
         self.assertEqual((run.used, run.attempts), (0, {}))
+
+    @patch.dict("os.environ", {"DRIVEE_AI_BUDGET_RUN": "", "DRIVEE_AI_BUDGET_REQUIRED": "0"})
+    def test_explicit_unlimited_mode_preserves_provider_checks(self):
+        sent = []
+        def respond(request):
+            sent.append(request.url.host)
+            return httpx.Response(200)
+        with patch("voice.ai_budget.reserve", side_effect=AssertionError("unexpected budget lookup")), httpx.Client(
+            transport=httpx.MockTransport(respond), event_hooks=hooks("stt"),
+        ) as client:
+            for _ in range(61):
+                self.assertEqual(client.post("https://api.groq.com/").status_code, 200)
+            with self.assertRaises(BudgetDenied):
+                client.post("https://other.invalid/")
+            with patch.dict("os.environ", {"DRIVEE_AI_LIVE_EGRESS": "0"}), self.assertRaises(BudgetDenied):
+                client.post("https://api.groq.com/")
+        self.assertEqual(len(sent), 61)
 
     def test_denials_leave_budget_intact(self):
         run = self.opened(5)
