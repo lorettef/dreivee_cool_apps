@@ -116,7 +116,7 @@ def issue_public_token(request, secret, ip_key):
     )
     if limited is not None:
         return limited
-    return JsonResponse({"ws_url": PUBLIC_WS_URL, "token": issue(secret, subject), "expires_in": TTL})
+    return JsonResponse({"ws_url": os.environ.get("WAKE_PUBLIC_WS_URL", PUBLIC_WS_URL), "token": issue(secret, subject), "expires_in": TTL})
 
 
 def limit_public(*keys, limits):

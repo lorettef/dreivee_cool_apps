@@ -32,6 +32,7 @@ services:
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY}
       DJANGO_PRODUCTION: "1"
       WAKE_JWT_SECRET: !reset null
+      WAKE_PUBLIC_WS_URL: ${WAKE_PUBLIC_WS_URL:-wss://wake.drive-assist.ru:8443/ws/wake/v1}
       DJANGO_ALLOWED_HOSTS: api.drive-assist.ru,drive-assist.ru
       DJANGO_CORS_ALLOWED_ORIGINS: https://drive-assist.ru
       DJANGO_CSRF_TRUSTED_ORIGINS: https://drive-assist.ru
