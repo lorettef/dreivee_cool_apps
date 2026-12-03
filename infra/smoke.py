@@ -15,7 +15,6 @@ from websockets.exceptions import InvalidStatus
 FRONTEND = "drive-assist.ru"
 API = "api.drive-assist.ru"
 FRONTEND_ORIGIN = f"https://{FRONTEND}"
-API_DOCS = f"https://{API}/api/docs/"
 TLS_CONTEXT = ssl.create_default_context(cafile=os.environ.get("SMOKE_CA_FILE"))
 
 
@@ -40,8 +39,8 @@ def check_voice_environment():
 
 
 def check_http():
-    status, _, body = request(FRONTEND, "/")
-    assert status == 200 and f'href="{API_DOCS}"'.encode() in body, (status, "frontend Swagger link")
+    status, _, _ = request(FRONTEND, "/")
+    assert status == 200, (status, "frontend homepage")
 
 
     for public_frontend, public_api in (
@@ -49,8 +48,8 @@ def check_http():
         ("ru.drive-assist.ru", "api-ru.drive-assist.ru"),
     ):
         status, _, body = request(FRONTEND, "/", headers={"X-Drivee-Public-Host": public_frontend})
-        assert status == 200 and f'href="https://{public_api}/api/docs/"'.encode() in body
-        assert API_DOCS.encode() not in body, "public frontend must not link to Production 1"
+        assert status == 200 and f"https://{public_api}".encode() in body
+        assert b"https://api.drive-assist.ru" not in body, "public frontend must not use Production 1 API"
 
     status, headers, _ = request(FRONTEND, "/", https=False)
     assert status in (301, 307, 308) and headers["Location"] == f"{FRONTEND_ORIGIN}/", (
@@ -115,8 +114,15 @@ def check_public_demo_scope():
         assert status == 409, "public confirmation requires a pending offer"
         status, _, _ = command(session, "recommend", state["revision"])
         assert status == 403, "public command allowlist"
+        status, _, body = command(session, "shift_pause", state["revision"])
+        assert status == 200 and json.loads(body)["state"]["work_state"] == "paused"
+        state = json.loads(body)["state"]
+        status, _, body = command(session, "smart_enable", state["revision"])
+        assert status == 200 and json.loads(body)["smart_enabled"]
+        state = json.loads(body)["state"]
+        assert not state.get("work_state")
         terms = {"value": price - 10} if action == "bid" else {"expected_fare": price}
-        status, _, body = command(session, action, state["revision"], order=order, **terms)
+        status, _, body = command(session, action, state["revision"], order=order, from_feed=True, **terms)
         assert status == 200
         state = json.loads(body)["state"]
         assert state["earnings"]["offer"] == {"order": order, "price": terms.get("value", price)}

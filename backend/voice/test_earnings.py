@@ -83,9 +83,27 @@ class EarningsDemoTests(TestCase):
         self.assertEqual(self.turn(action="earnings_step")["state"]["earnings"]["offer"],
                          {"order": "market", "price": 550})
 
+    def test_shift_start_and_automatic_reply_are_separate_permissions(self):
+        started = self.turn("Давай начнём смену")
+        self.assertEqual(started["answer"], "Вы на линии. Слежу за заказами.")
+        self.assertIn("audio_url", started)
+        self.assertTrue(started["smart_enabled"])
+        self.assertFalse(started["state"]["earnings"]["enabled"])
+        self.assertIsNone(self.turn(action="earnings_step")["state"]["earnings"]["offer"])
+        configured = self.turn("Драйви, откликайся сама от 600 рублей")
+        self.assertEqual(configured["answer"], "Буду откликаться сама. От 600 рублей.")
+        self.assertIn("audio_url", configured)
+        mode = configured["state"]["earnings"]
+        self.assertTrue(mode["enabled"])
+        self.assertEqual(mode["min_fare"], 600)
+        self.turn("Я занят")
+        self.assertIsNone(self.turn(action="earnings_step")["state"]["earnings"]["offer"])
+        self.assertEqual(self.turn(action="earnings_status")["answer"], "Отклики приостановлены. Ваши условия сохранены.")
+        self.assertFalse(self.turn("Не откликайся сама")["state"]["earnings"]["enabled"])
+
     def test_spoken_questions_distinguish_capability_from_request(self):
         info = self.turn("У тебя есть режим заработка?")
-        self.assertIn("доступен", info["answer"])
+        self.assertEqual(info["answer"], "Могу откликаться за вас. Скажите «Откликайся сама».")
         self.assertFalse(info["state"]["earnings"]["enabled"])
         self.assertTrue(self.turn("Можешь включить мне режим заработка?")["state"]["earnings"]["configuring"])
         self.turn("Подходит")

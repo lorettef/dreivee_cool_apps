@@ -1,11 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, List, RotateCcw, Workflow } from "lucide-react";
+import Image from "next/image";
+import { ShiftUpload } from "./shift-upload";
+import { ShiftJournal } from "./shift-journal";
+import styles from "./replay.module.css";
+import { ArrowLeft, ArrowUpRight, List, RotateCcw } from "lucide-react";
 import { useEffect, useState } from "react";
 import { replaySessionKey, type ReplaySession } from "../demo-order";
 import { VoiceRecorder } from "../voice-recorder";
-import { DemoLinks } from "../demo-links";
 import { resetPreferenceProfile, withPreferenceProfile } from "../preference-profile";
 
 function ShiftClock({ state }: { state: ReplaySession["state"] }) {
@@ -22,8 +25,6 @@ function ShiftClock({ state }: { state: ReplaySession["state"] }) {
 }
 
 type Shift = Pick<NonNullable<ReplaySession["state"]["replay"]>, "shift_id" | "start" | "end">;
-
-const finalFiles = ["feed_snapshots", "smart_notifications", "orders"] as const;
 
 function shiftTime({ start, end }: Shift) {
   const date = new Intl.DateTimeFormat("ru-RU", { dateStyle: "long", timeZone: "UTC" });
@@ -56,7 +57,7 @@ function ShiftSearch({ apiOrigin }: { apiOrigin: string }) {
     void find(query.id);
     return () => controller.abort();
   }, [query, apiOrigin]);
-  return <section className="shift-search" aria-label="Поиск по архиву смен">
+  return <div className={styles.search}>
     <form onSubmit={event => {
       event.preventDefault();
       setMatch(undefined);
@@ -73,13 +74,13 @@ function ShiftSearch({ apiOrigin }: { apiOrigin: string }) {
     <div aria-live="polite">
       {status && <p>{status}</p>}
       {match && <article>
-        <h2>Смена №{match.shift_id}</h2>
+        <h3>Смена №{match.shift_id}</h3>
         <p>{shiftTime(match)}</p>
         {match.driver_id !== undefined && <p>Водитель №{match.driver_id} · Поездок за смену: {match.rides} · Заработок: {match.earnings?.toLocaleString("ru-RU")} ₽</p>}
         <Link className="docs-link" href={`/replay/?shift=${match.shift_id}`}>Открыть фрагмент {match.preview_start.slice(11, 19)}–{match.preview_end.slice(11, 19)}</Link>
       </article>}
     </div>
-  </section>;
+  </div>;
 }
 
 export default function ReplayDemo({ apiOrigin, shift }: { apiOrigin: string; shift?: string }) {
@@ -90,12 +91,11 @@ export default function ReplayDemo({ apiOrigin, shift }: { apiOrigin: string; sh
   const [loading, setLoading] = useState(true);
   const [finalPackage, setFinalPackage] = useState<FormData>();
   const [uploading, setUploading] = useState(false);
-  const [canUpload, setCanUpload] = useState(false);
+  const [uploadError, setUploadError] = useState("");
   const isFinal = !!finalPackage && !!replay;
   const key = shift === "70736" ? replaySessionKey : `${replaySessionKey}-${shift}`;
 
   useEffect(() => {
-    setCanUpload(true);
     const controller = new AbortController();
     async function open() {
       setLoading(true);
@@ -144,7 +144,7 @@ export default function ReplayDemo({ apiOrigin, shift }: { apiOrigin: string; sh
 
   async function startFinal(files: FormData) {
     setUploading(true);
-    setError("");
+    setUploadError("");
     try {
       const response = await fetch(withPreferenceProfile(`${apiOrigin}/api/demo/replay/final/`), { method: "POST", body: files });
       const data = await response.json();
@@ -155,63 +155,70 @@ export default function ReplayDemo({ apiOrigin, shift }: { apiOrigin: string; sh
       setFinalPackage(files);
       setReplay(data as ReplaySession);
     } catch (cause) {
-      setError(cause instanceof TypeError ? "Сервер смен недоступен." :
+      setUploadError(cause instanceof TypeError ? "Сервер смен недоступен." :
         cause instanceof Error && !(cause instanceof SyntaxError) ? cause.message : "Не удалось загрузить файлы финала.");
     } finally {
       setUploading(false);
     }
   }
 
+  const journalHref = replay ? `/logs/?session=${encodeURIComponent(replay.session)}` : undefined;
+  const shiftLabel = isFinal ? "Финальная смена" : `Смена №${shift}`;
+  const restartButton = (className: string) => <button className={className} type="button" aria-label="Начать заново"
+    disabled={loading || uploading} onClick={restart}><RotateCcw size={16} aria-hidden="true" /><span>Начать заново</span></button>;
+
+  if (shift === undefined && !isFinal) return <main className={styles.picker}>
+    <Link className={styles.back} href="/#demo"><ArrowLeft size={17} /> К демо</Link>
+    <header className={styles.hero}>
+      <h1>Какую смену<br /><span>запустим?</span></h1>
+      <Image src="/scenarios/auto-bids-selection.png" alt="" width={360} height={360} sizes="(max-width: 600px) 30vw, 260px" />
+    </header>
+    <div className={styles.choices}>
+      <section id="shift-archive" className={styles.card} aria-labelledby="archive-title">
+        <h2 id="archive-title">Открыть готовую смену</h2>
+        <ShiftSearch apiOrigin={apiOrigin} />
+        {loading && <p role="status">Загружаем смены…</p>}
+        {error && <p role="alert">{error} <button className="docs-link" onClick={() => setAttempt(value => value + 1)}>Повторить</button></p>}
+        {catalog && <nav className={styles.catalog} aria-label="Подготовленные фрагменты">
+          {catalog.map(row => <Link key={row.shift_id} href={`/replay/?shift=${row.shift_id}`}>
+            <span><strong>Смена №{row.shift_id}</strong><small>{shiftTime(row)}</small></span>
+            <ArrowUpRight size={20} aria-hidden="true" /></Link>)}
+          {!catalog.length && <p>Доступных смен пока нет.</p>}
+        </nav>}
+      </section>
+      <ShiftUpload busy={uploading} error={uploadError} clearError={() => setUploadError("")} start={startFinal} />
+    </div>
+  </main>;
+
   return <div className="drive-shell case-shell">
     <header className="case-playbar" data-shift={shift !== undefined || isFinal ? true : undefined}>
       {isFinal ? <button type="button" className="docs-link case-back" disabled={uploading} onClick={() => {
-        setReplay(undefined); setFinalPackage(undefined); setError("");
+        setReplay(undefined); setFinalPackage(undefined); setUploadError("");
       }} aria-label="Все смены"><ArrowLeft size={16} aria-hidden="true" /><span>Все смены</span></button> :
-      <Link className="docs-link case-back" href={shift === undefined ? "/" : "/replay/"}
+      <Link className="docs-link case-back" href={shift === undefined ? "/#demo" : "/replay/"}
         aria-label={shift === undefined ? "К демо" : "Все смены"}>
         <ArrowLeft size={16} aria-hidden="true" /><span>{shift === undefined ? "К демо" : "Все смены"}</span>
       </Link>}
-      <div className="case-shift"><h1>{isFinal ? "Финальная смена" : shift === undefined ? "Смены" : `Смена №${shift}`}</h1>
-        {replay && <ShiftClock state={replay.state} />}</div>
-      {replay && <div className="case-actions">
-        <Link className="docs-link case-mobile-logs" href="/logs" aria-label="Логи ответов"><List size={16} /></Link>
-        <button className="docs-link case-restart" type="button" aria-label="Начать заново" disabled={loading || uploading} onClick={restart}>
-          <RotateCcw size={15} aria-hidden="true" /><span>Начать заново</span>
-        </button>
+      <div className={`case-shift ${styles.mobileOnly}`}>{replay && <ShiftClock state={replay.state} />}<h1>{shiftLabel}</h1></div>
+      {journalHref && <div className={`case-actions ${styles.mobileOnly}`}>
+        <Link className="docs-link case-mobile-logs" href={journalHref} aria-label="Открыть журнал этой смены"><List size={16} aria-hidden="true" /></Link>
+        {restartButton("docs-link case-restart")}
       </div>}
     </header>
     <main className="case-replay">
-      {shift === undefined && !isFinal && <>
-        <section className="shift-search final-upload" aria-labelledby="final-upload-title">
-          <h2 id="final-upload-title">Финальный фрагмент</h2>
-          <form onSubmit={event => {
-            event.preventDefault();
-            void startFinal(new FormData(event.currentTarget));
-          }}>
-            {finalFiles.map(name => <label key={name}>{name}.csv
-              <input name={name} type="file" accept=".csv" required disabled={uploading} />
-            </label>)}
-            <button type="submit" className="case-start" disabled={!canUpload || uploading}>
-              {uploading ? "Загрузка…" : "Запустить смену"}
-            </button>
-          </form>
-        </section>
-        <ShiftSearch apiOrigin={apiOrigin} />
-      </>}
+      {uploadError && <p role="alert">{uploadError}</p>}
       {error && <div role="alert">{error} {shift !== undefined &&
         <button type="button" className="docs-link" onClick={restart}>Повторить</button>}</div>}
       {loading && <p role="status">Загрузка…</p>}
-      {shift === undefined && !isFinal && catalog && <nav className="shift-catalog" aria-label="Выбор смены">
-        <h2>Подготовленные фрагменты</h2>
-        {catalog.map(row => <Link key={row.shift_id} href={`/replay/?shift=${row.shift_id}`}>
-          <strong>Смена №{row.shift_id}</strong><span>{shiftTime(row)}</span>
-        </Link>)}
-        {!catalog.length && <p>Доступных смен пока нет.</p>}
-      </nav>}
       {replay && <VoiceRecorder key={replay.session} apiOrigin={apiOrigin} replaySession={replay} startFree={isFinal}
-        settingsLinks={<DemoLinks apiOrigin={apiOrigin} />} />}
+        shiftPanel={<aside className={styles.sidebar}><section className={styles.livePanel}>
+          <div className={styles.shiftMeta}><ShiftClock state={replay.state} /><strong>{shiftLabel}</strong></div>
+          <h1>Смена с Драйви</h1>
+          <p>Включите помощницу в телефоне и попробуйте одну из команд.</p>
+          <ul>{[isFinal ? "Какой заказ лучше?" : "Начнём смену", "Откликайся сама от 600 рублей", "Сколько я заработал?"].map(phrase =>
+            <li key={phrase}>«{phrase}»</li>)}</ul>
+          {restartButton(styles.restart)}
+        </section><ShiftJournal session={replay.session} /></aside>} />}
     </main>
-    {replay && <footer className="drive-footer"><Link className="docs-link" href="/logs"><List size={16} /> Логи ответов</Link>
-      <Link className="docs-link" href="/architecture/"><Workflow size={16} /> Архитектура</Link></footer>}
   </div>;
 }

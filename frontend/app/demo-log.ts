@@ -1,10 +1,16 @@
-export type LogDetails = { action: "announce" | "recommend" | "info"; order_id?: string; bid?: number };
+export const orderSourceLabels = { feed: "Лента", smart: "Смарт-уведомление" } as const;
+type OrderSource = keyof typeof orderSourceLabels;
+export function recommendationSource(deadline?: number | null): OrderSource {
+  return deadline == null ? "feed" : "smart";
+}
+export type LogDetails = { action: "announce" | "recommend" | "info"; order_id?: string; bid?: number; source?: OrderSource };
 
 type Event = {
   speaker: "driver" | "assistant";
   action: "command" | LogDetails["action"];
   order_id?: string;
   bid?: number;
+  source?: OrderSource;
   text: string;
   real: number;
 };
@@ -16,6 +22,7 @@ export type LogEntry = {
   assistant?: Event;
   timing?: {
     outcome: string;
+    http_status?: number;
     capture_ms: number;
     elapsed_ms: number;
     stt_ms?: number;
@@ -43,6 +50,10 @@ export function readDemoLog(key = logKey()): DemoLog | undefined {
   }
 }
 
+export function readShiftLog(session: string) {
+  return readDemoLog(`${storageKey}-${session}`);
+}
+
 export function startDemoLog(replay?: { session: string; start: string; started_at: number }) {
   const key = replay ? `${storageKey}-${replay.session}` : storageKey;
   try { sessionStorage.setItem(activeKey, key); } catch { /* Storage may be disabled. */ }
@@ -57,7 +68,18 @@ export function resetHomeDemoLog(session: string | null) {
 }
 
 function saveDemoLog(key: string, log: DemoLog) {
-  try { sessionStorage.setItem(key, JSON.stringify(log)); } catch { /* Storage may be disabled. */ }
+  try { sessionStorage.setItem(key, JSON.stringify(log)); } catch { return; }
+  if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("drive-log-update", { detail: key }));
+}
+
+export function watchShiftLog(session: string, update: (log: DemoLog | undefined) => void) {
+  const key = `${storageKey}-${session}`;
+  const changed = (event: globalThis.Event) => {
+    if ((event as CustomEvent<string>).detail === key) update(readDemoLog(key));
+  };
+  window.addEventListener("drive-log-update", changed);
+  update(readDemoLog(key));
+  return () => window.removeEventListener("drive-log-update", changed);
 }
 
 export function createLogEntry(id: string, speechEnd?: number, details: LogDetails = { action: "info" }, manual = false) {
@@ -77,7 +99,7 @@ export function createLogEntry(id: string, speechEnd?: number, details: LogDetai
     details(value: LogDetails) {
       details = value;
       if (entry.driver) Object.assign(entry.driver, { order_id: value.order_id, bid: value.bid });
-      if (entry.assistant) Object.assign(entry.assistant, value);
+      if (entry.assistant) Object.assign(entry.assistant, value, { source: value.source });
       if (entry.driver || entry.assistant) save();
     },
     spoken(text: string, at = performance.timeOrigin + performance.now()) {
@@ -99,9 +121,10 @@ const columns = ["ts", "speaker", "order_id", "action", "bid", "text", "real_ts"
 
 export function logRows(log: DemoLog) {
   const shiftStart = Date.parse(log.shiftStart ? log.shiftStart.replace(" ", "T") + "Z" : shiftDate.format(log.start) + "T18:00:00Z");
-  return log.entries.flatMap(({ id, driver, assistant, manual }) =>
-    [driver, assistant].filter((event): event is Event => event !== undefined)
-      .map(event => ({ ...event, entryId: id, manual })))
+  return log.entries.flatMap(entry =>
+    [entry.driver, entry.assistant].filter((event): event is Event => event !== undefined)
+      .map(event => ({ ...event, entryId: entry.id, manual: entry.manual,
+        latencyMs: event.speaker === "assistant" ? responseLatency(entry) : undefined })))
     .sort((a, b) => a.real - b.real)
     .map(event => ({
       ...event,
@@ -120,11 +143,23 @@ export function logCsv(log: DemoLog) {
   return [columns.join(","), ...rows].join("\r\n") + "\r\n";
 }
 
+export function downloadLogCsv(log: DemoLog) {
+  const url = URL.createObjectURL(new Blob([logCsv(log)], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "log.csv";
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export function responseLatency({ driver, assistant, manual }: LogEntry) {
   if (!manual && driver && assistant && assistant.real >= driver.real) {
     return Math.trunc(assistant.real) - Math.trunc(driver.real);
   }
 }
+
+const seconds = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+export const formatDuration = (ms?: number) => ms === undefined ? "—" : `${seconds.format(ms / 1000)} с`;
 
 export function medianLatency(values: number[]) {
   if (!values.length) return undefined;

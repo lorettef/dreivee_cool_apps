@@ -2,8 +2,9 @@
 
 import { ArrowLeft, ChevronDown, Download } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { baseSpeedScore, logCsv, logRows, medianLatency, readDemoLog, responseLatency, type LogEntry } from "../demo-log";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
+import { baseSpeedScore, downloadLogCsv, formatDuration, logRows, medianLatency, orderSourceLabels, readDemoLog, readShiftLog, responseLatency, type LogEntry } from "../demo-log";
 import styles from "./logs.module.css";
 
 const time = new Intl.DateTimeFormat("ru-RU", {
@@ -14,8 +15,6 @@ const outcomes: Record<string, string> = {
   playing: "Озвучено", stt_error: "Ошибка распознавания", answer_error: "Ответ не получен",
   audio_error: "Ошибка озвучки", audio_blocked: "Звук заблокирован", cancelled: "Отменено",
 };
-const seconds = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const duration = (ms?: number) => ms === undefined ? "—" : `${seconds.format(ms / 1000)} с`;
 const money = new Intl.NumberFormat("ru-RU", { style: "currency", currency: "RUB", maximumFractionDigits: 0 });
 
 function TurnRow({ entry, events }: { entry: LogEntry; events: ReturnType<typeof logRows> }) {
@@ -36,10 +35,12 @@ function TurnRow({ entry, events }: { entry: LogEntry; events: ReturnType<typeof
     <td className={styles.numeric}>{events[0]?.ts.slice(11) ?? "—"}</td>
     <td>{driver?.text ?? (assistant ? "—" : "Текст команды недоступен")}</td>
     <td>
-      {assistant && assistant.action !== "info" && <span className={styles.kind}>{actions[assistant.action]}</span>}
+      {assistant && assistant.action !== "info" && <span className={styles.kind}>{actions[assistant.action]}
+        {assistant.source && ` · ${orderSourceLabels[assistant.source]}`}</span>}
       <p className={styles.utterance}>{assistant?.text ?? (timing ? outcomes[timing.outcome] : "Ожидаем ответ")}</p>
       <details className={styles.details}>
         <summary><ChevronDown size={14} aria-hidden="true" /> Время и этапы</summary>
+      {timing?.http_status && <p>Ответ сервера · HTTP {timing.http_status}</p>}
       {events.length > 0 && <dl className={styles.times}>
         {events.map(event => <div key={event.speaker}>
           <dt>{event.manual ? (event.speaker === "driver" ? "Ручная команда" : "Ответ") : (event.speaker === "driver" ? "Конец команды" : "Начало озвучки")}</dt>
@@ -48,12 +49,12 @@ function TurnRow({ entry, events }: { entry: LogEntry; events: ReturnType<typeof
       </dl>}
       {timing && <dl className={styles.stages}>
         {stages.map(([label, value]) => value === undefined ? null : <div key={label}>
-          <dt>{label}</dt><dd>{duration(value)}</dd>
+          <dt>{label}</dt><dd>{formatDuration(value)}</dd>
         </div>)}
       </dl>}
       </details>
     </td>
-    <td className={styles.numeric}><strong>{duration(latency)}</strong></td>
+    <td className={styles.numeric}><strong>{formatDuration(latency)}</strong></td>
     <td className={styles.order}>
       {orderId ?? (bid === undefined ? "—" : null)}
       {bid !== undefined && <strong>{money.format(bid)}</strong>}
@@ -62,8 +63,19 @@ function TurnRow({ entry, events }: { entry: LogEntry; events: ReturnType<typeof
 }
 
 export default function LogsPage() {
+  return <Suspense><SelectedJournal /></Suspense>;
+}
+
+function SelectedJournal() {
+  const session = useSearchParams().get("session");
+  return <LogsJournal key={session === null ? "active" : `shift-${session}`} session={session} />;
+}
+
+function LogsJournal({ session }: { session: string | null }) {
   const [log, setLog] = useState<ReturnType<typeof readDemoLog>>();
-  useEffect(() => { setLog(readDemoLog()); }, []);
+  useEffect(() => {
+    setLog(session === null ? readDemoLog() : readShiftLog(session));
+  }, [session]);
   const rows = log ? logRows(log) : [];
   const eventsByEntry = new Map<string, typeof rows>();
   for (const row of rows) {
@@ -77,28 +89,18 @@ export default function LogsPage() {
   const median = medianLatency(latencies);
   const speed = baseSpeedScore(median);
 
-  function download() {
-    if (!log) return;
-    const url = URL.createObjectURL(new Blob([logCsv(log)], { type: "text/csv;charset=utf-8" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "log.csv";
-    link.click();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-
   return <main className={styles.page}>
-    <Link className={styles.back} href={log?.shiftStart ? "/replay" : "/"}><ArrowLeft size={16} aria-hidden="true" /> К демо</Link>
+    <Link className={styles.back} href={session !== null || log?.shiftStart ? "/replay/" : "/#demo"}><ArrowLeft size={16} aria-hidden="true" /> {session !== null ? "К выбору смены" : "К демо"}</Link>
     <header className={styles.header}>
-      <h1>Логи ответов</h1>
-      <button className={styles.download} onClick={download} disabled={!rows.length}>
+      <h1>{session !== null ? "Журнал этой смены" : "Логи ответов"}</h1>
+      <button className={styles.download} onClick={() => log && downloadLogCsv(log)} disabled={!rows.length}>
         <Download size={17} aria-hidden="true" /> Скачать log.csv
       </button>
     </header>
     <dl className={styles.metrics}>
       <div><dt>Голосовые команды</dt><dd>{rows.filter(row => row.speaker === "driver" && !row.manual).length}</dd></div>
       <div><dt>Замеры задержки</dt><dd>{latencies.length}</dd></div>
-      <div><dt>Медиана до начала ответа</dt><dd>{duration(median)}</dd></div>
+      <div><dt>Медиана до начала ответа</dt><dd>{formatDuration(median)}</dd></div>
       <div>
         <dt>Баллы за скорость</dt><dd>{speed === undefined ? "—" : `${speed} из 20`}</dd>
         {speed !== undefined && <p className={styles.metricNote}>По медиане, до учёта штрафов</p>}
@@ -117,6 +119,8 @@ export default function LogsPage() {
           </tbody>
         </table>
       </div>
-    </section> : <p className={styles.empty}>Откройте демо в этой вкладке. Здесь появятся голосовые команды и итог завершённой смены.</p>}
+    </section> : <p className={styles.empty}>{session !== null
+      ? "В этой вкладке пока нет записей для выбранной смены."
+      : "Откройте демо в этой вкладке. Здесь появятся голосовые команды и итог завершённой смены."}</p>}
   </main>;
 }

@@ -5,6 +5,10 @@ from . import work_area
 MIN_GROSS_RUBLES_PER_HOUR = 600
 
 
+def notification_order(item):
+    return {**item, **item.get("notification_terms", {})}
+
+
 def counter_limit(fare, suggested_fare):
     ceiling = fare * 115 // 100
     return min(suggested_fare, ceiling) if suggested_fare > fare else ceiling

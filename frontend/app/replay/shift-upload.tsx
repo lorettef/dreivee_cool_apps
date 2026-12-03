@@ -1,0 +1,65 @@
+"use client";
+
+import { Check, FileText, Upload } from "lucide-react";
+import { useState } from "react";
+import styles from "./replay.module.css";
+
+const requiredFiles = ["feed_snapshots", "smart_notifications", "orders"] as const;
+type FileKey = typeof requiredFiles[number];
+type Selection = Partial<Record<FileKey, File>>;
+
+export function ShiftUpload({ busy, error, start, clearError }: {
+  busy: boolean; error: string; start: (files: FormData) => void; clearError: () => void;
+}) {
+  const [files, setFiles] = useState<Selection>({});
+  const [message, setMessage] = useState("");
+  const ready = requiredFiles.every(key => files[key]);
+
+  function select(batch: FileList, slot?: FileKey) {
+    if (busy) return;
+    clearError();
+    const additions: Selection = {};
+    const errors: string[] = [];
+    for (const file of Array.from(batch)) {
+      const key = slot ?? requiredFiles.find(name => file.name.toLowerCase() === name + ".csv");
+      if (!key || !file.name.toLowerCase().endsWith(".csv")) errors.push(`Не удалось определить файл «${file.name}».`);
+      else if (additions[key]) errors.push(`Выберите один файл ${key}.csv.`);
+      else additions[key] = file;
+    }
+    if (!errors.length) setFiles(previous => ({ ...previous, ...additions }));
+    setMessage(errors.join(" "));
+  }
+
+  return <section id="final-upload" className={styles.card} aria-labelledby="upload-title">
+    <h2 id="upload-title">Загрузить свою смену</h2>
+    <form onSubmit={event => {
+      event.preventDefault();
+      if (!ready || busy) return;
+      const data = new FormData();
+      for (const key of requiredFiles) data.append(key, files[key]!);
+      start(data);
+    }}>
+      <label className={styles.drop} onDragOver={event => event.preventDefault()} onDrop={event => {
+        event.preventDefault();
+        select(event.dataTransfer.files);
+      }}>
+        <Upload aria-hidden="true" size={25} />
+        <strong>Выбрать файлы CSV</strong>
+        <span>Или перетащите сюда три файла одной смены</span>
+        <input className="sr-only" type="file" accept=".csv" multiple disabled={busy}
+          onChange={event => { if (event.target.files) select(event.target.files); event.target.value = ""; }} />
+      </label>
+      <div className={styles.fileList} aria-live="polite">
+        {requiredFiles.map(key => <label className={styles.file} key={key} data-loaded={Boolean(files[key])}>
+          {files[key] ? <Check size={17} aria-hidden="true" /> : <FileText size={17} aria-hidden="true" />}
+          <span>{key}.csv</span><small>{files[key] ? "Выбран" : "Нужен файл"}</small>
+          <input className="sr-only" type="file" name={key} accept=".csv" disabled={busy}
+            aria-label={`${files[key] ? "Заменить" : "Выбрать"} ${key}.csv`}
+            onChange={event => { if (event.target.files) select(event.target.files, key); event.target.value = ""; }} />
+        </label>)}
+      </div>
+      {(message || error) && <p role="alert">{message || error}</p>}
+      {ready && <button className="case-start" disabled={busy}>{busy ? "Загружаем…" : "Запустить смену"}</button>}
+    </form>
+  </section>;
+}

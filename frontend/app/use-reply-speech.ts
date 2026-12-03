@@ -145,6 +145,7 @@ export function useReplySpeech(apiOrigin: string, workspace: RefObject<HTMLEleme
     current.current = controller;
     if (!beforePlay) setSpeaking(true);
     let started = false;
+    let rejected = false;
     let stopMeter: (() => void) | undefined;
     signal.addEventListener("abort", () => stopMeter?.(), { once: true });
     const timeout = timeoutMs === undefined ? undefined : window.setTimeout(() => controller.abort(), timeoutMs);
@@ -183,24 +184,22 @@ export function useReplySpeech(apiOrigin: string, workspace: RefObject<HTMLEleme
             if (beforePlay) setSpeaking(true);
             log?.spoken(spoken);
             timing?.finish("playing", source);
-          }, chunks.length === 1 ? clip : undefined, beforePlay);
+          }, chunks.length === 1 ? clip : undefined, beforePlay && (async signal => {
+            if (await beforePlay(signal)) return true;
+            rejected = true;
+            controller.abort();
+            return false;
+          }));
         }
       }
       if (!clipUrl && !remainder && !beforePlay) {
         const { passenger_confirmed, auto_offer_enabled, trip_started, order_selected, bid_limit,
-          waiting_for_minimum, waiting_for_passenger } = preparedReplies;
+          waiting_for_minimum } = preparedReplies;
         const prefix = [passenger_confirmed, auto_offer_enabled, trip_started, order_selected, bid_limit,
           waiting_for_minimum].find(clip => text.startsWith(clip.text + " "));
         if (prefix) {
           const first = speak(prefix.text, undefined, prefix.url);
           await Promise.all([first, speak(text.slice(prefix.text.length).trim(), first)]);
-          return started;
-        }
-        const suffix = " " + waiting_for_passenger.text;
-        if (/^(?:Откликнулась за|Предложила|Отклик на|Ставка на) /u.test(text) && text.endsWith(suffix)) {
-          const first = speak(waiting_for_passenger.text, undefined, waiting_for_passenger.url);
-          const confirmation = text.slice(0, -suffix.length).replace(/^Откликнулась за /u, "Отклик за ");
-          await Promise.all([first, speak(confirmation, first)]);
           return started;
         }
       }
@@ -211,6 +210,7 @@ export function useReplySpeech(apiOrigin: string, workspace: RefObject<HTMLEleme
       timing?.finish(signal.aborted ? "cancelled" :
         error instanceof DOMException && error.name === "NotAllowedError" ? "audio_blocked" : "audio_error");
       if (!signal.aborted) {
+        rejected = true;
         setSpeechError(error instanceof DOMException && error.name === "NotAllowedError"
           ? "Браузер заблокировал звук. В чате нажмите «Прослушать ответ»."
           : error instanceof SynthesisError ? "Сервис озвучки недоступен. Ответ есть в чате."
@@ -225,7 +225,7 @@ export function useReplySpeech(apiOrigin: string, workspace: RefObject<HTMLEleme
         setSpeaking(false);
       }
     }
-    return started;
+    return started && !rejected;
   }
 
   return { prepare, play, stop, waitingCue, speaking, playingText, mobilePlayback, speechError, audioContext: cueContext };

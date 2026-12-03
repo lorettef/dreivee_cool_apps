@@ -97,7 +97,9 @@ class ReplayTests(TestCase):
 
                 advice = advise()
                 self.assertNotIn(advice["order"], advice["answer"])
-                self.assertIn("Можно предложить 600 рублей. Предложить?", advice["answer"])
+                self.assertEqual(advice["answer"], "Предлагаю 600 рублей. Из зоны 21 в зону 28. Отправить?")
+                self.assertEqual(advice["price_phrase"], "Предлагаю 600 рублей.")
+                self.assertRegex(advice["price_audio_url"], r"^/voice/[0-9a-f]{24}\.mp3$")
                 claim = advise(candidate=advice["order"], bid=advice["bid"])["claim"]
                 stale = confirm(str(uuid4()))
                 self.assertEqual(stale["answer"], "Этот заказ уже недоступен.")
@@ -124,6 +126,8 @@ class ReplayTests(TestCase):
                     context["revision"] = response["state"]["revision"]
                     return response
 
+                self.assertEqual(ask()["order"], "101")
+                context["smart_enabled"] = driver("Начнём смену")["smart_enabled"]
                 notice = ask()
                 self.assertEqual((notice["order"], notice["bid"]), ("102", 600))
                 ask({"candidate": "102", "bid": 600})
@@ -134,6 +138,7 @@ class ReplayTests(TestCase):
                 self.assertIn("101", skipped["state"]["feed_ids"])
                 feed = ask()
                 self.assertEqual(feed["order"], "101")
+                self.assertEqual(feed["answer"], "Пассажир предлагает 450 рублей. Из зоны 20 в зону 29. Берём?")
                 ask({"candidate": "101", "bid": feed["bid"]})
                 accepted = driver("Ставь")
                 self.assertEqual(accepted["state"]["earnings"]["offer"], {"order": "101", "price": feed["bid"]})
@@ -161,7 +166,7 @@ class ReplayTests(TestCase):
                 self.assertEqual(rejected["answer"], "Этот заказ уже недоступен.")
                 self.assertIsNone(rejected["state"]["earnings"]["offer"])
 
-    def test_busy_status_does_not_disable_confirmed_auto_offers(self):
+    def test_busy_status_suspends_new_automatic_bids_until_free(self):
         with TemporaryDirectory() as folder:
             write_replay_files(folder)
             with (patch.dict("os.environ", {"DRIVEE_REPLAY_DIR": folder}),
@@ -190,9 +195,12 @@ class ReplayTests(TestCase):
                         content_type="application/json").json()
                     context["revision"] = configured["state"]["revision"]
                 self.assertTrue(configured["state"]["earnings"]["enabled"])
+                self.assertIsNone(command(action="earnings_step", destination_zone=28)["state"]["earnings"]["offer"])
+                context["smart_enabled"] = command(action="smart_enable")["smart_enabled"]
                 self.assertIsNone(command(action="earnings_step", destination_zone=29)["state"]["earnings"]["offer"])
                 offer = command(action="earnings_step", destination_zone=28)
                 self.assertEqual(offer["state"]["earnings"]["offer"], {"order": "102", "price": 525})
+                context["smart_enabled"] = command(action="smart_disable")["smart_enabled"]
                 confirmation = command(action="earnings_step", order="101", destination_zone=29)
                 self.assertEqual((confirmation["state"]["stage"], confirmation["state"]["order"]), ("pickup", "102"))
                 self.assertIsNone(confirmation["state"]["earnings"]["offer"])
@@ -239,6 +247,63 @@ class ReplayTests(TestCase):
                 self.assertIn("102", state["notification_ids"])
                 clock.return_value = 10060
                 self.assertEqual(self.client.get(url).json()["state"]["feed_ids"], ["103"])
+
+    def test_overlapping_feed_and_notice_keep_the_terms_of_the_selected_card(self):
+        with TemporaryDirectory() as folder, patch("voice.demo_api.time.time", return_value=10000) as clock:
+            write_replay_files(folder)
+            for source in ("feed", "notice", "expired", "voice", "first", "advice", "automatic"):
+                with self.subTest(source=source):
+                    clock.return_value = 10000
+                    files = {file.stem: SimpleUploadedFile(file.name, file.read_bytes().replace(
+                        b"07:00:16,101,500,450", b"07:00:16,101,150,580")) for file in Path(folder).glob("*.csv")}
+                    opened = self.client.post("/api/demo/replay/final/", files).json()
+                    session = opened["session"]
+                    context = {"session": session, "revision": 0, "request_id": str(uuid4())}
+                    clock.return_value = 10016
+                    state = self.client.get(f"/api/demo/replay/{session}/").json()["state"]
+                    row = state["orders"]["101"]
+                    self.assertEqual((row["fare"], row["pickup_m"]), (450, 450))
+                    self.assertEqual((row["notification_terms"]["fare"], row["notification_terms"]["pickup_m"]), (580, 150))
+                    deadline = row["notification_expires_at_ms"]
+                    if source == "advice":
+                        params = {**context, "destination_zone": 29}
+                        url = "/api/demo/recommendation/"
+                        advice = self.client.post(url, params, content_type="application/json").json()
+                        self.assertEqual((advice["order"], advice["bid"], advice["deadline"]), ("101", 580, deadline))
+                        self.assertEqual(advice["answer"], "Пассажир предлагает 580 рублей. Из зоны 20 в зону 29. Берём?")
+                        feed = self.client.post(url, {**params, "smart_enabled": False}, content_type="application/json").json()
+                        self.assertEqual(feed, {"order": "101", "bid": 450, "price_phrase": "Пассажир предлагает 450 рублей.",
+                                                "answer": "Пассажир предлагает 450 рублей. Из зоны 20 в зону 29. Берём?"})
+                        claim = self.client.post(url, {**params, "candidate": "101", "bid": 580, "candidate_deadline": deadline},
+                                                 content_type="application/json").json()["claim"]
+                        response = self.client.post("/api/voice/answer/", {"demo": {**context, "advice_claim": claim},
+                                                    "transcript": "Да"}, content_type="application/json").json()
+                    elif source in ("voice", "first"):
+                        response = self.client.post("/api/voice/answer/", {
+                            "demo": {**context, "feed_order_ids": ["101"], "shown_notice": "101", "shown_notice_deadline": deadline},
+                            "transcript": "Бери" if source == "voice" else "Возьми первый"}, content_type="application/json").json()
+                    elif source == "automatic":
+                        configured = self.client.post("/api/voice/answer/", {"demo": context,
+                            "transcript": "Откликайся сама от 560 рублей"}, content_type="application/json").json()
+                        response = self.client.post("/api/demo/command/", {**context, "request_id": str(uuid4()),
+                            "revision": configured["state"]["revision"], "action": "earnings_step", "destination_zone": 29},
+                            content_type="application/json").json()
+                    else:
+                        if source == "expired":
+                            clock.return_value = deadline / 1000
+                        channel = {"from_feed": True} if source == "feed" else {"notification_expires_at_ms": deadline}
+                        response = self.client.post("/api/demo/command/", {**context, **channel, "action": "accept",
+                            "expected_fare": 450 if source == "feed" else 580, "order": "101"},
+                            content_type="application/json").json()
+                    offer = response["state"]["earnings"]["offer"]
+                    if source == "expired":
+                        self.assertIn("101", response["state"]["feed_ids"])
+                        self.assertIsNone(offer)
+                        self.assertEqual(response["answer"], "Время отклика на уведомление истекло.")
+                    else:
+                        expected = 450 if source in ("feed", "first") else 580
+                        self.assertEqual(offer, {"order": "101", "price": expected})
+                        self.assertEqual(response["log_details"]["bid"], expected)
 
     def test_planning_on_uploaded_shift_excludes_future_orders_and_future_history(self):
         with TemporaryDirectory() as folder:
@@ -578,6 +643,33 @@ class ReplayVoiceCommandsTests(TestCase):
         self.state = result["state"]
         return result["answer"]
 
+    def test_voice_searches_for_orders_on_the_way_to_numbered_zone(self):
+        self.assertEqual(self.turn("Найди заказы по пути в зону 22."), "Ищу заказы по пути в зону 22.")
+        self.assertEqual(self.state["demand"]["action"], "demand_depart")
+        self.assertEqual(self.state["demand"]["district"], "Зона 22")
+
+    def test_voice_cancels_once_when_the_command_includes_a_reason(self):
+        self.client.defaults["REMOTE_ADDR"] = "192.0.2.43"
+        for phrase in ("Отмени заказ. Пассажир не вышел", "Отмени заказ потому что дорога перекрыта"):
+            with self.subTest(phrase=phrase):
+                self.turn("Возьми первый", feed_order_ids=self.state["visible"])
+                self.turn()
+                self.assertEqual(self.turn(phrase, speech_overlap=True), "Слышу несколько голосов. Повторите команду, пожалуйста.")
+                self.assertEqual(self.state["stage"], "pickup")
+                self.assertEqual(self.turn(phrase), "Поездка отменена.")
+                self.assertEqual(self.state["stage"], "offer")
+
+    def test_voice_arrival_at_destination_goes_straight_to_rating(self):
+        self.client.defaults["REMOTE_ADDR"] = "192.0.2.44"
+        self.turn("Возьми первый", feed_order_ids=self.state["visible"])
+        self.turn()
+        self.turn("Я на месте")
+        self.turn("Поехали")
+        self.assertIn("Повторите команду", self.turn("Мы приехали", speech_overlap=True))
+        self.assertEqual(self.state["stage"], "trip")
+        self.assertEqual(self.turn("Мы приехали."), "Поездка завершена. Сколько звёзд поставить пассажиру?")
+        self.assertEqual(self.state["stage"], "completed")
+
     def test_positions_follow_displayed_ids_and_never_substitute_another_order(self):
         self.assertEqual(self.state["visible"], ["102", "101"])
         self.turn("Пропусти второй заказ")
@@ -610,6 +702,9 @@ class ReplayVoiceCommandsTests(TestCase):
         self.turn()
         self.assertIn("Повторите команду", self.turn("Отмени поездку", speech_overlap=True))
         self.assertNotIn("trip_prompt", self.state)
+        self.assertEqual(self.turn("Отмени поездку"), "Почему отменяете заказ?")
+        self.assertEqual(self.turn("Не отменяй"), "Продолжаем поездку.")
+        self.assertEqual(self.state["stage"], "pickup")
         self.turn("Отмени поездку")
         self.assertIn("Повторите команду", self.turn("Сломалась машина", speech_overlap=True))
         self.assertEqual(self.state["trip_prompt"], "cancel")
@@ -666,7 +761,7 @@ class ReplayVoiceCommandsTests(TestCase):
         notice = {"shown_notice": "102", "shown_notice_deadline": 10015000, "smart_enabled": True}
         self.assertIn("Максимум 600", self.turn("Ставь 900", **notice))
         self.assertIsNone(self.state["earnings"]["offer"])
-        self.assertIn("550 рублей", self.turn("Ставь 550", **notice))
+        self.assertEqual(self.turn("Ставь 550", **notice), "Отклик отправлен. Ждём ответа пассажира.")
         self.assertEqual(self.state["earnings"]["offer"], {"order": "102", "price": 550})
 
     def test_voice_skip_closes_the_notice_without_declining_the_order(self):
@@ -683,7 +778,9 @@ class ReplayVoiceCommandsTests(TestCase):
     def test_expired_recommended_notice_never_redirects_a_bare_bid(self):
         self.client.defaults["REMOTE_ADDR"] = "192.0.2.46"
         notice = {"shown_notice": "102", "shown_notice_deadline": 10015000}
-        self.assertIn("102", self.turn("Какой заказ лучше?", **notice))
+        answer = self.turn("Какой заказ лучше?", **notice)
+        self.assertNotIn("102", answer)
+        self.assertIn("Зона 21", answer)
         with patch("voice.replay.time.time", return_value=10015.5):
             self.assertIn("истекло", self.turn("Ставь 450"))
         self.assertIsNone(self.state["earnings"]["offer"])
@@ -696,7 +793,7 @@ class ReplayVoiceCommandsTests(TestCase):
 
     def test_route_without_coordinates_vs_empty_feed(self):
         self.assertIn("координат", self.turn("Найди выгодный заказ по пути в Сайсары"))
-        self.assertIn("Заказ ", self.turn("Найди выгодный заказ"))
+        self.assertEqual(self.turn("Найди выгодный заказ"), "525 рублей. 6 минут с подачей. Зона 21.")
         self.turn("Пропусти первый")
         self.turn("Пропусти первый")
         self.assertEqual(self.turn("Найди выгодный заказ по пути в Сайсары"), "Подходящих заказов пока нет.")
@@ -709,10 +806,9 @@ class ReplayVoiceCommandsTests(TestCase):
         self.turn("Я на месте")
         self.turn("Поехали")
         self.assertIn(" 0 ₽", self.turn("Какой мой заработок за смену?"))
-        self.turn("Заверши поездку")
-        self.turn("Заверши поездку")
+        self.turn("Закончи поездку")
         self.assertIn(" 0 ₽", self.turn("Сколько я заработал?"))
-        self.turn("Да")
+        self.assertEqual(self.turn("Заверши поездку"), "Поездка завершена. Сколько звёзд поставить пассажиру?")
         self.assertIn(" 550 ₽", self.turn("Сколько я заработала?"))
         self.turn("Пять звёзд")
         self.turn("Возьми первый")
@@ -720,7 +816,6 @@ class ReplayVoiceCommandsTests(TestCase):
         self.turn("Я на месте")
         self.turn("Поехали")
         self.turn("Заверши поездку")
-        self.turn("Да")
         self.turn("Пропусти оценку")
         self.assertIn(" 1000 ₽", self.turn("Сколько я заработал за смену?"))
 

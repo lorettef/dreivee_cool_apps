@@ -54,6 +54,9 @@ def local_intent(phrase, state):
     if phrase in ("поехали туда", "поедем туда", "едем туда", "построй маршрут туда"):
         return {"action": "demand_depart"}
     if state.get("replay", {}).get("shift_id"):
+        route = re.fullmatch(r"(?:найди|найти|ищи|покажи|включи поиск) заказы по пути в зону ([1-9][0-9]{0,8})", phrase)
+        if route:
+            return {"action": "demand_depart", "value": int(route[1])}
         zone = re.fullmatch(r"(покажи|едем в|поехали в|поедем в) зону ([1-9][0-9]{0,8})(?: на карте)?", phrase)
         if zone:
             return {"action": "demand_show" if zone[1] == "покажи" else "demand_depart", "value": int(zone[2])}

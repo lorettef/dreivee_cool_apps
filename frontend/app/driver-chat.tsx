@@ -5,6 +5,7 @@ import { ArrowLeft, Mic, MicOff, SendHorizontal, X } from "lucide-react";
 import { answerVoiceTranscript } from "@/shared/api/generated/clients/answerVoiceTranscript";
 import { streamAnswer, VoiceConnectionLost } from "./stream-answer";
 import type { VoiceTiming } from "./voice-timing";
+import { recommendationSource } from "./demo-log";
 import type { useReplySpeech } from "./use-reply-speech";
 import { arrivalCommand, type Ride } from "./demo-order";
 import { AssistantAvatar, type AvatarState } from "./assistant-avatar";
@@ -23,7 +24,7 @@ type Turn = {
 
 const clock = new Intl.DateTimeFormat("ru-RU", { hour: "2-digit", minute: "2-digit" });
 const date = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", year: "numeric" });
-const betweenOrders = ["Включи автоотклик", "Какой заказ лучше?", "Где выше спрос?", "Сколько я заработал?", "Подведи итоги смены", "Какие события сегодня?"];
+const betweenOrders = ["Начнём смену", "Откликайся сама от 600 рублей", "Какой заказ лучше?", "Где выше спрос?", "Сколько я заработал?", "Подведи итоги смены", "Какие события сегодня?"];
 const pickupQuestion = "Куда подавать машину?";
 
 function ChatMessage({ driver = false, text, time }: { driver?: boolean; text: string; time?: number }) {
@@ -86,8 +87,12 @@ export function useConversation(ride: Ride, apiOrigin: string, session: { curren
       if (session.current === voiceSession && result.smart_enabled !== undefined) {
         setSmartStatus(result.smart_enabled, result.state, result.answer);
       }
-      if (result.log_details) timing?.log.details(result.log_details);
       noticeDeadline = result.log_details?.notice_expires_at_ms;
+      if (result.log_details) {
+        const details = result.log_details;
+        timing?.log.details(details.action === "recommend"
+          ? { ...details, source: recommendationSource(noticeDeadline) } : details);
+      }
       if (result.status === "ok" && result.answer.trim()) {
         reply = result.answer;
         speech = result.tts_text?.trim() || reply;

@@ -3,6 +3,7 @@ import re
 from . import order_scoring, work_area
 
 PREFERENCE_FIELDS = ("min_fare", "max_pickup", "max_pickup_m", "work_area", "home_direction", "city_only")
+OFFER_SENT = "Отклик отправлен. Ждём ответа пассажира."
 
 
 def initial_mode(preferences=None):
@@ -14,7 +15,7 @@ def initial_mode(preferences=None):
 MODE = r"(?:режим (?:заработка|заработок)|авто ?отклик(?:и)?)"
 PREFIX = r"(?:(?:можешь|давай|пожалуйста) )?"
 STOP = re.compile(rf"{PREFIX}(?:выключи|выключить|отключи|отключить|останови|остановить|заверши|стоп) (?:мне )?{MODE}(?: пожалуйста)?")
-START = re.compile(rf"{PREFIX}(?:(?:включи|включить|запусти|запустить|активируй) (?:(?:пожалуйста|мне) )?{MODE}|начинай работать|начни работать)\b(?: пожалуйста\b)?")
+START = re.compile(rf"{PREFIX}(?:(?:включи|включить|запусти|запустить|активируй) (?:(?:пожалуйста|мне) )?{MODE}|откликайся сама|начинай работать|начни работать)\b(?: пожалуйста\b)?")
 STATUS = re.compile(rf"(?:(?:есть ли|есть|у тебя есть|есть ли у тебя|как включить) {MODE}|{MODE} (?:включен|работает))")
 WORDS = {
     "одной": 1, "одну": 1, "двух": 2, "две": 2, "трех": 3, "три": 3,
@@ -129,11 +130,11 @@ def configure(mode, cmd, available, origin):
     if cmd["action"] == "earnings_stop":
         mode.pop("pending_preferences", None)
         mode.update(enabled=False, configuring=False, suggested_fare=None)
-        return "Автоотклики выключены."
+        return "Теперь откликаюсь только по вашей команде."
     if cmd["action"] == "earnings_clarify":
         mode.pop("pending_preferences", None)
         mode.update(enabled=False, configuring=True, suggested_fare=None)
-        return "Автоотклики на паузе. Назовите минимальную цену или время подачи."
+        return "Жду ваших условий. Назовите минимальную цену или время подачи."
     if cmd.get("preference_only"):
         mode["city_only"] = cmd["city_only"]
         mode.get("pending_preferences", {}).pop("city_only", None)
@@ -165,7 +166,7 @@ def configure(mode, cmd, available, origin):
     if mode.get("max_pickup_m"):
         distance = mode["max_pickup_m"]
         summary.append(f"подача до {distance // 1000} км" if distance % 1000 == 0 else f"подача до {distance} м")
-    return ("Автоотклик включён. " + ", ".join(summary).capitalize() + ". " + location).strip()
+    return ("Буду откликаться сама. " + ", ".join(summary).capitalize() + ". " + location).strip()
 
 
 def advance(state, orders, order_id=None, origin=work_area.DRIVER_START, destination_zone=None):
@@ -195,9 +196,16 @@ def advance(state, orders, order_id=None, origin=work_area.DRIVER_START, destina
         return ""
     candidates = order_scoring.available_order_ids(state, order_id)
     ranked = order_scoring.ranked_offers(candidates, orders, mode, origin, destination_zone)
+    overlapping = {key: order_scoring.notification_order(orders[key]) for key in candidates
+                   if orders[key].get("notification_terms") and key in state.get("notification_ids", ())
+                   and state.get("dismissed_notices", {}).get(key) != orders[key]["notification_expires_at_ms"]}
+    smart = order_scoring.ranked_offers(overlapping, overlapping, mode, origin, destination_zone)
+    if smart and (not ranked or smart[0][1] > ranked[0][1]):
+        ranked = smart
+        key = smart[0][0]
+        orders[key] = overlapping[key]
     if not ranked:
         return ""
     target, _, price = ranked[0]
     mode["offer"] = {"order": target, "price": price}
-    verb = "Откликнулась за" if price == orders[target]["fare"] else "Предложила"
-    return f"{verb} {price} рублей. Ждём пассажира."
+    return OFFER_SENT

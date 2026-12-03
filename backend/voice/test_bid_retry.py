@@ -32,8 +32,8 @@ class BidRetryTests(TestCase):
         context = {**focused_context(), "district_drive": True, "enroute_order": "market"}
         sent = demo_api.run_demo(context, transcript="Предложи 500")
         for value, revision, answer in (
-            (500, 0, "Отклик уже отправлен. Ждём пассажира."),
-            (600, 1, "Ставка на 500 рублей уже отправлена. Ждём пассажира."),
+            (500, 0, "Отклик уже отправлен. Ждём ответа пассажира."),
+            (600, 1, "Ставка на 500 рублей уже отправлена. Ждём ответа пассажира."),
         ):
             repeat = demo_api.run_demo({**context, "revision": revision, "request_id": uuid4()},
                                        transcript=f"Предложи {value}")

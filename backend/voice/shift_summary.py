@@ -1,5 +1,6 @@
 """Report archived shifts and account for waiting in simulated shifts."""
 from . import replay
+from .word_forms import plural
 
 BREAK_INTERVAL = 2 * 60 * 60
 BREAK_SNOOZE = 30 * 60
@@ -67,12 +68,6 @@ def archived_idle(metadata):
         idle += max(0, (lower - cursor).total_seconds())
         cursor = max(cursor, upper)
     return idle + (end - cursor).total_seconds()
-
-
-def plural(value, forms):
-    if 11 <= value % 100 <= 14:
-        return forms[2]
-    return forms[0] if value % 10 == 1 else forms[1] if 2 <= value % 10 <= 4 else forms[2]
 
 
 def duration_text(seconds):

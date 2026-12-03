@@ -25,8 +25,8 @@ export const toolGroups: readonly ToolGroup[] = [
     ["messages_cancel", "Отменить черновик или уточнение", "backend/voice/demo_ride.py#L212-L214"],
   ] },
   { name: "Заработок", schema: "L43-L48", tools: [
-    ["earnings_configure", "Настроить автоотклики", "backend/voice/earnings.py#L105-L126"],
-    ["earnings_stop", "Выключить автоотклики", "backend/voice/earnings.py#L98-L100"],
+    ["earnings_configure", "Настроить самостоятельные отклики", "backend/voice/earnings.py#L105-L126"],
+    ["earnings_stop", "Остановить самостоятельные отклики", "backend/voice/earnings.py#L98-L100"],
     ["earnings_clarify", "Уточнить условия", "backend/voice/earnings.py#L102-L104"],
     ["earnings_status", "Проверить статус режима", "backend/voice/demo_ride.py#L85-L92"],
   ] },

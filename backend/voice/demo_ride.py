@@ -1,6 +1,7 @@
 """Trip transitions shared by the demo and replay."""
 import time
 from . import earnings, order_scoring, work_area
+from .word_forms import plural
 
 ORDERS = {
     "market": dict(passenger="Анна", pickup="ТЦ «Туймаада»", destination="Площадь Ленина",
@@ -72,8 +73,8 @@ def existing_bid_reply(state, cmd, enroute_order=None):
     if offer:
         target = cmd.get("order") or enroute_order or state.get("focus") or offer["order"]
         if target == offer["order"] and cmd.get("value") == offer["price"]:
-            return "Отклик уже отправлен. Ждём пассажира."
-        return f'Ставка на {offer["price"]} рублей уже отправлена. Ждём пассажира.'
+            return "Отклик уже отправлен. Ждём ответа пассажира."
+        return f'Ставка на {offer["price"]} рублей уже отправлена. Ждём ответа пассажира.'
     if state["stage"] in ACTIVE and state["order"] and cmd.get("order") in (None, state["order"]):
         return f'Заказ уже подтверждён за {state["price"]} рублей.'
     return None
@@ -115,17 +116,19 @@ def apply_command(state, cmd, *, on_district_route=False, enroute_order=None, ne
         return "Если приехали, скажи «Заверши поездку»."
     if action == "earnings_status":
         if mode["enabled"]:
-            if state.get("work_state") == "paused":
-                return "Автоотклик на паузе. Условия сохранены."
-            return "Автоотклик включён. " + (work_area.describe(mode) or "Я отслеживаю подходящие заказы.")
+            if state.get("work_state") == "paused" or not smart_enabled or not state.get("driver_free", True):
+                return "Отклики приостановлены. Ваши условия сохранены."
+            return "Буду откликаться сама. " + (work_area.describe(mode) or "Я отслеживаю подходящие заказы.")
         if mode.get("suggested_fare") and mode["configuring"]:
             return f'Жду ваш минимум. Подойдёт {mode["suggested_fare"]} рублей?'
         if mode["configuring"]:
-            return "Автоотклики на паузе. Назовите минимальную цену или время подачи."
-        return "Автоотклик доступен. Чтобы запустить его, скажи «Включи автоотклик»."
+            return "Жду ваших условий. Назовите минимальную цену или время подачи."
+        return "Могу откликаться за вас. Скажите «Откликайся сама»."
     if state.get("work_state") and action in ("earnings_configure", "accept", "bid"):
         return next_step_reply(state)
     if action == "earnings_step":
+        if not mode["offer"] and (not smart_enabled or not state.get("driver_free", True)):
+            return ""
         return earnings.advance(state, orders, cmd.get("order"), origin, destination_zone)
     if action in ("earnings_configure", "earnings_clarify", "earnings_stop"):
         return earnings.configure(mode, cmd, (orders[key] for key in visible if key != current), origin)
@@ -133,7 +136,7 @@ def apply_command(state, cmd, *, on_district_route=False, enroute_order=None, ne
     if previous_bid:
         return previous_bid
     if mode["offer"] and action in ("accept", "decline"):
-        return "Отклик уже отправлен. Ждём пассажира."
+        return "Отклик уже отправлен. Ждём ответа пассажира."
     if action == "restore" and stage == "offer" and not visible and "replay" not in state:
         state.update(initial_state(), earnings=mode)
         return "Демозаказы снова доступны."
@@ -148,13 +151,18 @@ def apply_command(state, cmd, *, on_district_route=False, enroute_order=None, ne
         target = next(iter(choices))
         state.update(focus=target, pending=None)
         item = choices[target]
-        pickup = f'Заказ {target}, подача — {item["pickup"]}' if target.isdecimal() else item["pickup"]
-        if item["bid"] > item["fare"]:
-            return f'{pickup}. Предложи {item["bid"]} рублей, всего {item["minutes"]} минут с подачей.'
-        return f'{pickup}. {item["fare"]} рублей за {item["minutes"]} минут с подачей.'
+        bid, minutes = item["bid"], item["minutes"]
+        amount = f'{bid} {plural(bid, ("рубль", "рубля", "рублей"))}'
+        if bid > item["fare"]:
+            amount = f"Ставка {amount}"
+        duration = f'{minutes} {plural(minutes, ("минута", "минуты", "минут"))} с подачей'
+        return f'{amount}. {duration}. {item["pickup"]}.'
     next_trip = (stage == "trip" and next_notice and smart_enabled and cmd.get("order") != current
                  and cmd.get("order") in state.get("notification_ids", ()))
     if action in ("accept", "decline", "bid") and (stage == "offer" or next_trip):
+        if next_notice and cmd.get("order") in orders:
+            key = cmd["order"]
+            orders = {**orders, key: order_scoring.notification_order(orders[key])}
         if on_district_route:
             if not enroute_order or enroute_order not in visible:
                 return "Сейчас нет заявки по пути."
@@ -201,7 +209,9 @@ def apply_command(state, cmd, *, on_district_route=False, enroute_order=None, ne
         price = value if action == "bid" else item["fare"]
         if on_district_route or "replay" in state:
             mode["offer"] = {"order": target, "price": price}
-            return f"Отклик на {price} рублей отправлен. Ждём пассажира."
+            if next_notice and "notification_terms" in item:
+                state["orders"][target] = item
+            return earnings.OFFER_SENT
         state.update(stage="pickup", order=target, focus=target, price=price, messages=[], draft=None)
         return f'Заказ принят за {price} рублей. Подача: {item["pickup"]}.'
     if cmd.get("order") and cmd["order"] != current:
@@ -211,9 +221,9 @@ def apply_command(state, cmd, *, on_district_route=False, enroute_order=None, ne
             return "Поездка ещё не началась."
         state["trip_prompt"] = "finish" if action == "request_finish" else "cancel"
         state.update(draft=None, pending=None)
-        return "Вы выполнили заказ?" if action == "request_finish" else "Почему отменяете заказ? Назовите причину или скажите «Отмена»."
+        return "Вы выполнили заказ?" if action == "request_finish" else "Почему отменяете заказ?"
     if action == "dismiss_trip_prompt" and state.pop("trip_prompt", None):
-        return "Продолжаем текущий заказ."
+        return "Продолжаем поездку."
     if action == "cancel_trip" and stage in ACTIVE:
         if cmd.get("text"):
             state.setdefault("cancellation_reasons", {})[current] = cmd["text"]

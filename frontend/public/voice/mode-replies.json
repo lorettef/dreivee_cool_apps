@@ -36,12 +36,8 @@
     "url": "/voice/373158e0dd7bc45dccfcede5.mp3"
   },
   "auto_offer_enabled": {
-    "text": "Автоотклик включён.",
-    "url": "/voice/f7d23e17df057bb46cb7777d.mp3"
-  },
-  "waiting_for_passenger": {
-    "text": "Ждём пассажира.",
-    "url": "/voice/8489352b0794ecf954905ea3.mp3"
+    "text": "Буду откликаться сама.",
+    "url": "/voice/57f894840d086ab95921b2ba.mp3"
   },
   "trip_started": {
     "text": "Поездка началась.",

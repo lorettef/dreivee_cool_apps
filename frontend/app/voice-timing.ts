@@ -19,12 +19,12 @@ export function startVoiceTiming(apiOrigin: string, speechEnd: number, endSource
     },
     answerReady() { answer ??= performance.now(); },
     cueStarted() { cue ??= performance.now(); },
-    finish(outcome: Outcome, audioSource?: "clip" | "tts") {
+    finish(outcome: Outcome, audioSource?: "clip" | "tts", httpStatus?: number) {
       if (done) return;
       done = true;
       const end = performance.now();
       const record = {
-        request_id: requestId, outcome, end_source: endSource,
+        request_id: requestId, outcome, end_source: endSource, http_status: httpStatus,
         speech_end_at: new Date(performance.timeOrigin + speechEnd).toISOString(),
         capture_ms: Math.round(upload - speechEnd),
         stt_ms: transcript === undefined ? undefined : Math.round(transcript - upload),

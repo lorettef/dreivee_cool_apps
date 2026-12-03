@@ -59,10 +59,10 @@ async function detect(frames: Int16Array[], signal: AbortSignal, csrfToken: stri
   });
 }
 
-export function useWakePhrase(blocked: boolean, onWake: () => void) {
+export function useWakePhrase(blocked: boolean, onWake: () => void, initiallyEnabled = true) {
   const [status, setStatus] = useState<"off" | "starting" | "listening" | "error">("off");
   const [available, setAvailable] = useState(false);
-  const [enabled, setEnabled] = useState(true);
+  const [enabled, setEnabled] = useState(initiallyEnabled);
   const release = useRef<(() => void) | null>(null);
   const csrfToken = useRef<string | null>(null);
   const wake = useRef(onWake);

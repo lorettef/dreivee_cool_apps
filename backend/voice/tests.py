@@ -110,16 +110,14 @@ class DemoRideTests(TestCase):
         self.turn("Я на месте")
         self.assertEqual(self.turn("Я на месте")["stage"], "waiting")
         self.assertEqual(self.turn("Начни поездку")["stage"], "trip")
-        self.assertEqual(self.turn("Заверши поездку")["trip_prompt"], "finish")
+        self.assertEqual(self.turn("Закончи поездку")["trip_prompt"], "finish")
         self.assertEqual(self.turn("Нет")["stage"], "trip")
-        self.assertEqual(self.turn("Заверши поездку")["stage"], "trip")
-        self.assertEqual(self.turn("Да")["stage"], "completed")
+        self.assertEqual(self.turn("Заверши поездку")["stage"], "completed")
         self.assertEqual(self.turn("Четыре звезды")["ratings"], {"market": 4})
         self.assertEqual(self.turn("Предложи Ивану 650")["price"], 650)
         self.turn("Я на месте")
         self.turn("Начинай поездку")
         self.turn("Заверши поездку")
-        self.turn("Подтверждаю")
         self.assertEqual(self.turn("Пропусти оценку")["ratings"], {"market": 4})
 
     def test_cancel_prompt_shared_with_buttons_and_stale_reason_ignored(self):

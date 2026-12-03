@@ -91,7 +91,7 @@ BID_INCOMPLETE = re.compile(rf"{BID_HEAD}(?: (?:в )?{PRICE} (?:нет|ой|то
 ACCEPT_FARE = re.compile(rf"(?:прими|принять|бери|беру|возьми) (?:этот )?заказ за (?P<amount>{AMOUNT})(?: руб(?:лей|ля)?)?")
 ARRIVAL = {"на месте", "я на месте", "подъехал", "я подъехал", "на точке", "жду клиента"}
 START_TRIP = re.compile(r"(?:(?:я )?(?:приехал|подъехал) )?(?:можем )?(?:начать|начнем|начни|начинаем) поездку")
-FINISH_TRIP = {"мы завершили поездку", "завершили поездку", "заверши заказ", "закончили поездку", "мы приехали"}
+FINISH_TRIP = {"мы завершили поездку", "завершили поездку", "заверши заказ", "закончили поездку"}
 CLOSE_DIALOG = re.compile(
     r"(?:помолчи|помолчать|замолчи|все пока|хватит|отбой|"
     r"(?:заверши(?:ть)?|закончи(?:ть)?|закрой) (?:голосовой )?(?:разговор|диалог))"
@@ -126,13 +126,22 @@ def local_intent(text, state):
     stage = state["stage"]
     request = REQUEST_PREFIX.sub("", phrase)
     prompt = state.get("trip_prompt")
+    cancel_command = r"отмен(?:и|ить) (?:поездку|заказ)"
+    cancel_reasons = {"отказываюсь выполнить заказ", "ложный вызов", "сломалась машина", "неверный адрес",
+                      "пассажир не вышел", "пассажир не отвечает", "пассажир не пришел"}
+    if stage in {"pickup", "waiting", "trip"} and "?" not in text:
+        explicit_reason = re.fullmatch(rf"\s*{cancel_command}(?:\s*[.,:;—-]\s*|\s+(?:потому что|причина(?: отмены)?)\s*[:,—-]?\s+)(.+?)\s*", text, re.I | re.S)
+        bare_reason = re.fullmatch(rf"{cancel_command} (.+)", request)
+        reason = explicit_reason[1] if explicit_reason else bare_reason[1].capitalize() if bare_reason and bare_reason[1] in cancel_reasons else ""
+        if 0 < len(reason) <= 500 and normalize(reason) not in {"", "отмена", "нет", "не надо", "не отменяй", "передумал", "передумала"}:
+            return {"action": "cancel_trip", "order": state["order"], "text": reason}
     if prompt and "?" not in text:
         if request in {"нет", "отмена", "не отменяй", "продолжить поездку", "продолжаем поездку"}:
             return {"action": "dismiss_trip_prompt"}
         if prompt == "finish" and request in {"да", "подтверждаю", "да выполнил", "заказ выполнен"}:
             return {"action": "confirm_finish"}
         if prompt == "cancel":
-            if request in {"отказываюсь выполнить заказ", "ложный вызов", "сломалась машина", "неверный адрес"}:
+            if request in cancel_reasons:
                 return {"action": "cancel_trip", "order": state["order"], "text": request.capitalize()}
             reason = re.fullmatch(r"\s*причина(?: отмены)?\s*[:,—-]?\s+(.+?)\s*", text, re.I)
             if reason and phrase not in {"причина", "причина отмены"} and len(reason[1].strip()) <= 500:
@@ -140,6 +149,10 @@ def local_intent(text, state):
             if request in {"да", "подтверждаю", "причина отмены"}:
                 return {"action": "request_cancel"}
     if "?" not in text:
+        if request in {"начнем смену", "начни смену", "начать смену", "запустим смену", "запусти смену", "выйди на линию"}:
+            return {"action": "shift_start"}
+        if request in {"не откликайся сама", "откликайся только по команде", "откликайся только по моей команде"}:
+            return {"action": "earnings_stop"}
         if request in {
             "я устал", "я устала", "устал", "устала", "хочу отдохнуть",
             "хочу спать", "я хочу спать", "клонит в сон", "меня клонит в сон",
@@ -147,7 +160,8 @@ def local_intent(text, state):
             "чо то спать", "что то спать",
         }:
             return {"action": "break_advice"}
-        if request in {"напомни об отдыхе позже", "отложи перерыв", "напомни о перерыве позже"}:
+        if request in {"напомни об отдыхе позже", "отложи перерыв", "напомни о перерыве позже",
+                       "напомни через 30 минут", "напомни через тридцать минут"}:
             return {"action": "break_later"}
         if request in {"отмени поездку", "отменить поездку", "отмени заказ", "отменить заказ"}:
             return {"action": "request_cancel"}
@@ -168,7 +182,7 @@ def local_intent(text, state):
     if RECOMMEND.match(phrase):
         return {"action": "recommend"}
     if "?" not in text or earnings.START.match(phrase) or earnings.STOP.fullmatch(phrase) or earnings.STATUS.fullmatch(phrase):
-        mode_command = earnings.earnings_intent(phrase, state)
+        mode_command = earnings.earnings_intent(request if request.startswith("откликайся сама") else phrase, state)
         if mode_command:
             return mode_command
     if SHIFT_SUMMARY.fullmatch(request):
@@ -190,10 +204,11 @@ def local_intent(text, state):
                 index = 0 if position[2].startswith("перв") else 1
                 if index >= len(ids):
                     return {"action": "missing_order_position", "value": index}
+                source = {"from_feed": True} if ids[index] in state.get("feed_ids", ()) else {}
                 if not position[1]:
-                    return {**(state["pending"] or {"action": "select_order"}), "order": ids[index]}
+                    return {**(state["pending"] or {"action": "select_order"}), "order": ids[index], **source}
                 action = "decline" if position[1] in ("пропусти", "отклони") else "accept"
-                return {"action": action, "order": ids[index]}
+                return {"action": action, "order": ids[index], **source}
             target = re.fullmatch(r"(прими|возьми|отклони|пропусти) заказ (?:номер )?([0-9]+)", request)
             if target:
                 return {"action": "accept" if target[1] in ("прими", "возьми") else "decline", "order": target[2]}
@@ -209,6 +224,8 @@ def local_intent(text, state):
                 return {"action": "clarify_finish"}
         if stage == "waiting" and (request in {"поехали", "начинаем", "начнем поездку"} or START_TRIP.fullmatch(request)):
             return {"action": "start"}
+        if stage == "trip" and request in {"мы приехали", "заверши поездку"}:
+            return {"action": "finish_direct"}
         if stage == "trip" and request in FINISH_TRIP:
             return {"action": "finish"}
         if stage == "offer":

@@ -594,6 +594,8 @@ components:
           maximum: 32767
           minimum: 1
           nullable: true
+        from_feed:
+          type: boolean
         action:
           $ref: '#/components/schemas/DemoCommandRequestActionEnum'
         order:

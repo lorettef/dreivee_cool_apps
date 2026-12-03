@@ -34,6 +34,12 @@ class VoiceTranscriptionThrottle(AnonRateThrottle):
     scope = "voice_transcription"
     rate = "10/min"
 
+    def throttle_failure(self):
+        logging.getLogger("voice.timing").warning(
+            "voice_throttle http_status=429 scope=%s retry_after_s=%s", self.scope, self.wait()
+        )
+        return super().throttle_failure()
+
 
 _warmup_lock = Lock()
 _last_warmup = float("-inf")
@@ -70,6 +76,7 @@ class VoiceUpload(serializers.Serializer):
 
 class VoiceTiming(serializers.Serializer):
     request_id = serializers.UUIDField()
+    http_status = serializers.IntegerField(min_value=100, max_value=599, required=False)
     speech_end_at = serializers.DateTimeField()
     end_source = serializers.ChoiceField(choices=["vad", "manual"])
     outcome = serializers.ChoiceField(choices=["playing", "stt_error", "answer_error", "audio_error", "audio_blocked", "cancelled"])

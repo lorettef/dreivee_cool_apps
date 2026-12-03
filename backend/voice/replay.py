@@ -332,7 +332,7 @@ def refresh(state, now=None):
     details = {}
 
     def add(key, distance, smart_price=None, expires_at=None):
-        if key in details or key in hidden or key not in orders or orders[key][0] > elapsed:
+        if key in hidden or key not in orders or orders[key][0] > elapsed or (expires_at and key in details):
             return
         record = orders[key][1]
         order = {**record, "pickup_m": distance, "pickup_minutes": record.get("pickup_minutes", max(1, ceil(distance / 333)))}
@@ -343,8 +343,14 @@ def refresh(state, now=None):
             order["notification_expires_at_ms"] = expires_at
             notification_ids.append(key)
         order["suggested_fare"] = max(order["fare"], order["suggested_fare"])
+        if key in details and "notification_expires_at_ms" in details[key]:
+            notice = details[key]
+            order["notification_expires_at_ms"] = notice["notification_expires_at_ms"]
+            order["notification_terms"] = {field: notice[field] for field in
+                                           ("fare", "pickup_m", "pickup_minutes", "suggested_fare", "counter_limit")}
+        elif key not in details:
+            visible.append(key)
         details[key] = order
-        visible.append(key)
 
     if not ended:
         for sent, key, distance, price in reversed(notices):
@@ -356,16 +362,7 @@ def refresh(state, now=None):
                 if key in hidden or key not in orders or orders[key][0] > elapsed:
                     continue
                 feed_ids.append(key)
-                notice_deadline = details.get(key, {}).get("notification_expires_at_ms")
-                if notice_deadline is not None:
-                    # A smart notification for a pinned row uses the terms shown in the feed.
-                    record = orders[key][1]
-                    details[key] = {**record, "pickup_m": distance,
-                                    "pickup_minutes": record.get("pickup_minutes", max(1, ceil(distance / 333))),
-                                    "suggested_fare": max(record["fare"], record["suggested_fare"]),
-                                    "notification_expires_at_ms": notice_deadline}
-                else:
-                    add(key, distance)
+                add(key, distance)
         elif not ended:
             starts = {}
             present = {key for key, _ in frames[index][1]}
@@ -385,8 +382,6 @@ def refresh(state, now=None):
                 if elapsed >= appeared + NOTIFICATION_LIFETIME:
                     continue
                 feed_ids.append(key)
-                if key in details:
-                    continue
                 add(key, distance)
                 if key in details:
                     start_ms = round((replay["started_at"] + appeared) * 1000)
