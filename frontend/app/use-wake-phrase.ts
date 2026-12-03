@@ -80,7 +80,7 @@ export function useWakePhrase(blocked: boolean, onWake: () => void, initiallyEna
     const local = localOrigins.has(location.origin);
     const request = new AbortController();
     setAvailable(local);
-    if (location.origin === "https://drive-assist.ru") {
+    if (["https://drive-assist.ru", "https://prod2.drive-assist.ru"].includes(location.origin)) {
       void fetch(tokenEndpoint, { cache: "no-store", signal: request.signal })
         .then(response => response.ok ? response.json() : null)
         .then(config => {
