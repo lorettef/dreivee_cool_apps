@@ -1,16 +1,23 @@
-name: Check and deploy
+name: Deploy Production 2
 
 on:
-  pull_request:
-    branches: [master]
-  push:
-    branches: [master]
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Deploy the verified images to Production 2
+        type: boolean
+        default: false
+
+concurrency:
+  group: production-2
+  cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
   checks:
+    if: github.repository == 'lorettef/dreivee_cool_apps' && github.ref == 'refs/heads/migration'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     permissions:
@@ -96,7 +103,6 @@ jobs:
           PY
 
       - name: Publish verified images to GHCR
-        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
         shell: bash
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -109,73 +115,38 @@ jobs:
 
   deploy:
     needs: checks
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    if: inputs.deploy && github.repository == 'lorettef/dreivee_cool_apps' && github.ref == 'refs/heads/migration'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    concurrency:
-      group: drivee-production
-      cancel-in-progress: false
+    environment: production-2
     permissions:
       contents: read
       packages: read
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
           persist-credentials: false
 
-      - name: Deploy the checked commit over SSH
+      - name: Deploy verified images to Production 2
         shell: bash
         env:
-          SSH_PRIVATE_KEY: ${{ secrets.VPS_SSH_PRIVATE_KEY }}
-          SSH_KNOWN_HOSTS: ${{ secrets.VPS_SSH_KNOWN_HOSTS }}
-          GHCR_PULL_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          WAKE_JWT_SECRET: ${{ secrets.WAKE_JWT_SECRET }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          FISH_AUDIO_API_KEY: ${{ secrets.FISH_AUDIO_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-4.1-mini' }}
+          VPS_HOST: ${{ vars.VPS_HOST }}
+          VPS_SSH_PRIVATE_KEY: ${{ secrets.VPS_SSH_PRIVATE_KEY }}
+          VPS_SSH_KNOWN_HOSTS: ${{ secrets.VPS_SSH_KNOWN_HOSTS }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          : "${SSH_PRIVATE_KEY:?Configure VPS_SSH_PRIVATE_KEY}"
-          : "${SSH_KNOWN_HOSTS:?Configure VPS_SSH_KNOWN_HOSTS}"
-          if [[ ${#WAKE_JWT_SECRET} -lt 32 || $WAKE_JWT_SECRET != *[![:space:]]* || $WAKE_JWT_SECRET == *$'\n'* || $WAKE_JWT_SECRET == *$'\r'* ]]; then
-            echo 'Configure WAKE_JWT_SECRET as a single-line secret of at least 32 characters.' >&2
-            exit 1
-          fi
-          wake_secret=$WAKE_JWT_SECRET
-          unset WAKE_JWT_SECRET
-          voice_settings=()
-          for name in GROQ_API_KEY FISH_AUDIO_API_KEY OPENAI_API_KEY OPENAI_MODEL; do
-            value=${!name}
-            if [[ $value != *[![:space:]]* || $value == *$'\n'* || $value == *$'\r'* ]]; then
-              printf 'Configure %s as a non-empty, single-line value.\n' "$name" >&2
-              exit 1
-            fi
-            voice_settings+=("$value")
-          done
-          unset value GROQ_API_KEY FISH_AUDIO_API_KEY OPENAI_API_KEY OPENAI_MODEL
+          [[ $VPS_HOST == 217.60.0.69 ]]
+          [[ $GITHUB_SHA =~ ^[0-9a-f]{40}$ ]]
+          : "${VPS_SSH_PRIVATE_KEY:?Configure the Production 2 deployment key}"
+          : "${VPS_SSH_KNOWN_HOSTS:?Configure the Production 2 host key}"
           umask 077
           ssh_dir=$(mktemp -d)
-          trap 'rm -f "$ssh_dir/key" "$ssh_dir/known_hosts"; rmdir "$ssh_dir"' EXIT
-          printf '%s\n' "$SSH_PRIVATE_KEY" > "$ssh_dir/key"
-          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
-
+          trap 'rm -rf -- "$ssh_dir"' EXIT
+          printf '%s\n' "$VPS_SSH_PRIVATE_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$VPS_SSH_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
           {
-            printf '%s\n' "$GITHUB_ACTOR" "$GHCR_PULL_TOKEN" "$wake_secret" "${voice_settings[@]}"
+            printf '%s\n' "$GITHUB_SHA" "$GITHUB_ACTOR" "$GHCR_TOKEN"
             git archive --format=tar.gz "$GITHUB_SHA"
-          } |
-            ssh -T -i "$ssh_dir/key" -o IdentitiesOnly=yes -o BatchMode=yes \
-              -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$ssh_dir/known_hosts" \
-              -o ConnectTimeout=15 deploy@94.183.159.195 \
-              "set -eu; umask 077;
-               IFS= read -r ghcr_user; IFS= read -r ghcr_token;
-               IFS= read -r wake_secret;
-               IFS= read -r groq_key; IFS= read -r fish_audio_key;
-               IFS= read -r openai_key; IFS= read -r openai_model;
-               DOCKER_CONFIG=\$(mktemp -d); export DOCKER_CONFIG;
-               trap 'docker logout ghcr.io >/dev/null 2>&1 || true; rm -f \"\$DOCKER_CONFIG/config.json\"; rmdir \"\$DOCKER_CONFIG\"' EXIT;
-               printf '%s' \"\$ghcr_token\" | docker login ghcr.io -u \"\$ghcr_user\" --password-stdin;
-               unset ghcr_token;
-               release=\$(mktemp -d \"\$HOME/drivee-copilot/releases/${GITHUB_SHA}.XXXXXX\");
-               tar -xz -C \"\$release\";
-               printf '%s\\n' \"\$wake_secret\" \"\$groq_key\" \"\$fish_audio_key\" \"\$openai_key\" \"\$openai_model\" |
-                 bash \"\$release/infra/deploy.sh\" \"\$release\" '$GITHUB_SHA' '$GITHUB_RUN_NUMBER'"
+          } | ssh -T -i "$ssh_dir/key" -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$ssh_dir/known_hosts" \
+            -o ConnectTimeout=15 deploy@217.60.0.69
