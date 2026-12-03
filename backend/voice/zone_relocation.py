@@ -20,7 +20,13 @@ def forecast(state, period, requested=None):
         return zone, f"Зона {zone}. Видимых заявок сейчас — {visible.get(zone, 0)}."
     # For a future interval, compare the same quarter hour on prior dates.
     # Never inspect the replay's future, even when the whole archive is mounted.
-    if not state["replay"].get("final_session"):
+    shift = state["replay"]
+    if period and shift.get("shift_id") == replay.SYNTHETIC_ARCHIVE_ID:
+        volumes = {21: 4, 22: 2}
+        zone = requested or 21
+        if zone in volumes:
+            return zone, f"Зона {zone}. По демоданным через полчаса ожидается около {volumes[zone]} заявок за 15 минут."
+    if not shift.get("final_session") and not shift.get("public_demo"):
         end = clock.replace(minute=clock.minute // 15 * 15, second=0, microsecond=0)
         if period:
             slot = (end + timedelta(minutes=period)).time()
@@ -133,7 +139,7 @@ def after_dropoff(shift, area, now):
     elapsed = max(0, now - shift["started_at"])
     clock = replay.instant(shift["start"]) + timedelta(seconds=elapsed)
     estimates = {}
-    if not shift.get("final_session"):
+    if not shift.get("final_session") and not shift.get("public_demo"):
         try:
             estimates = archive_estimates(origin, clock)
         except replay.ArchiveUnavailable:
@@ -142,7 +148,7 @@ def after_dropoff(shift, area, now):
         if shift.get("final_session"):
             dataset = replay.final_slice(shift["final_session"])
         else:
-            dataset = replay.configured_slice(shift["shift_id"])
+            dataset = replay.configured_slice(shift["shift_id"], public=shift.get("public_demo", False))
         estimates = fragment_estimates(dataset, origin, elapsed)
     if origin not in estimates or len(estimates) < 2:
         return insufficient

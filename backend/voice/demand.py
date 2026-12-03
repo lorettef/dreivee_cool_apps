@@ -87,7 +87,10 @@ def plan_earnings(state, cmd, sequence):
         for name, zone in DISTRICTS.items()
         for index, rate in enumerate(zone["rates"])
     )
-    if csv_shift:
+    if shift.get("public_demo"):
+        from .replay import SYNTHETIC_ARCHIVE_ID
+        slots = ((now.weekday(), "Зона 21", now.hour, 850, 4),) if shift["shift_id"] == SYNTHETIC_ARCHIVE_ID else ()
+    elif csv_shift:
         slots = shift_planning.archive_slots(date.fromisoformat(shift["start"][:10]))
     best = shift_planning.choose(slots, day, hour, now, counts, today)
     if best is None:

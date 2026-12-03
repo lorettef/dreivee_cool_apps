@@ -158,7 +158,7 @@ class DemoReply(serializers.Serializer):
 class DemoCommandRequest(DemoContext):
     from_feed = serializers.BooleanField(required=False)
     action = serializers.ChoiceField(choices=[
-        *ACTIONS, "restore", "send_passenger", "resume", "earnings_step", "earnings_stop",
+        *ACTIONS, "shift_income", "restore", "send_passenger", "resume", "earnings_step", "earnings_stop",
         "smart_enable", "smart_disable", "cancel_trip", "request_finish", "dismiss_trip_prompt", "shift_pause", "shift_close", "break_later",
     ])
     order = serializers.RegexField(r"^(?:market|theatre|[0-9]+)$", max_length=24, required=False)
@@ -616,7 +616,7 @@ def commit_demo(ride, context, cmd, reply, speech, transcript=None):
                     reply = "Смена завершена. " + report_shift(state, now, include_archive=not cmd.get("public_demo"))
         elif cmd and cmd["action"] == "shift_income" and ride.state.get("replay", {}).get("shift_id"):
             shift = ride.state["replay"]
-            if "earnings" not in shift and not shift.get("final_session"):
+            if "earnings" not in shift and not shift.get("final_session") and not cmd.get("public_demo"):
                 # Prepared fragments and sessions opened before the archive total was saved.
                 try:
                     with transaction.atomic():
@@ -746,11 +746,13 @@ def demo_command(request):
         "rate", "skip_rating", "shift_close",
         "decline", "smart_enable", "smart_disable", "shift_pause", "break_later",
         "request_cancel", "cancel_trip", "send_passenger",
+        "shift_income", "demand_forecast", "demand_plan", "demand_events",
+        "demand_show", "demand_depart", "demand_cancel_route",
     ):
         return Response({"detail": "Эта команда недоступна в публичном демо."}, status=403)
     with transaction.atomic():
         ride = DemoRide.objects.select_for_update().filter(pk=data["session"], state__has_key="replay").first()
-        if ride is None or ride.state["replay"].get("archive"):
+        if ride is None or not is_public_replay(ride.state["replay"]):
             return Response({"detail": "Смена не найдена."}, status=404)
         if (data["action"] == "earnings_step" and not ride.state["earnings"].get("offer")
                 and ride.last_request != data["request_id"]):
@@ -763,15 +765,15 @@ def demo_command(request):
 @api_view(["GET", "POST"])
 @throttle_classes([DemoThrottle])
 def start_replay(request):
-    catalog = replay.shift_catalog()
     public_demo = request.headers.get("X-Drivee-Public-Demo") == "1"
+    catalog = replay.shift_catalog(public=public_demo)
     id_field = serializers.IntegerField(min_value=1, max_value=2147483647)
     if request.method == "GET":
         if "shift_id" not in request.query_params:
             return Response(sorted((meta for _, meta in catalog.values()), key=lambda row: row["start"]))
         shift_id = id_field.run_validation(request.query_params["shift_id"])
         sample = catalog[shift_id][1] if shift_id in catalog else None
-        if public_demo:
+        if public_demo or shift_id == replay.SYNTHETIC_ARCHIVE_ID:
             if sample:
                 return Response({**sample, "preview_start": sample["start"], "preview_end": sample["end"]})
             return Response({"detail": "Смена не найдена."}, status=404)
@@ -807,10 +809,15 @@ def start_replay(request):
     if archived:
         state["replay"]["archive"] = True
         state["replay"]["earnings"] = metadata["earnings"]
+    if public_demo or shift_id == replay.SYNTHETIC_ARCHIVE_ID:
+        state["replay"]["public_demo"] = True
+    if shift_id == replay.SYNTHETIC_ARCHIVE_ID:
+        state["replay"]["earnings"] = metadata["earnings"]
     replay.refresh(state)
     session = serializers.UUIDField().run_validation(request.data["session"]) if "session" in request.data else uuid4()
     ride, created = DemoRide.objects.get_or_create(pk=session, defaults={"state": state})
-    if ride.state.get("replay", {}).get("shift_id") != shift_id:
+    existing = ride.state.get("replay", {})
+    if existing.get("shift_id") != shift_id or (public_demo and not is_public_replay(existing)):
         return Response({"detail": "Эта сессия относится к другому демо."}, status=409)
     if not created:
         if "preference_profile" in state and "preference_profile" not in ride.state:
@@ -882,6 +889,12 @@ def open_demo_feed(request, session):
         return Response({"session": str(ride.pk), **result(ride, "")})
 
 
+def is_public_replay(shift):
+    return not shift.get("archive") and (
+        shift.get("public_demo") or shift.get("shift_id") == 0 or shift.get("final_session")
+    )
+
+
 class ReplayFareTimer(serializers.Serializer):
     from_feed = serializers.BooleanField(required=False)
     order = serializers.CharField()
@@ -893,10 +906,11 @@ class ReplayFareTimer(serializers.Serializer):
 @extend_schema(exclude=True)
 @api_view(["GET", "POST", "PUT"])
 def replay_snapshot(request, session):
+    public_demo = request.headers.get("X-Drivee-Public-Demo") == "1"
     if request.method == "PUT":
         with transaction.atomic():
             ride = DemoRide.objects.select_for_update().filter(pk=session, state__has_key="replay").first()
-            if ride is None:
+            if ride is None or (public_demo and not is_public_replay(ride.state["replay"])):
                 return Response({"detail": "Смена не найдена."}, status=404)
             shift = ride.state["replay"]
             if "manual_feed_at" not in shift:
@@ -912,7 +926,7 @@ def replay_snapshot(request, session):
         data = form.validated_data
         with transaction.atomic():
             ride = DemoRide.objects.select_for_update().filter(pk=session, state__has_key="replay").first()
-            if ride is None or (request.headers.get("X-Drivee-Public-Demo") == "1" and ride.state["replay"].get("archive")):
+            if ride is None or (public_demo and not is_public_replay(ride.state["replay"])):
                 return Response(status=404)
             now = time.time()
             state = ride.state
@@ -946,10 +960,10 @@ def replay_snapshot(request, session):
     if ride is None:
         return Response({"detail": "Смена не найдена."}, status=404)
     shift = ride.state["replay"]
-    if shift.get("archive") and request.headers.get("X-Drivee-Public-Demo") == "1":
+    if public_demo and not is_public_replay(shift):
         return Response({"detail": "Смена не найдена."}, status=404)
     if shift["shift_id"] and not shift.get("archive") and not shift.get("final_session"):
-        if not replay.configured_slice(shift["shift_id"]):
+        if not replay.configured_slice(shift["shift_id"], public=public_demo):
             return Response({"detail": "Смена не найдена."}, status=404)
     replay.refresh(ride.state)
     return Response({"session": str(ride.pk), **result(ride, "")}, headers={"Cache-Control": "no-store"})

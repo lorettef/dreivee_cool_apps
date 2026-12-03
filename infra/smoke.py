@@ -105,6 +105,31 @@ def check_public_demo_scope():
                              "action": action, **terms}).encode(),
         )
 
+    archive_id = 990000001
+    status, _, body = request(API, f"/api/demo/replay/?shift_id={archive_id}", headers=headers)
+    assert status == 200 and json.loads(body)["earnings"] == 850, "synthetic archive lookup"
+    status, _, body = request(
+        API, "/api/demo/replay/", method="POST",
+        headers={**headers, "Content-Type": "application/json"},
+        body=json.dumps({"shift_id": archive_id, "manual_feed": False}).encode(),
+    )
+    assert status == 201, "synthetic archive replay"
+    sample = json.loads(body)
+    session = sample["session"]
+    state = sample["state"]
+    assert state["feed_ids"], "synthetic archive feed"
+    for action, fields in (
+        ("demand_forecast", {"period": 30}), ("demand_plan", {}), ("demand_events", {}),
+        ("demand_show", {"value": 21}), ("demand_depart", {"value": 21}),
+        ("demand_cancel_route", {"destination_zone": 21}),
+    ):
+        status, _, body = command(session, action, state["revision"], **fields)
+        assert status == 200, action
+        state = json.loads(body)["state"]
+        assert state["demand"]["action"] == action, action
+    status, _, body = command(session, "shift_income", state["revision"])
+    assert status == 200 and "850" in json.loads(body)["answer"], "synthetic archive earnings"
+
     for action in ("bid", "accept"):
         session = str(uuid4())
         status, _, body = request(API, f"/api/demo/feed/{session}/", method="PUT", headers=headers)

@@ -19,6 +19,7 @@ from . import order_scoring, work_area
 
 
 NOTIFICATION_LIFETIME = 15
+SYNTHETIC_ARCHIVE_ID = 990000001
 DEMO_ARRIVAL_NAMES = ("Алина", "Михаил", "Екатерина", "Роман", "Вера", "Илья", "Дарья", "Максим")
 
 
@@ -129,27 +130,30 @@ def load(folder):
 @lru_cache(maxsize=32)
 def _metadata(manifest, mtime):
     meta = json.loads(manifest.read_text(encoding="utf-8"))
-    return {key: meta[key] for key in ("shift_id", "start", "end")}
+    fields = ("shift_id", "start", "end", "earnings") if meta["shift_id"] == SYNTHETIC_ARCHIVE_ID else ("shift_id", "start", "end")
+    return {key: meta[key] for key in fields}
 
 
-def shift_catalog():
+def shift_catalog(*, public=False):
     """Mounted slices can extend or replace the small, bundled case samples."""
     sources = {}
     roots = [Path(__file__).with_name("shift_samples")]
     directory = os.getenv("DRIVEE_REPLAY_DIR", "").strip()
-    if directory:
+    if directory and not public:
         roots.append(Path(directory))
     for root in roots:
         for manifest in [*sorted(root.glob("*/sample.json")), root / "sample.json"]:
             if not manifest.is_file():
                 continue
             meta = _metadata(manifest, manifest.stat().st_mtime_ns)
+            if root != roots[0] and int(meta["shift_id"]) == SYNTHETIC_ARCHIVE_ID:
+                continue
             sources[int(meta["shift_id"])] = (manifest.parent, meta)
     return sources
 
 
-def configured_slice(shift_id):
-    entry = shift_catalog().get(shift_id)
+def configured_slice(shift_id, *, public=False):
+    entry = shift_catalog(public=public or shift_id == SYNTHETIC_ARCHIVE_ID).get(shift_id)
     return load(entry[0]) if entry else None
 
 
@@ -269,7 +273,7 @@ def zone_distances():
 
 def mark_orders_on_way(details, state, frame_zone):
     trips = state.get("completed_trips")
-    if state["replay"].get("final_session"):
+    if state["replay"].get("final_session") or state["replay"].get("public_demo"):
         return
     origin = str(frame_zone)
     if trips:
@@ -308,7 +312,7 @@ def refresh(state, now=None):
     elif replay.get("archive"):
         dataset = archive_slice(replay["shift_id"], replay["start"], replay["end"])
     else:
-        dataset = demo_timeline(replay, elapsed) if demo else configured_slice(replay["shift_id"])
+        dataset = demo_timeline(replay, elapsed) if demo else configured_slice(replay["shift_id"], public=replay.get("public_demo", False))
     if dataset is None:
         state.update(visible=[], notification_ids=[], feed_ids=[])
         return
