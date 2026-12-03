@@ -1,0 +1,9 @@
+ Container driveassist-shift-qa-redis-1  Running
+ Container driveassist-shift-qa-postgres-1  Running
+System check identified no issues (0 silenced).
+ Container driveassist-shift-qa-postgres-1  Running
+ Container driveassist-shift-qa-redis-1  Running
+No changes detected
+ Container driveassist-shift-qa-redis-1  Running
+ Container driveassist-shift-qa-postgres-1  Running
+{"empty_db": true, "upgraded_from": "0005_demo_driver_preferences", "legacy_state_preserved": true, "legacy_owner_unassigned": true, "new_owner_persisted": true, "budget_table_writable": true}

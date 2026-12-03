@@ -1,0 +1,173 @@
+{
+  "fixture": {
+    "total": 100.0,
+    "criteria": {
+      "utility": {
+        "maximum": 40,
+        "score": 40.0,
+        "status": "COMPLETE",
+        "missing": [],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "precision_denominator": 1,
+        "recall_denominator": 1,
+        "f1": 1.0,
+        "formula": "20 × precision + 20 × recall",
+        "unknown_recommended": 0
+      },
+      "understanding": {
+        "maximum": 20,
+        "score": 20,
+        "status": "COMPLETE",
+        "missing": [],
+        "correct": 10,
+        "observed": 10,
+        "expected": 10,
+        "formula": "2 × correct"
+      },
+      "speed": {
+        "maximum": 20,
+        "score": 20,
+        "status": "COMPLETE",
+        "missing": [],
+        "n": 10,
+        "mean": 750.0,
+        "median": 750.0,
+        "min": 750,
+        "max": 750,
+        "p95": 750,
+        "p99": 750,
+        "p50": 750.0,
+        "missing_pairs": 0,
+        "base": 20,
+        "stale_orders": [],
+        "stale_penalty": 0,
+        "diagnostic_real_ts": {
+          "n": 10,
+          "mean": 750.0,
+          "median": 750.0,
+          "min": 750,
+          "max": 750,
+          "p95": 750,
+          "p99": 750
+        },
+        "formula": "max(0, median bracket − 2 × stale useful orders)"
+      },
+      "unobtrusiveness": {
+        "maximum": 20,
+        "score": 20,
+        "status": "COMPLETE",
+        "missing": [],
+        "n": 10,
+        "mean": 2.0,
+        "median": 2.0,
+        "min": 2,
+        "max": 2,
+        "p95": 2,
+        "p99": 2,
+        "above_12": 0,
+        "above_20": 0,
+        "repeated_recommendations": 9,
+        "bad_orders": 0,
+        "word_penalty": 0,
+        "penalty": 0,
+        "formula": "max(0, 20 − bad orders − word penalty)"
+      }
+    },
+    "validation": "PASS"
+  },
+  "mock_native": {
+    "total": null,
+    "criteria": {
+      "utility": {
+        "maximum": 40,
+        "score": null,
+        "status": "NOT_EVALUABLE",
+        "missing": [
+          "complete labels and nonzero denominators"
+        ],
+        "tp": null,
+        "fp": null,
+        "fn": null,
+        "precision": null,
+        "recall": null,
+        "precision_denominator": 1,
+        "recall_denominator": null,
+        "f1": null,
+        "formula": "20 × precision + 20 × recall",
+        "unknown_recommended": 1
+      },
+      "understanding": {
+        "maximum": 20,
+        "score": null,
+        "status": "NOT_EVALUABLE",
+        "missing": [
+          "exactly ten command observations"
+        ],
+        "correct": 0,
+        "observed": 0,
+        "expected": 10,
+        "formula": "2 × correct"
+      },
+      "speed": {
+        "maximum": 20,
+        "score": null,
+        "status": "NOT_EVALUABLE",
+        "missing": [
+          "complete acoustic pairing ledger with at least one valid pair",
+          "labels and lifecycle evidence for promoted orders"
+        ],
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "max": null,
+        "p95": null,
+        "p99": null,
+        "p50": null,
+        "missing_pairs": 4,
+        "base": null,
+        "stale_orders": [],
+        "stale_penalty": 0,
+        "diagnostic_real_ts": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "p95": null,
+          "p99": null
+        },
+        "formula": "max(0, median bracket − 2 × stale useful orders)"
+      },
+      "unobtrusiveness": {
+        "maximum": 20,
+        "score": null,
+        "status": "NOT_EVALUABLE",
+        "missing": [
+          "labels for promoted orders"
+        ],
+        "n": 5,
+        "mean": 4.8,
+        "median": 5.0,
+        "min": 3,
+        "max": 7,
+        "p95": 7,
+        "p99": 7,
+        "above_12": 0,
+        "above_20": 0,
+        "repeated_recommendations": 0,
+        "bad_orders": null,
+        "word_penalty": 0,
+        "penalty": null,
+        "formula": "max(0, 20 − bad orders − word penalty)"
+      }
+    },
+    "validation": "PASS",
+    "rows": 9,
+    "sha256": "12fd0a80fee8b73eadf398d12d583894c14e297770328e7c16b870586d85c8fa"
+  }
+}

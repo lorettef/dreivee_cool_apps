@@ -38,8 +38,8 @@ def shift_context(state):
     income = {}
     if "completed_fares" in state and not state.get("income_history_incomplete"):
         income["fragment_income_rub" if shift.get("shift_id") else "completed_trip_income_rub"] = sum(state["completed_fares"].values())
-    if shift.get("shift_id") and "earnings" in shift:
-        income.update(shift_id=shift["shift_id"], archived_shift_income_rub=shift["earnings"])
+    if shift.get("shift_id"):
+        income["shift_id"] = shift["shift_id"]
     return {**{key: state[key] for key in STATE_FIELDS}, "earnings": state.get("earnings"), "demand": state.get("demand"),
             **income, "trip_prompt": state.get("trip_prompt"),
             "district_drive": state.get("district_drive", False), "enroute_order": state.get("enroute_order")}
@@ -69,7 +69,7 @@ def run_turn(request, messages, context, observations, command_schemas=COMMAND_S
         calls = [item for item in response.output if item.type == "function_call"]
         if not calls:
             logger.debug("Assistant reply step=%d", step + 1)
-            return None, parse_reply(response.output_text)
+            return None, parse_reply(response.output_text, model=getattr(response, "model", None))
         if len(calls) != 1:
             raise AssistantUnavailable("Expected a single tool call")
         call = calls[0]

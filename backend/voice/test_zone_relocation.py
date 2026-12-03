@@ -42,6 +42,8 @@ class ZoneRelocationTests(SimpleTestCase):
         self.assertTrue(order_scoring.matches_destination_zone({"dropoff_area": "4"}, 4))
 
     def test_uploaded_shift_uses_current_visible_demand_and_no_archive_forecast(self):
+        self.enterContext(patch.object(replay, "csv_timeline",
+                                     return_value=({"distances_m": {"7": {}, "12": {}}},)))
         shift = {**self.shift, "end": "2025-12-01 08:40:03", "final_session": "fragment"}
         state = {"stage": "offer", "replay": shift, "visible": ["1", "2", "3"], "feed_ids": ["1", "2"],
                  "notification_ids": ["1"], "orders": {"1": {"pickup_area": 7}, "2": {"pickup_area": 7},

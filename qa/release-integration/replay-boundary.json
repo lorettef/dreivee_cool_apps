@@ -1,0 +1,6 @@
+{
+  "active_trip_preserved": true,
+  "idle_advice_after_end": 204,
+  "conversation_finished_separately": true,
+  "clock": "mock server time"
+}

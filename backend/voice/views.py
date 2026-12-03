@@ -1,12 +1,15 @@
 import json
 import logging
+import os
 from concurrent.futures import ThreadPoolExecutor
 from functools import wraps
 from pathlib import Path
 from threading import Lock
 from time import monotonic
+from uuid import UUID
 
 from asgiref.sync import sync_to_async
+from django.db import transaction
 from django.http import StreamingHttpResponse
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema
@@ -18,10 +21,13 @@ from rest_framework.renderers import JSONRenderer
 from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle
 
-from .demo_api import DemoContext, DemoLogDetails, DemoSnapshot, HistoryMessage, demo_events, run_demo
+from . import ai_budget
+from .demo_api import DemoContext, DemoLogDetails, DemoSnapshot, HistoryMessage, authorized_demo, demo_events, run_demo
 from .demo_intent import can_confirm_early
 from .overlap import upload_needs_caution
 from .llm_service import AssistantUnavailable, generate_answer, generate_answer_async, warm_openai
+from .models import DemoRide
+from .session_access import browser_owner
 from .synthesis import SpeechSynthesisError, SpeechSynthesisUnavailable, synthesize, warm_synthesis
 from .transcription import TranscriptionError, TranscriptionUnavailable, transcribe, transcribe_async, warm_transcription
 
@@ -49,6 +55,8 @@ _last_warmup = float("-inf")
 @api_view(["POST"])
 def warm_voice(request):
     global _last_warmup
+    if os.getenv("DRIVEE_QA_MANUAL_VOICE") == "1":
+        return Response(status=status.HTTP_204_NO_CONTENT)
     with _warmup_lock:
         should_warm = monotonic() - _last_warmup >= 60
         if should_warm:
@@ -76,8 +84,9 @@ class VoiceUpload(serializers.Serializer):
 
 class VoiceTiming(serializers.Serializer):
     request_id = serializers.UUIDField()
+    speech_end_at = serializers.DateTimeField(allow_null=True)
+    manual_send_at = serializers.DateTimeField(required=False)
     http_status = serializers.IntegerField(min_value=100, max_value=599, required=False)
-    speech_end_at = serializers.DateTimeField()
     end_source = serializers.ChoiceField(choices=["vad", "manual"])
     outcome = serializers.ChoiceField(choices=["playing", "stt_error", "answer_error", "audio_error", "audio_blocked", "cancelled"])
     capture_ms = serializers.IntegerField(min_value=0)
@@ -193,7 +202,34 @@ def transcribe_upload(request):
 @renderer_classes([JSONRenderer])
 @throttle_classes([VoiceTranscriptionThrottle])
 def prepare_transcription(request):
-    return prepare_audio_upload(request)
+    if os.getenv("DRIVEE_QA_MANUAL_VOICE") != "1":
+        return prepare_audio_upload(request)
+    run = ai_budget.run_id()
+    owner = browser_owner(request)
+    if not run or not ai_budget.remaining("stt"):
+        raise VoiceUnavailable()
+    try:
+        recording = str(UUID(request.headers.get("X-Voice-Recording", "")))
+    except ValueError:
+        raise ValidationError({"detail": "Manual recording ID required."}) from None
+    if request.headers.get("X-Voice-Source") != "manual":
+        raise ValidationError({"detail": "Manual recording source required."})
+    prepared = prepare_audio_upload(request)
+    with transaction.atomic():
+        ride = DemoRide.objects.select_for_update().filter(pk=run, owner=owner).first()
+        if ride is None:
+            raise VoiceUnavailable()
+        recordings = ride.state.get("qa_manual_recordings", [])
+        if recording in recordings or not ride.state.get("qa_manual_stt_armed"):
+            return Response({"detail": "Recording already submitted or not armed."}, status=409)
+        attempts = ride.state.get("qa_manual_stt_attempts", 0)
+        if attempts >= 5:
+            return Response({"detail": "Manual STT limit reached."}, status=429)
+        ride.state.pop("qa_manual_stt_armed")
+        ride.state["qa_manual_stt_attempts"] = attempts + 1
+        ride.state["qa_manual_recordings"] = [*recordings, recording]
+        ride.save(update_fields=["state"])
+    return prepared
 
 
 def prepare_audio_upload(request):
@@ -234,7 +270,7 @@ async def transcribe_voice(request):
 
 @extend_schema(
     operation_id="askVoiceAssistant",
-    description="Transcribe audio with Groq and generate a text answer with OpenAI.",
+    description="Transcribe audio and generate a text answer with the configured providers.",
     request={"multipart/form-data": VoiceUpload},
     responses={
         200: VoiceAssistantResponse, 400: VoiceError, 413: VoiceError, 415: VoiceError,
@@ -246,6 +282,8 @@ async def transcribe_voice(request):
 @renderer_classes([JSONRenderer])
 @throttle_classes([VoiceTranscriptionThrottle])
 def voice_assistant(request):
+    if os.getenv("DRIVEE_QA_MANUAL_VOICE") == "1":
+        return Response({"detail": "Use the controlled transcription endpoint."}, status=403)
     result = transcribe_upload(request)
     return Response({**result, **assistant_answer(result["transcript"])})
 
@@ -283,8 +321,12 @@ def answer_voice_transcript(request):
         if "transcript" in serializer.errors:
             raise ValidationError({"detail": str(serializer.errors["transcript"][0])})
         raise ValidationError(serializer.errors)
-    if "demo" in serializer.validated_data:
-        data = serializer.validated_data
+    data = serializer.validated_data
+    manual = os.getenv("DRIVEE_QA_MANUAL_VOICE") == "1"
+    if manual and (ai_budget.run_id() is None or data.get("demo", {}).get("session") != ai_budget.run_id()):
+        return Response({"detail": "A controlled replay session is required."}, status=403)
+    if "demo" in data:
+        authorized_demo(request, data["demo"], create=not manual)
         if "text/event-stream" in request.headers.get("Accept", ""):
             events = demo_events(data["demo"], transcript=data["transcript"], history=data.get("history", []))
             return StreamingHttpResponse(
@@ -317,6 +359,11 @@ class VoiceSynthesisRequest(serializers.Serializer):
 @renderer_classes([JSONRenderer])
 @throttle_classes([VoiceSynthesisThrottle])
 def synthesize_voice(request):
+    if os.getenv("DRIVEE_QA_MANUAL_VOICE") == "1":
+        run = ai_budget.run_id()
+        if run is None:
+            raise VoiceUnavailable()
+        authorized_demo(request, {"session": run})
     if not isinstance(request.data, dict) or not isinstance(request.data.get("text"), str):
         raise ValidationError({"detail": "Send a JSON object with a text field."})
     serializer = VoiceSynthesisRequest(data=request.data)
@@ -369,6 +416,8 @@ async def assistant_events(result):
 @renderer_classes([JSONRenderer])
 @throttle_classes([VoiceTranscriptionThrottle])
 def prepare_voice_stream(request):
+    if os.getenv("DRIVEE_QA_MANUAL_VOICE") == "1":
+        return Response({"detail": "Use the controlled transcription endpoint."}, status=403)
     return prepare_audio_upload(request)
 
 

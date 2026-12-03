@@ -1,0 +1,24 @@
+TAP version 13
+# Subtest: one microphone session recommends, accepts, drives and skips the rating
+not ok 1 - one microphone session recommends, accepts, drives and skips the rating
+  ---
+  duration_ms: 10710.0547
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.stage-06-02\\frontend\\tests\\voice-session.test.cjs:756:1'
+  failureType: 'testCodeFailure'
+  error: 'page.waitForFunction: Timeout 6000ms exceeded.'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-06-02\frontend\tests\voice-session.test.cjs:792:16)
+  ...
+# {"phrase":"Какой заказ лучше?","assistant":"500 рублей. 13 минут с подачей. ТЦ «Туймаада».","sources":["/voice/0155f400fcf2b5ddc4e010d2.mp3","blob:http://localhost:3181/e83e968f-51a8-4214-abcc-4893c539852f"]}
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11487.1562

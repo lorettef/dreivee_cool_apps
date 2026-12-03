@@ -1,0 +1,25 @@
+{
+  "totals": {
+    "simultaneous_shift_timestamps": 269288,
+    "extra_frames_at_same_time": 271438,
+    "with_multiple_radii": 165175,
+    "with_different_payloads": 250489,
+    "with_same_radius_different_payloads": 104475,
+    "order_occurrences_absent_in_last_frame": 417654,
+    "timestamps_dropping_an_earlier_order": 157921
+  },
+  "largest_shift_examples": [
+    [
+      35098,
+      1613
+    ],
+    [
+      51861,
+      1257
+    ],
+    [
+      47033,
+      1106
+    ]
+  ]
+}

@@ -51,7 +51,7 @@ jobs:
           export VOICE_SECRETS_FILE="$RUNNER_TEMP/voice.env"
           export WAKE_SECRETS_FILE="$RUNNER_TEMP/wake.env"
           (umask 077; printf '%s\n' 'WAKE_JWT_SECRET=ci-wake-fixture-at-least-32-bytes' > "$WAKE_SECRETS_FILE")
-          printf '%s\n' 'ci-groq=$literal' 'ci-fish=#fixture' 'ci-openai=$literal#fixture' 'ci-openai-model' |
+          printf '%s\n' 'ci-groq=$literal' 'ci-fish=#fixture' 'ci-openai=$literal#fixture' 'ci-openai-model' '' '' |
             bash infra/write-voice-env.sh "$VOICE_SECRETS_FILE"
           POSTGRES_PASSWORD=$(openssl rand -hex 32)
           DJANGO_SECRET_KEY=$(openssl rand -hex 48)

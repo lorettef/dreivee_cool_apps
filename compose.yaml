@@ -29,6 +29,7 @@ services:
   backend:
     build:
       context: ./backend
+      target: local
       additional_contexts:
         shift_data: ./frontend/app/shift/data
         drivee_reader: ./data
@@ -40,12 +41,20 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-drivee-dev}
       REDIS_URL: redis://redis:6379/0
       GROQ_API_KEY: ${GROQ_API_KEY:-}
+      STT_PROVIDER: ${STT_PROVIDER:-groq}
       FISH_AUDIO_API_KEY: ${FISH_AUDIO_API_KEY:-}
       FISH_AUDIO_REFERENCE_ID: ${FISH_AUDIO_REFERENCE_ID:-31774829874b4205ba61ea38d6e7f965}
       FISH_AUDIO_MODEL: ${FISH_AUDIO_MODEL:-s2.1-pro-free}
       FISH_AUDIO_API_URL: ${FISH_AUDIO_API_URL:-https://api.fish.audio/v1/tts}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_MODEL: ${OPENAI_MODEL:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      DRIVEE_AI_BUDGET_RUN: ${DRIVEE_AI_BUDGET_RUN:-}
+      DRIVEE_AI_BUDGET_REQUIRED: ${DRIVEE_AI_BUDGET_REQUIRED:-0}
+      DRIVEE_AI_LIVE_EGRESS: ${DRIVEE_AI_LIVE_EGRESS:-0}
+      DRIVEE_QA_MANUAL_VOICE: ${DRIVEE_QA_MANUAL_VOICE:-0}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-flash}
       DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,backend,${PUBLIC_HOST:-localhost}
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-local-development-only}
       WAKE_LOCAL_DEMO: ${WAKE_LOCAL_DEMO:-0}

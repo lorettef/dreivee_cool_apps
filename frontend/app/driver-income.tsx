@@ -19,9 +19,10 @@ export function DriverIncome({ completedFares, completedTrips, archivedEarnings 
 
   return <section className="demo-driver-tab-panel demo-driver-income" aria-label="Доходы">
     <h2 className="sr-only">Доходы</h2>
-    {archivedEarnings !== undefined && <header className="demo-income-day">
-      <h3>За всю смену</h3><strong>{moneyFormat.format(archivedEarnings)} ₽</strong>
-    </header>}
+    {archivedEarnings !== undefined && <details>
+      <summary className="demo-income-day">Архивный итог всей смены</summary>
+      <p className="demo-income-day"><strong>{moneyFormat.format(archivedEarnings)} ₽</strong></p>
+    </details>}
     {[...days].map(([day, rows]) => <section key={day} aria-label={day}>
       <header className="demo-income-day">
         <h3>{day}</h3>

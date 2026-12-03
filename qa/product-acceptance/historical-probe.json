@@ -1,0 +1,352 @@
+{
+  "runs": [
+    {
+      "shift_id": 61871,
+      "duration": 56969.0,
+      "observations": [
+        {
+          "offset": 0,
+          "http_ms": 5.138,
+          "frame_offset": 0.0,
+          "notices": 0
+        },
+        {
+          "offset": 599.999,
+          "http_ms": 4.74,
+          "frame_offset": 506.0,
+          "notices": 0
+        },
+        {
+          "offset": 600,
+          "http_ms": 218.461,
+          "frame_offset": 506.0,
+          "notices": 0
+        },
+        {
+          "offset": 600.001,
+          "http_ms": 5.436,
+          "frame_offset": 506.0,
+          "notices": 0
+        },
+        {
+          "offset": 1199.999,
+          "http_ms": 4.475,
+          "frame_offset": 506.0,
+          "notices": 0
+        },
+        {
+          "offset": 1200,
+          "http_ms": 199.507,
+          "frame_offset": 506.0,
+          "notices": 0
+        },
+        {
+          "offset": 53190.999,
+          "http_ms": 528.465,
+          "frame_offset": 53139.0,
+          "notices": 0
+        },
+        {
+          "offset": 53191.0,
+          "http_ms": 6.282,
+          "frame_offset": 53139.0,
+          "notices": 0
+        },
+        {
+          "offset": 53191.001,
+          "http_ms": 5.558,
+          "frame_offset": 53139.0,
+          "notices": 0
+        },
+        {
+          "offset": 56968.999,
+          "http_ms": 895.312,
+          "frame_offset": 56544.0,
+          "notices": 1
+        },
+        {
+          "offset": 56969.0,
+          "http_ms": 6.512,
+          "frame_offset": null,
+          "notices": 0
+        }
+      ]
+    },
+    {
+      "shift_id": 19921,
+      "duration": 40618.0,
+      "observations": [
+        {
+          "offset": 0,
+          "http_ms": 7.437,
+          "frame_offset": 0.0,
+          "notices": 0
+        },
+        {
+          "offset": 599.999,
+          "http_ms": 4.559,
+          "frame_offset": 51.0,
+          "notices": 0
+        },
+        {
+          "offset": 600,
+          "http_ms": 554.372,
+          "frame_offset": 51.0,
+          "notices": 0
+        },
+        {
+          "offset": 600.001,
+          "http_ms": 7.043,
+          "frame_offset": 51.0,
+          "notices": 0
+        },
+        {
+          "offset": 1199.999,
+          "http_ms": 5.354,
+          "frame_offset": 1194.0,
+          "notices": 2
+        },
+        {
+          "offset": 1200,
+          "http_ms": 1207.046,
+          "frame_offset": 1194.0,
+          "notices": 2
+        },
+        {
+          "offset": 40617.999,
+          "http_ms": 484.432,
+          "frame_offset": 40612.0,
+          "notices": 1
+        },
+        {
+          "offset": 40618.0,
+          "http_ms": 6.398,
+          "frame_offset": null,
+          "notices": 0
+        }
+      ]
+    },
+    {
+      "shift_id": 63357,
+      "duration": 33841.0,
+      "observations": [
+        {
+          "offset": 0,
+          "http_ms": 7.318,
+          "frame_offset": 0.0,
+          "notices": 0
+        },
+        {
+          "offset": 599.999,
+          "http_ms": 12.807,
+          "frame_offset": 575.0,
+          "notices": 0
+        },
+        {
+          "offset": 600,
+          "http_ms": 902.956,
+          "frame_offset": 575.0,
+          "notices": 0
+        },
+        {
+          "offset": 600.001,
+          "http_ms": 9.254,
+          "frame_offset": 575.0,
+          "notices": 0
+        },
+        {
+          "offset": 1199.999,
+          "http_ms": 7.912,
+          "frame_offset": 1198.0,
+          "notices": 1
+        },
+        {
+          "offset": 1200,
+          "http_ms": 1536.595,
+          "frame_offset": 1198.0,
+          "notices": 1
+        },
+        {
+          "offset": 33840.999,
+          "http_ms": 1090.867,
+          "frame_offset": 33836.0,
+          "notices": 0
+        },
+        {
+          "offset": 33841.0,
+          "http_ms": 5.022,
+          "frame_offset": null,
+          "notices": 0
+        }
+      ]
+    },
+    {
+      "shift_id": 32807,
+      "duration": 264.0,
+      "observations": [
+        {
+          "offset": 0,
+          "http_ms": 8.092,
+          "frame_offset": 0.0,
+          "notices": 0
+        },
+        {
+          "offset": 77.999,
+          "http_ms": 7.057,
+          "frame_offset": 77.0,
+          "notices": 0
+        },
+        {
+          "offset": 78.0,
+          "http_ms": 7.899,
+          "frame_offset": 77.0,
+          "notices": 0
+        },
+        {
+          "offset": 78.001,
+          "http_ms": 9.097,
+          "frame_offset": 77.0,
+          "notices": 0
+        },
+        {
+          "offset": 263.999,
+          "http_ms": 9.008,
+          "frame_offset": 259.0,
+          "notices": 0
+        },
+        {
+          "offset": 264.0,
+          "http_ms": 4.927,
+          "frame_offset": null,
+          "notices": 0
+        }
+      ]
+    },
+    {
+      "shift_id": 379,
+      "duration": 4330.0,
+      "observations": [
+        {
+          "offset": 0,
+          "http_ms": 4.085,
+          "frame_offset": null,
+          "notices": 1
+        },
+        {
+          "offset": 599.999,
+          "http_ms": 5.628,
+          "frame_offset": 80.0,
+          "notices": 0
+        },
+        {
+          "offset": 600,
+          "http_ms": 108.799,
+          "frame_offset": 80.0,
+          "notices": 0
+        },
+        {
+          "offset": 600.001,
+          "http_ms": 6.524,
+          "frame_offset": 80.0,
+          "notices": 0
+        },
+        {
+          "offset": 1199.999,
+          "http_ms": 7.362,
+          "frame_offset": 80.0,
+          "notices": 0
+        },
+        {
+          "offset": 1200,
+          "http_ms": 83.509,
+          "frame_offset": 80.0,
+          "notices": 0
+        },
+        {
+          "offset": 4329.999,
+          "http_ms": 139.982,
+          "frame_offset": 2790.0,
+          "notices": 1
+        },
+        {
+          "offset": 4330.0,
+          "http_ms": 5.624,
+          "frame_offset": null,
+          "notices": 0
+        }
+      ]
+    },
+    {
+      "shift_id": 56230,
+      "duration": 33434.0,
+      "observations": [
+        {
+          "offset": 0,
+          "http_ms": 6.628,
+          "frame_offset": 0.0,
+          "notices": 0
+        },
+        {
+          "offset": 599.999,
+          "http_ms": 5.758,
+          "frame_offset": 586.0,
+          "notices": 0
+        },
+        {
+          "offset": 600,
+          "http_ms": 81.617,
+          "frame_offset": 586.0,
+          "notices": 0
+        },
+        {
+          "offset": 600.001,
+          "http_ms": 5.65,
+          "frame_offset": 586.0,
+          "notices": 0
+        },
+        {
+          "offset": 1199.999,
+          "http_ms": 7.759,
+          "frame_offset": 586.0,
+          "notices": 0
+        },
+        {
+          "offset": 1200,
+          "http_ms": 117.735,
+          "frame_offset": 586.0,
+          "notices": 0
+        },
+        {
+          "offset": 33433.999,
+          "http_ms": 106.077,
+          "frame_offset": 33408.0,
+          "notices": 0
+        },
+        {
+          "offset": 33434.0,
+          "http_ms": 5.297,
+          "frame_offset": null,
+          "notices": 0
+        }
+      ]
+    }
+  ],
+  "cpu_s": 4.078,
+  "rss_kib": 239344,
+  "http_p50_ms": 7.437,
+  "http_p95_ms": 1090.867,
+  "parquet_p50_ms": 459.852,
+  "parquet_p95_ms": 1576.734,
+  "cache": {
+    "hits": 51,
+    "misses": 22,
+    "maxsize": 4,
+    "currsize": 4,
+    "bytes": 639546,
+    "joined": 0
+  },
+  "recovery": [
+    503,
+    200
+  ]
+}

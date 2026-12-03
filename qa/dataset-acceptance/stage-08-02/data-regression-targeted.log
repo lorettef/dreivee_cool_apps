@@ -1,0 +1,60 @@
+Found 19 test(s).
+Creating test database for alias 'default' ('test_drivee')...
+Operations to perform:
+  Synchronize unmigrated apps: channels, corsheaders, drf_spectacular, rest_framework
+  Apply all migrations: contenttypes, sessions, voice
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying sessions.0001_initial... OK
+  Applying voice.0001_demo_ride... OK
+  Applying voice.0002_event... OK
+  Applying voice.0003_rag_storage... OK
+  Applying voice.0004_final_replay... OK
+  Applying voice.0005_demo_driver_preferences... OK
+  Applying voice.0006_demoride_owner... OK
+  Applying voice.0007_airequestbudget... OK
+System check identified no issues (0 silenced).
+test_imported_geography_is_session_local (voice.test_replay.ReplayTests.test_imported_geography_is_session_local) ... voice_route request_id=c198d73b-bb8d-4b21-b215-93eafb4a3116 path=demand_depart
+voice_route request_id=343df44c-4a2a-4088-b127-0511443eeabf path=demand_depart
+voice_route request_id=44e6d529-3298-4445-b3ec-c0aa2ca3852d path=demand_depart
+voice_route request_id=d89b7419-c203-48b5-842b-8cd2656807b7 path=demand_depart
+voice_route request_id=2a3df42e-ab9d-46bd-ab3e-f5d7bb24baff path=demand_depart
+voice_route request_id=e38fb20a-7173-416f-be62-deca7972dd83 path=demand_depart
+voice_route request_id=05ddd14a-4280-4c41-819c-35c8fd8b64ba path=demand_depart
+voice_route request_id=cd4beffd-ca29-4a0b-bd2d-919fe8968ce7 path=demand_depart
+voice_route request_id=9aa95820-4ec9-40bf-b5df-e37746837644 path=demand_depart
+ok
+test_competition_sources_do_not_depend_on_commands_or_assistant_pause (voice.test_replay.ReplayTests.test_competition_sources_do_not_depend_on_commands_or_assistant_pause) ... voice_route request_id=ef2f5c7c-6a6c-4844-8451-616f422dff44 path=earnings_configure
+ok
+test_planning_on_uploaded_shift_excludes_future_orders_and_future_history (voice.test_replay.ReplayTests.test_planning_on_uploaded_shift_excludes_future_orders_and_future_history) ... voice_route request_id=476e9a81-686d-489c-bbb9-07278600c3e8 path=demand_plan
+voice_route request_id=ef5960cc-6f8d-4335-96ea-d9c5f332b7f6 path=demand_plan
+ok
+test_expired_or_invalid_cookie_cannot_read_state (voice.test_session_access.ReplayOwnershipTests.test_expired_or_invalid_cookie_cannot_read_state) ... ok
+test_final_package_restart_remains_owner_scoped (voice.test_session_access.ReplayOwnershipTests.test_final_package_restart_remains_owner_scoped) ... ok
+test_foreign_origin_is_rejected_before_change (voice.test_session_access.ReplayOwnershipTests.test_foreign_origin_is_rejected_before_change) ... ok
+armed=1 (one manual STT upload)
+used=0 total=3 limits={} attempts={} closed=False
+test_operator_arm_is_owned_and_consumed_once_before_stt (voice.test_session_access.ReplayOwnershipTests.test_operator_arm_is_owned_and_consumed_once_before_stt) ... ok
+test_owner_can_resume_and_share_browser_cookie (voice.test_session_access.ReplayOwnershipTests.test_owner_can_resume_and_share_browser_cookie) ... ok
+test_ownerless_existing_row_remains_private (voice.test_session_access.ReplayOwnershipTests.test_ownerless_existing_row_remains_private) ... ok
+test_unrelated_browser_cannot_read_or_change_existing_session (voice.test_session_access.ReplayOwnershipTests.test_unrelated_browser_cannot_read_or_change_existing_session) ... ok
+test_attempts_remain_charged_after_provider_error_stream_interrupt_and_retry (voice.test_ai_budget.AIRequestBudgetTests.test_attempts_remain_charged_after_provider_error_stream_interrupt_and_retry) ... ok
+test_deepseek_client_consumes_llm_quota_before_dispatch (voice.test_ai_budget.AIRequestBudgetTests.test_deepseek_client_consumes_llm_quota_before_dispatch) ... ok
+used=0 total=5 limits={} attempts={} closed=True
+test_denials_leave_budget_intact (voice.test_ai_budget.AIRequestBudgetTests.test_denials_leave_budget_intact) ... ok
+test_local_vosk_has_no_transport_charge (voice.test_ai_budget.AIRequestBudgetTests.test_local_vosk_has_no_transport_charge) ... ok
+test_provider_clients_admit_stt_llm_tts_embeddings_and_warmup (voice.test_ai_budget.AIRequestBudgetTests.test_provider_clients_admit_stt_llm_tts_embeddings_and_warmup) ... ok
+test_redirect_is_charged_to_original_component_and_blocked_before_dispatch (voice.test_ai_budget.AIRequestBudgetTests.test_redirect_is_charged_to_original_component_and_blocked_before_dispatch) ... ok
+test_sdk_retry_stops_at_transport_budget (voice.test_ai_budget.AIRequestBudgetTests.test_sdk_retry_stops_at_transport_budget) ... ok
+test_workers_and_sessions_share_a_limit_but_independent_runs_do_not (voice.test_ai_budget.AIRequestBudgetTests.test_workers_and_sessions_share_a_limit_but_independent_runs_do_not) ... ok
+test_zero_budget_blocks_egress_but_cached_speech_remains_available (voice.test_ai_budget.AIRequestBudgetTests.test_zero_budget_blocks_egress_but_cached_speech_remains_available) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 2.671s
+
+OK
+Destroying test database for alias 'default' ('test_drivee')...

@@ -1,0 +1,190 @@
+[
+  {
+    "arm": "before",
+    "sha": "eefe5d5",
+    "archive": null,
+    "orders": {
+      "samples_per_operation": 128,
+      "cpu_seconds": 3.166,
+      "process_peak_rss_kib": 169056,
+      "retry_sql_p95_ms": 2.173,
+      "retry_select_for_update_p95_ms": 0.688,
+      "stale_actions_rejected": 0,
+      "retries_with_extra_revision": 0,
+      "expected_orders_missing_from_offer": 0,
+      "operations": {
+        "recommend": {
+          "p50_ms": 3.286,
+          "p95_ms": 4.667,
+          "queries_min": 3,
+          "queries_max": 3
+        },
+        "validate_stale": {
+          "p50_ms": 3.155,
+          "p95_ms": 5.026,
+          "queries_min": 3,
+          "queries_max": 3
+        },
+        "snapshot": {
+          "p50_ms": 2.395,
+          "p95_ms": 3.802,
+          "queries_min": 1,
+          "queries_max": 1
+        },
+        "accept_current": {
+          "p50_ms": 6.366,
+          "p95_ms": 9.422,
+          "queries_min": 5,
+          "queries_max": 5
+        },
+        "retry": {
+          "p50_ms": 5.278,
+          "p95_ms": 8.345,
+          "queries_min": 4,
+          "queries_max": 4
+        }
+      }
+    }
+  },
+  {
+    "arm": "after",
+    "sha": "c29b6e3",
+    "archive": null,
+    "orders": {
+      "samples_per_operation": 128,
+      "cpu_seconds": 3.593,
+      "process_peak_rss_kib": 168804,
+      "retry_sql_p95_ms": 2.27,
+      "retry_select_for_update_p95_ms": 0.776,
+      "stale_actions_rejected": 0,
+      "retries_with_extra_revision": 0,
+      "expected_orders_missing_from_offer": 0,
+      "operations": {
+        "recommend": {
+          "p50_ms": 3.872,
+          "p95_ms": 5.926,
+          "queries_min": 3,
+          "queries_max": 3
+        },
+        "validate_stale": {
+          "p50_ms": 3.61,
+          "p95_ms": 6.233,
+          "queries_min": 3,
+          "queries_max": 3
+        },
+        "snapshot": {
+          "p50_ms": 2.695,
+          "p95_ms": 4.139,
+          "queries_min": 1,
+          "queries_max": 1
+        },
+        "accept_current": {
+          "p50_ms": 6.858,
+          "p95_ms": 10.463,
+          "queries_min": 5,
+          "queries_max": 5
+        },
+        "retry": {
+          "p50_ms": 6.189,
+          "p95_ms": 9.443,
+          "queries_min": 4,
+          "queries_max": 4
+        }
+      }
+    }
+  },
+  {
+    "arm": "after",
+    "sha": "c29b6e3",
+    "archive": null,
+    "orders": {
+      "samples_per_operation": 128,
+      "cpu_seconds": 3.54,
+      "process_peak_rss_kib": 167516,
+      "retry_sql_p95_ms": 2.433,
+      "retry_select_for_update_p95_ms": 0.763,
+      "stale_actions_rejected": 0,
+      "retries_with_extra_revision": 0,
+      "expected_orders_missing_from_offer": 0,
+      "operations": {
+        "recommend": {
+          "p50_ms": 3.79,
+          "p95_ms": 5.653,
+          "queries_min": 3,
+          "queries_max": 3
+        },
+        "validate_stale": {
+          "p50_ms": 3.508,
+          "p95_ms": 5.883,
+          "queries_min": 3,
+          "queries_max": 3
+        },
+        "snapshot": {
+          "p50_ms": 2.618,
+          "p95_ms": 4.391,
+          "queries_min": 1,
+          "queries_max": 1
+        },
+        "accept_current": {
+          "p50_ms": 7.06,
+          "p95_ms": 10.917,
+          "queries_min": 5,
+          "queries_max": 5
+        },
+        "retry": {
+          "p50_ms": 5.968,
+          "p95_ms": 10.55,
+          "queries_min": 4,
+          "queries_max": 4
+        }
+      }
+    }
+  },
+  {
+    "arm": "before",
+    "sha": "eefe5d5",
+    "archive": null,
+    "orders": {
+      "samples_per_operation": 128,
+      "cpu_seconds": 3.217,
+      "process_peak_rss_kib": 168136,
+      "retry_sql_p95_ms": 2.26,
+      "retry_select_for_update_p95_ms": 0.751,
+      "stale_actions_rejected": 0,
+      "retries_with_extra_revision": 0,
+      "expected_orders_missing_from_offer": 0,
+      "operations": {
+        "recommend": {
+          "p50_ms": 3.389,
+          "p95_ms": 5.729,
+          "queries_min": 3,
+          "queries_max": 3
+        },
+        "validate_stale": {
+          "p50_ms": 3.24,
+          "p95_ms": 5.243,
+          "queries_min": 3,
+          "queries_max": 3
+        },
+        "snapshot": {
+          "p50_ms": 2.365,
+          "p95_ms": 3.865,
+          "queries_min": 1,
+          "queries_max": 1
+        },
+        "accept_current": {
+          "p50_ms": 6.34,
+          "p95_ms": 9.266,
+          "queries_min": 5,
+          "queries_max": 5
+        },
+        "retry": {
+          "p50_ms": 5.309,
+          "p95_ms": 8.002,
+          "queries_min": 4,
+          "queries_max": 4
+        }
+      }
+    }
+  }
+]

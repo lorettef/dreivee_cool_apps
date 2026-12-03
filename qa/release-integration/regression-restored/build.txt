@@ -1,0 +1,65 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 656B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 707B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:22-bookworm-slim
+#3 DONE 0.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 68B done
+#4 DONE 0.0s
+
+#5 [development 1/4] FROM docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+#5 resolve docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 17.09kB 0.0s done
+#6 DONE 0.0s
+
+#7 [development 4/4] RUN npm ci --no-audit --no-fund
+#7 CACHED
+
+#8 [build 1/2] COPY . .
+#8 CACHED
+
+#9 [development 2/4] WORKDIR /app
+#9 CACHED
+
+#10 [development 3/4] COPY package.json package-lock.json ./
+#10 CACHED
+
+#11 [build 2/2] RUN npm run build
+#11 CACHED
+
+#9 [development 2/4] WORKDIR /app
+#9 CACHED
+
+#12 [stage-2 3/5] COPY --from=build --chown=node:node /app/.next/standalone ./
+#12 DONE 0.4s
+
+#13 [stage-2 4/5] COPY --from=build --chown=node:node /app/.next/static ./.next/static
+#13 DONE 0.1s
+
+#14 [stage-2 5/5] COPY --from=build --chown=node:node /app/public ./public
+#14 DONE 0.2s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 3.6s done
+#15 exporting manifest sha256:f825609939a1c63a3ec0fb836526ba58f6da6415985ddd02fad243bccf2bcbbe 0.0s done
+#15 exporting config sha256:87ceda36dcef60e6c7b3ac68f45a18bad35f4dd86ca25c12ba427ebd933a5e5e done
+#15 exporting attestation manifest sha256:a7a26b6f59fbd16d988651081b74877844c9e7042ec7f7ec37338193b6217e2e 0.0s done
+#15 exporting manifest list sha256:ba4bf6a04a333def9def06c5fb0df9a86a9d6102f7b557350c8ef59bf826e1fc 0.0s done
+#15 naming to docker.io/library/driveassist-shift-qa-frontend:latest done
+#15 unpacking to docker.io/library/driveassist-shift-qa-frontend:latest
+#15 unpacking to docker.io/library/driveassist-shift-qa-frontend:latest 1.1s done
+#15 DONE 4.8s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ driveassist-shift-qa-frontend  Built

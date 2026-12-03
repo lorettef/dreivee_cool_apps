@@ -1,0 +1,32 @@
+TAP version 13
+# Subtest: the local presentation exposes the QR, one replay entrance and Swagger
+not ok 1 - the local presentation exposes the QR, one replay entrance and Swagger
+  ---
+  duration_ms: 5832.152
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.stage-06-02-01\\qa\\release-integration\\stage-06-02-01\\presentation-smoke.e2e.cjs:7:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    0 !== 1
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-06-02-01\qa\release-integration\stage-06-02-01\presentation-smoke.e2e.cjs:23:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6949.2245

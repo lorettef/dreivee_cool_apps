@@ -138,7 +138,7 @@ export function useReplySpeech(apiOrigin: string, workspace: RefObject<HTMLEleme
 
   async function play(text: string, remainder?: Promise<string>, timing?: VoiceTiming, clipUrl?: string,
     timeoutMs?: number, log: DemoLogEntryWriter | undefined = timing?.log,
-    beforePlay?: (signal: AbortSignal) => Promise<boolean>) {
+    beforePlay?: (signal: AbortSignal) => Promise<boolean>, onAudible?: () => void) {
     stop();
     const controller = new AbortController();
     const { signal } = controller;
@@ -171,25 +171,32 @@ export function useReplySpeech(apiOrigin: string, workspace: RefObject<HTMLEleme
       }
       const audio = player.current ??= new Audio();
       // Each synthesis request accepts up to 1000 characters.
-      async function speak(part: string, previous?: Promise<void>, clip?: string) {
+      async function speak(part: string, previous?: Promise<void>, clip?: string, continuation = false) {
         signal.throwIfAborted();
         const chunks = part.match(/[\s\S]{1,1000}(?:\s+|$)|[\s\S]{1,1000}/gu) ?? [];
         for (const chunk of chunks) {
           const spoken = chunk.trim();
+          let audibleAt: number | undefined;
           await playSpeech(audio, apiOrigin, spoken, controller, previous, source => {
+            const playedAt = performance.now();
+            audibleAt = playedAt;
+            if (!started) onAudible?.();
             started = true;
             playingText.current = spoken;
             stopMeter?.();
             stopMeter = trackSpeechLevel(audio, cueContext.current, workspace.current);
             if (beforePlay) setSpeaking(true);
-            log?.spoken(spoken);
-            timing?.finish("playing", source);
+            if (log && !log.competition) log.spoken(spoken, log.epochAt(playedAt));
+            timing?.finish("playing", source, undefined, playedAt);
           }, chunks.length === 1 ? clip : undefined, beforePlay && (async signal => {
             if (await beforePlay(signal)) return true;
             rejected = true;
             controller.abort();
             return false;
           }));
+          if (log?.competition && audibleAt !== undefined && !signal.aborted) {
+            log.spoken(spoken, log.epochAt(audibleAt), continuation);
+          }
         }
       }
       if (!clipUrl && !remainder && !beforePlay) {
@@ -205,7 +212,7 @@ export function useReplySpeech(apiOrigin: string, workspace: RefObject<HTMLEleme
       }
       const first = speak(text, undefined, clipUrl);
       // Fetch the continuation while the first phrase plays. Preserve playback order.
-      await Promise.all([first, remainder?.then(tail => speak(tail, first))]);
+      await Promise.all([first, remainder?.then(tail => speak(tail, first, undefined, true))]);
     } catch (error) {
       timing?.finish(signal.aborted ? "cancelled" :
         error instanceof DOMException && error.name === "NotAllowedError" ? "audio_blocked" : "audio_error");

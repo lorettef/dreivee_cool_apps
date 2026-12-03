@@ -1,0 +1,3 @@
+total_commands_processed:5935
+keyspace_hits:0
+keyspace_misses:20

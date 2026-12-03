@@ -1,0 +1,31 @@
+id,status,criterion_summary_from_stage_05_03,stage_06_02_01_evidence
+REG-01,PASS,Браузер загружает четыре исходных файла.,contest-plain-release.tap
+REG-02,PASS,Проверки повреждений и неполной матрицы в Django.,django-overlap.log: final merge tests
+REG-03,PASS,Разные матрицы влияют только на собственные сессии.,django-overlap.log: isolated matrices and ownership
+REG-04,PASS,Загруженная матрица используется в фильтре поездки по пути.,django-overlap.log; scoring-probe.json
+REG-05,PASS,Контроль и команды имеют одинаковые исходные кадры.,regression-release.log: 9 browser E2E and Django replay invariance
+REG-06,PASS,Контроль и команды имеют одинаковые записанные уведомления.,django-overlap.log; historical-probe.json; archive-verification.json
+REG-07,PASS,Скорость 1:1 и границы исторического и конкурсного окон.,"9 E2E time sync, archive-browser.tap, contest-wall.tap"
+REG-08,PASS,Пауза помощника не сдвигает записанное расписание.,django-overlap.log: pause/shift tests
+REG-09,PASS,"Кандидаты ограничены текущим моментом, сохранена проверка prefix invariance.",scoring-probe.json: prefix invariance; stale action E2E
+REG-10,PASS,Выгрузка конкурсного CSV при завершении 600-секундного окна.,contest-wall.tap and contest-wall/minute-ten.json
+REG-11,PASS,"Перезапуск создаёт новый UUID, ограничения и идемпотентность сохранены.",9 E2E and ReplayOwnershipTests
+REG-12,PASS,Edge выгружает журнал из открытой вкладки после отключения сети.,contest-plain-release.tap; run-release/LEDOROOB_log.csv
+REG-13,BLOCKED,"Синтетические команды прошли, живой голосовой прогон требует тестовых ключей.",QA-ключи отсутствуют. Реальный микрофон и провайдеры не проверены.
+REG-14,PASS,Контекст последнего слышимого заказа проверен через микрофон с mock STT.,contest-plain-release.tap and word bid
+REG-15,PASS,Невоспроизведённая рекомендация не назначает контекст и не экспортируется.,contest-interrupt-release.tap; continuation verified in original log
+REG-16,PASS,Изменение условий блокирует устаревшее действие.,9 E2E and Django stale terms
+REG-17,PASS,"Два инициативных совета озвучены без вопроса, в том числе при активном разговоре.",contest-plain-release.tap
+REG-18,PASS,Числовые и географические условия переживают новый снимок.,django-overlap.log: preference propagation
+REG-19,PASS,Явная отмена городской области сохраняет оставшиеся условия.,django-overlap.log: city only / preference filters
+REG-20,PASS,Километры и минуты представлены разными полями.,django-overlap.log: separate constraints in metres/minutes
+REG-21,PASS,Экспорт содержит семь обязательных полей.,run-release/evaluation/report.json
+REG-22,PASS,Миллисекундный формат без `T` и `Z`.,run-release/evaluation/report.json; original CSV
+REG-23,PASS,Browser E2E сформировал строки по обоим заказам на одном аудиоответе.,contest-multi-release.tap
+REG-24,BLOCKED,Дословность живой речи невозможна без исходной записи.,Живая акустическая запись отсутствует.
+REG-25,BLOCKED,"Завершённые сегменты сохранены, точные слова внутри незаконченного сегмента недоступны.",Не установлены точные слова внутри прерванного MP3-сегмента.
+REG-26,PASS,"Проверка числительных и сквозной CSV со ставкой 500, произнесённой словами.",contest-word_bid-release.tap
+REG-27,PASS,Идентификаторы сессий отделяют разные прогоны.,ReplayOwnershipTests; distinct UUIDs and journal
+REG-28,PASS,Браузер проверил имя `LEDOROOB_log.csv`.,contest-plain-release.tap; contest-wall/minute-ten.json
+REG-29,PASS,Проверены поля журнала и доступность записанного потока. Официальная разметка требуется отдельно.,run-release/evaluation/report.json; marks absent
+REG-30,PASS,"Django, frontend, прежние E2E, голосовая серия и архив.","regression-release.log; voice-full-rerun.tap (48/48); archive-browser.tap; historical-probe.json"

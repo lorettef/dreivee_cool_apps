@@ -1,0 +1,19 @@
+id,status,evidence
+QUOTA-01,PASS,test_provider_clients_admit_stt_llm_tts_embeddings_and_warmup
+QUOTA-02,PASS,test_provider_clients_admit_stt_llm_tts_embeddings_and_warmup
+QUOTA-03,PASS,test_provider_clients_admit_stt_llm_tts_embeddings_and_warmup
+QUOTA-04,PASS,test_provider_clients_admit_stt_llm_tts_embeddings_and_warmup
+QUOTA-05,PASS,test_provider_clients_admit_stt_llm_tts_embeddings_and_warmup
+QUOTA-06,PASS,test_attempts_remain_charged_after_provider_error_stream_interrupt_and_retry
+QUOTA-07,PASS,test_workers_and_sessions_share_a_limit_but_independent_runs_do_not
+QUOTA-08,PASS,test_zero_budget_blocks_egress_but_cached_speech_remains_available
+QUOTA-09,PASS,Закрытие mock HTTP-потока после начала запроса сохраняет списание
+QUOTA-10,PASS,HTTP 500 и сетевой таймаут расходуют попытку
+QUOTA-11,PASS,Закрытие потока HTTP не возвращает лимит. Отдельная браузерная проверка приведена в конкурсных E2E
+QUOTA-12,PASS,Транспорт учитывает фактические попытки при одном идентификаторе. Повтор одного ручного recording ID блокируется перед STT
+QUOTA-13,PASS,test_denials_leave_budget_intact; test_operator_arm_is_owned_and_consumed_once_before_stt
+QUOTA-14,PASS,Django Fast Path без LLM; кешированный ответ воспроизводится при нулевом бюджете
+QUOTA-15,PASS,Альтернативные voice endpoints запрещены в ручном QA. Транспорт не отправляет запрос за пределы разрешённого адресата
+QUOTA-16,PASS,Mock сбоя PostgreSQL отклоняет запрос до транспорта
+QUOTA-17,PASS,Независимые UUID бюджетов изолированы
+QUOTA-18,PASS,Несколько запросов/worker используют один бюджет PostgreSQL

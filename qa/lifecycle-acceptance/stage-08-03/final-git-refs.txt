@@ -1,0 +1,10 @@
+git fetch origin
+fetch_exit=0
+git --no-pager log HEAD..origin/master --oneline
+56c3ac9 fix(voice): restore Groq and OpenAI defaults
+git rev-list --left-right --count HEAD...origin/master
+14	1
+HEAD
+69aad122dfffac099a411bbb35dd6c6741bcf759
+origin/master
+56c3ac99dadc4a7145b7b6a98875b3ff102c4e7b

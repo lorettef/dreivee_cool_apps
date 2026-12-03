@@ -1,0 +1,40 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 771B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22-bookworm-slim
+#2 DONE 0.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 68B done
+#3 DONE 0.0s
+
+#4 [development 1/4] FROM docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+#4 resolve docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 21.46kB 0.0s done
+#5 DONE 0.0s
+
+#6 [development 2/4] WORKDIR /app
+#6 CACHED
+
+#7 [development 3/4] COPY package.json package-lock.json ./
+#7 CACHED
+
+#8 [build 1/2] COPY . .
+#8 CACHED
+
+#9 [development 4/4] RUN npm ci --no-audit --no-fund
+#9 CACHED
+
+#10 [build 2/2] RUN npm run build
+#10 CACHED
+
+#11 [typecheck 1/1] RUN ./node_modules/.bin/tsc --noEmit
+#11 CACHED
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/lbbactmvgmu0gui49371yhz8y

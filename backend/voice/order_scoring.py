@@ -32,6 +32,11 @@ def offer_terms(order, mode, origin):
     return (hourly, price) if hourly >= MIN_GROSS_RUBLES_PER_HOUR else None
 
 
+def can_recommend_now(state):
+    return (state["stage"] == "offer" and not state.get("work_state")
+            and not state.get("replay_ended") and not state.get("earnings", {}).get("offer"))
+
+
 def available_order_ids(state, route_order=None):
     visible = state["visible"]
     feed = set(state.get("feed_ids", visible))

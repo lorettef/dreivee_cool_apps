@@ -2,9 +2,10 @@ import { createLogEntry } from "./demo-log";
 
 type Outcome = "playing" | "stt_error" | "answer_error" | "audio_error" | "audio_blocked" | "cancelled";
 
-export function startVoiceTiming(apiOrigin: string, speechEnd: number, endSource: "vad" | "manual", upload = performance.now()) {
+export function startVoiceTiming(apiOrigin: string, speechEnd: number, endSource: "vad" | "manual",
+  upload = performance.now(), epochOffset = performance.timeOrigin) {
   const requestId = crypto.randomUUID();
-  const log = createLogEntry(requestId, performance.timeOrigin + speechEnd);
+  const log = createLogEntry(requestId, endSource === "vad" ? epochOffset + speechEnd : undefined, undefined, epochOffset);
   let transcript: number | undefined;
   let provider: number | undefined;
   let answer: number | undefined;
@@ -19,13 +20,13 @@ export function startVoiceTiming(apiOrigin: string, speechEnd: number, endSource
     },
     answerReady() { answer ??= performance.now(); },
     cueStarted() { cue ??= performance.now(); },
-    finish(outcome: Outcome, audioSource?: "clip" | "tts", httpStatus?: number) {
+    finish(outcome: Outcome, audioSource?: "clip" | "tts", httpStatus?: number, end = performance.now()) {
       if (done) return;
       done = true;
-      const end = performance.now();
       const record = {
         request_id: requestId, outcome, end_source: endSource, http_status: httpStatus,
-        speech_end_at: new Date(performance.timeOrigin + speechEnd).toISOString(),
+        speech_end_at: endSource === "vad" ? new Date(epochOffset + speechEnd).toISOString() : null,
+        manual_send_at: endSource === "manual" ? new Date(epochOffset + speechEnd).toISOString() : undefined,
         capture_ms: Math.round(upload - speechEnd),
         stt_ms: transcript === undefined ? undefined : Math.round(transcript - upload),
         provider_stt_ms: provider,

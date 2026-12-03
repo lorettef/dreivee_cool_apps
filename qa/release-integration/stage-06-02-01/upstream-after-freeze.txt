@@ -1,0 +1,38 @@
+git log --name-status --oneline eb5bd61..origin/master
+e537f72 Merge remote-tracking branch 'origin/master'
+3fffc98 feat(voice): use Vosk for local speech recognition
+M	backend/Dockerfile
+M	backend/voice/overlap.py
+M	backend/voice/test_transcription.py
+M	backend/voice/transcription.py
+M	backend/voice/views.py
+M	compose.yaml
+M	docs/api-integration.md
+M	docs/project-context.md
+5f41d13 Merge remote-tracking branch 'origin/master'
+d816510 feat(voice): enable DeepSeek Flash in local demo
+M	backend/voice/demo_intent.py
+M	backend/voice/harness.py
+M	backend/voice/llm_service.py
+M	backend/voice/prompt_profiles.py
+M	backend/voice/prompts/system.md
+M	backend/voice/tests.py
+M	compose.yaml
+M	docs/api-integration.md
+M	docs/project-context.md
+git diff --stat eb5bd61..origin/master
+ backend/Dockerfile                  | 11 +++++++-
+ backend/voice/demo_intent.py        | 14 +++++-----
+ backend/voice/harness.py            |  2 +-
+ backend/voice/llm_service.py        | 37 +++++++++++++++++++-------
+ backend/voice/overlap.py            | 27 ++++++++++---------
+ backend/voice/prompt_profiles.py    | 11 +++++---
+ backend/voice/prompts/system.md     |  5 ++--
+ backend/voice/test_transcription.py |  2 +-
+ backend/voice/tests.py              | 24 ++++++++++++++++-
+ backend/voice/transcription.py      | 53 +++++++++++++++++++++++++++++++++++++
+ backend/voice/views.py              |  2 +-
+ compose.yaml                        |  4 +++
+ docs/api-integration.md             | 12 ++++-----
+ docs/project-context.md             |  6 +++++
+ 14 files changed, 164 insertions(+), 46 deletions(-)

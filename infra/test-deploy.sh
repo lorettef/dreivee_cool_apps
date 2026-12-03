@@ -43,7 +43,7 @@ done
 chmod +x "$scratch/bin/"*
 
 run_deploy() {
-  printf '%s\n' 'mock-wake-secret-of-at-least-32-characters' groq fish openai model |
+  printf '%s\n' 'mock-wake-secret-of-at-least-32-characters' groq fish openai model '' deepseek-flash |
     bash "$release/infra/deploy.sh" "$release" "$new" 1
 }
 

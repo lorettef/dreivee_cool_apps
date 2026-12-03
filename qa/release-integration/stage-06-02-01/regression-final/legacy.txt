@@ -1,0 +1,314 @@
+TAP version 13
+# Subtest: compact avatar holds its thinking hand until the reply starts
+ok 1 - compact avatar holds its thinking hand until the reply starts
+  ---
+  duration_ms: 7189.6819
+  type: 'test'
+  ...
+# Subtest: voice advice waits until the driver ends the conversation and opts in
+ok 2 - voice advice waits until the driver ends the conversation and opts in
+  ---
+  duration_ms: 8030.0007
+  type: 'test'
+  ...
+# Subtest: voice starts on the first SSE phrase and speaks the remainder once
+ok 3 - voice starts on the first SSE phrase and speaks the remainder once
+  ---
+  duration_ms: 1693.3677
+  type: 'test'
+  ...
+# Subtest: interrupting a streaming answer keeps the next command and suppresses the late reply
+ok 4 - interrupting a streaming answer keeps the next command and suppresses the late reply
+  ---
+  duration_ms: 3553.0943
+  type: 'test'
+  ...
+# Subtest: MP3 plays before the stream ends and closing voice cancels the download
+ok 5 - MP3 plays before the stream ends and closing voice cancels the download
+  ---
+  duration_ms: 3674.8472
+  type: 'test'
+  ...
+# Subtest: after reload the demo avatar appears only when the presentation avatar lands
+ok 6 - after reload the demo avatar appears only when the presentation avatar lands
+  ---
+  duration_ms: 4987.4079
+  type: 'test'
+  ...
+# Subtest: mobile presentation opens the embedded map without prompting for an unavailable wake service
+ok 7 - mobile presentation opens the embedded map without prompting for an unavailable wake service
+  ---
+  duration_ms: 2233.6426
+  type: 'test'
+  ...
+# Subtest: single taps play the greeting and farewell; a double tap only expands the conversation
+ok 8 - single taps play the greeting and farewell; a double tap only expands the conversation
+  ---
+  duration_ms: 3005.1609
+  type: 'test'
+  ...
+# Subtest: 360px launcher starts voice in one tap, releases the mic on close and preserves the selected order
+ok 9 - 360px launcher starts voice in one tap, releases the mic on close and preserves the selected order
+  ---
+  duration_ms: 5020.8742
+  type: 'test'
+  ...
+# Subtest: the map panel can be closed immediately after opening
+ok 10 - the map panel can be closed immediately after opening
+  ---
+  duration_ms: 1160.1165
+  type: 'test'
+  ...
+# Subtest: close button receives the click while a map transcription is pending
+ok 11 - close button receives the click while a map transcription is pending
+  ---
+  duration_ms: 3473.8604
+  type: 'test'
+  ...
+# Subtest: map voice reacts to microphone input, transcribes and speaks without hiding orders
+ok 12 - map voice reacts to microphone input, transcribes and speaks without hiding orders
+  ---
+  duration_ms: 6405.7786
+  type: 'test'
+  ...
+# Subtest: noisy cabin ignores an unaddressed bid, then sends the addressed bid once
+ok 13 - noisy cabin ignores an unaddressed bid, then sends the addressed bid once
+  ---
+  duration_ms: 6977.2812
+  type: 'test'
+  ...
+# Subtest: driver voice enrollment gates the full microphone turn and survives reload
+ok 14 - driver voice enrollment gates the full microphone turn and survives reload
+  ---
+  duration_ms: 19152.084
+  type: 'test'
+  ...
+# Subtest: lost transcription upload asks to repeat and the next utterance works
+ok 15 - lost transcription upload asks to repeat and the next utterance works
+  ---
+  duration_ms: 5013.5457
+  type: 'test'
+  ...
+# Subtest: voice bid outage: delivered=false, online for retry=false
+ok 16 - voice bid outage: delivered=false, online for retry=false
+  ---
+  duration_ms: 4888.2158
+  type: 'test'
+  ...
+# session 47418459-11d4-45ba-823d-4cc160f4c8c8, request cf09df7c-3476-4112-b746-c2ddf2abb078, committed replies 0
+# Subtest: voice bid outage: delivered=false, online for retry=true
+ok 17 - voice bid outage: delivered=false, online for retry=true
+  ---
+  duration_ms: 4907.9859
+  type: 'test'
+  ...
+# session 5dba7106-7994-4bb6-bb7b-e09bf37f4e01, request 70260260-085c-483e-bccb-52596b962a6f, committed replies 1
+# Subtest: voice bid outage: delivered=true, online for retry=false
+ok 18 - voice bid outage: delivered=true, online for retry=false
+  ---
+  duration_ms: 7110.193
+  type: 'test'
+  ...
+# session 23c6959b-0dd7-4049-b627-3b95795cd6ef, request 14d65e35-0323-486d-9352-f327b6300d72, committed replies 1
+# Subtest: voice bid outage: delivered=true, online for retry=true
+ok 19 - voice bid outage: delivered=true, online for retry=true
+  ---
+  duration_ms: 7970.5713
+  type: 'test'
+  ...
+# session b9546e92-d1ac-40f4-ae31-52edef255067, request e79bb744-f9f4-45a3-96d5-ddb2acd28333, committed replies 2
+# Subtest: a corrected bid gets a second early upload and dispatches only the complete command
+ok 20 - a corrected bid gets a second early upload and dispatches only the complete command
+  ---
+  duration_ms: 5060.353
+  type: 'test'
+  ...
+# Subtest: an explicit farewell closes on the short silence window
+ok 21 - an explicit farewell closes on the short silence window
+  ---
+  duration_ms: 2880.0207
+  type: 'test'
+  ...
+# Subtest: chat selects a specific order, reload clears chat and restores the trip
+ok 22 - chat selects a specific order, reload clears chat and restores the trip
+  ---
+  duration_ms: 6493.9616
+  type: 'test'
+  ...
+# Subtest: one microphone session recommends, accepts, drives and skips the rating
+ok 23 - one microphone session recommends, accepts, drives and skips the rating
+  ---
+  duration_ms: 50868.4178
+  type: 'test'
+  ...
+# Subtest: ending voice allows text-only chat and reloading never restarts the mic
+ok 24 - ending voice allows text-only chat and reloading never restarts the mic
+  ---
+  duration_ms: 2204.4005
+  type: 'test'
+  ...
+# Subtest: mobile can interrupt a spoken reply, discard its echo and accept the next command once
+ok 25 - mobile can interrupt a spoken reply, discard its echo and accept the next command once
+  ---
+  duration_ms: 7112.1277
+  type: 'test'
+  ...
+# Subtest: mobile replies release the microphone and automatically listen for the next command
+ok 26 - mobile replies release the microphone and automatically listen for the next command
+  ---
+  duration_ms: 4654.8135
+  type: 'test'
+  ...
+# Subtest: processing and spoken replies keep one device and one microphone setting
+ok 27 - processing and spoken replies keep one device and one microphone setting
+  ---
+  duration_ms: 8680.5091
+  type: 'test'
+  ...
+# Subtest: mute during transcription survives reply and a round trip through the orb
+ok 28 - mute during transcription survives reply and a round trip through the orb
+  ---
+  duration_ms: 6694.258
+  type: 'test'
+  ...
+# Subtest: typing stays in voice; exit discards unfinished audio and keeps chat and draft
+ok 29 - typing stays in voice; exit discards unfinished audio and keeps chat and draft
+  ---
+  duration_ms: 1681.5025
+  type: 'test'
+  ...
+# Subtest: chat docks its orb in the header and keeps active voice controls on one input row
+ok 30 - chat docks its orb in the header and keeps active voice controls on one input row
+  ---
+  duration_ms: 1297.2403
+  type: 'test'
+  ...
+# Subtest: exit during permission prompt releases a late stream
+ok 31 - exit during permission prompt releases a late stream
+  ---
+  duration_ms: 973.2196
+  type: 'test'
+  ...
+# Subtest: voice panel stays above the ride sheet during pickup, waiting and the trip
+ok 32 - voice panel stays above the ride sheet during pickup, waiting and the trip
+  ---
+  duration_ms: 4567.1838
+  type: 'test'
+  ...
+# Subtest: order cards fit the viewport, decline by command, and restart creates a fresh shift
+ok 33 - order cards fit the viewport, decline by command, and restart creates a fresh shift
+  ---
+  duration_ms: 7015.6996
+  type: 'test'
+  ...
+# Subtest: driver can postpone a break or pause the shift after reporting fatigue
+ok 34 - driver can postpone a break or pause the shift after reporting fatigue
+  ---
+  duration_ms: 3861.2988
+  type: 'test'
+  ...
+# Subtest: district drive hides the header, filters and bottom navigation until the driver cancels the route
+ok 35 - district drive hides the header, filters and bottom navigation until the driver cancels the route
+  ---
+  duration_ms: 1258.6009
+  type: 'test'
+  ...
+# Subtest: district drive uses the full smart notice while busy and continues after a skip
+ok 36 - district drive uses the full smart notice while busy and continues after a skip
+  ---
+  duration_ms: 28979.6269
+  type: 'test'
+  ...
+# Subtest: driver confirms the trip and rates the order from the feed
+ok 37 - driver confirms the trip and rates the order from the feed
+  ---
+  duration_ms: 5690.7149
+  type: 'test'
+  ...
+# Subtest: after a park dropoff the driver can take the suggested route by button
+not ok 38 - after a park dropoff the driver can take the suggested route by button
+  ---
+  duration_ms: 11525.6526
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.stage-06-02-01\\frontend\\tests\\voice-session.test.cjs:1246:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    locator.waitFor: Timeout 6000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('button', { name: 'Отменить маршрут', exact: true }) to be visible[22m
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    checkParkRelocation (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-06-02-01\frontend\tests\voice-session.test.cjs:1224:40)
+  ...
+# Subtest: after a park dropoff the assistant understands Поехали туда
+ok 39 - after a park dropoff the assistant understands Поехали туда
+  ---
+  duration_ms: 5653.011
+  type: 'test'
+  ...
+# Subtest: CSV shift 65266 gives relocation advice after order 54077
+ok 40 - CSV shift 65266 gives relocation advice after order 54077
+  ---
+  duration_ms: 5958.8509
+  type: 'test'
+  ...
+# Subtest: CSV shift 65266 gives relocation advice after order 54077 by voice
+ok 41 - CSV shift 65266 gives relocation advice after order 54077 by voice
+  ---
+  duration_ms: 6183.8474
+  type: 'test'
+  ...
+# Subtest: CSV shift 65266 gives relocation advice after order 411236
+ok 42 - CSV shift 65266 gives relocation advice after order 411236
+  ---
+  duration_ms: 5138.5941
+  type: 'test'
+  ...
+# Subtest: CSV demand question opens zone demand and searches the suggested zone
+ok 43 - CSV demand question opens zone demand and searches the suggested zone
+  ---
+  duration_ms: 2050.0946
+  type: 'test'
+  ...
+# Subtest: 360px order flow changes shortcuts and requires confirmation before a demo passenger message
+ok 44 - 360px order flow changes shortcuts and requires confirmation before a demo passenger message
+  ---
+  duration_ms: 6257.0402
+  type: 'test'
+  ...
+# 360px: placeholder needs 156.5px; available 170px
+# Subtest: permission denial offers an explicit retry and text still works
+ok 45 - permission denial offers an explicit retry and text still works
+  ---
+  duration_ms: 1673.3547
+  type: 'test'
+  ...
+# Subtest: rapid mute changes while permission is pending never attach an obsolete track
+ok 46 - rapid mute changes while permission is pending never attach an obsolete track
+  ---
+  duration_ms: 1572.9383
+  type: 'test'
+  ...
+# Subtest: the chat shows plain text and uses the voice version for both playback modes
+ok 47 - the chat shows plain text and uses the voice version for both playback modes
+  ---
+  duration_ms: 1576.6364
+  type: 'test'
+  ...
+# Subtest: partial provider answer is shown as failure and never synthesized
+ok 48 - partial provider answer is shown as failure and never synthesized
+  ---
+  duration_ms: 1559.5594
+  type: 'test'
+  ...
+1..48
+# tests 48
+# suites 0
+# pass 47
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 307601.9907

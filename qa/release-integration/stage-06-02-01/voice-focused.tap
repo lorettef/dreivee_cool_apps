@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: mobile presentation opens the embedded map without prompting for an unavailable wake service
+ok 1 - mobile presentation opens the embedded map without prompting for an unavailable wake service
+  ---
+  duration_ms: 2848.2963
+  type: 'test'
+  ...
+# Subtest: chat selects a specific order, reload clears chat and restores the trip
+ok 2 - chat selects a specific order, reload clears chat and restores the trip
+  ---
+  duration_ms: 6838.7013
+  type: 'test'
+  ...
+# Subtest: mute during transcription survives reply and a round trip through the orb
+ok 3 - mute during transcription survives reply and a round trip through the orb
+  ---
+  duration_ms: 7762.2312
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18523.974

@@ -1,0 +1,84 @@
+voice_route request_id=b6b4f4da-76c2-4ab1-a1f6-e5e9f77a5663 path=earnings_configure
+voice_route request_id=81ce7dba-0978-46c6-a258-9e591715f23c path=earnings_configure
+voice_route request_id=94ede7bd-64c7-48b5-a033-4ad9b8b9f214 path=earnings_configure
+voice_route request_id=bcc8f92e-97bf-4843-8a15-1287706737bb path=earnings_configure
+voice_route request_id=a45d84d3-084e-4de2-a784-5da75b1a871f path=earnings_configure
+voice_route request_id=9cf2750c-32f1-421d-8be4-dd16af16e2ad path=earnings_configure
+voice_route request_id=a85d07ad-0109-43ec-bb9a-74adce7e5ffb path=earnings_configure
+voice_route request_id=143ea8a2-e7f0-432d-b7a3-36fa3ef1d09a path=earnings_configure
+voice_route request_id=f8635709-2f2d-4f1b-91ea-438879156cc8 path=earnings_configure
+voice_route request_id=daafdb22-ff72-4fe9-bb49-1448c6b30a76 path=earnings_configure
+voice_route request_id=e8d372ee-9aa8-45b7-a55c-ca352148141b path=earnings_configure
+voice_route request_id=87e1f799-f739-415f-8693-7ea3b8ad648b path=earnings_configure
+voice_route request_id=678a10fb-68c3-47da-9c94-88657bfa92d8 path=earnings_configure
+voice_route request_id=341e5301-3870-4fec-9f79-01ae251b10c0 path=earnings_configure
+voice_route request_id=5721b0d3-d3fb-4f22-b73b-0be15458ddf9 path=earnings_configure
+voice_route request_id=564c1004-8914-4ec9-ab5e-ded3e434d74d path=earnings_configure
+voice_route request_id=8adcc882-4c5a-4016-b04b-78a70fb11e26 path=earnings_configure
+voice_route request_id=2476a62b-68b4-4fa4-a595-73959ce4a71f path=accept
+voice_route request_id=e2421abe-ea97-48d4-ba8e-b4fc0d83a8dd path=accept
+voice_route request_id=cdb664eb-0cab-4916-8f43-d396eff8f2af path=earnings_configure
+voice_route request_id=234a6955-0407-4b24-86c1-d68619a35efa path=earnings_configure
+voice_route request_id=3f8b924b-462c-4a7a-857a-4788e319359f path=earnings_configure
+{
+  "checks": {
+    "differential_sources_and_next_lifecycle": true,
+    "cancel_next_while_on_trip": true,
+    "cancel_current_keeps_distinct_confirmed_order": true,
+    "no_pickup_after_cutoff": true,
+    "automatic_and_manual_share_one_committed_offer": true
+  },
+  "measurements": {
+    "stale": {
+      "p50_ms": 10.099359,
+      "p95_ms": 12.739175,
+      "sql": [
+        5
+      ],
+      "count": 18
+    },
+    "next_offer": {
+      "p50_ms": 11.574948,
+      "p95_ms": 16.348354,
+      "sql": [
+        6
+      ],
+      "count": 17
+    },
+    "next_confirm": {
+      "p50_ms": 12.527257500000001,
+      "p95_ms": 19.467506,
+      "sql": [
+        6
+      ],
+      "count": 18
+    },
+    "finish": {
+      "p50_ms": 12.059537500000001,
+      "p95_ms": 21.275208,
+      "sql": [
+        6
+      ],
+      "count": 16
+    },
+    "identical": {
+      "p50_ms": 10.9787695,
+      "p95_ms": 22.726574,
+      "sql": [
+        5
+      ],
+      "count": 16
+    },
+    "promote": {
+      "p50_ms": 12.915087499999998,
+      "p95_ms": 19.334213,
+      "sql": [
+        5,
+        6
+      ],
+      "count": 16
+    }
+  },
+  "cpu_s": 7.5420555799999995,
+  "peak_rss_kib": 169484
+}

@@ -1,0 +1,4 @@
+{"BlockIO":"6.86MB / 225kB","CPUPerc":"0.15%","Container":"driveassist-shift-qa-backend-1","ID":"ea98eed82908","MemPerc":"4.04%","MemUsage":"315.5MiB / 7.622GiB","Name":"driveassist-shift-qa-backend-1","NetIO":"11.6MB / 10.4MB","PIDs":"21"}
+{"BlockIO":"2.38MB / 598kB","CPUPerc":"0.00%","Container":"driveassist-shift-qa-frontend-1","ID":"4e918dace559","MemPerc":"2.04%","MemUsage":"159.4MiB / 7.622GiB","Name":"driveassist-shift-qa-frontend-1","NetIO":"13.5MB / 4.05GB","PIDs":"11"}
+{"BlockIO":"249MB / 546MB","CPUPerc":"0.02%","Container":"driveassist-shift-qa-postgres-1","ID":"9e851b5f43d5","MemPerc":"3.08%","MemUsage":"240.5MiB / 7.622GiB","Name":"driveassist-shift-qa-postgres-1","NetIO":"226MB / 348MB","PIDs":"6"}
+{"BlockIO":"11.4MB / 0B","CPUPerc":"0.38%","Container":"driveassist-shift-qa-redis-1","ID":"84b4d1dffc2b","MemPerc":"0.14%","MemUsage":"10.99MiB / 7.622GiB","Name":"driveassist-shift-qa-redis-1","NetIO":"1.28MB / 796kB","PIDs":"6"}

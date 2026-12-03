@@ -1,0 +1,406 @@
+ Container driveassist-shift-qa-postgres-1  Running
+ Container driveassist-shift-qa-redis-1  Running
+Found 214 test(s).
+Creating test database for alias 'default'...
+System check identified no issues (0 silenced).
+.............voice_route request_id=898148ab-a863-413e-bb6a-ddefc39c0934 path=bid
+voice_route request_id=223dbac9-b369-4b50-89d4-f70fafe8e210 path=bid
+.voice_route request_id=e54ea2c5-fc59-4654-9624-c7b13283d77f path=bid
+voice_route request_id=9f7262d9-3aaa-4db7-8662-a1709bfe1a38 path=arrive
+..voice_route request_id=bc3755fd-63f8-41bd-b0d0-687b7560b650 path=bid
+voice_route request_id=b131df3c-2cb0-4494-a14a-d2aa72dd702f path=demand_cancel_route
+.voice_route request_id=43983e4b-7e28-4305-afbd-a96c00bf6070 path=demand_events
+voice_route request_id=4ee6ba5b-9e41-4651-a103-e6684c3f7ae3 path=demand_depart
+voice_route request_id=6da8f940-4f21-4cfb-9f45-7c54c296d1b3 path=demand_events
+voice_route request_id=64a20e7c-093f-4a2e-9be6-b0b7cae662af path=demand_depart
+voice_route request_id=1a13f300-75e4-438b-bea7-1e386b9b9335 path=demand_events
+..voice_route request_id=03c65bf1-abd4-4536-aab7-85bf35a53c82 path=demand_events
+voice_route request_id=f3395b84-d4bd-4adc-bfc3-5c49929d7142 path=demand_depart
+.voice_route request_id=cdf04759-84fa-441f-93c6-b2a2d0091226 path=demand_events
+voice_route request_id=c15ba3f3-b78b-4449-94ff-ad539870dd60 path=demand_events
+.voice_route request_id=e92244dc-f360-4f74-9b0c-eeeb4ad814cb path=demand_forecast
+voice_route request_id=33609dec-60c2-4899-b777-5def5214c268 path=demand_forecast
+voice_route request_id=0dacf7c7-fc10-4433-ad9e-b6ac26c8f56f path=demand_show
+voice_route request_id=20250a57-af3c-46bd-b742-26f6f0798518 path=demand_depart
+.voice_route request_id=c3b1087b-e802-485d-a36f-1b0df859f9af path=demand_forecast
+voice_route request_id=9f26f09d-a8c9-4535-8ddf-d626f6e424dd path=demand_depart
+.voice_route request_id=320b6de3-d5db-44ad-822c-ab12bf8f9e69 path=demand_depart
+voice_route request_id=7e6445fb-2351-40c3-ab58-6654e657bd66 path=demand_show
+voice_route request_id=12a48db0-e20e-4670-b433-c0c91ed168a6 path=demand_depart
+voice_route request_id=f4c07ff9-4a4f-4917-9e4f-dd7092dd3061 path=destination
+.voice_route request_id=6b10e8de-f312-434a-9705-58694bc2bf29 path=demand_plan
+voice_route request_id=bc709db9-3450-4630-97dd-a3d5bc4d356f path=demand_plan
+voice_route request_id=2be6ad4b-982a-4082-bb83-253bdc4c8c3e path=demand_plan
+voice_route request_id=6e3b2afe-ab1d-42c2-b4da-0b33eda60264 path=demand_depart
+.voice_route request_id=dee777b9-13d4-4843-a914-381e6de0a82a path=demand_show
+voice_route request_id=7808af3c-0972-4bd6-95d7-89794d28edcf path=demand_depart
+voice_route request_id=e83719f9-16ba-437c-9ca9-c2f6bedff4a1 path=decline
+voice_route request_id=c368eef3-1632-46d9-97ef-7df3c0559a02 path=decline
+voice_route request_id=b1ec77bc-a402-4cdb-b78e-29b6b271c3f4 path=demand_cancel_route
+.voice_route request_id=5c9f8df4-8177-4270-b014-12c229c71199 path=demand_show
+voice_route request_id=095ac416-453e-4ea5-bfe0-2cef1fe8c757 path=demand_plan
+voice_route request_id=466d82e8-5054-4d17-a1a3-ee6e6a7f76bd path=demand_depart
+voice_route request_id=a490bf98-64a9-4427-854e-cb1b66823cb7 path=demand_plan
+.voice_route request_id=922b8468-c2df-445c-8408-4612c22b514e path=accept
+voice_route request_id=c0cad6c3-9194-4e82-87dc-ce3f60265a5f path=demand_cancel_route
+.voice_route request_id=9c73bcf1-a5c9-48a4-9d76-c06fc1b4f613 path=demand_plan
+voice_route request_id=8bf34096-67d6-42d4-86d0-64889ad7cffd path=demand_events
+voice_route request_id=82af1bd1-399f-4bac-97a8-ae2cf99b6d35 path=demand_depart
+.voice_route request_id=7d2c4d9f-cf9d-42dd-8a74-afb5524fd71a path=earnings_configure
+voice_route request_id=fe476f3f-2d34-4366-8a3c-d03f57a36835 path=earnings_stop
+.voice_route request_id=0ac849f6-fc09-4f89-9c53-ecd4009a5b70 path=earnings_configure
+voice_route request_id=45de5040-5fde-4232-8d2d-ab400ff75651 path=recommend
+voice_route request_id=fa1e4d56-221c-4352-89f9-52f15f9d8792 path=earnings_configure
+.voice_route request_id=0ef432a9-5ec2-4fd4-baad-c51e2f66e611 path=earnings_configure
+voice_route request_id=7628a827-11b7-4670-8958-37cec651a13e path=earnings_configure
+voice_route request_id=2c75adc0-e063-402e-807b-c9b55f34153f path=earnings_configure
+.voice_route request_id=9a1118df-50c8-40ee-b485-a66de986c6cf path=earnings_configure
+voice_route request_id=2f68c46e-10ea-4d9d-a882-7853669a99c0 path=earnings_configure
+.voice_route request_id=54fb2c05-ee0f-4d69-9c03-7684a664d5f7 path=earnings_configure
+.voice_route request_id=0006cad5-b29e-473b-b74d-a1fbb1718ba4 path=earnings_configure
+voice_route request_id=8aff8c97-065d-43f7-be92-0e4de0064ac7 path=earnings_configure
+.voice_route request_id=cc7ed8d9-31f2-4caa-8d16-fb0b64f75d3b path=earnings_configure
+.voice_route request_id=a41c65ce-b574-49d6-9bac-537ae2e3cc95 path=earnings_configure
+voice_route request_id=fddd1d53-15c2-42e6-b6c2-98aff727444f path=earnings_configure
+voice_route request_id=f05489ba-f27a-454b-a5dd-b72c39cd71be path=earnings_configure
+.voice_route request_id=9742592d-17b4-4c51-89b4-0f2466fa707f path=earnings_configure
+voice_route request_id=1d0da409-b015-4771-a15f-f5169961b2c5 path=earnings_configure
+.voice_route request_id=31af42a2-f6bb-44de-8b40-723cbf4ad6dc path=earnings_configure
+voice_route request_id=a1b7f719-1d3c-49a2-997f-70d13f39849c path=earnings_configure
+voice_route request_id=e06a453a-88fe-45f7-9790-6a63add04b5a path=earnings_configure
+.voice_route request_id=7a1090fb-75d5-40e5-ade9-6211b40c1f27 path=shift_start
+voice_route request_id=93469eac-e200-46ab-856f-1926b0f24905 path=earnings_configure
+voice_route request_id=bf652962-e00e-4ef5-8081-0cf4cbbcc97e path=smart_disable
+voice_route request_id=6373befc-f713-4272-96e3-de5c6b6e322e path=earnings_stop
+.voice_route request_id=09a9bcd8-f522-407d-afab-11e2b3fe3f09 path=earnings_configure
+.voice_route request_id=45edaff6-0091-48bd-b762-3011c03c125d path=earnings_status
+voice_route request_id=5b429b70-3524-4b54-889c-f2ebb9fad6d9 path=earnings_configure
+voice_route request_id=e948e8b3-8f91-4cf8-ac79-f92536a155a2 path=earnings_configure
+voice_route request_id=01008968-13ec-4dde-8cf0-9eae388ec416 path=earnings_status
+.voice_route request_id=06546362-2f79-4687-923b-21c64f01f81f path=earnings_configure
+voice_route request_id=7d7f4ea7-e20d-489d-b53a-0b69570ad69f path=earnings_configure
+voice_route request_id=d6ad4ef8-2e53-4822-b8c5-0e2fdaa151fe path=earnings_configure
+voice_route request_id=da8a198b-e227-4aa4-856f-1e635b2ade4f path=recommend
+.voice_route request_id=31ef026e-4ddf-4129-8c23-56cac75ad7ad path=earnings_configure
+voice_route request_id=01c1c185-4211-49b2-b981-666d025bd225 path=earnings_configure
+.voice_route request_id=9d9ecca2-db2d-4eda-b79f-9bf701f7973b path=earnings_configure
+voice_route request_id=60010108-7a50-43e3-893d-61bbac5e31a3 path=earnings_configure
+voice_route request_id=533affdc-6c23-44e2-868b-2b6f380f3414 path=recommend
+.voice_route request_id=d044fc66-a455-48f5-9e56-1268a5858cff path=earnings_configure
+voice_route request_id=a6aae403-89df-4abf-8953-408d53dff399 path=earnings_configure
+voice_route request_id=feed24ae-2b16-41d7-82b2-14957ba1f65e path=earnings_clarify
+voice_route request_id=70c4ebc3-9b01-4850-b215-a28acced42bb path=earnings_configure
+.voice_route request_id=2384f15d-6278-4994-8e73-88d5cad3b980 path=earnings_configure
+voice_route request_id=94bf676f-79c8-45fb-a3ad-3f33b636cdbd path=earnings_configure
+.voice_route request_id=67a96afa-740e-4bfc-a928-444f832ba350 path=accept
+.voice_route request_id=99d4b10f-be31-44ed-9110-a26f4b9f323f path=openai
+.voice_route request_id=a0e5028e-6d09-4a88-8e2c-e80a196e6e90 path=bid
+voice_route request_id=18026940-aaf1-4b82-a3dd-45bc45dfa38b path=bid
+.voice_route request_id=a263a02d-2abe-4491-a430-75dd6e5c7f40 path=accept
+voice_route request_id=f8c7cd1a-8ee9-42e8-8c93-d9ec7cf9f132 path=arrive
+voice_route request_id=8a65cc02-559d-4e42-8978-1ae7b4d281c2 path=start
+voice_route request_id=506d83c6-7869-4111-83db-43dfc0b89821 path=clarify_finish
+voice_route request_id=24de4d1b-8e1f-4085-a339-583b6204bfba path=finish
+voice_route request_id=22983016-90c6-43e4-b431-4799df73b7a7 path=confirm_finish
+voice_route request_id=5967c01d-54b3-43dd-b30e-0a4dbebf7594 path=rate
+voice_route request_id=b7d75839-2877-442b-8355-09e50ad4d740 path=conversation_end
+.voice_route request_id=c25d6d89-a064-4ac7-a2ec-2b82221ff12d path=recommend
+voice_recommendation request_id=c25d6d89-a064-4ac7-a2ec-2b82221ff12d model_ms=0
+voice_route request_id=d59d611e-3c99-4641-a85a-0e861097e9d5 path=recommend
+voice_recommendation request_id=d59d611e-3c99-4641-a85a-0e861097e9d5 model_ms=0
+.voice_route request_id=44975d68-9321-4dff-91b4-8aebc15c8053 path=recommend
+voice_recommendation request_id=44975d68-9321-4dff-91b4-8aebc15c8053 model_ms=0
+.voice_route request_id=34bc2244-6138-466d-b10a-330da7ebb7de path=openai
+.voice_route request_id=6caa53bb-df3e-485b-966e-4ee7b01b38ed path=openai
+.voice_route request_id=b9c6a753-884b-40d9-a31c-80f7977dbb57 path=recommend
+voice_route request_id=904ec053-183c-4feb-bf79-da9f30754fa5 path=openai
+voice_route request_id=904ec053-183c-4feb-bf79-da9f30754fa5 path=openai
+.voice_route request_id=a98adc02-ffcc-41e6-92ed-988a2c3178c0 path=openai
+.voice_route request_id=8cb156d8-1168-4269-934f-1c37434d9c7e path=openai
+..voice_route request_id=a479f2f9-0183-47f1-ab60-650cc4835711 path=recommend
+voice_route request_id=c5ead9d2-029e-489f-a2a4-aa1a28c29f09 path=clarify_bid
+voice_route request_id=65f0a41b-05ad-4533-8d22-417f70315050 path=clarify_bid
+voice_route request_id=91f45581-619b-40b8-b6d3-52573bcb6264 path=clarify_bid
+voice_route request_id=3bdb94a0-d29d-44db-b8b9-596ddd4db6f1 path=bid
+.voice_route request_id=c8fc4286-8eb7-4c79-88e6-2a352ab23157 path=bid
+voice_route request_id=4554e62c-ad28-4aeb-b8ef-73db0f5220a3 path=openai
+voice_route request_id=94a1ff40-f512-4ee8-ad34-3712e0ec5016 path=arrive
+.voice_route request_id=cb6b3d28-00f1-4628-ab0c-850b7c471f99 path=openai
+.voice_route request_id=05fb154f-3f67-4dfd-a58b-a5e14997ffef path=openai
+.voice_route request_id=430e92c3-2edb-4cb8-b098-343c2e441b5a path=openai
+.voice_route request_id=b48955b2-b6c7-4a26-be3f-8e7684cb22c7 path=openai
+.FFFFvoice_route request_id=3b888709-7b0b-4823-8942-5031e32225e5 path=recommend
+voice_route request_id=6ca6dff9-3529-441b-abb8-349bd81f82aa path=bid
+.voice_route request_id=6a245d66-4c96-4dde-9fe0-09baff32074b path=recommend
+voice_route request_id=db0fc4ea-0ae9-402e-a1fe-1069bf7a025b path=recommend
+voice_route request_id=e9abd7de-de41-4814-977c-6b620cd0ccd3 path=recommend
+.voice_route request_id=39e798fc-dc0e-4726-a702-b2a41b89fc13 path=recommend
+voice_route request_id=d2c0c48c-3a48-4475-8202-b1d61774342a path=openai
+.voice_route request_id=3937f16a-b50b-4b9c-9efc-196104335d51 path=openai
+voice_route request_id=3937f16a-b50b-4b9c-9efc-196104335d51 path=openai
+..voice_route request_id=6a67a58d-c3b1-4d22-9684-9b4754bca0cd path=recommend
+voice_route request_id=e0c5f83b-2ccb-4fd7-8eae-bf98e384a5bf path=recommend
+voice_route request_id=e8f66556-fa3e-4b6b-a222-36c7d5f064be path=bid
+.voice_route request_id=c49f1fe5-479e-4711-aec2-a64c47482cc9 path=openai
+voice_route request_id=05ba5342-b7e2-451d-8868-ee815865a2fd path=openai
+.voice_route request_id=941f5adc-eb90-4b9b-8106-2c31546f29da path=openai
+.voice_route request_id=56f84d69-03d9-4b36-a771-7ae207546587 path=openai
+voice_route request_id=10dc214c-41cd-4809-86c6-dac45e3b9ad5 path=demand_forecast
+.F.voice_route request_id=04c8ab8a-e97b-48c3-a6fa-aa917fbfb3b7 path=recommend
+voice_route request_id=2238ff21-8881-4b48-acfa-d129ff55b259 path=clarify_bid
+voice_route request_id=a6d2d0dc-dc10-4a0f-8d0b-eb58ee2aebbd path=clarify_bid
+voice_route request_id=c5daa7af-f67f-4a84-9768-a140126a0316 path=bid
+.voice_route request_id=eca4147e-72a6-4122-b9b5-62f9ece31ab2 path=bid
+voice_route request_id=c3882a1f-45ff-4bd9-8b0b-a86d357e3e92 path=bid
+....voice_route request_id=39e8aa2d-01b2-44de-95e7-a5bdae73cb0c path=demand_events
+voice_route request_id=80744eb1-a05d-4657-8f46-f6a9b5d6445f path=demand_events
+.voice_route request_id=ce697cc2-349a-4a7f-9406-777c11a56a4b path=earnings_configure
+.voice_route request_id=a69a656a-4dfb-4ed7-85d1-edb31a2c1a37 path=earnings_configure
+voice_route request_id=6158bc8f-e3be-401a-be2d-2bb1cbb63db4 path=earnings_configure
+..voice_route request_id=42416508-8f0e-4356-a910-8d8242437fc5 path=earnings_configure
+voice_route request_id=a8d3a8c6-4ac1-4e53-a20d-4489164dc6bc path=earnings_configure
+voice_route request_id=c04e5d82-f9c3-41bb-8a65-5a3a57e023d5 path=earnings_configure
+voice_route request_id=2604c54d-ac91-4c8f-b851-c4d3932496de path=earnings_configure
+..voice_route request_id=d140f8e1-6985-4550-94b1-21640a264f0d path=earnings_configure
+.voice_route request_id=eec147bf-eb00-4373-ac05-bd4c634aa6c8 path=accept
+voice_route request_id=3ee31304-3d55-459b-bbcd-77bac5be362b path=accept
+.......F......F..Fvoice_route request_id=0610ac06-3911-4d0b-ba3e-55b3b670ccc0 path=accept
+Fvoice_route request_id=50b026fa-83fc-478f-a1c1-3ec66b50cd77 path=accept
+voice_route request_id=b9fadca6-8eb5-4004-84a2-1024d669b371 path=earnings_configure
+voice_route request_id=a02dd470-7806-4b4a-a4a2-4bd335281599 path=shift_close
+.voice_route request_id=0e20513f-8681-4d54-b659-159cdc382d0c path=demand_plan
+voice_route request_id=0ae87a44-039f-4b0d-9b0a-402d289203f4 path=demand_plan
+..voice_route request_id=4e073726-9760-4272-b95c-be57ed05b412 path=bid
+.voice_route request_id=4584388e-3765-438f-959e-7d8fae2ff169 path=shift_start
+voice_route request_id=23ceeefd-eb71-4e9f-9ec8-1c3c23d1c780 path=proactive_skip
+voice_route request_id=76645d2f-0d41-4373-a1fe-3fc610cd6631 path=proactive_bid
+..voice_route request_id=f8d2e9a4-aedd-4502-867c-d99343f6f120 path=accept
+....voice_route request_id=e738d154-d4e6-459e-ad8e-d81e4e26c814 path=recommend
+voice_route request_id=79ef7420-877b-4340-bc35-fd726e7f76d0 path=earnings_configure
+.voice_route request_id=01a50296-d263-4887-bd68-d405c0445e2c path=smart_enable
+voice_route request_id=76ab6275-d7d9-4422-be38-19b759d15385 path=feed_refresh
+voice_route request_id=7a4995c2-cb4f-44c5-97d3-80f922e5e55f path=smart_disable
+.voice_route request_id=9f766bfe-1860-4922-851d-8a2739cdb14a path=select_order
+voice_route request_id=29945dad-41ce-4517-b92e-171b94b4c040 path=accept
+.voice_route request_id=ce7f2af7-afa9-46ad-bff3-58f18af59237 path=select_order
+voice_route request_id=0058c0e6-d2eb-467d-9e53-5e599b75335f path=accept
+.Fvoice_route request_id=5935d001-658d-4c16-837a-3d0bb61b7191 path=bid
+.voice_route request_id=931695a4-26d8-4381-8021-98e74add2fd9 path=recommend
+voice_route request_id=ccd2a2bc-970e-45bb-acad-db65ba2e0e8d path=bid
+.voice_route request_id=9d915e78-b716-45c6-974d-589424c22f01 path=shift_income
+voice_route request_id=c9992909-d66c-4024-a1e3-12502b64731a path=bid
+voice_route request_id=5ce5218e-2091-45fe-82fe-2c5cba07df18 path=bid
+voice_route request_id=17fc2cf5-9ac1-40ca-a228-59e9614c47a0 path=arrive
+voice_route request_id=59b95b99-cfac-4085-aff7-c955dabe8e6d path=start
+voice_route request_id=af53b884-3dba-4a3e-a5ec-c717125b7e86 path=shift_income
+voice_route request_id=8588a123-4030-4c2a-baf0-d9a496763dca path=finish
+voice_route request_id=af560f0e-434c-4e22-974e-56427ecc35be path=finish
+voice_route request_id=11db5d03-d825-457e-abf9-3aee80dece2f path=shift_income
+voice_route request_id=44082a70-3b8f-4e63-9d06-09becba149f2 path=confirm_finish
+voice_route request_id=0a612ad0-414f-40b8-8d25-8172ca2301d2 path=shift_income
+voice_route request_id=d5c8a96f-ab9b-4290-b35d-1d601deb73b9 path=rate
+voice_route request_id=6d9211a5-119c-4018-9ffa-46a15d41f6b7 path=accept
+voice_route request_id=03fb757d-d350-4d85-9086-8f4516b3e9e3 path=arrive
+voice_route request_id=ffb3ceda-dc97-4007-811a-63c19cfaa937 path=start
+voice_route request_id=a5f43f3a-0ac0-4097-96ff-09b2d79f3daf path=finish
+voice_route request_id=f6bfb71c-dd84-4746-9c4b-de6b033263ec path=confirm_finish
+voice_route request_id=496e4ae4-d7a9-4206-a986-99cf37623923 path=skip_rating
+voice_route request_id=837cf14d-b7bc-4ffd-8139-dfb3bb7e806f path=shift_income
+.voice_route request_id=f49f6b08-3de5-4578-97bf-7d5f524dfb24 path=missing_order_position
+voice_route request_id=b6842301-7fa0-48fd-aad2-e0f5f74303ea path=accept
+.voice_route request_id=7237a502-0190-4bdd-b82e-7cd9c6fb0ed5 path=bid
+voice_route request_id=ff8335f7-1344-4384-af59-4516cb37cfe1 path=bid
+.voice_route request_id=63015776-4101-4165-b850-f5846f1298f6 path=decline
+voice_route request_id=06c6595d-f2db-4d92-9c97-eeece6a0673e path=accept
+voice_route request_id=0d17e91e-f218-4f88-9409-0a0ec8aeb0e1 path=missing_order_position
+voice_route request_id=d7920305-5b2c-4779-903e-d91f20833d06 path=accept
+.voice_route request_id=338cf9cf-da14-4ee6-be6d-0bf7a2a629fe path=accept
+voice_route request_id=2988e7c5-8d34-4bc3-963e-5a4e661c9626 path=arrive
+voice_route request_id=60ad2f1c-444a-4580-afac-be7cca5377de path=start
+voice_route request_id=b28259d3-a571-49c3-82e9-fe0388b51538 path=arrive
+voice_route request_id=8d39ec28-c581-4a96-82da-1eeb8b5712c1 path=arrive
+voice_route request_id=b39e65b6-61b5-40ab-8b17-819aa98e9d83 path=start
+.voice_route request_id=1bfb27e7-62a5-4003-8365-348927e1f750 path=select_order
+voice_route request_id=b8491c7b-3a50-4205-89ba-162b773d5bb1 path=bid
+.voice_route request_id=b2a14e27-88bd-42e7-80ee-b7ccb51bc4a6 path=recommend
+Fvoice_route request_id=33bbef5b-d692-4e7c-955f-fbf64dbfdd3c path=bid
+voice_route request_id=fe211723-d3b7-46e3-97c3-db8fd1063c90 path=bid
+voice_route request_id=f9732dff-cfe1-491c-91b6-9d6bd267ad86 path=accept
+voice_route request_id=46f83696-9890-419c-8c65-6620c46bbbc2 path=request_cancel
+voice_route request_id=39b125f0-a8bc-4c14-ad98-afcbd4d484b3 path=dismiss_trip_prompt
+voice_route request_id=f8d338a7-5316-4e1f-a1b6-c0a9a7197199 path=request_cancel
+voice_route request_id=538f5df1-5ec9-4ad9-b021-eed212c7e8b1 path=cancel_trip
+voice_route request_id=aa59977f-7af7-46bb-a0d9-38be198e7562 path=cancel_trip
+.voice_route request_id=51ccc18f-0d77-4ffa-bc0a-11f2c5330ba5 path=bid
+.voice_route request_id=6b90f6a8-385a-49d2-bdc4-8b8932192d0c path=decline
+.voice_route request_id=61a18a04-490a-4ef5-8112-d90de224d5a5 path=bid
+voice_route request_id=5e222b69-410f-42cd-8f48-1ae095d1173a path=bid
+........E.voice_route request_id=477814f4-1a6c-42eb-bddd-ccab343cc712 path=earnings_configure
+voice_route request_id=b6086a00-b6af-4522-960a-feb810b92e08 path=earnings_configure
+voice_route request_id=f5740625-98d4-4ffd-b2bb-4b407ecae4e4 path=shift_pause
+voice_route request_id=71ea5519-e0e0-42d3-9eed-2bad68eddd42 path=shift_close
+.voice_route request_id=aa0d9852-941c-40ad-9556-d921da337ba3 path=shift_summary
+.voice_route request_id=15533d21-fe9d-4686-b8ea-3b5f9704b240 path=break_advice
+.voice_route request_id=9c3e9b18-b577-444a-bf26-9007d8706f0c path=shift_close
+voice_route request_id=528652c6-419b-45d9-8e47-796c0e2efc39 path=shift_close
+.voice_route request_id=c5112889-5d11-4a6a-bf1c-28b50e529c7c path=break_advice
+voice_route request_id=58153d1e-9025-4b3a-88c5-5527c2d87be8 path=break_advice
+...voice_route request_id=16a09ded-7323-40b8-a74c-aa789b18bf6b path=accept
+voice_route request_id=f13d86dc-bda0-469c-9239-3f1079afd33a path=request_cancel
+voice_route request_id=81b74671-841f-427d-86bf-c69ab47d49bb path=dismiss_trip_prompt
+voice_route request_id=ed84fc27-5c4c-41f6-b741-b5ab75f6ee3c path=request_cancel
+voice_route request_id=b785bd4d-41c8-443e-ab92-9683f7765588 path=cancel_trip
+.voice_route request_id=544f9a10-c429-4bd6-a009-fee919bab900 path=accept
+voice_route request_id=97c87dfd-afee-48bb-8f58-04f0fc811671 path=accept
+voice_route request_id=51b3d244-d187-4362-bd83-ff6922cdfff3 path=arrive
+.voice_route request_id=0664dcac-462c-40a6-bb14-b74b900e93b7 path=openai
+.voice_route request_id=e5c5b005-c77e-46ba-a376-2931820ef759 path=recommend
+voice_route request_id=a865e586-6c66-41d3-aa6b-de08bf96ce24 path=accept
+voice_route request_id=20bfbfe7-9a56-439c-9107-016fe2bb51bb path=arrive
+voice_route request_id=c697fe50-9217-4082-9e7a-489855a7359e path=request_cancel
+voice_route request_id=bf44f1b2-f176-482c-8246-e4dccff2802e path=cancel_trip
+.voice_route request_id=625aa04b-bbb6-4f2f-ba93-75cc4f90f640 path=recommend
+voice_route request_id=46f602eb-d4c8-4a62-b3e8-2ff5b49f7446 path=accept
+voice_route request_id=37e8e5aa-60b8-4b05-9106-87624e405d70 path=draft_passenger
+voice_route request_id=64d0d396-1743-40d3-a15e-60c2d9481d52 path=confirm
+voice_route request_id=9b93c551-e8b3-4e20-932e-3b40a3de7205 path=arrive
+voice_route request_id=29f4863f-27c8-491b-b651-6176d8028fb6 path=arrive
+voice_route request_id=a60eec89-507a-4bd7-920b-21c81a21aa0a path=start
+voice_route request_id=60da2412-a075-4168-a509-7e39057efdcf path=finish
+voice_route request_id=5f6ca410-3cd4-4c92-97f2-0f6af0f5862a path=dismiss_trip_prompt
+voice_route request_id=b2583df1-5e64-4917-b84d-40d385079c47 path=finish
+voice_route request_id=7d7c5e98-deb9-4a73-ae1b-3cd8e96eadb4 path=confirm_finish
+voice_route request_id=0c02e84a-e08b-4d92-9a10-da7021bca01a path=rate
+voice_route request_id=ae802f21-819d-4a01-a400-8c58cb7fd42a path=bid
+voice_route request_id=d23f96a8-a1e2-406e-bb37-c9a74281edbb path=arrive
+voice_route request_id=7a8872e9-c723-4ef1-88e6-60ab61be1b36 path=start
+voice_route request_id=8333ca97-a843-42d9-9799-71171a3af2c2 path=finish
+voice_route request_id=44765880-9154-4dca-9cb3-9009f15bf8f1 path=confirm_finish
+voice_route request_id=f0c3fc08-52ba-469f-9582-2cd699fb071d path=skip_rating
+.voice_route request_id=6e7fedb7-c3e3-4215-8968-b0f5df0b0e5a path=openai
+voice_route request_id=84b31f08-8868-4c12-8d7a-d34ca52effc7 path=draft_passenger
+voice_route request_id=b68bf9df-f9a3-4908-94fc-60daf7f05d50 path=confirm
+used=0 total=5 limits={} attempts={} closed=True
+.........Historical reader open failed (FileNotFoundError), retry after 1s
+.Historical reader open failed (FileNotFoundError), retry after 1s
+Historical reader open failed (DatabaseError), retry after 2s
+Historical reader read failed (PermissionError), retry after 1s
+....voice_route request_id=2bb40a68-9498-4e63-b12f-c0f8343beebb path=bid
+voice_route request_id=2bb40a68-9498-4e63-b12f-c0f8343beebb path=bid
+....................s......................
+======================================================================
+ERROR: test_archive_summary_uses_whole_shift_totals_without_starting_earnings_mode (voice.test_shift_summary.ShiftSummaryTests.test_archive_summary_uses_whole_shift_totals_without_starting_earnings_mode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/voice/test_shift_summary.py", line 112, in test_archive_summary_uses_whole_shift_totals_without_starting_earnings_mode
+    self.assertIn("1000 рублей, 2 поездки", response["answer"])
+                                            ~~~~~~~~^^^^^^^^^^
+KeyError: 'answer'
+
+======================================================================
+FAIL: test_pain_reports_start_wellbeing_followup (voice.test_harness.HarnessTests.test_pain_reports_start_wellbeing_followup) (phrase='У меня зубы болят')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/voice/test_harness.py", line 116, in test_pain_reports_start_wellbeing_followup
+    self.assertEqual(response.status_code, 204)
+AssertionError: 404 != 204
+
+======================================================================
+FAIL: test_pain_reports_start_wellbeing_followup (voice.test_harness.HarnessTests.test_pain_reports_start_wellbeing_followup) (phrase='Болит живот')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/voice/test_harness.py", line 116, in test_pain_reports_start_wellbeing_followup
+    self.assertEqual(response.status_code, 204)
+AssertionError: 404 != 204
+
+======================================================================
+FAIL: test_pain_reports_start_wellbeing_followup (voice.test_harness.HarnessTests.test_pain_reports_start_wellbeing_followup) (phrase='У меня руки болят')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/voice/test_harness.py", line 116, in test_pain_reports_start_wellbeing_followup
+    self.assertEqual(response.status_code, 204)
+AssertionError: 404 != 204
+
+======================================================================
+FAIL: test_pain_reports_start_wellbeing_followup (voice.test_harness.HarnessTests.test_pain_reports_start_wellbeing_followup) (phrase='Боль в спине')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/voice/test_harness.py", line 116, in test_pain_reports_start_wellbeing_followup
+    self.assertEqual(response.status_code, 204)
+AssertionError: 404 != 204
+
+======================================================================
+FAIL: test_wellbeing_followup_holds_order_advice_until_driver_ends_it (voice.test_harness.HarnessTests.test_wellbeing_followup_holds_order_advice_until_driver_ends_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/unittest/mock.py", line 1861, in _inner
+    return f(*args, **kw)
+           ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/unittest/mock.py", line 1396, in patched
+    return func(*newargs, **newkeywargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/voice/test_harness.py", line 93, in test_wellbeing_followup_holds_order_advice_until_driver_ends_it
+    self.assertEqual(response.status_code, 204)
+AssertionError: 404 != 204
+
+======================================================================
+FAIL: test_final_upload_restores_city_only_and_filters_outside_notice (voice.test_replay.ReplayTests.test_final_upload_restores_city_only_and_filters_outside_notice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/voice/test_replay.py", line 845, in test_final_upload_restores_city_only_and_filters_outside_notice
+    self.assertTrue(state["earnings"]["city_only"])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_named_preference_is_preserved_and_explained_in_both_csv_modes (voice.test_replay.ReplayTests.test_named_preference_is_preserved_and_explained_in_both_csv_modes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/voice/test_replay.py", line 275, in test_named_preference_is_preserved_and_explained_in_both_csv_modes
+    self.assertEqual(home["state"]["earnings"]["work_area"], "Сайсары")
+AssertionError: None != 'Сайсары'
+
+======================================================================
+FAIL: test_notice_clock_and_reservation_share_the_official_deadline (voice.test_replay.ReplayTests.test_notice_clock_and_reservation_share_the_official_deadline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/voice/test_replay.py", line 308, in test_notice_clock_and_reservation_share_the_official_deadline
+    self.assertEqual(recommendation["order"], "102")
+AssertionError: '101' != '102'
+- 101
+?   ^
++ 102
+?   ^
+
+
+======================================================================
+FAIL: test_overlapping_feed_and_notice_keep_the_terms_of_the_selected_card (voice.test_replay.ReplayTests.test_overlapping_feed_and_notice_keep_the_terms_of_the_selected_card) (source='voice')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/voice/test_replay.py", line 809, in test_overlapping_feed_and_notice_keep_the_terms_of_the_selected_card
+    self.assertEqual(offer, {"order": "101", "price": expected})
+AssertionError: None != {'order': '101', 'price': 580}
+
+======================================================================
+FAIL: test_existing_shift_uses_its_archive_total_including_zero (voice.test_replay.ReplayVoiceCommandsTests.test_existing_shift_uses_its_archive_total_including_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/voice/test_replay.py", line 1309, in test_existing_shift_uses_its_archive_total_including_zero
+    self.assertEqual(self.turn("Сколько я заработал?", driver_id=141), "За завершённые поездки в демофрагменте — 0 ₽.")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/voice/test_replay.py", line 1151, in turn
+    self.assertEqual(response.status_code, 200)
+AssertionError: 403 != 200
+
+======================================================================
+FAIL: test_route_without_coordinates_vs_empty_feed (voice.test_replay.ReplayVoiceCommandsTests.test_route_without_coordinates_vs_empty_feed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/voice/test_replay.py", line 1278, in test_route_without_coordinates_vs_empty_feed
+    self.assertIn("координат", self.turn("Найди выгодный заказ по пути в Сайсары"))
+AssertionError: 'координат' not found in 'В этой смене доступны номера зон. Снимите ограничение по району, чтобы искать заказы по номеру зоны.'
+
+----------------------------------------------------------------------
+Ran 214 tests in 8.264s
+
+FAILED (failures=11, errors=1, skipped=1)
+Destroying test database for alias 'default'...

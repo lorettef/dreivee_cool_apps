@@ -1,0 +1,26 @@
+git fetch origin
+From https://github.com/NocarDvanSiegfried/dreivee_cool_apps
+   eb5bd61..e537f72  master     -> origin/master
+fetch_exit=0
+git --no-pager log HEAD..origin/master --oneline
+e537f72 Merge remote-tracking branch 'origin/master'
+eb5bd61 Merge pull request #34 from NocarDvanSiegfried/codex/voice-trip-commands
+796cfd3 Handle explicit voice trip actions and zone search
+3fffc98 feat(voice): use Vosk for local speech recognition
+5f41d13 Merge remote-tracking branch 'origin/master'
+6c7aa93 Merge pull request #33 from NocarDvanSiegfried/codex/presentation-qr
+4c5dba4 Polish the presentation intro and add a QR code
+d816510 feat(voice): enable DeepSeek Flash in local demo
+git rev-list --left-right --count HEAD...origin/master
+12	8
+HEAD
+632ea79a6230f43a518196dd3e98c626d6926835
+MERGE_HEAD
+eb5bd61341176951e9f39df03e382b5e2ceeaa53
+origin/master
+e537f72e3b65198e66a703dcd079afa0c33f4844
+git log --oneline MERGE_HEAD..origin/master
+e537f72 Merge remote-tracking branch 'origin/master'
+3fffc98 feat(voice): use Vosk for local speech recognition
+5f41d13 Merge remote-tracking branch 'origin/master'
+d816510 feat(voice): enable DeepSeek Flash in local demo

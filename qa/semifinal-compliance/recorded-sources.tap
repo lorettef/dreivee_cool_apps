@@ -1,0 +1,12 @@
+ Container driveassist-shift-qa-redis-1  Running
+ Container driveassist-shift-qa-postgres-1  Running
+Creating test database for alias 'default'...
+Found 2 test(s).
+System check identified no issues (0 silenced).
+voice_route request_id=5ec11dca-a8dd-4862-b896-1bfa105a53db path=earnings_configure
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.469s
+
+OK
+Destroying test database for alias 'default'...

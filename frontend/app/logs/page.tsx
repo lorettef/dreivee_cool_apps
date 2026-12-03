@@ -4,7 +4,7 @@ import { ArrowLeft, ChevronDown, Download } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
-import { baseSpeedScore, downloadLogCsv, formatDuration, logRows, medianLatency, orderSourceLabels, readDemoLog, readShiftLog, responseLatency, type LogEntry } from "../demo-log";
+import { baseSpeedScore, downloadLogCsv, formatDuration, logRows, medianLatency, orderSourceLabels, readDemoLog, readShiftLog, responseLatency, watchShiftLog, type LogEntry } from "../demo-log";
 import styles from "./logs.module.css";
 
 const time = new Intl.DateTimeFormat("ru-RU", {
@@ -33,7 +33,8 @@ function TurnRow({ entry, events }: { entry: LogEntry; events: ReturnType<typeof
 
   return <tr>
     <td className={styles.numeric}>{events[0]?.ts.slice(11) ?? "—"}</td>
-    <td>{driver?.text ?? (assistant ? "—" : "Текст команды недоступен")}</td>
+    <td>{driver?.text ?? (entry.unmeasuredCommand ? `${entry.unmeasuredCommand} · конец речи не измерен` :
+      assistant ? "—" : "Текст команды недоступен")}</td>
     <td>
       {assistant && assistant.action !== "info" && <span className={styles.kind}>{actions[assistant.action]}
         {assistant.source && ` · ${orderSourceLabels[assistant.source]}`}</span>}
@@ -42,7 +43,7 @@ function TurnRow({ entry, events }: { entry: LogEntry; events: ReturnType<typeof
         <summary><ChevronDown size={14} aria-hidden="true" /> Время и этапы</summary>
       {timing?.http_status && <p>Ответ сервера · HTTP {timing.http_status}</p>}
       {events.length > 0 && <dl className={styles.times}>
-        {events.map(event => <div key={event.speaker}>
+        {events.map(event => <div key={event.speaker + event.real_ts}>
           <dt>{event.manual ? (event.speaker === "driver" ? "Ручная команда" : "Ответ") : (event.speaker === "driver" ? "Конец команды" : "Начало озвучки")}</dt>
           <dd><time dateTime={event.real_ts}>{time.format(event.real)}</time> <span>· {event.ts.slice(11)} в смене</span></dd>
         </div>)}
@@ -74,7 +75,15 @@ function SelectedJournal() {
 function LogsJournal({ session }: { session: string | null }) {
   const [log, setLog] = useState<ReturnType<typeof readDemoLog>>();
   useEffect(() => {
-    setLog(session === null ? readDemoLog() : readShiftLog(session));
+    if (session !== null) return watchShiftLog(session, setLog);
+    const refresh = () => setLog(readDemoLog());
+    refresh();
+    window.addEventListener("storage", refresh);
+    window.addEventListener("drive-log-update", refresh);
+    return () => {
+      window.removeEventListener("storage", refresh);
+      window.removeEventListener("drive-log-update", refresh);
+    };
   }, [session]);
   const rows = log ? logRows(log) : [];
   const eventsByEntry = new Map<string, typeof rows>();
@@ -93,12 +102,15 @@ function LogsJournal({ session }: { session: string | null }) {
     <Link className={styles.back} href={session !== null || log?.shiftStart ? "/replay/" : "/#demo"}><ArrowLeft size={16} aria-hidden="true" /> {session !== null ? "К выбору смены" : "К демо"}</Link>
     <header className={styles.header}>
       <h1>{session !== null ? "Журнал этой смены" : "Логи ответов"}</h1>
-      <button className={styles.download} onClick={() => log && downloadLogCsv(log)} disabled={!rows.length}>
-        <Download size={17} aria-hidden="true" /> Скачать log.csv
+      <button className={styles.download} onClick={() => {
+        const latest = session === null ? readDemoLog() : readShiftLog(session);
+        if (latest) downloadLogCsv(latest);
+      }} disabled={!rows.length}>
+        <Download size={17} aria-hidden="true" /> Скачать {log?.competition ? "LEDOROOB_log.csv" : "log.csv"}
       </button>
     </header>
     <dl className={styles.metrics}>
-      <div><dt>Голосовые команды</dt><dd>{rows.filter(row => row.speaker === "driver" && !row.manual).length}</dd></div>
+      <div><dt>Голосовые команды</dt><dd>{entries.filter(entry => !entry.manual && (entry.driver || entry.unmeasuredCommand || entry.timing?.outcome === "stt_error")).length}</dd></div>
       <div><dt>Замеры задержки</dt><dd>{latencies.length}</dd></div>
       <div><dt>Медиана до начала ответа</dt><dd>{formatDuration(median)}</dd></div>
       <div>

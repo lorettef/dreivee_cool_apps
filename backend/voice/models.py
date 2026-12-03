@@ -5,10 +5,20 @@ from .rag.models import DriverShiftContext, RagDocument, RagEmbedding, RagSource
 
 class DemoRide(models.Model):
     id = models.UUIDField(primary_key=True)
+    owner = models.UUIDField(null=True, editable=False)
     revision = models.PositiveIntegerField(default=0)
     state = models.JSONField(default=dict)
     last_request = models.UUIDField(null=True)
     last_reply = models.TextField(blank=True)
+
+
+class AIRequestBudget(models.Model):
+    id = models.UUIDField(primary_key=True)
+    maximum = models.PositiveIntegerField()
+    used = models.PositiveIntegerField(default=0)
+    limits = models.JSONField(default=dict)
+    attempts = models.JSONField(default=dict)
+    closed = models.BooleanField(default=False)
 
 
 class FinalReplay(models.Model):

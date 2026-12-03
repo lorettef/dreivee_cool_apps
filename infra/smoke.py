@@ -19,23 +19,35 @@ FRONTEND_ORIGIN = f"https://{FRONTEND}"
 TLS_CONTEXT = ssl.create_default_context(cafile=os.environ.get("SMOKE_CA_FILE"))
 
 
+COOKIES = {}
+
+
 def request(host, path, *, method="GET", headers=None, https=True, body=None):
     connection = (
         http.client.HTTPSConnection(host, timeout=10, context=TLS_CONTEXT)
         if https else http.client.HTTPConnection(host, timeout=10)
     )
     with contextlib.closing(connection):
-        connection.request(method, path, body=body, headers=headers or {})
+        request_headers = dict(headers or {})
+        if host in COOKIES and "Cookie" not in request_headers:
+            request_headers["Cookie"] = COOKIES[host].output(header="", sep=";").strip()
+        connection.request(method, path, body=body, headers=request_headers)
         response = connection.getresponse()
+        cookies = COOKIES.setdefault(host, SimpleCookie())
+        for value in response.headers.get_all("Set-Cookie", []):
+            cookies.load(value)
         return response.status, response.headers, response.read()
 
 
 def check_voice_environment():
     missing = [
-        name for name in ("GROQ_API_KEY", "FISH_AUDIO_API_KEY", "OPENAI_API_KEY", "OPENAI_MODEL")
+        name for name in ("GROQ_API_KEY", "FISH_AUDIO_API_KEY")
         if not os.environ.get(name, "").strip()
     ]
     assert not missing, ("missing Django environment variables", missing)
+    from voice.llm_service import configured_model
+
+    assert configured_model(), "missing model credentials in Django"
     print("Django voice configuration present")
 
 

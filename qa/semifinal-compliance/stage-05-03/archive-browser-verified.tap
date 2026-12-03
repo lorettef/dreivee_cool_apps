@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: full historical shift advances two windows and restores the same session
+not ok 1 - full historical shift advances two windows and restores the same session
+  ---
+  duration_ms: 7408.7409
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\qa\\semifinal-compliance\\stage-05-03\\archive-browser.cjs:9:1'
+  failureType: 'testCodeFailure'
+  error: 'Unexpected frame offset 506'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\qa\semifinal-compliance\stage-05-03\archive-browser.cjs:47:14)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7898.835

@@ -1,0 +1,40 @@
+test_EVAL_01_official_example (test_evaluator.EvaluatorTests.test_EVAL_01_official_example) ... ok
+test_EVAL_02_all_100 (test_evaluator.EvaluatorTests.test_EVAL_02_all_100) ... ok
+test_EVAL_03_perfect (test_evaluator.EvaluatorTests.test_EVAL_03_perfect) ... ok
+test_EVAL_04_no_advice (test_evaluator.EvaluatorTests.test_EVAL_04_no_advice) ... ok
+test_EVAL_05_no_useful (test_evaluator.EvaluatorTests.test_EVAL_05_no_useful) ... ok
+test_EVAL_06_no_labels (test_evaluator.EvaluatorTests.test_EVAL_06_no_labels) ... ok
+test_EVAL_07_partial (test_evaluator.EvaluatorTests.test_EVAL_07_partial) ... ok
+test_EVAL_08_deduplicate (test_evaluator.EvaluatorTests.test_EVAL_08_deduplicate) ... ok
+test_EVAL_09_announce (test_evaluator.EvaluatorTests.test_EVAL_09_announce) ... ok
+test_EVAL_10_availability_boundary (test_evaluator.EvaluatorTests.test_EVAL_10_availability_boundary) ... ok
+test_EVAL_11_stale (test_evaluator.EvaluatorTests.test_EVAL_11_stale) ... ok
+test_EVAL_12_reappearance (test_evaluator.EvaluatorTests.test_EVAL_12_reappearance) ... ok
+test_EVAL_13_nine_seconds (test_evaluator.EvaluatorTests.test_EVAL_13_nine_seconds) ... ok
+test_EVAL_14_ten_seconds (test_evaluator.EvaluatorTests.test_EVAL_14_ten_seconds) ... ok
+test_EVAL_15_short_with_notice (test_evaluator.EvaluatorTests.test_EVAL_15_short_with_notice) ... ok
+test_EVAL_16_overlap (test_evaluator.EvaluatorTests.test_EVAL_16_overlap) ... ok
+test_EVAL_17_last_physical_row (test_evaluator.EvaluatorTests.test_EVAL_17_last_physical_row) ... ok
+test_EVAL_18_speed_edges (test_evaluator.EvaluatorTests.test_EVAL_18_speed_edges) ... ok
+test_EVAL_19_two_medians (test_evaluator.EvaluatorTests.test_EVAL_19_two_medians) ... ok
+test_EVAL_20_unanswered_and_negative (test_evaluator.EvaluatorTests.test_EVAL_20_unanswered_and_negative) ... ok
+test_EVAL_21_group_multi (test_evaluator.EvaluatorTests.test_EVAL_21_group_multi) ... ok
+test_EVAL_22_first_stale_penalty (test_evaluator.EvaluatorTests.test_EVAL_22_first_stale_penalty) ... ok
+test_EVAL_23_no_repeat_fine (test_evaluator.EvaluatorTests.test_EVAL_23_no_repeat_fine) ... ok
+test_EVAL_24_twelve_words (test_evaluator.EvaluatorTests.test_EVAL_24_twelve_words) ... ok
+test_EVAL_25_twenty_words (test_evaluator.EvaluatorTests.test_EVAL_25_twenty_words) ... ok
+test_EVAL_26_length_and_official_quiet (test_evaluator.EvaluatorTests.test_EVAL_26_length_and_official_quiet) ... ok
+test_EVAL_27_no_announced_orders (test_evaluator.EvaluatorTests.test_EVAL_27_no_announced_orders) ... ok
+test_EVAL_28_ten_commands (test_evaluator.EvaluatorTests.test_EVAL_28_ten_commands) ... ok
+test_EVAL_29_bad_format (test_evaluator.EvaluatorTests.test_EVAL_29_bad_format) ... ok
+test_EVAL_30_mixed_run (test_evaluator.EvaluatorTests.test_EVAL_30_mixed_run) ... ok
+test_EVAL_31_word_bid (test_evaluator.EvaluatorTests.test_EVAL_31_word_bid) ... ok
+test_EVAL_32_exclusive_end (test_evaluator.EvaluatorTests.test_EVAL_32_exclusive_end) ... ok
+test_EVAL_33_floor (test_evaluator.EvaluatorTests.test_EVAL_33_floor) ... ok
+test_EVAL_34_perfect_synthetic_100 (test_evaluator.EvaluatorTests.test_EVAL_34_perfect_synthetic_100) ... ok
+test_EVAL_35_incomplete_total (test_evaluator.EvaluatorTests.test_EVAL_35_incomplete_total) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.122s
+
+OK

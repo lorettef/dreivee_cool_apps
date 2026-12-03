@@ -1,0 +1,87 @@
+Pager usage is off.
+BEGIN
+SET
+SET
+table_name|table_bytes|index_bytes|total_bytes|estimated_live_rows|n_dead_tup|seq_scan|idx_scan|last_analyze|last_autoanalyze
+bids|41074688|28999680|70074368|459226|0|6|0||2026-12-03 09:41:31.949411+00
+orders|132382720|34496512|166879232|1532344|0|6|288||2026-12-03 09:41:30.887662+00
+shifts|2187264|1957888|4145152|35705|0|4|12||2026-12-03 09:41:32.01484+00
+smart_notifications|98230272|74285056|172515328|1187661|0|6|3||2026-12-03 09:41:35.171823+00
+zone_demand|3710976|1859584|5570560|58020|0|1|0||2026-12-03 09:41:26.471712+00
+zone_distances|180224|90112|270336|3249|0|5|0||2026-12-03 09:41:26.481786+00
+(6 rows)
+source|rows|first_time|last_time|drivers|shifts|orders
+shifts|35705|2025-12-01 00:00:00|2025-12-22 00:00:00|1410|35705|
+orders|1532344|2025-12-01 00:00:03|2025-12-21 23:59:51|||1532344
+bids|459226|2025-12-01 00:00:20|2025-12-21 23:59:59|1364|28332|391506
+smart_notifications|1187661|2025-12-01 00:00:14|2025-12-21 23:59:48|1303|26666|818035
+zone_demand|58020|2025-12-01 00:00:00|2025-12-21 23:45:00|||
+zone_distances|3249|||||
+(6 rows)
+tablename|indexname|indexdef
+bids|bids_driver_ts_idx|CREATE INDEX bids_driver_ts_idx ON drivee_data.bids USING btree (driver_id, bid_ts)
+bids|bids_pkey|CREATE UNIQUE INDEX bids_pkey ON drivee_data.bids USING btree (order_id, driver_id, bid_ts)
+orders|orders_created_ts_brin|CREATE INDEX orders_created_ts_brin ON drivee_data.orders USING brin (created_ts) WITH (pages_per_range='32')
+orders|orders_pkey|CREATE UNIQUE INDEX orders_pkey ON drivee_data.orders USING btree (order_id)
+shifts|shifts_driver_start_idx|CREATE INDEX shifts_driver_start_idx ON drivee_data.shifts USING btree (driver_id, shift_start)
+shifts|shifts_pkey|CREATE UNIQUE INDEX shifts_pkey ON drivee_data.shifts USING btree (shift_id)
+smart_notifications|smart_notifications_driver_sent_idx|CREATE INDEX smart_notifications_driver_sent_idx ON drivee_data.smart_notifications USING btree (driver_id, sent_ts)
+smart_notifications|smart_notifications_pkey|CREATE UNIQUE INDEX smart_notifications_pkey ON drivee_data.smart_notifications USING btree (shift_id, order_id, sent_ts)
+zone_demand|zone_demand_pkey|CREATE UNIQUE INDEX zone_demand_pkey ON drivee_data.zone_demand USING btree (zone, slot_start)
+zone_distances|zone_distances_pkey|CREATE UNIQUE INDEX zone_distances_pkey ON drivee_data.zone_distances USING btree (zone_a, zone_b)
+(10 rows)
+relname|conname|convalidated|pg_get_constraintdef
+bids|bids_order_id_fkey|t|FOREIGN KEY (order_id) REFERENCES drivee_data.orders(order_id)
+bids|bids_pkey|t|PRIMARY KEY (order_id, driver_id, bid_ts)
+bids|bids_shift_id_fkey|t|FOREIGN KEY (shift_id) REFERENCES drivee_data.shifts(shift_id)
+orders|orders_pkey|t|PRIMARY KEY (order_id)
+shifts|shifts_end_after_start|t|CHECK ((shift_end >= shift_start))
+shifts|shifts_pkey|t|PRIMARY KEY (shift_id)
+smart_notifications|smart_notifications_order_id_fkey|t|FOREIGN KEY (order_id) REFERENCES drivee_data.orders(order_id)
+smart_notifications|smart_notifications_pkey|t|PRIMARY KEY (shift_id, order_id, sent_ts)
+smart_notifications|smart_notifications_shift_id_fkey|t|FOREIGN KEY (shift_id) REFERENCES drivee_data.shifts(shift_id)
+zone_demand|zone_demand_pkey|t|PRIMARY KEY (zone, slot_start)
+zone_distances|zone_distances_pkey|t|PRIMARY KEY (zone_a, zone_b)
+(11 rows)
+name|setting|unit
+TimeZone|UTC|
+default_transaction_isolation|read committed|
+effective_cache_size|524288|8kB
+idle_in_transaction_session_timeout|0|ms
+jit|on|
+lock_timeout|0|ms
+max_connections|100|
+server_version|17.12|
+shared_buffers|16384|8kB
+statement_timeout|45000|ms
+track_io_timing|off|
+work_mem|4096|kB
+(12 rows)
+temp_files|temp_bytes|blks_read|blks_hit
+22|179767424|160641|768935
+(1 row)
+negative_duration|without_rides|cross_midnight|longer_than_8h|max_duration
+0|11067|1613|660|15:49:29
+(1 row)
+nonpositive_price|invalid_recommendation|nonpositive_trip_duration|cancellation_before_creation|other_zone
+0|31|0|0|880
+(1 row)
+missing_shift|missing_order|wrong_driver|before_shift|after_shift|before_order|reaction_before_send|invalid_distance_or_price
+0|0|0|1274|112|0|0|0
+(1 row)
+missing_shift|missing_order|wrong_driver|outside_shift|before_order|invalid_sequence|invalid_distance_or_price
+0|0|0|1758|0|0|0
+(1 row)
+non_diagonal_zero_distance
+0
+(1 row)
+kind|shift_id|shift_start|shift_end|rides
+short|39606|2025-12-13 18:19:01|2025-12-13 18:19:02|1
+medium|32059|2025-12-07 20:35:01|2025-12-08 00:35:01|9
+longest|61871|2025-12-15 09:13:29|2025-12-16 01:02:58|75
+most_smart_notifications|42662|2025-12-12 06:51:12|2025-12-12 19:59:45|38
+most_bid_orders|41077|2025-12-03 14:19:02|2025-12-03 23:07:36|17
+no_rides|22|2025-12-11 08:43:58|2025-12-11 09:01:00|0
+after_midnight|32807|2025-12-13 23:58:42|2025-12-14 00:03:06|1
+(7 rows)
+ROLLBACK

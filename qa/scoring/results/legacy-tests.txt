@@ -1,0 +1,22 @@
+test_command_mismatches (test_evaluator.EvaluatorTests.test_command_mismatches) ... ok
+test_duplicate (test_evaluator.EvaluatorTests.test_duplicate) ... ok
+test_full_score_and_repeat (test_evaluator.EvaluatorTests.test_full_score_and_repeat) ... ok
+test_invalid_fields_and_chronology (test_evaluator.EvaluatorTests.test_invalid_fields_and_chronology) ... ok
+test_late_unique_order (test_evaluator.EvaluatorTests.test_late_unique_order) ... ok
+test_malformed_csv (test_evaluator.EvaluatorTests.test_malformed_csv) ... ok
+test_multiline_and_escaped_quotes (test_evaluator.EvaluatorTests.test_multiline_and_escaped_quotes) ... ok
+test_no_assistant_speech (test_evaluator.EvaluatorTests.test_no_assistant_speech) ... ok
+test_no_evidence (test_evaluator.EvaluatorTests.test_no_evidence) ... ok
+test_official_utility_example (test_evaluator.EvaluatorTests.test_official_utility_example) ... ok
+test_phrase_thresholds (test_evaluator.EvaluatorTests.test_phrase_thresholds) ... ok
+test_real_csv_pairs_are_diagnostic_without_acoustic_evidence (test_evaluator.EvaluatorTests.test_real_csv_pairs_are_diagnostic_without_acoustic_evidence) ... ok
+test_session_and_hash_mismatch (test_evaluator.EvaluatorTests.test_session_and_hash_mismatch) ... ok
+test_speed_brackets_and_even_median (test_evaluator.EvaluatorTests.test_speed_brackets_and_even_median) ... ok
+test_timing_and_lifecycle_absence (test_evaluator.EvaluatorTests.test_timing_and_lifecycle_absence) ... ok
+test_timing_must_reference_correct_speaker (test_evaluator.EvaluatorTests.test_timing_must_reference_correct_speaker) ... ok
+test_zero_total_with_penalty_floor (test_evaluator.EvaluatorTests.test_zero_total_with_penalty_floor) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.261s
+
+OK

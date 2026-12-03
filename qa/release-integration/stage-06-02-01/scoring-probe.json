@@ -1,0 +1,37 @@
+{
+  "rates_rub_per_hour": {
+    "101": 5142.857142857143,
+    "102": 6750
+  },
+  "offers": [
+    {
+      "order": "102",
+      "bid": 900,
+      "explanation": "900 рублей. 8 минут с подачей. Зона 20."
+    },
+    {
+      "order": "102",
+      "bid": 900,
+      "explanation": "900 рублей. 8 минут с подачей. Зона 20."
+    }
+  ],
+  "mode": "local Fast Path",
+  "rejected": {
+    "ambiguous": "Назови номер заказа или попроси рекомендацию.",
+    "invalid_amounts": [
+      {
+        "value": 0,
+        "answer": "Назови ставку от 1 до 100000 рублей."
+      },
+      {
+        "value": 100001,
+        "answer": "Назови ставку от 1 до 100000 рублей."
+      }
+    ]
+  },
+  "prefix_invariance": true,
+  "manual_offer_after_decline_and_filter": {
+    "order": "102",
+    "price": 900
+  }
+}

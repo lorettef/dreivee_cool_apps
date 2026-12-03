@@ -1,0 +1,3 @@
+production_target=production stt_provider=groq readonly_archive_mounts=2
+local_target=local stt_provider=vosk
+volume_names=caddy_config,caddy_data,postgres_data,uploads

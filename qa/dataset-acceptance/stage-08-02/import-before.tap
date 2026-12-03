@@ -1,0 +1,236 @@
+TAP version 13
+# Subtest: DATA8-01 valid package
+ok 1 - DATA8-01 valid package
+  ---
+  duration_ms: 86.9667
+  type: 'test'
+  ...
+# Subtest: DATA8-02 missing file
+ok 2 - DATA8-02 missing file
+  ---
+  duration_ms: 20.4412
+  type: 'test'
+  ...
+# Subtest: DATA8-02 duplicate multipart file
+ok 3 - DATA8-02 duplicate multipart file
+  ---
+  duration_ms: 21.8843
+  type: 'test'
+  ...
+# Subtest: DATA8-03 missing column
+ok 4 - DATA8-03 missing column
+  ---
+  duration_ms: 29.0541
+  type: 'test'
+  ...
+# Subtest: DATA8-03 extra columns allowed
+ok 5 - DATA8-03 extra columns allowed
+  ---
+  duration_ms: 35.3099
+  type: 'test'
+  ...
+# Subtest: DATA8-03 duplicate header
+ok 6 - DATA8-03 duplicate header
+  ---
+  duration_ms: 27.0912
+  type: 'test'
+  ...
+# Subtest: DATA8-03 corrupt CSV quoting
+ok 7 - DATA8-03 corrupt CSV quoting
+  ---
+  duration_ms: 25.4733
+  type: 'test'
+  ...
+# Subtest: DATA8-03 ragged row
+not ok 8 - DATA8-03 ragged row
+  ---
+  duration_ms: 36.4932
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.stage-08-01\\qa\\dataset-acceptance\\stage-08-02\\import-api.test.cjs:58:57'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"session":"6bd0df57-5954-4503-93c8-1ab0c19c47b5","answer":"","state":{"revision":0,"snapshot_at_ms":1796319245701.1536,"stage":"offer","visible":[],"order":null,"price":0,"ratings":{},"completed_fares":{},"messages":[],"draft":null,"earnings":{"city_only":false,"work_area":null,"home_direction":null,"enabled":false,"configuring":false,"suggested_fare":null,"min_fare":null,"max_pickup":null,"max_pickup_m":null,"offer":null},"orders":{},"order_versions":{},"notification_ids":[],"smart_order_ids":[],"feed_ids":[],"replay":{"shift_id":-1,"start":"2026-12-05 23:55:00","end":"2026-12-06 00:05:00","started_at":null,"competition":true},"replay_ended":false,"break_due":false},"status":"ok"}
+
+    201 !== 400
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 201
+  operator: 'strictEqual'
+  stack: |-
+    status (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-08-01\qa\dataset-acceptance\stage-08-02\import-api.test.cjs:21:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: DATA8-04 BOM CRLF and LF
+ok 9 - DATA8-04 BOM CRLF and LF
+  ---
+  duration_ms: 39.4892
+  type: 'test'
+  ...
+# Subtest: DATA8-04 invalid UTF-8
+ok 10 - DATA8-04 invalid UTF-8
+  ---
+  duration_ms: 29.293
+  type: 'test'
+  ...
+# Subtest: DATA8-05 exact 24-digit IDs
+ok 11 - DATA8-05 exact 24-digit IDs
+  ---
+  duration_ms: 43.6807
+  type: 'test'
+  ...
+# Subtest: DATA8-06 negative distance
+ok 12 - DATA8-06 negative distance
+  ---
+  duration_ms: 26.6369
+  type: 'test'
+  ...
+# Subtest: DATA8-06 overflow
+ok 13 - DATA8-06 overflow
+  ---
+  duration_ms: 32.0103
+  type: 'test'
+  ...
+# Subtest: DATA8-06 negative duration
+ok 14 - DATA8-06 negative duration
+  ---
+  duration_ms: 31.9488
+  type: 'test'
+  ...
+# Subtest: DATA8-06 invalid timestamp
+ok 15 - DATA8-06 invalid timestamp
+  ---
+  duration_ms: 38.4049
+  type: 'test'
+  ...
+# Subtest: DATA8-07 absent order
+ok 16 - DATA8-07 absent order
+  ---
+  duration_ms: 36.3974
+  type: 'test'
+  ...
+# Subtest: DATA8-07 duplicate order
+ok 17 - DATA8-07 duplicate order
+  ---
+  duration_ms: 40.7707
+  type: 'test'
+  ...
+# Subtest: DATA8-08 unequal lists
+ok 18 - DATA8-08 unequal lists
+  ---
+  duration_ms: 30.6817
+  type: 'test'
+  ...
+# Subtest: DATA8-08 repeated ID in frame
+not ok 19 - DATA8-08 repeated ID in frame
+  ---
+  duration_ms: 45.5757
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.stage-08-01\\qa\\dataset-acceptance\\stage-08-02\\import-api.test.cjs:58:57'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"session":"6da31b58-a219-410b-8db4-ed9390e7e3df","answer":"","state":{"revision":0,"snapshot_at_ms":1796319246111.8374,"stage":"offer","visible":[],"order":null,"price":0,"ratings":{},"completed_fares":{},"messages":[],"draft":null,"earnings":{"city_only":false,"work_area":null,"home_direction":null,"enabled":false,"configuring":false,"suggested_fare":null,"min_fare":null,"max_pickup":null,"max_pickup_m":null,"offer":null},"orders":{},"order_versions":{},"notification_ids":[],"smart_order_ids":[],"feed_ids":[],"replay":{"shift_id":-1,"start":"2026-12-05 23:55:00","end":"2026-12-06 00:05:00","started_at":null,"competition":true},"replay_ended":false,"break_due":false},"status":"ok"}
+
+    201 !== 400
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 201
+  operator: 'strictEqual'
+  stack: |-
+    status (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-08-01\qa\dataset-acceptance\stage-08-02\import-api.test.cjs:21:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: DATA8-09 empty feed rejected
+ok 20 - DATA8-09 empty feed rejected
+  ---
+  duration_ms: 26.9204
+  type: 'test'
+  ...
+# Subtest: DATA8-09 empty snapshot accepted
+ok 21 - DATA8-09 empty snapshot accepted
+  ---
+  duration_ms: 38.4892
+  type: 'test'
+  ...
+# Subtest: DATA8-10 empty notifications with header
+ok 22 - DATA8-10 empty notifications with header
+  ---
+  duration_ms: 42.8566
+  type: 'test'
+  ...
+# Subtest: DATA8-10 zero-byte file rejected
+ok 23 - DATA8-10 zero-byte file rejected
+  ---
+  duration_ms: 32.6137
+  type: 'test'
+  ...
+# Subtest: DATA8-11 missing matrix pair
+ok 24 - DATA8-11 missing matrix pair
+  ---
+  duration_ms: 28.2167
+  type: 'test'
+  ...
+# Subtest: DATA8-11 nonzero diagonal
+ok 25 - DATA8-11 nonzero diagonal
+  ---
+  duration_ms: 21.4562
+  type: 'test'
+  ...
+# Subtest: DATA8-11 non-finite NaN
+ok 26 - DATA8-11 non-finite NaN
+  ---
+  duration_ms: 18.3149
+  type: 'test'
+  ...
+# Subtest: DATA8-11 non-finite infinity
+ok 27 - DATA8-11 non-finite infinity
+  ---
+  duration_ms: 19.7899
+  type: 'test'
+  ...
+# Subtest: DATA8-12 duplicate matrix pair
+ok 28 - DATA8-12 duplicate matrix pair
+  ---
+  duration_ms: 27.1715
+  type: 'test'
+  ...
+# Subtest: DATA8-13 unknown driver zone
+ok 29 - DATA8-13 unknown driver zone
+  ---
+  duration_ms: 27.5275
+  type: 'test'
+  ...
+# Subtest: DATA8-13 unknown order zone
+ok 30 - DATA8-13 unknown order zone
+  ---
+  duration_ms: 28.6063
+  type: 'test'
+  ...
+# Subtest: DATA8-13 other order and driver zone
+ok 31 - DATA8-13 other order and driver zone
+  ---
+  duration_ms: 39.2593
+  type: 'test'
+  ...
+# Subtest: application limit above 10 MiB
+ok 32 - application limit above 10 MiB
+  ---
+  duration_ms: 131.2476
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 30
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1264.1598

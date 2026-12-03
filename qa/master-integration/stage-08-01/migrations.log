@@ -1,0 +1,5 @@
+System check identified no issues (0 silenced).
+No changes detected
+Planned operations:
+  No planned migration operations.
+{"empty_db": true, "upgraded_from": "0005_demo_driver_preferences", "legacy_state_preserved": true, "legacy_owner_unassigned": true, "new_owner_persisted": true, "budget_table_writable": true}

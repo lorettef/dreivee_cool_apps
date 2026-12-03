@@ -1,0 +1,5 @@
+# Preserve original browser downloads and input bytes for manifest verification.
+run*/LEDOROOB_log.csv -text whitespace=cr-at-eol
+run*/package/*.csv -text whitespace=cr-at-eol
+contest*/*.csv -text whitespace=cr-at-eol
+regression*/mock-native-log.csv -text whitespace=cr-at-eol

@@ -1,0 +1,272 @@
+{
+  "days": [
+    {
+      "file": "2025-12-01.parquet",
+      "bytes": 28454941,
+      "rows": 743819,
+      "groups": 91,
+      "ts_min": "2025-12-01 00:00:06",
+      "ts_max": "2025-12-01 23:59:59",
+      "manifest_match": true
+    },
+    {
+      "file": "2025-12-02.parquet",
+      "bytes": 28587841,
+      "rows": 717828,
+      "groups": 88,
+      "ts_min": "2025-12-02 00:00:00",
+      "ts_max": "2025-12-02 23:59:59",
+      "manifest_match": true
+    },
+    {
+      "file": "2025-12-03.parquet",
+      "bytes": 31028135,
+      "rows": 807419,
+      "groups": 99,
+      "ts_min": "2025-12-03 00:00:00",
+      "ts_max": "2025-12-03 23:59:59",
+      "manifest_match": true
+    },
+    {
+      "file": "2025-12-04.parquet",
+      "bytes": 29708855,
+      "rows": 760800,
+      "groups": 93,
+      "ts_min": "2025-12-04 00:00:00",
+      "ts_max": "2025-12-04 23:59:59",
+      "manifest_match": true
+    },
+    {
+      "file": "2025-12-05.parquet",
+      "bytes": 28069454,
+      "rows": 695104,
+      "groups": 85,
+      "ts_min": "2025-12-05 00:00:00",
+      "ts_max": "2025-12-05 23:59:59",
+      "manifest_match": true
+    },
+    {
+      "file": "2025-12-06.parquet",
+      "bytes": 28946992,
+      "rows": 702456,
+      "groups": 86,
+      "ts_min": "2025-12-06 00:00:00",
+      "ts_max": "2025-12-06 23:59:59",
+      "manifest_match": true
+    },
+    {
+      "file": "2025-12-07.parquet",
+      "bytes": 26051263,
+      "rows": 678932,
+      "groups": 83,
+      "ts_min": "2025-12-07 00:00:00",
+      "ts_max": "2025-12-07 23:59:59",
+      "manifest_match": true
+    },
+    {
+      "file": "2025-12-08.parquet",
+      "bytes": 31371705,
+      "rows": 801294,
+      "groups": 98,
+      "ts_min": "2025-12-08 00:00:00",
+      "ts_max": "2025-12-08 23:59:59",
+      "manifest_match": true
+    },
+    {
+      "file": "2025-12-09.parquet",
+      "bytes": 27757396,
+      "rows": 674515,
+      "groups": 83,
+      "ts_min": "2025-12-09 00:00:00",
+      "ts_max": "2025-12-09 23:59:59",
+      "manifest_match": true
+    },
+    {
+      "file": "2025-12-10.parquet",
+      "bytes": 26446729,
+      "rows": 755213,
+      "groups": 93,
+      "ts_min": "2025-12-10 00:00:01",
+      "ts_max": "2025-12-10 23:59:59",
+      "manifest_match": true
+    },
+    {
+      "file": "2025-12-11.parquet",
+      "bytes": 29680403,
+      "rows": 762298,
+      "groups": 94,
+      "ts_min": "2025-12-11 00:00:00",
+      "ts_max": "2025-12-11 23:59:59",
+      "manifest_match": true
+    },
+    {
+      "file": "2025-12-12.parquet",
+      "bytes": 32764079,
+      "rows": 811815,
+      "groups": 100,
+      "ts_min": "2025-12-12 00:00:00",
+      "ts_max": "2025-12-12 23:59:59",
+      "manifest_match": true
+    },
+    {
+      "file": "2025-12-13.parquet",
+      "bytes": 33112172,
+      "rows": 813088,
+      "groups": 100,
+      "ts_min": "2025-12-13 00:00:00",
+      "ts_max": "2025-12-13 23:59:59",
+      "manifest_match": true
+    },
+    {
+      "file": "2025-12-14.parquet",
+      "bytes": 26501807,
+      "rows": 729732,
+      "groups": 90,
+      "ts_min": "2025-12-14 00:00:00",
+      "ts_max": "2025-12-14 23:59:59",
+      "manifest_match": true
+    },
+    {
+      "file": "2025-12-15.parquet",
+      "bytes": 30624041,
+      "rows": 834076,
+      "groups": 102,
+      "ts_min": "2025-12-15 00:00:00",
+      "ts_max": "2025-12-15 23:59:59",
+      "manifest_match": true
+    },
+    {
+      "file": "2025-12-16.parquet",
+      "bytes": 27694607,
+      "rows": 695630,
+      "groups": 85,
+      "ts_min": "2025-12-16 00:00:00",
+      "ts_max": "2025-12-16 23:59:59",
+      "manifest_match": true
+    },
+    {
+      "file": "2025-12-17.parquet",
+      "bytes": 30352511,
+      "rows": 777094,
+      "groups": 95,
+      "ts_min": "2025-12-17 00:00:00",
+      "ts_max": "2025-12-17 23:59:59",
+      "manifest_match": true
+    },
+    {
+      "file": "2025-12-18.parquet",
+      "bytes": 31551976,
+      "rows": 813391,
+      "groups": 100,
+      "ts_min": "2025-12-18 00:00:00",
+      "ts_max": "2025-12-18 23:59:59",
+      "manifest_match": true
+    },
+    {
+      "file": "2025-12-19.parquet",
+      "bytes": 32281439,
+      "rows": 784071,
+      "groups": 96,
+      "ts_min": "2025-12-19 00:00:00",
+      "ts_max": "2025-12-19 23:59:59",
+      "manifest_match": true
+    },
+    {
+      "file": "2025-12-20.parquet",
+      "bytes": 31991360,
+      "rows": 774510,
+      "groups": 95,
+      "ts_min": "2025-12-20 00:00:00",
+      "ts_max": "2025-12-20 23:59:59",
+      "manifest_match": true
+    },
+    {
+      "file": "2025-12-21.parquet",
+      "bytes": 26125990,
+      "rows": 661287,
+      "groups": 81,
+      "ts_min": "2025-12-21 00:00:00",
+      "ts_max": "2025-12-21 23:59:59",
+      "manifest_match": true
+    }
+  ],
+  "columns": [
+    "driver_id",
+    "driver_zone",
+    "order_ids",
+    "pickup_m",
+    "radius_m",
+    "shift_id",
+    "ts"
+  ],
+  "index_bytes": 18194432,
+  "index_quick_check": "ok",
+  "index_manifest_match": true,
+  "manifest_files_match": true,
+  "totals": {
+    "index_timestamp_mismatches": 0,
+    "footer_timestamp_mismatches": 0,
+    "index_membership_mismatches": 0,
+    "mismatched_list_lengths": 0,
+    "unknown_order_references": 0,
+    "negative_pickups": 0,
+    "null_values": 0,
+    "time_inversions": 0,
+    "duplicate_snapshot_keys": 104957,
+    "order_elements": 221510363,
+    "pickup_elements": 221510363,
+    "empty_orders": 22708,
+    "other_rows": 9159,
+    "rows": 15794372,
+    "groups": 1937,
+    "parquet_bytes": 619103696
+  },
+  "distinct_drivers": 1410,
+  "distinct_shifts": 35697,
+  "pg_shifts_without_feed": 8,
+  "heaviest_by_rows": [
+    [
+      19921,
+      8500
+    ],
+    [
+      32878,
+      8241
+    ],
+    [
+      63357,
+      7586
+    ]
+  ],
+  "heaviest_by_orders": [
+    [
+      19921,
+      145043
+    ],
+    [
+      63357,
+      131825
+    ],
+    [
+      70746,
+      116979
+    ]
+  ],
+  "heaviest_by_empty": [
+    [
+      56230,
+      256
+    ],
+    [
+      75369,
+      181
+    ],
+    [
+      66909,
+      164
+    ]
+  ],
+  "seconds": 58.687,
+  "cpu_seconds": 23.451,
+  "max_rss_kib": 231552
+}

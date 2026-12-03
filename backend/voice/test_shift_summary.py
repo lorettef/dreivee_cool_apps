@@ -52,7 +52,7 @@ class ShiftSummaryTests(TestCase):
         self.assertFalse(result["state"]["break_due"])
         self.assertNotIn("work_state", result["state"])
 
-    def test_sleepiness_in_chat_schedules_the_break_card(self):
+    def test_sleepiness_in_chat_replies_without_an_immediate_reminder(self):
         self.assertIsNone(local_intent("чото спать", initial_state()))
         for phrase in ("чо то хочу спать", "Меня клонит в сон"):
             with self.subTest(phrase=phrase):
@@ -61,7 +61,7 @@ class ShiftSummaryTests(TestCase):
                 result = run_demo(dict(session=session, revision=state["revision"], request_id=uuid4()),
                                   transcript=phrase)
                 self.assertEqual(result["answer"], "Лучше остановиться в безопасном месте и сделать перерыв.")
-                self.assertTrue(result["state"]["break_due"])
+                self.assertFalse(result["state"]["break_due"])
                 self.assertFalse(result["state"].get("work_state"))
 
     def test_transcription_variant_still_requests_the_summary(self):
@@ -105,9 +105,9 @@ class ShiftSummaryTests(TestCase):
               patch("voice.shift_summary.archived_idle", return_value=1800)):
             opened = self.client.post("/api/demo/replay/").json()
             response = self.client.post("/api/voice/answer/", {
-                "transcript": "Подведи итоги смены",
+                "transcript": "Подведи итоги архивной смены",
                 "demo": {"session": opened["session"], "request_id": str(uuid4()),
-                         "revision": opened["state"]["revision"], "driver_id": 1126},
+                         "revision": opened["state"]["revision"]},
             }, content_type="application/json").json()
         self.assertIn("1000 рублей, 2 поездки", response["answer"])
         self.assertIn("примерно 30 минут, включая возможные перерывы", response["answer"])

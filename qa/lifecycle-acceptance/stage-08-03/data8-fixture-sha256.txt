@@ -1,0 +1,4 @@
+feed_snapshots.csv SHA-256 PASS
+orders.csv SHA-256 PASS
+smart_notifications.csv SHA-256 PASS
+zone_distances.csv SHA-256 PASS

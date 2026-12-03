@@ -1,15 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { Check, FileText, Upload } from "lucide-react";
 import { useState } from "react";
 import styles from "./replay.module.css";
 
-const requiredFiles = ["feed_snapshots", "smart_notifications", "orders"] as const;
+const requiredFiles = ["feed_snapshots", "smart_notifications", "orders", "zone_distances"] as const;
 type FileKey = typeof requiredFiles[number];
 type Selection = Partial<Record<FileKey, File>>;
 
-export function ShiftUpload({ busy, error, start, clearError }: {
-  busy: boolean; error: string; start: (files: FormData) => void; clearError: () => void;
+export function ShiftUpload({ busy, error, start, clearError, returnSession }: {
+  busy: boolean; error: string; start: (files: FormData) => void; clearError: () => void; returnSession?: string;
 }) {
   const [files, setFiles] = useState<Selection>({});
   const [message, setMessage] = useState("");
@@ -32,6 +33,7 @@ export function ShiftUpload({ busy, error, start, clearError }: {
 
   return <section id="final-upload" className={styles.card} aria-labelledby="upload-title">
     <h2 id="upload-title">Загрузить свою смену</h2>
+    {returnSession && <Link className="docs-link" href={"/replay/?final=" + encodeURIComponent(returnSession)}>Вернуться к финальной смене</Link>}
     <form onSubmit={event => {
       event.preventDefault();
       if (!ready || busy) return;
@@ -45,7 +47,7 @@ export function ShiftUpload({ busy, error, start, clearError }: {
       }}>
         <Upload aria-hidden="true" size={25} />
         <strong>Выбрать файлы CSV</strong>
-        <span>Или перетащите сюда три файла одной смены</span>
+        <span>Или перетащите сюда четыре файла одной смены</span>
         <input className="sr-only" type="file" accept=".csv" multiple disabled={busy}
           onChange={event => { if (event.target.files) select(event.target.files); event.target.value = ""; }} />
       </label>
@@ -59,7 +61,7 @@ export function ShiftUpload({ busy, error, start, clearError }: {
         </label>)}
       </div>
       {(message || error) && <p role="alert">{message || error}</p>}
-      {ready && <button className="case-start" disabled={busy}>{busy ? "Загружаем…" : "Запустить смену"}</button>}
+      {ready && <button className="case-start" disabled={busy}>{busy ? "Загружаем…" : "Подготовить смену"}</button>}
     </form>
   </section>;
 }

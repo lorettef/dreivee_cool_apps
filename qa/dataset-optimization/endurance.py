@@ -1,0 +1,54 @@
+"""Sequential fixed workload. Run inside the isolated QA backend container."""
+import json
+import os
+import statistics
+import time
+import urllib.request
+from pathlib import Path
+from uuid import uuid4
+
+
+def request(method, path, body=None):
+    start = time.perf_counter()
+    req = urllib.request.Request("http://127.0.0.1:8000" + path, method=method,
+                                  headers={"Content-Type": "application/json"},
+                                  data=json.dumps(body).encode() if body is not None else None)
+    with urllib.request.urlopen(req, timeout=10) as response:
+        return (time.perf_counter() - start) * 1000, json.load(response)["state"]
+
+
+def resources():
+    fields = {line.split(":")[0]: line.split()[1] for line in Path("/proc/1/status").read_text().splitlines()
+              if line.startswith(("VmRSS:", "VmHWM:"))}
+    stat = Path("/proc/1/stat").read_text().rsplit(")", 1)[1].split()
+    return {"rss_kib": int(fields["VmRSS"]), "peak_kib": int(fields["VmHWM"]),
+            "fds": len(list(Path("/proc/1/fd").iterdir())),
+            "cpu_seconds": (int(stat[11]) + int(stat[12])) / os.sysconf("SC_CLK_TCK")}
+
+
+def distribution(values):
+    ordered = sorted(values)
+    return {"n": len(ordered), "p50_ms": round(statistics.median(ordered), 3),
+            "p95_ms": round(ordered[(95 * len(ordered) + 99) // 100 - 1], 3),
+            "max_ms": round(ordered[-1], 3)}
+
+
+shifts = (39606, 32059, 61871, 42662, 41077, 22, 32807, 19921, 63357, 70746, 56230, 379)
+paths = []
+for shift in shifts:
+    session = str(uuid4())
+    request("POST", "/api/demo/replay/",
+            {"session": session, "manual_feed": False, "defer_start": True, "shift_id": shift})
+    path = f"/api/demo/replay/{session}/"
+    _, state = request("PATCH", path)
+    paths.append((shift, path, state["replay"]["started_at"]))
+
+samples, times = [resources()], []
+for index in range(600):
+    shift, path, started = paths[index % len(paths)]
+    elapsed, state = request("GET", path)
+    assert state["replay"]["shift_id"] == shift and state["replay"]["started_at"] == started
+    times.append(elapsed)
+    if (index + 1) % 40 == 0:
+        samples.append(resources())
+print(json.dumps({"latency": distribution(times), "samples_every_40": samples}, indent=2))

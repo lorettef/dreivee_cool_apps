@@ -1,0 +1,32 @@
+[
+  {
+    "file": "orders.csv",
+    "bytes": 100769658,
+    "records": 1532344
+  },
+  {
+    "file": "shifts.csv",
+    "bytes": 2033243,
+    "records": 35705
+  },
+  {
+    "file": "bids.csv",
+    "bytes": 35520588,
+    "records": 459226
+  },
+  {
+    "file": "smart_notifications.csv",
+    "bytes": 84150824,
+    "records": 1187661
+  },
+  {
+    "file": "zone_demand.csv",
+    "bytes": 2324483,
+    "records": 58020
+  },
+  {
+    "file": "zone_distances.csv",
+    "bytes": 36452,
+    "records": 3249
+  }
+]

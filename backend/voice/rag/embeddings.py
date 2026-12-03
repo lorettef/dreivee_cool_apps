@@ -5,8 +5,10 @@ import os
 from dataclasses import dataclass
 from typing import Callable, Iterable, Sequence
 
+import httpx
 from openai import APIError, OpenAI
 
+from ..ai_budget import hooks
 from .core import Document
 
 EMBEDDING_MODEL = "text-embedding-3-small"
@@ -49,7 +51,9 @@ class EmbeddingClient:
             raise EmbeddingUnavailable("Configure OPENAI_API_KEY.")
         records = []
         try:
-            with self.client_factory(api_key=self.api_key, timeout=20.0, max_retries=0) as client:
+            with httpx.Client(event_hooks=hooks("embeddings"), timeout=20.0) as transport, self.client_factory(
+                api_key=self.api_key, timeout=20.0, max_retries=0, http_client=transport,
+            ) as client:
                 for start in range(0, len(documents), MAX_BATCH_SIZE):
                     batch = documents[start:start + MAX_BATCH_SIZE]
                     response = client.embeddings.create(model=EMBEDDING_MODEL, dimensions=self.dimensions,

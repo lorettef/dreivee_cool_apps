@@ -1,0 +1,442 @@
+TAP version 13
+# Subtest: compact avatar holds its thinking hand until the reply starts
+ok 1 - compact avatar holds its thinking hand until the reply starts
+  ---
+  duration_ms: 6150.5267
+  type: 'test'
+  ...
+# Subtest: voice advice waits until the driver ends the conversation and opts in
+ok 2 - voice advice waits until the driver ends the conversation and opts in
+  ---
+  duration_ms: 6626.741
+  type: 'test'
+  ...
+# Subtest: voice starts on the first SSE phrase and speaks the remainder once
+ok 3 - voice starts on the first SSE phrase and speaks the remainder once
+  ---
+  duration_ms: 1089.993
+  type: 'test'
+  ...
+# Subtest: interrupting a streaming answer keeps the next command and suppresses the late reply
+ok 4 - interrupting a streaming answer keeps the next command and suppresses the late reply
+  ---
+  duration_ms: 2759.7102
+  type: 'test'
+  ...
+# Subtest: MP3 plays before the stream ends and closing voice cancels the download
+ok 5 - MP3 plays before the stream ends and closing voice cancels the download
+  ---
+  duration_ms: 1279.578
+  type: 'test'
+  ...
+# Subtest: after reload the map avatar appears only when the banner avatar lands
+not ok 6 - after reload the map avatar appears only when the banner avatar lands
+  ---
+  duration_ms: 6880.6215
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.stage-06-02\\frontend\\tests\\voice-session.test.cjs:306:1'
+  failureType: 'testCodeFailure'
+  error: 'page.waitForFunction: Timeout 6000ms exceeded.'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-06-02\frontend\tests\voice-session.test.cjs:325:14)
+  ...
+# Subtest: mobile opens directly on the map and does not prompt for an unavailable wake service
+not ok 7 - mobile opens directly on the map and does not prompt for an unavailable wake service
+  ---
+  duration_ms: 843.1754
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.stage-06-02\\frontend\\tests\\voice-session.test.cjs:332:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      {
+        height: 800,
+    +   width: 320,
+    +   x: 20,
+    +   y: 1251.1875
+    -   width: 360,
+    -   x: 0,
+    -   y: 0
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    x: 0
+    y: 0
+    width: 360
+    height: 800
+  actual:
+    x: 20
+    y: 1251.1875
+    width: 320
+    height: 800
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-06-02\frontend\tests\voice-session.test.cjs:339:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: single taps play the greeting and farewell; a double tap only expands the conversation
+ok 8 - single taps play the greeting and farewell; a double tap only expands the conversation
+  ---
+  duration_ms: 2679.2508
+  type: 'test'
+  ...
+# Subtest: 360px launcher starts voice in one tap, releases the mic on close and preserves the selected order
+ok 9 - 360px launcher starts voice in one tap, releases the mic on close and preserves the selected order
+  ---
+  duration_ms: 4664.3698
+  type: 'test'
+  ...
+# Subtest: the map panel can be closed immediately after opening
+ok 10 - the map panel can be closed immediately after opening
+  ---
+  duration_ms: 974.1154
+  type: 'test'
+  ...
+# Subtest: close button receives the click while a map transcription is pending
+ok 11 - close button receives the click while a map transcription is pending
+  ---
+  duration_ms: 3077.4352
+  type: 'test'
+  ...
+# Subtest: map voice reacts to microphone input, transcribes and speaks without hiding orders
+ok 12 - map voice reacts to microphone input, transcribes and speaks without hiding orders
+  ---
+  duration_ms: 5753.744
+  type: 'test'
+  ...
+# Subtest: noisy cabin ignores an unaddressed bid, then sends the addressed bid once
+ok 13 - noisy cabin ignores an unaddressed bid, then sends the addressed bid once
+  ---
+  duration_ms: 6665.3043
+  type: 'test'
+  ...
+# Subtest: driver voice enrollment gates the full microphone turn and survives reload
+ok 14 - driver voice enrollment gates the full microphone turn and survives reload
+  ---
+  duration_ms: 18946.2775
+  type: 'test'
+  ...
+# Subtest: lost transcription upload asks to repeat and the next utterance works
+ok 15 - lost transcription upload asks to repeat and the next utterance works
+  ---
+  duration_ms: 4593.4231
+  type: 'test'
+  ...
+# Subtest: voice bid outage: delivered=false, online for retry=false
+ok 16 - voice bid outage: delivered=false, online for retry=false
+  ---
+  duration_ms: 4383.6239
+  type: 'test'
+  ...
+# session 235d98a1-5517-4c1f-8e29-fc9b45f39143, request a9d4fcf3-f413-4acd-86b9-cf49fa9dd0f8, committed replies 0
+# Subtest: voice bid outage: delivered=false, online for retry=true
+ok 17 - voice bid outage: delivered=false, online for retry=true
+  ---
+  duration_ms: 4288.6137
+  type: 'test'
+  ...
+# session a3fa6647-dff4-44cb-b111-6bb0db37b857, request 7a4f46f9-fe58-48ae-9c58-e189247275e6, committed replies 1
+# Subtest: voice bid outage: delivered=true, online for retry=false
+ok 18 - voice bid outage: delivered=true, online for retry=false
+  ---
+  duration_ms: 4346.0939
+  type: 'test'
+  ...
+# session fcbf1d9e-d22c-471f-bfc2-2a89ed2787fe, request d2a6c18e-fc90-4ea2-8b15-9f719ce27f08, committed replies 1
+# Subtest: voice bid outage: delivered=true, online for retry=true
+ok 19 - voice bid outage: delivered=true, online for retry=true
+  ---
+  duration_ms: 4428.553
+  type: 'test'
+  ...
+# session 1dffd054-a4b9-4329-9151-89a01cca488e, request 48e2d22a-4545-49f9-8689-aa8d2e3fd0de, committed replies 2
+# Subtest: a corrected bid gets a second early upload and dispatches only the complete command
+ok 20 - a corrected bid gets a second early upload and dispatches only the complete command
+  ---
+  duration_ms: 4114.822
+  type: 'test'
+  ...
+# Subtest: an explicit farewell closes on the short silence window
+ok 21 - an explicit farewell closes on the short silence window
+  ---
+  duration_ms: 2177.9018
+  type: 'test'
+  ...
+# Subtest: chat selects a specific order, reload clears chat and restores the trip
+ok 22 - chat selects a specific order, reload clears chat and restores the trip
+  ---
+  duration_ms: 5126.3882
+  type: 'test'
+  ...
+# Subtest: one microphone session recommends, accepts, drives and skips the rating
+not ok 23 - one microphone session recommends, accepts, drives and skips the rating
+  ---
+  duration_ms: 9864.3177
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.stage-06-02\\frontend\\tests\\voice-session.test.cjs:756:1'
+  failureType: 'testCodeFailure'
+  error: 'page.waitForFunction: Timeout 6000ms exceeded.'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-06-02\frontend\tests\voice-session.test.cjs:792:16)
+  ...
+# {"phrase":"Какой заказ лучше?","assistant":"500 рублей. 13 минут с подачей. ТЦ «Туймаада».","sources":["/voice/0155f400fcf2b5ddc4e010d2.mp3","blob:http://localhost:3181/f370ae35-9a1c-4df0-a193-dd9b536755a4"]}
+# Subtest: ending voice allows text-only chat and reloading never restarts the mic
+ok 24 - ending voice allows text-only chat and reloading never restarts the mic
+  ---
+  duration_ms: 1504.3613
+  type: 'test'
+  ...
+# Subtest: mobile can interrupt a spoken reply, discard its echo and accept the next command once
+ok 25 - mobile can interrupt a spoken reply, discard its echo and accept the next command once
+  ---
+  duration_ms: 7052.5794
+  type: 'test'
+  ...
+# Subtest: mobile replies release the microphone and automatically listen for the next command
+ok 26 - mobile replies release the microphone and automatically listen for the next command
+  ---
+  duration_ms: 4343.9723
+  type: 'test'
+  ...
+# Subtest: processing and spoken replies keep one device and one microphone setting
+ok 27 - processing and spoken replies keep one device and one microphone setting
+  ---
+  duration_ms: 8556.2212
+  type: 'test'
+  ...
+# Subtest: mute during transcription survives reply and a round trip through the orb
+not ok 28 - mute during transcription survives reply and a round trip through the orb
+  ---
+  duration_ms: 6633.7831
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.stage-06-02\\frontend\\tests\\voice-session.test.cjs:924:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    locator.dblclick: Timeout 6000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('button', { name: 'Начать голосовой разговор на карте', exact: true })[22m
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    startOnMap (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-06-02\frontend\tests\voice-session.test.cjs:115:95)
+    enterAssistant (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-06-02\frontend\tests\voice-session.test.cjs:180:9)
+    setup (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-06-02\frontend\tests\voice-session.test.cjs:108:9)
+    async TestContext.<anonymous> (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-06-02\frontend\tests\voice-session.test.cjs:925:16)
+  ...
+# Subtest: typing stays in voice; exit discards unfinished audio and keeps chat and draft
+ok 29 - typing stays in voice; exit discards unfinished audio and keeps chat and draft
+  ---
+  duration_ms: 1736.473
+  type: 'test'
+  ...
+# Subtest: chat docks its orb in the header and keeps active voice controls on one input row
+ok 30 - chat docks its orb in the header and keeps active voice controls on one input row
+  ---
+  duration_ms: 1350.5238
+  type: 'test'
+  ...
+# Subtest: exit during permission prompt releases a late stream
+ok 31 - exit during permission prompt releases a late stream
+  ---
+  duration_ms: 1092.488
+  type: 'test'
+  ...
+# Subtest: voice panel stays above the ride sheet during pickup, waiting and the trip
+ok 32 - voice panel stays above the ride sheet during pickup, waiting and the trip
+  ---
+  duration_ms: 4465.4762
+  type: 'test'
+  ...
+# Subtest: order cards fit the viewport, decline by command, and restart creates a fresh shift
+ok 33 - order cards fit the viewport, decline by command, and restart creates a fresh shift
+  ---
+  duration_ms: 7397.3137
+  type: 'test'
+  ...
+# Subtest: driver can postpone a break or pause the shift after reporting fatigue
+not ok 34 - driver can postpone a break or pause the shift after reporting fatigue
+  ---
+  duration_ms: 7087.4939
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.stage-06-02\\frontend\\tests\\voice-session.test.cjs:1080:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    locator.click: Timeout 6000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('region', { name: 'Перерыв' }).getByRole('button', { name: 'Через 30 минут' })[22m
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-06-02\frontend\tests\voice-session.test.cjs:1090:58)
+  ...
+# Subtest: district drive hides the header, filters and bottom navigation until the driver cancels the route
+ok 35 - district drive hides the header, filters and bottom navigation until the driver cancels the route
+  ---
+  duration_ms: 1118.5648
+  type: 'test'
+  ...
+# Subtest: district drive uses the full smart notice while busy and continues after a skip
+ok 36 - district drive uses the full smart notice while busy and continues after a skip
+  ---
+  duration_ms: 29860.1117
+  type: 'test'
+  ...
+# Subtest: driver confirms the trip and rates the order from the feed
+not ok 37 - driver confirms the trip and rates the order from the feed
+  ---
+  duration_ms: 11567.5097
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.stage-06-02\\frontend\\tests\\voice-session.test.cjs:1133:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    locator.waitFor: Timeout 6000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('region', { name: 'Совет Драйви после высадки' }).getByText('Лучше остаться здесь') to be visible[22m
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-06-02\frontend\tests\voice-session.test.cjs:1171:50)
+  ...
+# Subtest: after a park dropoff the driver can take the suggested route by button
+not ok 38 - after a park dropoff the driver can take the suggested route by button
+  ---
+  duration_ms: 11509.9596
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.stage-06-02\\frontend\\tests\\voice-session.test.cjs:1238:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    locator.waitFor: Timeout 6000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('region', { name: 'Совет Драйви после высадки' }).getByText('Лучше в район «Центр»') to be visible[22m
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    checkParkRelocation (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-06-02\frontend\tests\voice-session.test.cjs:1191:51)
+  ...
+# Subtest: after a park dropoff the assistant understands Поехали туда
+not ok 39 - after a park dropoff the assistant understands Поехали туда
+  ---
+  duration_ms: 11240.2173
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.stage-06-02\\frontend\\tests\\voice-session.test.cjs:1239:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    locator.waitFor: Timeout 6000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('region', { name: 'Совет Драйви после высадки' }).getByText('Лучше в район «Центр»') to be visible[22m
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    checkParkRelocation (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-06-02\frontend\tests\voice-session.test.cjs:1191:51)
+  ...
+# Subtest: CSV shift 65266 gives relocation advice after order 54077
+not ok 40 - CSV shift 65266 gives relocation advice after order 54077
+  ---
+  duration_ms: 10634.9578
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.stage-06-02\\frontend\\tests\\voice-session.test.cjs:1243:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    locator.waitFor: Timeout 6000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('region', { name: 'Совет Драйви после высадки' }).getByText('Лучше переехать в зону 12', { exact: true }) to be visible[22m
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-06-02\frontend\tests\voice-session.test.cjs:1257:52)
+  ...
+# Subtest: CSV shift 65266 gives relocation advice after order 54077 by voice
+not ok 41 - CSV shift 65266 gives relocation advice after order 54077 by voice
+  ---
+  duration_ms: 10744.3597
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.stage-06-02\\frontend\\tests\\voice-session.test.cjs:1243:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    locator.waitFor: Timeout 6000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('region', { name: 'Совет Драйви после высадки' }).getByText('Лучше переехать в зону 12', { exact: true }) to be visible[22m
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-06-02\frontend\tests\voice-session.test.cjs:1257:52)
+  ...
+# Subtest: CSV shift 65266 gives relocation advice after order 411236
+not ok 42 - CSV shift 65266 gives relocation advice after order 411236
+  ---
+  duration_ms: 11096.2903
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.stage-06-02\\frontend\\tests\\voice-session.test.cjs:1243:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    locator.waitFor: Timeout 6000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('region', { name: 'Совет Драйви после высадки' }).getByText('Лучше остаться в зоне 14', { exact: true }) to be visible[22m
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-06-02\frontend\tests\voice-session.test.cjs:1257:52)
+  ...
+# Subtest: CSV demand question opens zone demand and searches the suggested zone
+ok 43 - CSV demand question opens zone demand and searches the suggested zone
+  ---
+  duration_ms: 1540.5999
+  type: 'test'
+  ...
+# Subtest: 360px order flow changes shortcuts and requires confirmation before a demo passenger message
+ok 44 - 360px order flow changes shortcuts and requires confirmation before a demo passenger message
+  ---
+  duration_ms: 5563.6429
+  type: 'test'
+  ...
+# 360px: placeholder needs 156.5px; available 170px
+# Subtest: permission denial offers an explicit retry and text still works
+ok 45 - permission denial offers an explicit retry and text still works
+  ---
+  duration_ms: 1446.0369
+  type: 'test'
+  ...
+# Subtest: rapid mute changes while permission is pending never attach an obsolete track
+ok 46 - rapid mute changes while permission is pending never attach an obsolete track
+  ---
+  duration_ms: 1255.0548
+  type: 'test'
+  ...
+# Subtest: the chat shows plain text and uses the voice version for both playback modes
+ok 47 - the chat shows plain text and uses the voice version for both playback modes
+  ---
+  duration_ms: 1318.0871
+  type: 'test'
+  ...
+# Subtest: partial provider answer is shown as failure and never synthesized
+ok 48 - partial provider answer is shown as failure and never synthesized
+  ---
+  duration_ms: 1227.7313
+  type: 'test'
+  ...
+1..48
+# tests 48
+# suites 0
+# pass 37
+# fail 11
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 274348.2693

@@ -63,22 +63,22 @@ export async function playSpeech(audio: HTMLAudioElement, apiOrigin: string, tex
     await previous;
     signal.throwIfAborted();
     let started = false;
-    let localUrl: string | undefined;
     const attempt = new AbortController();
     const cancel = () => attempt.abort();
     signal.addEventListener("abort", cancel, { once: true });
     let source: string | undefined;
     try {
+      audio.src = clipUrl;
+      source = audio.src;
       if (beforePlay) {
-        // Validate a time-limited order only after its first audio is ready.
-        const cached = await fetch(clipUrl, { cache: "force-cache", signal });
-        if (!cached.ok) throw new SynthesisError("Price clip unavailable");
-        localUrl = URL.createObjectURL(await cached.blob());
+        if (typeof audio.load === "function" && audio.readyState < 3) {
+          const ready = waitForEvent(audio, "canplay", attempt.signal);
+          audio.load();
+          await ready;
+        }
         if (!await beforePlay(signal)) return;
         signal.throwIfAborted();
       }
-      audio.src = localUrl ?? clipUrl;
-      source = audio.src;
       await Promise.all([
         waitForEvent(audio, "ended", attempt.signal),
         audio.play().then(() => {
@@ -93,7 +93,6 @@ export async function playSpeech(audio: HTMLAudioElement, apiOrigin: string, tex
       // A stale or missing asset can occur during a rolling deployment. Speak the same text.
     } finally {
       if (audio.src === source) audio.pause();
-      if (localUrl) URL.revokeObjectURL(localUrl);
       attempt.abort();
       signal.removeEventListener("abort", cancel);
     }
@@ -109,9 +108,17 @@ export async function playSpeech(audio: HTMLAudioElement, apiOrigin: string, tex
   signal.throwIfAborted();
   const url = URL.createObjectURL(media);
   try {
-    if (!source && beforePlay && !await beforePlay(signal)) return;
     signal.throwIfAborted();
     audio.src = url;
+    if (!source && beforePlay) {
+      if (typeof audio.load === "function" && audio.readyState < 3) {
+        const ready = waitForEvent(audio, "canplay", signal);
+        audio.load();
+        await ready;
+      }
+      if (!await beforePlay(signal)) return;
+      signal.throwIfAborted();
+    }
     const playback = () => Promise.all([waitForEvent(audio, "ended", signal), audio.play().then(() => {
       signal.throwIfAborted();
       onPlaying?.("tts");

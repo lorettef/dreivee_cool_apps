@@ -1,0 +1,246 @@
+TAP version 13
+# Subtest: only a leading address opens a microphone command, including confirmations
+ok 1 - only a leading address opens a microphone command, including confirmations
+  ---
+  duration_ms: 6.1412
+  type: 'test'
+  ...
+# Subtest: a steady cabin background stays below onset and remains quiet after a short louder phrase
+ok 2 - a steady cabin background stays below onset and remains quiet after a short louder phrase
+  ---
+  duration_ms: 2.2435
+  type: 'test'
+  ...
+# Subtest: only explicit requests to end the conversation close the assistant
+ok 3 - only explicit requests to end the conversation close the assistant
+  ---
+  duration_ms: 3.8394
+  type: 'test'
+  ...
+# (node:19120) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the farewell recording exists
+ok 4 - the farewell recording exists
+  ---
+  duration_ms: 7.7888
+  type: 'test'
+  ...
+# Subtest: closing can continue when the audio player never completes
+ok 5 - closing can continue when the audio player never completes
+  ---
+  duration_ms: 4.7897
+  type: 'test'
+  ...
+# Subtest: successful farewell playback releases the close immediately
+ok 6 - successful farewell playback releases the close immediately
+  ---
+  duration_ms: 0.7415
+  type: 'test'
+  ...
+# Subtest: exports the required seven CSV columns and measures actual spoken replies
+ok 7 - exports the required seven CSV columns and measures actual spoken replies
+  ---
+  duration_ms: 11.2841
+  type: 'test'
+  ...
+# Subtest: speed score uses the case thresholds and the measured median
+ok 8 - speed score uses the case thresholds and the measured median
+  ---
+  duration_ms: 0.5647
+  type: 'test'
+  ...
+# Subtest: competition CSV expands multi-order speech, filters bids and stops at minute ten
+ok 9 - competition CSV expands multi-order speech, filters bids and stops at minute ten
+  ---
+  duration_ms: 1.7822
+  type: 'test'
+  ...
+# Subtest: the live journal updates for local and same-owner tab writes
+ok 10 - the live journal updates for local and same-owner tab writes
+  ---
+  duration_ms: 4.1608
+  type: 'test'
+  ...
+# Subtest: WebM uses early recognition by default and the A/B setting accepts only the tested delays
+ok 11 - WebM uses early recognition by default and the A/B setting accepts only the tested delays
+  ---
+  duration_ms: 2.5466
+  type: 'test'
+  ...
+# Subtest: a late reply for the discarded bid cannot replace the corrected bid
+ok 12 - a late reply for the discarded bid cannot replace the corrected bid
+  ---
+  duration_ms: 0.976
+  type: 'test'
+  ...
+# Subtest: the final turn takes the existing early result exactly once
+ok 13 - the final turn takes the existing early result exactly once
+  ---
+  duration_ms: 0.3921
+  type: 'test'
+  ...
+# Subtest: resumed speech discards the prefix even if the partial result already arrived
+ok 14 - resumed speech discards the prefix even if the partial result already arrived
+  ---
+  duration_ms: 0.7532
+  type: 'test'
+  ...
+# Subtest: an undecodable prefix falls back to recognition of the full recording
+ok 15 - an undecodable prefix falls back to recognition of the full recording
+  ---
+  duration_ms: 0.4729
+  type: 'test'
+  ...
+# Subtest: the shorter silence applies only to a recognized lookup and resets when speech resumes
+ok 16 - the shorter silence applies only to a recognized lookup and resets when speech resumes
+  ---
+  duration_ms: 0.6878
+  type: 'test'
+  ...
+# Subtest: prepared speech plays directly, using live TTS only if the asset is missing
+ok 17 - prepared speech plays directly, using live TTS only if the asset is missing
+  ---
+  duration_ms: 95.8551
+  type: 'test'
+  ...
+# Subtest: a live fare with no clip sends the exact current answer to synthesis
+ok 18 - a live fare with no clip sends the exact current answer to synthesis
+  ---
+  duration_ms: 3.6604
+  type: 'test'
+  ...
+# Subtest: closing the assistant before clip starts suppresses late playback and extra synthesis
+ok 19 - closing the assistant before clip starts suppresses late playback and extra synthesis
+  ---
+  duration_ms: 1.4048
+  type: 'test'
+  ...
+# Subtest: closing the assistant before tts starts suppresses late playback and extra synthesis
+ok 20 - closing the assistant before tts starts suppresses late playback and extra synthesis
+  ---
+  duration_ms: 1.9996
+  type: 'test'
+  ...
+# Subtest: a media error after playback starts does not repeat the spoken reply
+ok 21 - a media error after playback starts does not repeat the spoken reply
+  ---
+  duration_ms: 1.0079
+  type: 'test'
+  ...
+# Subtest: calibrates on the request midpoint and advances independently of Date.now
+ok 22 - calibrates on the request midpoint and advances independently of Date.now
+  ---
+  duration_ms: 4.6926
+  type: 'test'
+  ...
+# Subtest: rejects older snapshots even with the same revision
+ok 23 - rejects older snapshots even with the same revision
+  ---
+  duration_ms: 0.3849
+  type: 'test'
+  ...
+# Subtest: replay orders have stable, connected street routes for approach and trip
+ok 24 - replay orders have stable, connected street routes for approach and trip
+  ---
+  duration_ms: 3.2811
+  type: 'test'
+  ...
+# Subtest: relocation accounts for pickup demand, driving time and district preferences
+ok 25 - relocation accounts for pickup demand, driving time and district preferences
+  ---
+  duration_ms: 25.7296
+  type: 'test'
+  ...
+# Subtest: feed and smart orders use directed road geometry all the way through pickup and dropoff
+ok 26 - feed and smart orders use directed road geometry all the way through pickup and dropoff
+  ---
+  duration_ms: 11.2995
+  type: 'test'
+  ...
+# Subtest: pickup from the previous dropoff stays on directed streets
+ok 27 - pickup from the previous dropoff stays on directed streets
+  ---
+  duration_ms: 5.0594
+  type: 'test'
+  ...
+# Subtest: districts and event exits use roads, including when redirected mid-segment
+ok 28 - districts and event exits use roads, including when redirected mid-segment
+  ---
+  duration_ms: 9.6439
+  type: 'test'
+  ...
+# Subtest: every published phrase variant resolves to a nonempty MP3 with an audio frame
+ok 29 - every published phrase variant resolves to a nonempty MP3 with an audio frame
+  ---
+  duration_ms: 497.9045
+  type: 'test'
+  ...
+# Subtest: the web preload list matches the reviewed catalog and deployed voice
+ok 30 - the web preload list matches the reviewed catalog and deployed voice
+  ---
+  duration_ms: 6.1295
+  type: 'test'
+  ...
+# Subtest: all button greetings have distinct local MP3 recordings
+ok 31 - all button greetings have distinct local MP3 recordings
+  ---
+  duration_ms: 7.5964
+  type: 'test'
+  ...
+# Subtest: a dropped answer stream is retried with the exact original request ID
+ok 32 - a dropped answer stream is retried with the exact original request ID
+  ---
+  duration_ms: 587.9494
+  type: 'test'
+  ...
+# Subtest: closing the conversation prevents a retry with an unknown outcome
+ok 33 - closing the conversation prevents a retry with an unknown outcome
+  ---
+  duration_ms: 1.9516
+  type: 'test'
+  ...
+# Subtest: model progress is separate from first speech and the final answer
+ok 34 - model progress is separate from first speech and the final answer
+  ---
+  duration_ms: 64.5882
+  type: 'test'
+  ...
+# Subtest: a fast reply or hidden tab suppresses the waiting cue
+ok 35 - a fast reply or hidden tab suppresses the waiting cue
+  ---
+  duration_ms: 0.759
+  type: 'test'
+  ...
+# Subtest: adds duration to a live WebM header without touching audio bytes
+ok 36 - adds duration to a live WebM header without touching audio bytes
+  ---
+  duration_ms: 5.865
+  type: 'test'
+  ...
+# Subtest: leaves other formats and incomplete WebM metadata untouched
+ok 37 - leaves other formats and incomplete WebM metadata untouched
+  ---
+  duration_ms: 0.6197
+  type: 'test'
+  ...
+# Subtest: handles the leading Void reservation Chrome emits for microphone recordings
+ok 38 - handles the leading Void reservation Chrome emits for microphone recordings
+  ---
+  duration_ms: 1.196
+  type: 'test'
+  ...
+# Subtest: replaces Chrome's one-tick duration placeholder in place
+ok 39 - replaces Chrome's one-tick duration placeholder in place
+  ---
+  duration_ms: 0.5725
+  type: 'test'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2107.2662

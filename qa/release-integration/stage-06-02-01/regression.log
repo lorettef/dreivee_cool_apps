@@ -1,0 +1,21 @@
+django exit=1 seconds=13.922
+Ran 221 tests in 9.599s
+
+FAILED (failures=1, errors=1, skipped=1)
+Destroying test database for alias 'default'...
+RESOURCE {"cpu_seconds": 8.955, "rss_high_water_kib": 230580}
+
+units exit=0 seconds=2.675
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2304.2832
+typescript exit=0 seconds=11.001
+#10 CACHED
+
+#11 [typecheck 1/1] RUN ./node_modules/.bin/tsc --noEmit
+#11 DONE 10.2s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/sv1o5sdmdkxp9wgthg405sgzw

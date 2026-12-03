@@ -7,10 +7,12 @@ BREAK_SNOOZE = 30 * 60
 
 
 def break_due(state, now):
+    if state.get("break_advice_acknowledged"):
+        return False
     if state["stage"] != "offer" or state.get("work_state") or state.get("replay_ended") or state.get("earnings", {}).get("offer"):
         return False
     start = state.get("replay", {}).get("started_at", state.get("shift_timing", {}).get("since", now))
-    return now >= state.get("break_due_at", start + BREAK_INTERVAL)
+    return start is not None and now >= state.get("break_due_at", start + BREAK_INTERVAL)
 
 
 def demo_clock(state, now):
@@ -92,7 +94,9 @@ def answer(state, now, metadata=None, idle=None):
         fares = state.get("completed_fares", {})
         earnings, rides = sum(fares.values()), len(fares)
         incomplete = state.get("income_history_incomplete") or ("completed_fares" not in state and state.get("ratings"))
-        scope = "По учтённым поездкам демосмены" if incomplete else "За демосмену"
+        scope = "По учтённым поездкам демосмены" if incomplete else (
+            "За текущий фрагмент" if state.get("replay", {}).get("shift_id") else "За демосмену"
+        )
         timing = state["shift_timing"]
         stamp = demo_clock(state, state.get("shift_ended_at", now))
         elapsed = max(0, stamp - timing["since"])

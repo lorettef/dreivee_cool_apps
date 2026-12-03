@@ -5,7 +5,7 @@ from django.test import SimpleTestCase
 
 
 class VoiceWarmupTests(SimpleTestCase):
-    @patch.dict("os.environ", {"GROQ_API_KEY": "test"})
+    @patch.dict("os.environ", {"GROQ_API_KEY": "test", "STT_PROVIDER": "groq"})
     @patch("voice.views._last_warmup", float("-inf"))
     @patch("voice.transcription.last_activity", float("-inf"))
     @patch("voice.transcription.client.get")

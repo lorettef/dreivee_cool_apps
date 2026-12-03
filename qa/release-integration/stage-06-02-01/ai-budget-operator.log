@@ -1,0 +1,12 @@
+ Container driveassist-shift-qa-redis-1  Running
+ Container driveassist-shift-qa-postgres-1  Running
+used=0 total=4 limits={'llm': 1, 'stt': 1, 'tts': 1, 'warmup': 1, 'embeddings': 0} attempts={} closed=False
+ Container driveassist-shift-qa-postgres-1  Running
+ Container driveassist-shift-qa-redis-1  Running
+used=0 total=4 limits={'llm': 1, 'stt': 1, 'tts': 1, 'warmup': 1, 'embeddings': 0} attempts={} closed=False
+ Container driveassist-shift-qa-redis-1  Running
+ Container driveassist-shift-qa-postgres-1  Running
+used=0 total=4 limits={'llm': 1, 'stt': 1, 'tts': 1, 'warmup': 1, 'embeddings': 0} attempts={} closed=True
+ Container driveassist-shift-qa-redis-1  Running
+ Container driveassist-shift-qa-postgres-1  Running
+used=0 total=4 limits={'llm': 1, 'stt': 1, 'tts': 1, 'warmup': 1, 'embeddings': 0} attempts={} closed=True

@@ -1,0 +1,27 @@
+TAP version 13
+# Subtest: browser bid, next order, rating, restart, cutoff and original CSV
+not ok 1 - browser bid, next order, rating, restart, cutoff and original CSV
+  ---
+  duration_ms: 35596.3528
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.stage-08-01\\qa\\lifecycle-acceptance\\stage-08-03\\lifecycle-browser.e2e.cjs:29:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    locator.fill: Timeout 30000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('textbox', { name: 'Ваша цена', exact: true })[22m
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-08-01\qa\lifecycle-acceptance\stage-08-03\lifecycle-browser.e2e.cjs:59:71)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 35915.2417

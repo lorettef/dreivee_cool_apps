@@ -1,6 +1,7 @@
 """Opt-in driver voice matching. Only the browser retains the enrolled template."""
 import base64
 import io
+import os
 import wave
 from functools import lru_cache
 from threading import Lock
@@ -127,6 +128,8 @@ class SpeakerResult(serializers.Serializer):
 @parser_classes([MultiPartParser])
 @throttle_classes([VoiceTranscriptionThrottle])
 def driver_voice(request):
+    if os.getenv("DRIVEE_QA_MANUAL_VOICE") == "1":
+        return Response({"detail": "Use the controlled transcription endpoint."}, status=403)
     form = SpeakerRequest(data=request.data)
     form.is_valid(raise_exception=True)
     upload = form.validated_data["audio"]

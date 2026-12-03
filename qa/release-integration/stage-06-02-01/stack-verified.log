@@ -1,0 +1,184 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.50kB 0.0s done
+#1 DONE 0.0s
+
+#2 [backend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.77kB done
+#2 DONE 0.0s
+
+#3 [frontend internal] load build definition from Dockerfile
+#3 transferring dockerfile: 707B done
+#3 DONE 0.0s
+
+#4 [backend context shift_data] load .dockerignore
+#4 transferring shift_data: 2B done
+#4 DONE 0.0s
+
+#5 [backend context drivee_reader] load .dockerignore
+#5 transferring drivee_reader: 70B done
+#5 DONE 0.0s
+
+#6 [frontend internal] load metadata for docker.io/library/node:22-bookworm-slim
+#6 DONE 0.0s
+
+#7 [frontend internal] load .dockerignore
+#7 transferring context: 68B done
+#7 DONE 0.0s
+
+#8 [frontend internal] load build context
+#8 DONE 0.0s
+
+#9 [frontend development 1/4] FROM docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+#9 resolve docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb 0.0s done
+#9 DONE 0.0s
+
+#8 [frontend internal] load build context
+#8 transferring context: 17.14kB 0.0s done
+#8 DONE 0.0s
+
+#10 [frontend build 2/2] RUN npm run build
+#10 CACHED
+
+#11 [frontend stage-2 3/5] COPY --from=build --chown=node:node /app/.next/standalone ./
+#11 CACHED
+
+#12 [frontend development 3/4] COPY package.json package-lock.json ./
+#12 CACHED
+
+#13 [frontend development 4/4] RUN npm ci --no-audit --no-fund
+#13 CACHED
+
+#14 [frontend development 2/4] WORKDIR /app
+#14 CACHED
+
+#15 [frontend build 1/2] COPY . .
+#15 CACHED
+
+#16 [frontend stage-2 4/5] COPY --from=build --chown=node:node /app/.next/static ./.next/static
+#16 CACHED
+
+#17 [frontend stage-2 5/5] COPY --from=build --chown=node:node /app/public ./public
+#17 CACHED
+
+#18 [frontend] exporting to image
+#18 exporting layers done
+#18 exporting manifest sha256:3242360399869a509bbd62a86dd079b57c463933a9d5809a4091403676c3ee9c done
+#18 exporting config sha256:cbe1c3d15e1f664a2fa4e6b2b71d6194f9850e17b28441512fb156073b1af169 done
+#18 exporting attestation manifest sha256:d8ee8957db501e9f4cb028420156c22ec92dc7f685ab7f626d517784d1d6673b 0.0s done
+#18 exporting manifest list sha256:9a80e61309b3cf60b8d2130511b58165ef2c1c9de73a320342eed29d14292f83
+#18 exporting manifest list sha256:9a80e61309b3cf60b8d2130511b58165ef2c1c9de73a320342eed29d14292f83 0.0s done
+#18 naming to docker.io/library/driveassist-shift-qa-frontend:latest done
+#18 unpacking to docker.io/library/driveassist-shift-qa-frontend:latest 0.0s done
+#18 DONE 0.1s
+
+#19 [frontend] resolving provenance for metadata file
+#19 DONE 0.0s
+
+#20 [backend internal] load metadata for docker.io/library/python:3.12-slim
+#20 DONE 2.2s
+
+#21 [backend internal] load .dockerignore
+#21 transferring context: 2B done
+#21 DONE 0.0s
+
+#22 [backend stage-0  5/12] ADD --checksum=sha256:98daf9bcf1c8abf3db374fec4c27a5eda7c58705bb3f180d057b085a72a88bb5 --chmod=0444 https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_en_voxceleb_16k.onnx /opt/voice-models/campplus.onnx
+#22 DONE 0.0s
+
+#23 [backend stage-0  7/12] ADD --checksum=sha256:24615ee884c897d9d2ba09bb4d30da6bb1b15e685065962db5b02e76e4996488 https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-segmentation-models/sherpa-onnx-pyannote-segmentation-3-0.tar.bz2 /tmp/segmentation.tar.bz2
+#23 DONE 0.0s
+
+#24 [backend stage-0  6/12] ADD --checksum=sha256:9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6 --chmod=0444 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx /opt/voice-models/silero_vad.onnx
+#24 DONE 0.0s
+
+#25 [backend context drivee_reader] load from client
+#25 transferring drivee_reader: 47B done
+#25 DONE 0.0s
+
+#26 [backend stage-0  1/12] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#26 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#26 DONE 0.0s
+
+#27 [backend context shift_data] load from client
+#27 transferring shift_data: 161B done
+#27 DONE 0.0s
+
+#28 [backend internal] load build context
+#28 transferring context: 19.75kB 0.0s done
+#28 DONE 0.0s
+
+#29 [backend stage-0  5/12] ADD --checksum=sha256:98daf9bcf1c8abf3db374fec4c27a5eda7c58705bb3f180d057b085a72a88bb5 --chmod=0444 https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_en_voxceleb_16k.onnx /opt/voice-models/campplus.onnx
+#29 CACHED
+
+#30 [backend stage-0  3/12] COPY requirements.txt .
+#30 CACHED
+
+#31 [backend stage-0  8/12] RUN python -m tarfile -e /tmp/segmentation.tar.bz2 /tmp/segmentation     && cp /tmp/segmentation/sherpa-onnx-pyannote-segmentation-3-0/model.onnx /opt/voice-models/     && cp /tmp/segmentation/sherpa-onnx-pyannote-segmentation-3-0/LICENSE /opt/voice-models/pyannote-LICENSE     && rm -r /tmp/segmentation /tmp/segmentation.tar.bz2     && chmod 0555 /opt/voice-models && useradd --create-home app && install -d -o app -g app /srv/uploads
+#31 CACHED
+
+#32 [backend stage-0  7/12] ADD --checksum=sha256:24615ee884c897d9d2ba09bb4d30da6bb1b15e685065962db5b02e76e4996488 https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-segmentation-models/sherpa-onnx-pyannote-segmentation-3-0.tar.bz2 /tmp/segmentation.tar.bz2
+#32 CACHED
+
+#33 [backend stage-0  2/12] WORKDIR /app
+#33 CACHED
+
+#34 [backend stage-0  6/12] ADD --checksum=sha256:9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6 --chmod=0444 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx /opt/voice-models/silero_vad.onnx
+#34 CACHED
+
+#35 [backend stage-0  4/12] RUN pip install --no-cache-dir -r requirements.txt
+#35 CACHED
+
+#36 [backend stage-0  9/12] COPY config ./config
+#36 CACHED
+
+#37 [backend stage-0 10/12] COPY voice ./voice
+#37 DONE 0.0s
+
+#38 [backend stage-0 11/12] COPY --from=shift_data *.json /frontend/app/shift/data/
+#38 DONE 0.0s
+
+#39 [backend stage-0 12/12] COPY --from=drivee_reader feed_snapshots_reader.py /app/drivee_reader/feed_snapshots_reader.py
+#39 DONE 0.0s
+
+#40 [backend] exporting to image
+#40 exporting layers 0.1s done
+#40 exporting manifest sha256:478c948a4907ff59cb94d36ba1614d23b7267c49daae390a8c3bd9db6c59646d done
+#40 exporting config sha256:e6f0ddc01b420996d043e07d2a24c0e1dd6de5a769a9d9a8460d7acf5915d24e done
+#40 exporting attestation manifest sha256:40f35ccf33f81e5f5d0c5b640d0e197297997efcf104ca6a71fdcf224e196193 0.0s done
+#40 exporting manifest list sha256:2358abc575b40ccd6173fd6b1d9494a744ba5203b8aebe8cf3077106f73ed738 done
+#40 naming to docker.io/library/driveassist-shift-qa-backend:latest done
+#40 unpacking to docker.io/library/driveassist-shift-qa-backend:latest 0.1s done
+#40 DONE 0.3s
+
+#41 [backend] resolving provenance for metadata file
+#41 DONE 0.0s
+ driveassist-shift-qa-backend  Built
+ driveassist-shift-qa-frontend  Built
+ Container driveassist-shift-qa-postgres-1  Running
+ Container driveassist-shift-qa-redis-1  Running
+ Container driveassist-shift-qa-frontend-1  Recreate
+ Container driveassist-shift-qa-backend-1  Recreate
+ Container driveassist-shift-qa-frontend-1  Recreated
+ Container driveassist-shift-qa-backend-1  Recreated
+ Container driveassist-shift-qa-caddy-1  Running
+ Container driveassist-shift-qa-frontend-1  Starting
+ Container driveassist-shift-qa-postgres-1  Waiting
+ Container driveassist-shift-qa-redis-1  Waiting
+ Container driveassist-shift-qa-frontend-1  Started
+ Container driveassist-shift-qa-redis-1  Healthy
+ Container driveassist-shift-qa-postgres-1  Healthy
+ Container driveassist-shift-qa-backend-1  Starting
+ Container driveassist-shift-qa-backend-1  Started
+ Container driveassist-shift-qa-backend-1  Waiting
+ Container driveassist-shift-qa-frontend-1  Waiting
+ Container driveassist-shift-qa-frontend-1  Healthy
+ Container driveassist-shift-qa-backend-1  Healthy
+ Container driveassist-shift-qa-redis-1  Waiting
+ Container driveassist-shift-qa-caddy-1  Waiting
+ Container driveassist-shift-qa-frontend-1  Waiting
+ Container driveassist-shift-qa-backend-1  Waiting
+ Container driveassist-shift-qa-postgres-1  Waiting
+ Container driveassist-shift-qa-redis-1  Healthy
+ Container driveassist-shift-qa-postgres-1  Healthy
+ Container driveassist-shift-qa-backend-1  Healthy
+ Container driveassist-shift-qa-frontend-1  Healthy
+ Container driveassist-shift-qa-caddy-1  Healthy

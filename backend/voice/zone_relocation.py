@@ -77,6 +77,10 @@ def apply_demand(state, cmd, context, sequence):
         zone = zone or context.get("map_zone") or last_zone
         if not zone:
             return "В какую зону поедем? Назовите номер зоны."
+        if state["replay"].get("final_session"):
+            timeline = replay.csv_timeline(state["replay"])
+            if not timeline or str(zone) not in timeline[0].get("distances_m", {}):
+                return "Этой зоны нет в матрице текущей смены."
         text = f"Ищу заказы по пути в зону {zone}."
     elif action == "demand_events":
         text = "В этой смене нет данных о мероприятиях по зонам."

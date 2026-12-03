@@ -1,0 +1,6 @@
+{
+  "snapshot_phase": "after timeout",
+  "route_label_present": true,
+  "cancel_button_in_dom": true,
+  "smart_offer_dialog_open": true
+}

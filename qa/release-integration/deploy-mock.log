@@ -1,0 +1,2 @@
+/qa-infra/test-deploy.sh: line 2: set: pipefail
+: invalid option name

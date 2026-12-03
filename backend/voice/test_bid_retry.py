@@ -40,6 +40,7 @@ class BidRetryTests(TestCase):
             self.assertEqual(repeat["answer"], answer)
             self.assertEqual(repeat["state"]["earnings"]["offer"], sent["state"]["earnings"]["offer"])
             self.assertEqual(repeat["state"]["earnings"]["offer"]["price"], 500)
+            self.assertEqual(repeat["log_details"], {"action": "info", "order_id": "market", "bid": 500})
 
 
 class ConcurrentBidRetryTests(TransactionTestCase):

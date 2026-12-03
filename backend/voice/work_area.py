@@ -19,6 +19,15 @@ WITHIN = re.compile(r"(?:работаю|работаем|бери заказы) 
 TOWARD = re.compile(r"еду (?:домой )?в (\w+) бери (?:заказы )?по пути\b")
 
 
+REPLAY_AREA_WARNING = ("В этой смене доступны номера зон. Снимите ограничение по району, "
+                       "чтобы искать заказы по номеру зоны.")
+
+
+def has_incompatible_area(state, mode, direction=None):
+    return bool(state.get("replay", {}).get("shift_id") and
+                (mode.get("work_area") or mode.get("home_direction") or direction))
+
+
 def describe(mode):
     parts = []
     if mode.get("work_area"):

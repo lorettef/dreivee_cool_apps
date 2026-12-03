@@ -9,9 +9,11 @@ import httpx
 from redis import Redis, RedisError
 from asgiref.sync import sync_to_async
 
+from .ai_budget import BudgetDenied, hooks
+
 
 # One thread-safe connection pool per ASGI worker.
-client = httpx.Client(timeout=httpx.Timeout(20, connect=5),
+client = httpx.Client(event_hooks=hooks("tts"), timeout=httpx.Timeout(20, connect=5),
                       limits=httpx.Limits(max_keepalive_connections=10, keepalive_expiry=150))
 atexit.register(client.close)
 
@@ -85,7 +87,7 @@ def warm_synthesis():
         return
     try:
         client.head(os.getenv("FISH_AUDIO_API_URL", DEFAULT_URL), timeout=4)
-    except httpx.HTTPError:
+    except (httpx.HTTPError, httpx.InvalidURL):
         pass
 
 
@@ -149,7 +151,9 @@ def synthesize(text):
                   "latency": "low", "chunk_length": 100, "min_chunk_length": 30},
         )
         response = client.send(request, stream=True)
-    except httpx.HTTPError as exc:
+    except BudgetDenied as exc:
+        raise SpeechSynthesisUnavailable("Speech synthesis is unavailable.") from exc
+    except (httpx.HTTPError, httpx.InvalidURL) as exc:
         raise SpeechSynthesisError("Could not reach Fish Audio.") from exc
     content_type = response.headers.get("Content-Type", "").split(";", 1)[0].lower()
     try:

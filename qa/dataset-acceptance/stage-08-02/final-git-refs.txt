@@ -1,0 +1,9 @@
+git fetch origin
+fetch_exit=0
+git --no-pager log HEAD..origin/master --oneline
+git rev-list --left-right --count HEAD...origin/master
+14	0
+HEAD
+69aad122dfffac099a411bbb35dd6c6741bcf759
+origin/master
+3ab792dc37f077addc112af226f234be15a3d40e

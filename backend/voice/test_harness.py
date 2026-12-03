@@ -58,12 +58,12 @@ class HarnessTests(TestCase):
         })
         create.assert_called_once()
 
-    def test_conversational_fatigue_schedules_break_without_pausing(self, openai):
+    def test_conversational_fatigue_replies_without_pausing_or_repeating(self, openai):
         create = openai.return_value.responses.create
         create.return_value = tool_call("conversation_break_advice", '{"evidence":"Глаза сами закрываются"}')
         result = run_demo(self.context, transcript="Глаза сами закрываются, тяжело сосредоточиться.")
         self.assertIn("conversation_break_advice", {tool["name"] for tool in create.call_args.kwargs["tools"]})
-        self.assertTrue(result["state"]["break_due"])
+        self.assertFalse(result["state"]["break_due"])
         self.assertFalse(result["state"].get("work_state"))
 
     def test_incomplete_phrase_asks_for_clarification(self, openai):
@@ -86,6 +86,7 @@ class HarnessTests(TestCase):
         openai.assert_not_called()
 
     def test_wellbeing_followup_holds_order_advice_until_driver_ends_it(self, openai):
+        self.assertEqual(self.client.put(f"/api/demo/feed/{self.context['session']}/").status_code, 200)
         started = run_demo(self.context, transcript="Мне что-то плохо")
         self.assertIn("Что именно ты чувствуешь?", started["answer"])
         self.context.update(revision=started["state"]["revision"], request_id=uuid4())
@@ -107,6 +108,7 @@ class HarnessTests(TestCase):
         for phrase in ("У меня зубы болят", "Болит живот", "У меня руки болят", "Боль в спине"):
             with self.subTest(phrase=phrase):
                 context = {**self.context, "session": uuid4()}
+                self.assertEqual(self.client.put(f"/api/demo/feed/{context['session']}/").status_code, 200)
                 result = run_demo(context, transcript=phrase)
                 self.assertEqual(result["answer"], "Если едешь, безопасно остановись. Когда началась боль?")
                 self.assertFalse(result["state"]["break_due"])

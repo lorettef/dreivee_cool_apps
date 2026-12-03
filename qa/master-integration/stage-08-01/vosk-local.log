@@ -1,0 +1,1 @@
+{"cold_model_ms": 2846.057855998879, "warm_one_second_silence_ms": 726.7891570008942, "rss_before_kib": 127160, "rss_after_kib": 331648, "egress_enabled": false, "result": "silence rejected"}

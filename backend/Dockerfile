@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM python:3.12-slim AS base
 WORKDIR /app
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 DJANGO_SETTINGS_MODULE=config.settings
 COPY requirements.txt .
@@ -17,3 +17,12 @@ COPY --from=shift_data *.json /frontend/app/shift/data/
 COPY --from=drivee_reader feed_snapshots_reader.py /app/drivee_reader/feed_snapshots_reader.py
 USER app
 CMD ["sh", "-ec", "python -m django migrate --noinput && exec uvicorn config.asgi:application --host 0.0.0.0 --port 8000 --no-proxy-headers"]
+
+FROM base AS local
+USER root
+RUN pip install --no-cache-dir vosk==0.3.45
+ADD --checksum=sha256:961d5ff98a17f4aa6de69864d0aa71fa5bac682301d2b5d17a3f24c5c99a46d4 https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip /tmp/vosk-model.zip
+RUN python -m zipfile -e /tmp/vosk-model.zip /opt/voice-models && rm /tmp/vosk-model.zip
+USER app
+
+FROM base AS production

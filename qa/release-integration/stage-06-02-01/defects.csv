@@ -1,0 +1,10 @@
+id,priority,status,evidence
+VOICE-CANCEL-CORRECTION,P0,FIXED,"Внутренняя поправка больше не становится причиной отмены. Тест test_corrected_or_negated_trip_command_does_not_change_active_trip."
+VOICE-FINISH-OVERLAP,P0,FIXED,"Подтверждение завершения при наложении голосов оставляет активную поездку и пустой список начислений. Тот же тест Django."
+REPLAY-UNKNOWN-ZONE,P0,FIXED,"Номер вне матрицы конкурсной сессии отклоняется без подмены матрицей архива. Тест test_imported_geography_is_session_local."
+OBS-09,P0,VERIFIED,"ReplayOwnershipTests и trip-contract-final.json. Контроль владельца действует и для нового завершения и отмены."
+S104-QUOTA,P0,VERIFIED,"Django test_ai_budget и проверки управляемого STT. Общий бюджет действует до внешнего транспорта."
+VOICE-23,P1,MONITOR,"Пять последовательных повторов текущего сценария. Исторический единичный таймаут не воспроизведён."
+WAKE-MODEL,P0,BLOCKED,"Mock WebSocket проверен. Модель и стенд для живой проверки wake отсутствуют."
+LIVE-VOICE,P0,BLOCKED,"Нет отдельных QA-ключей и живой акустической записи. Открыты REG-13, REG-24 и REG-25."
+VOICE-38,P1,FIXED,"Два полных прогона дали таймаут. Сервер построил маршрут, а диалог «Новый заказ» скрыл доступ к кнопке. Тест пропускает смарт-уведомление штатной кнопкой. Независимый полный повтор: 48/48."

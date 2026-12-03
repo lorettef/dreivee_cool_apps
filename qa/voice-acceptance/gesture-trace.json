@@ -1,0 +1,18 @@
+{
+  "environment": "local Edge, 360x800",
+  "before_layout_fix": {
+    "pointer_location": [330, 610],
+    "first_click": {"control": "assistant-entry", "detail": 1},
+    "second_click": {"control": "map-wake-toggle", "detail": 2},
+    "expanded": false,
+    "microphone_pressed": false,
+    "assistant_button_after_move": {"x": 300, "y": 530, "width": 60, "height": 60}
+  },
+  "after_layout_fix_first_legacy_run": {
+    "total": 48,
+    "pass": 36,
+    "fail": 8,
+    "skip": 4,
+    "failed_test_numbers": [7, 9, 12, 23, 30, 33, 34, 44]
+  }
+}

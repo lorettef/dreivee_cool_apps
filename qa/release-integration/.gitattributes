@@ -1,0 +1,7 @@
+# Keep the exact QA input and download bytes used by SHA-256 verification.
+run-verified/LEDOROOB_log.csv -text whitespace=cr-at-eol
+run-verified/package/*.csv -text whitespace=cr-at-eol
+run-restored/LEDOROOB_log.csv -text whitespace=cr-at-eol
+run-restored/package/*.csv -text whitespace=cr-at-eol
+contest*/*.csv -text whitespace=cr-at-eol
+regression*/mock-native-log.csv -text whitespace=cr-at-eol

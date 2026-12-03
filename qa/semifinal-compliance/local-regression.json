@@ -1,0 +1,270 @@
+{
+  "django": {
+    "exit": 1,
+    "seconds": 10.324,
+    "node_processes": null,
+    "summary": [
+      "Ran 196 tests in 6.360s",
+      "RESOURCE {\"cpu_seconds\": 6.4, \"rss_high_water_kib\": 223844}"
+    ]
+  },
+  "units": {
+    "exit": 0,
+    "seconds": 2.199,
+    "node_processes": [
+      {
+        "user_us": 359000,
+        "system_us": 234000,
+        "max_rss_kib": 70044
+      },
+      {
+        "user_us": 406000,
+        "system_us": 140000,
+        "max_rss_kib": 70140
+      },
+      {
+        "user_us": 468000,
+        "system_us": 281000,
+        "max_rss_kib": 70712
+      },
+      {
+        "user_us": 328000,
+        "system_us": 234000,
+        "max_rss_kib": 70188
+      },
+      {
+        "user_us": 437000,
+        "system_us": 218000,
+        "max_rss_kib": 75880
+      },
+      {
+        "user_us": 468000,
+        "system_us": 218000,
+        "max_rss_kib": 70668
+      },
+      {
+        "user_us": 609000,
+        "system_us": 203000,
+        "max_rss_kib": 73924
+      },
+      {
+        "user_us": 703000,
+        "system_us": 171000,
+        "max_rss_kib": 87404
+      },
+      {
+        "user_us": 468000,
+        "system_us": 328000,
+        "max_rss_kib": 71164
+      },
+      {
+        "user_us": 359000,
+        "system_us": 140000,
+        "max_rss_kib": 70864
+      },
+      {
+        "user_us": 484000,
+        "system_us": 187000,
+        "max_rss_kib": 70248
+      },
+      {
+        "user_us": 1406000,
+        "system_us": 281000,
+        "max_rss_kib": 134468
+      },
+      {
+        "user_us": 187000,
+        "system_us": 156000,
+        "max_rss_kib": 50416
+      },
+      {
+        "user_us": 46000,
+        "system_us": 15000,
+        "max_rss_kib": 44960
+      }
+    ],
+    "summary": [
+      "ok 1 - only a leading address opens a microphone command, including confirmations",
+      "ok 2 - a steady cabin background stays below onset and remains quiet after a short louder phrase",
+      "ok 3 - only explicit requests to end the conversation close the assistant",
+      "ok 4 - the farewell recording exists",
+      "ok 5 - closing can continue when the audio player never completes",
+      "ok 6 - successful farewell playback releases the close immediately",
+      "ok 7 - exports the required seven CSV columns and measures actual spoken replies",
+      "ok 8 - speed score uses the case thresholds and the measured median",
+      "ok 9 - WebM uses early recognition by default and the A/B setting accepts only the tested delays",
+      "ok 10 - a late reply for the discarded bid cannot replace the corrected bid",
+      "ok 11 - the final turn takes the existing early result exactly once",
+      "ok 12 - resumed speech discards the prefix even if the partial result already arrived",
+      "ok 13 - an undecodable prefix falls back to recognition of the full recording",
+      "ok 14 - the shorter silence applies only to a recognized lookup and resets when speech resumes",
+      "ok 15 - prepared speech plays directly, using live TTS only if the asset is missing",
+      "ok 16 - a live fare with no clip sends the exact current answer to synthesis",
+      "ok 17 - closing the assistant before clip starts suppresses late playback and extra synthesis",
+      "ok 18 - closing the assistant before tts starts suppresses late playback and extra synthesis",
+      "ok 19 - a media error after playback starts does not repeat the spoken reply",
+      "ok 20 - calibrates on the request midpoint and advances independently of Date.now",
+      "ok 21 - rejects older snapshots even with the same revision",
+      "ok 22 - replay orders have stable, connected street routes for approach and trip",
+      "ok 23 - relocation accounts for pickup demand, driving time and district preferences",
+      "ok 24 - feed and smart orders use directed road geometry all the way through pickup and dropoff",
+      "ok 25 - pickup from the previous dropoff stays on directed streets",
+      "ok 26 - districts and event exits use roads, including when redirected mid-segment",
+      "ok 27 - every published phrase variant resolves to a nonempty MP3 with an audio frame",
+      "ok 28 - the web preload list matches the reviewed catalog and deployed voice",
+      "ok 29 - all button greetings have distinct local MP3 recordings",
+      "ok 30 - a dropped answer stream is retried with the exact original request ID",
+      "ok 31 - closing the conversation prevents a retry with an unknown outcome",
+      "ok 32 - model progress is separate from first speech and the final answer",
+      "ok 33 - a fast reply or hidden tab suppresses the waiting cue",
+      "ok 34 - adds duration to a live WebM header without touching audio bytes",
+      "ok 35 - leaves other formats and incomplete WebM metadata untouched",
+      "ok 36 - handles the leading Void reservation Chrome emits for microphone recordings",
+      "ok 37 - replaces Chrome's one-tick duration placeholder in place",
+      "# tests 37",
+      "# pass 37",
+      "# fail 0",
+      "# skipped 0"
+    ]
+  },
+  "typescript": {
+    "exit": 0,
+    "seconds": 7.096,
+    "node_processes": null,
+    "summary": []
+  },
+  "browser": {
+    "exit": 0,
+    "seconds": 81.829,
+    "node_processes": [
+      {
+        "user_us": 1640000,
+        "system_us": 406000,
+        "max_rss_kib": 121224
+      },
+      {
+        "user_us": 1406000,
+        "system_us": 500000,
+        "max_rss_kib": 121544
+      },
+      {
+        "user_us": 1171000,
+        "system_us": 218000,
+        "max_rss_kib": 131944
+      },
+      {
+        "user_us": 1812000,
+        "system_us": 734000,
+        "max_rss_kib": 149492
+      },
+      {
+        "user_us": 109000,
+        "system_us": 15000,
+        "max_rss_kib": 43904
+      }
+    ],
+    "summary": [
+      "ok 1 - final CSV keeps independent sources and resolves a submitted bid once",
+      "ok 2 - a delayed browser acceptance cannot apply to updated terms",
+      "ok 3 - final fragment prepares, resumes, exports and restarts in the browser",
+      "ok 4 - main demo retries initial feed creation with the same session",
+      "ok 5 - switching between historical previews restores each session",
+      "ok 6 - replay clock survives skew, delayed polling and reload",
+      "ok 7 - local audio starts the reply once and two tabs export the same journal",
+      "ok 8 - mocked wake word activates the conversation microphone",
+      "ok 9 - synthetic microphone, mock STT, real Fast Path and native audio",
+      "# tests 9",
+      "# pass 9",
+      "# fail 0",
+      "# skipped 0"
+    ]
+  },
+  "build": {
+    "exit": 0,
+    "seconds": 55.219,
+    "node_processes": null,
+    "summary": []
+  },
+  "openapi": {
+    "exit": 0,
+    "seconds": 3.291,
+    "node_processes": null,
+    "summary": []
+  },
+  "archive": {
+    "exit": 0,
+    "seconds": 4.825,
+    "node_processes": null,
+    "summary": []
+  },
+  "legacy": {
+    "exit": 0,
+    "seconds": 271.566,
+    "node_processes": [
+      {
+        "user_us": 11968000,
+        "system_us": 3093000,
+        "max_rss_kib": 129928
+      },
+      {
+        "user_us": 156000,
+        "system_us": 62000,
+        "max_rss_kib": 44336
+      }
+    ],
+    "summary": [
+      "ok 1 - compact avatar holds its thinking hand until the reply starts",
+      "ok 2 - voice advice waits until the driver ends the conversation and opts in",
+      "ok 3 - voice starts on the first SSE phrase and speaks the remainder once",
+      "ok 4 - interrupting a streaming answer keeps the next command and suppresses the late reply",
+      "ok 5 - MP3 plays before the stream ends and closing voice cancels the download",
+      "ok 6 - after reload the map avatar appears only when the banner avatar lands",
+      "ok 7 - mobile opens directly on the map and does not prompt for an unavailable wake service",
+      "ok 8 - single taps play the greeting and farewell; a double tap only expands the conversation",
+      "ok 9 - 360px launcher starts voice in one tap, releases the mic on close and preserves the selected order",
+      "ok 10 - the map panel can be closed immediately after opening",
+      "ok 11 - close button receives the click while a map transcription is pending",
+      "ok 12 - map voice reacts to microphone input, transcribes and speaks without hiding orders",
+      "ok 13 - noisy cabin ignores an unaddressed bid, then sends the addressed bid once",
+      "ok 14 - driver voice enrollment gates the full microphone turn and survives reload",
+      "ok 15 - lost transcription upload asks to repeat and the next utterance works",
+      "ok 16 - voice bid outage: delivered=false, online for retry=false",
+      "ok 17 - voice bid outage: delivered=false, online for retry=true",
+      "ok 18 - voice bid outage: delivered=true, online for retry=false",
+      "ok 19 - voice bid outage: delivered=true, online for retry=true",
+      "ok 20 - a corrected bid gets a second early upload and dispatches only the complete command",
+      "ok 21 - an explicit farewell closes on the short silence window",
+      "ok 22 - chat selects a specific order, reload clears chat and restores the trip",
+      "ok 23 - one microphone session recommends, accepts, drives and skips the rating",
+      "ok 24 - ending voice allows text-only chat and reloading never restarts the mic",
+      "ok 25 - mobile can interrupt a spoken reply, discard its echo and accept the next command once",
+      "ok 26 - mobile replies release the microphone and automatically listen for the next command",
+      "ok 27 - processing and spoken replies keep one device and one microphone setting",
+      "ok 28 - mute during transcription survives reply and a round trip through the orb",
+      "ok 29 - typing stays in voice; exit discards unfinished audio and keeps chat and draft",
+      "ok 30 - chat docks its orb in the header and keeps active voice controls on one input row",
+      "ok 31 - exit during permission prompt releases a late stream",
+      "ok 32 - voice panel stays above the ride sheet during pickup, waiting and the trip",
+      "ok 33 - order cards fit the viewport, decline by command, and restart creates a fresh shift",
+      "ok 34 - driver can postpone a break or pause the shift after reporting fatigue",
+      "ok 35 - district drive hides the header, filters and bottom navigation until the driver cancels the route",
+      "ok 36 - district drive uses the full smart notice while busy and continues after a skip",
+      "ok 37 - driver confirms the trip and rates the order from the feed",
+      "ok 38 - after a park dropoff the driver can take the suggested route by button",
+      "ok 39 - after a park dropoff the assistant understands Поехали туда",
+      "ok 40 - CSV shift 65266 gives relocation advice after order 54077",
+      "ok 41 - CSV shift 65266 gives relocation advice after order 54077 by voice",
+      "ok 42 - CSV shift 65266 gives relocation advice after order 411236",
+      "ok 43 - CSV demand question opens zone demand and searches the suggested zone",
+      "ok 44 - 360px order flow changes shortcuts and requires confirmation before a demo passenger message",
+      "ok 45 - permission denial offers an explicit retry and text still works",
+      "ok 46 - rapid mute changes while permission is pending never attach an obsolete track",
+      "ok 47 - the chat shows plain text and uses the voice version for both playback modes",
+      "ok 48 - partial provider answer is shown as failure and never synthesized",
+      "# tests 48",
+      "# pass 48",
+      "# fail 0",
+      "# skipped 0"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: driver can postpone a break or pause the shift after reporting fatigue
+ok 1 - driver can postpone a break or pause the shift after reporting fatigue
+  ---
+  duration_ms: 5189.2296
+  type: 'test'
+  ...
+# Subtest: driver confirms the trip and rates the order from the feed
+ok 2 - driver confirms the trip and rates the order from the feed
+  ---
+  duration_ms: 6648.4764
+  type: 'test'
+  ...
+# Subtest: after a park dropoff the driver can take the suggested route by button
+ok 3 - after a park dropoff the driver can take the suggested route by button
+  ---
+  duration_ms: 6858.7528
+  type: 'test'
+  ...
+# Subtest: after a park dropoff the assistant understands Поехали туда
+ok 4 - after a park dropoff the assistant understands Поехали туда
+  ---
+  duration_ms: 6219.1017
+  type: 'test'
+  ...
+# Subtest: CSV shift 65266 gives relocation advice after order 54077
+ok 5 - CSV shift 65266 gives relocation advice after order 54077
+  ---
+  duration_ms: 5987.2614
+  type: 'test'
+  ...
+# Subtest: CSV shift 65266 gives relocation advice after order 54077 by voice
+ok 6 - CSV shift 65266 gives relocation advice after order 54077 by voice
+  ---
+  duration_ms: 6755.7738
+  type: 'test'
+  ...
+# Subtest: CSV shift 65266 gives relocation advice after order 411236
+ok 7 - CSV shift 65266 gives relocation advice after order 411236
+  ---
+  duration_ms: 5568.8189
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 44319.5053

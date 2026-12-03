@@ -1,0 +1,5 @@
+zone_distances.csv SHA-256 PASS (working tree and index)
+feed_snapshots.csv SHA-256 PASS (working tree and index)
+smart_notifications.csv SHA-256 PASS (working tree and index)
+orders.csv SHA-256 PASS (working tree and index)
+LEDOROOB_log.csv SHA-256 PASS (working tree and index)

@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: the local presentation exposes the QR, one replay entrance and Swagger
+ok 1 - the local presentation exposes the QR, one replay entrance and Swagger
+  ---
+  duration_ms: 32239.0804
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 32990.3902

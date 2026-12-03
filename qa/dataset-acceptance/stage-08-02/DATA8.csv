@@ -1,0 +1,31 @@
+id,status,evidence
+DATA8-01,PASS,import-after.tap: valid four-file package
+DATA8-02,PASS,import-after.tap: absent file and repeated multipart file
+DATA8-03,PASS,import-after.tap: missing header; extras; repeated header; malformed quoting; ragged row
+DATA8-04,PASS,import-after.tap: BOM CRLF LF and invalid UTF-8
+DATA8-05,PASS,competition-probe.json: full 24-digit IDs in API state and recommendation
+DATA8-06,PASS,import-after.tap: overflow; negatives; invalid date
+DATA8-07,PASS,import-after.tap: absent and duplicate order
+DATA8-08,PASS,import-after.tap: uneven paired lists and two references to one order in one frame
+DATA8-09,PASS,import-after.tap: empty snapshot accepted; feed without frames rejected
+DATA8-10,PASS,import-after.tap: header-only notices accepted; zero-byte file rejected
+DATA8-11,PASS,import-after.tap and competition-probe.json: 57 zones; 3249 directed pairs; missing pair; diagonal; NaN/Inf
+DATA8-12,PASS,import-after.tap: duplicate directional pair rejected
+DATA8-13,PASS,import-after.tap: unknown numeric driver and order zone rejected; other accepted
+DATA8-14,PASS,competition-probe.json: directed 480 and 430 metres
+DATA8-15,PASS,data-regression-targeted.log: test_imported_geography_is_session_local alternates distinct matrices
+DATA8-16,PASS,data-regression-targeted.log: test_imported_geography_is_session_local forbids historical fallback and checks on-way zones
+DATA8-17,PASS,competition-probe.json: ID; creation offset; price; pickup; zones and existing rounded duration
+DATA8-18,PASS,competition-probe.json and regression.log: independent feed and notice source values
+DATA8-19,PASS,competition-probe.json: only currently available IDs appear
+DATA8-20,PASS,competition-probe.json: complete vs prefix snapshot and recommendation match
+DATA8-21,PASS,competition-probe.json: cancel_ts final_price and status do not change timeline or advice
+DATA8-22,PASS,archive-timing.json and archive-browser.tap: six full shifts and reload
+DATA8-23,PASS,archive-timing.json; notice-boundary.log; empty-frame.log
+DATA8-24,PASS,archive-timing.json: shift 32807 across midnight
+DATA8-25,PASS,regression/archive-verification.json: 1155/1155 across 1142 shifts
+DATA8-26,PASS,regression/archive-verification.json: 503 then 200 and same replay clock
+DATA8-27,PASS,archive-timing.json: 4 windows and 639546 bytes within 4 MiB
+DATA8-28,PASS,fixture/README.md; import-after.tap; fixture-browser.tap
+DATA8-29,PASS,fixture-browser.tap and LEDOROOB_log.csv from Edge
+DATA8-30,PASS,regression.log; contest.tap; data-regression-targeted.log; evaluator.log

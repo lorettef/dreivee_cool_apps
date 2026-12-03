@@ -52,20 +52,23 @@ def needs_caution(samples):
         return True
 
 
-def upload_needs_caution(audio):
+def decoded_mono(audio, sample_format):
     # Browser recordings may be Opus, AAC or partial WebM from early STT.
+    with av.open(audio, options={"format_whitelist": "matroska,webm,mov,mp4,m4a,3gp,3g2,mj2,ogg,wav,mp3,flac,mpeg", "protocol_whitelist": "pipe"}) as media:
+        resample = av.AudioResampler(format=sample_format, layout="mono", rate=RATE)
+        length = 0
+        for frame in media.decode(audio=0):
+            for mono in resample.resample(frame):
+                length += mono.samples
+                if length > 50 * RATE:
+                    raise ValueError("Decoded audio exceeds 50 seconds")
+                yield mono.to_ndarray().ravel()
+        yield from (frame.to_ndarray().ravel() for frame in resample.resample(None))
+
+
+def upload_needs_caution(audio):
     try:
-        with av.open(audio, options={"format_whitelist": "matroska,webm,mov,mp4,m4a,3gp,3g2,mj2,ogg,wav,mp3,flac,mpeg", "protocol_whitelist": "pipe"}) as media:
-            resample = av.AudioResampler(format="flt", layout="mono", rate=RATE)
-            chunks = []
-            length = 0
-            for frame in media.decode(audio=0):
-                for mono in resample.resample(frame):
-                    length += mono.samples
-                    if length > 50 * RATE:
-                        return True
-                    chunks.append(mono.to_ndarray().ravel())
-            chunks.extend(frame.to_ndarray().ravel() for frame in resample.resample(None))
+        chunks = list(decoded_mono(audio, "flt"))
         return not chunks or needs_caution(np.concatenate(chunks))
     except (av.FFmpegError, ValueError, IndexError):
         return True

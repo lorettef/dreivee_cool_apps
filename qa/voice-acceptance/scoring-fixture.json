@@ -1,0 +1,81 @@
+{
+  "scope": "synthetic_fixture",
+  "total": 100.0,
+  "criteria": {
+    "utility": {
+      "maximum": 40,
+      "score": 40.0,
+      "status": "COMPLETE",
+      "missing": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "precision_denominator": 1,
+      "recall_denominator": 1,
+      "f1": 1.0,
+      "formula": "20 \u00d7 precision + 20 \u00d7 recall",
+      "unknown_recommended": 0
+    },
+    "understanding": {
+      "maximum": 20,
+      "score": 20,
+      "status": "COMPLETE",
+      "missing": [],
+      "correct": 10,
+      "observed": 10,
+      "expected": 10,
+      "formula": "2 \u00d7 correct"
+    },
+    "speed": {
+      "maximum": 20,
+      "score": 20,
+      "status": "COMPLETE",
+      "missing": [],
+      "n": 10,
+      "mean": 750.0,
+      "median": 750.0,
+      "min": 750,
+      "max": 750,
+      "p95": 750,
+      "p99": 750,
+      "p50": 750.0,
+      "missing_pairs": 0,
+      "base": 20,
+      "stale_orders": [],
+      "stale_penalty": 0,
+      "diagnostic_real_ts": {
+        "n": 10,
+        "mean": 750.0,
+        "median": 750.0,
+        "min": 750,
+        "max": 750,
+        "p95": 750,
+        "p99": 750
+      },
+      "formula": "max(0, median bracket \u2212 2 \u00d7 stale useful orders)"
+    },
+    "unobtrusiveness": {
+      "maximum": 20,
+      "score": 20,
+      "status": "COMPLETE",
+      "missing": [],
+      "n": 10,
+      "mean": 2.0,
+      "median": 2.0,
+      "min": 2,
+      "max": 2,
+      "p95": 2,
+      "p99": 2,
+      "above_12": 0,
+      "above_20": 0,
+      "repeated_recommendations": 9,
+      "bad_orders": 0,
+      "word_penalty": 0,
+      "penalty": 0,
+      "formula": "max(0, 20 \u2212 bad orders \u2212 word penalty)"
+    }
+  },
+  "validation": "PASS"
+}

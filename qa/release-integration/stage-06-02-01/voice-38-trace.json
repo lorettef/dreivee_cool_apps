@@ -1,0 +1,114 @@
+[
+  {
+    "path": "/api/demo/command/",
+    "method": "POST",
+    "status": 200,
+    "revision": 8,
+    "stage": "offer",
+    "demand": {
+      "sequence": 1,
+      "action": "demand_depart",
+      "district": "Центр",
+      "period": 0
+    }
+  },
+  {
+    "path": "/api/demo/replay/a9555a94-6cb0-408a-9ef7-026e53698dbd/",
+    "method": "GET",
+    "status": 200,
+    "revision": 8,
+    "stage": "offer",
+    "demand": {
+      "sequence": 1,
+      "action": "demand_depart",
+      "district": "Центр",
+      "period": 0
+    }
+  },
+  {
+    "path": "/api/demo/replay/a9555a94-6cb0-408a-9ef7-026e53698dbd/",
+    "method": "GET",
+    "status": 200,
+    "revision": 8,
+    "stage": "offer",
+    "demand": {
+      "sequence": 1,
+      "action": "demand_depart",
+      "district": "Центр",
+      "period": 0
+    }
+  },
+  {
+    "path": "/api/demo/recommendation/",
+    "method": "POST",
+    "status": 200
+  },
+  {
+    "status": 200
+  },
+  {
+    "path": "/api/demo/replay/a9555a94-6cb0-408a-9ef7-026e53698dbd/",
+    "method": "GET",
+    "status": 200,
+    "revision": 8,
+    "stage": "offer",
+    "demand": {
+      "sequence": 1,
+      "action": "demand_depart",
+      "district": "Центр",
+      "period": 0
+    }
+  },
+  {
+    "path": "/api/demo/replay/a9555a94-6cb0-408a-9ef7-026e53698dbd/",
+    "method": "GET",
+    "status": 200,
+    "revision": 8,
+    "stage": "offer",
+    "demand": {
+      "sequence": 1,
+      "action": "demand_depart",
+      "district": "Центр",
+      "period": 0
+    }
+  },
+  {
+    "path": "/api/demo/replay/a9555a94-6cb0-408a-9ef7-026e53698dbd/",
+    "method": "GET",
+    "status": 200,
+    "revision": 8,
+    "stage": "offer",
+    "demand": {
+      "sequence": 1,
+      "action": "demand_depart",
+      "district": "Центр",
+      "period": 0
+    }
+  },
+  {
+    "path": "/api/demo/replay/a9555a94-6cb0-408a-9ef7-026e53698dbd/",
+    "method": "GET",
+    "status": 200,
+    "revision": 8,
+    "stage": "offer",
+    "demand": {
+      "sequence": 1,
+      "action": "demand_depart",
+      "district": "Центр",
+      "period": 0
+    }
+  },
+  {
+    "path": "/api/demo/replay/a9555a94-6cb0-408a-9ef7-026e53698dbd/",
+    "method": "GET",
+    "status": 200,
+    "revision": 8,
+    "stage": "offer",
+    "demand": {
+      "sequence": 1,
+      "action": "demand_depart",
+      "district": "Центр",
+      "period": 0
+    }
+  }
+]

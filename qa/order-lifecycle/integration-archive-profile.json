@@ -1,0 +1,488 @@
+{
+  "reference_cache": {
+    "hits": 9,
+    "misses": 3,
+    "maxsize": 4,
+    "currsize": 3,
+    "bytes": 409113,
+    "joined": 0
+  },
+  "current_cache": {
+    "hits": 9,
+    "misses": 3,
+    "maxsize": 4,
+    "currsize": 3,
+    "bytes": 409113,
+    "joined": 0
+  },
+  "windows": [
+    {
+      "shift": 39606,
+      "groups_before": 1,
+      "groups_after": 1,
+      "compressed_bytes_before": 315455,
+      "compressed_bytes_after": 315455,
+      "sqlite_ms_before": 2.479,
+      "sqlite_ms_after": 6.448,
+      "parquet_ms_before": 21.671,
+      "parquet_ms_after": 48.71,
+      "reader_queue_plus_decode_ms": 49.832,
+      "sql_before": [
+        [
+          "smart_notifications",
+          2.174
+        ],
+        [
+          "orders",
+          1.317
+        ]
+      ],
+      "sql_after": [
+        [
+          "smart_notifications",
+          2.542
+        ],
+        [
+          "orders",
+          1.924
+        ]
+      ],
+      "warm_http": {
+        "n": 5,
+        "p50_ms": 24.145,
+        "p95_ms": 28.207,
+        "max_ms": 28.207
+      },
+      "frames": 0
+    },
+    {
+      "shift": 32059,
+      "groups_before": 1,
+      "groups_after": 1,
+      "compressed_bytes_before": 275584,
+      "compressed_bytes_after": 275584,
+      "sqlite_ms_before": 4.734,
+      "sqlite_ms_after": 4.557,
+      "parquet_ms_before": 19.484,
+      "parquet_ms_after": 18.907,
+      "reader_queue_plus_decode_ms": 25.929,
+      "sql_before": [
+        [
+          "smart_notifications",
+          0.825
+        ],
+        [
+          "orders",
+          2.113
+        ]
+      ],
+      "sql_after": [
+        [
+          "smart_notifications",
+          0.92
+        ],
+        [
+          "orders",
+          2.056
+        ]
+      ],
+      "warm_http": {
+        "n": 5,
+        "p50_ms": 15.237,
+        "p95_ms": 18.389,
+        "max_ms": 18.389
+      },
+      "frames": 33
+    },
+    {
+      "shift": 61871,
+      "groups_before": 3,
+      "groups_after": 3,
+      "compressed_bytes_before": 1076808,
+      "compressed_bytes_after": 1076808,
+      "sqlite_ms_before": 3.87,
+      "sqlite_ms_after": 3.674,
+      "parquet_ms_before": 45.963,
+      "parquet_ms_after": 76.1,
+      "reader_queue_plus_decode_ms": 46.795,
+      "sql_before": [
+        [
+          "smart_notifications",
+          0.804
+        ],
+        [
+          "orders",
+          1.364
+        ]
+      ],
+      "sql_after": [
+        [
+          "smart_notifications",
+          0.844
+        ],
+        [
+          "orders",
+          1.684
+        ]
+      ],
+      "warm_http": {
+        "n": 5,
+        "p50_ms": 14.771,
+        "p95_ms": 15.408,
+        "max_ms": 15.408
+      },
+      "frames": 25
+    },
+    {
+      "shift": 42662,
+      "groups_before": 2,
+      "groups_after": 2,
+      "compressed_bytes_before": 287538,
+      "compressed_bytes_after": 287538,
+      "sqlite_ms_before": 2.376,
+      "sqlite_ms_after": 3.613,
+      "parquet_ms_before": 18.692,
+      "parquet_ms_after": 23.272,
+      "reader_queue_plus_decode_ms": 24.053,
+      "sql_before": [
+        [
+          "smart_notifications",
+          1.383
+        ],
+        [
+          "orders",
+          2.028
+        ]
+      ],
+      "sql_after": [
+        [
+          "smart_notifications",
+          0.983
+        ],
+        [
+          "orders",
+          1.987
+        ]
+      ],
+      "warm_http": {
+        "n": 5,
+        "p50_ms": 23.795,
+        "p95_ms": 29.655,
+        "max_ms": 29.655
+      },
+      "frames": 115
+    },
+    {
+      "shift": 41077,
+      "groups_before": 2,
+      "groups_after": 2,
+      "compressed_bytes_before": 651642,
+      "compressed_bytes_after": 651642,
+      "sqlite_ms_before": 2.37,
+      "sqlite_ms_after": 3.652,
+      "parquet_ms_before": 24.719,
+      "parquet_ms_after": 41.393,
+      "reader_queue_plus_decode_ms": 28.9,
+      "sql_before": [
+        [
+          "smart_notifications",
+          1.144
+        ],
+        [
+          "orders",
+          2.324
+        ]
+      ],
+      "sql_after": [
+        [
+          "smart_notifications",
+          0.911
+        ],
+        [
+          "orders",
+          2.474
+        ]
+      ],
+      "warm_http": {
+        "n": 5,
+        "p50_ms": 17.102,
+        "p95_ms": 20.381,
+        "max_ms": 20.381
+      },
+      "frames": 59
+    },
+    {
+      "shift": 22,
+      "groups_before": 2,
+      "groups_after": 2,
+      "compressed_bytes_before": 655792,
+      "compressed_bytes_after": 655792,
+      "sqlite_ms_before": 7.943,
+      "sqlite_ms_after": 3.525,
+      "parquet_ms_before": 40.729,
+      "parquet_ms_after": 35.545,
+      "reader_queue_plus_decode_ms": 38.341,
+      "sql_before": [
+        [
+          "smart_notifications",
+          0.805
+        ],
+        [
+          "orders",
+          1.118
+        ]
+      ],
+      "sql_after": [
+        [
+          "smart_notifications",
+          0.83
+        ],
+        [
+          "orders",
+          1.177
+        ]
+      ],
+      "warm_http": {
+        "n": 5,
+        "p50_ms": 24.474,
+        "p95_ms": 28.659,
+        "max_ms": 28.659
+      },
+      "frames": 33
+    },
+    {
+      "shift": 32807,
+      "groups_before": 2,
+      "groups_after": 2,
+      "compressed_bytes_before": 396139,
+      "compressed_bytes_after": 396139,
+      "sqlite_ms_before": 2.295,
+      "sqlite_ms_after": 2.942,
+      "parquet_ms_before": 25.527,
+      "parquet_ms_after": 36.4,
+      "reader_queue_plus_decode_ms": 32.195,
+      "sql_before": [
+        [
+          "smart_notifications",
+          0.779
+        ],
+        [
+          "orders",
+          1.29
+        ]
+      ],
+      "sql_after": [
+        [
+          "smart_notifications",
+          1.215
+        ],
+        [
+          "orders",
+          2.154
+        ]
+      ],
+      "warm_http": {
+        "n": 5,
+        "p50_ms": 16.608,
+        "p95_ms": 18.057,
+        "max_ms": 18.057
+      },
+      "frames": 56
+    },
+    {
+      "shift": 19921,
+      "groups_before": 2,
+      "groups_after": 2,
+      "compressed_bytes_before": 606686,
+      "compressed_bytes_after": 606686,
+      "sqlite_ms_before": 4.362,
+      "sqlite_ms_after": 3.88,
+      "parquet_ms_before": 32.608,
+      "parquet_ms_after": 38.295,
+      "reader_queue_plus_decode_ms": 37.298,
+      "sql_before": [
+        [
+          "smart_notifications",
+          0.991
+        ],
+        [
+          "orders",
+          0.539
+        ]
+      ],
+      "sql_after": [
+        [
+          "smart_notifications",
+          0.84
+        ],
+        [
+          "orders",
+          0.752
+        ]
+      ],
+      "warm_http": {
+        "n": 5,
+        "p50_ms": 15.65,
+        "p95_ms": 18.526,
+        "max_ms": 18.526
+      },
+      "frames": 5
+    },
+    {
+      "shift": 63357,
+      "groups_before": 2,
+      "groups_after": 2,
+      "compressed_bytes_before": 654048,
+      "compressed_bytes_after": 654048,
+      "sqlite_ms_before": 7.181,
+      "sqlite_ms_after": 4.149,
+      "parquet_ms_before": 31.509,
+      "parquet_ms_after": 34.695,
+      "reader_queue_plus_decode_ms": 34.413,
+      "sql_before": [
+        [
+          "smart_notifications",
+          0.793
+        ],
+        [
+          "orders",
+          1.386
+        ]
+      ],
+      "sql_after": [
+        [
+          "smart_notifications",
+          1.309
+        ],
+        [
+          "orders",
+          2.017
+        ]
+      ],
+      "warm_http": {
+        "n": 5,
+        "p50_ms": 19.313,
+        "p95_ms": 23.263,
+        "max_ms": 23.263
+      },
+      "frames": 91
+    },
+    {
+      "shift": 70746,
+      "groups_before": 2,
+      "groups_after": 2,
+      "compressed_bytes_before": 647154,
+      "compressed_bytes_after": 647154,
+      "sqlite_ms_before": 2.642,
+      "sqlite_ms_after": 3.264,
+      "parquet_ms_before": 28.327,
+      "parquet_ms_after": 34.282,
+      "reader_queue_plus_decode_ms": 31.084,
+      "sql_before": [
+        [
+          "smart_notifications",
+          0.724
+        ],
+        [
+          "orders",
+          2.677
+        ]
+      ],
+      "sql_after": [
+        [
+          "smart_notifications",
+          0.952
+        ],
+        [
+          "orders",
+          4.037
+        ]
+      ],
+      "warm_http": {
+        "n": 5,
+        "p50_ms": 16.774,
+        "p95_ms": 17.534,
+        "max_ms": 17.534
+      },
+      "frames": 189
+    },
+    {
+      "shift": 56230,
+      "groups_before": 2,
+      "groups_after": 2,
+      "compressed_bytes_before": 689638,
+      "compressed_bytes_after": 689638,
+      "sqlite_ms_before": 7.743,
+      "sqlite_ms_after": 5.091,
+      "parquet_ms_before": 36.212,
+      "parquet_ms_after": 33.945,
+      "reader_queue_plus_decode_ms": 30.575,
+      "sql_before": [
+        [
+          "smart_notifications",
+          0.91
+        ],
+        [
+          "orders",
+          2.124
+        ]
+      ],
+      "sql_after": [
+        [
+          "smart_notifications",
+          0.996
+        ],
+        [
+          "orders",
+          2.491
+        ]
+      ],
+      "warm_http": {
+        "n": 5,
+        "p50_ms": 20.919,
+        "p95_ms": 22.28,
+        "max_ms": 22.28
+      },
+      "frames": 105
+    },
+    {
+      "shift": 379,
+      "groups_before": 1,
+      "groups_after": 1,
+      "compressed_bytes_before": 333047,
+      "compressed_bytes_after": 333047,
+      "sqlite_ms_before": 2.335,
+      "sqlite_ms_after": 3.379,
+      "parquet_ms_before": 22.519,
+      "parquet_ms_after": 20.766,
+      "reader_queue_plus_decode_ms": 21.097,
+      "sql_before": [
+        [
+          "smart_notifications",
+          1.132
+        ],
+        [
+          "orders",
+          1.295
+        ]
+      ],
+      "sql_after": [
+        [
+          "smart_notifications",
+          0.837
+        ],
+        [
+          "orders",
+          0.755
+        ]
+      ],
+      "warm_http": {
+        "n": 5,
+        "p50_ms": 15.118,
+        "p95_ms": 18.726,
+        "max_ms": 18.726
+      },
+      "frames": 16
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: one microphone session recommends, accepts, drives and skips the rating
+ok 1 - one microphone session recommends, accepts, drives and skips the rating
+  ---
+  duration_ms: 50491.4259
+  type: 'test'
+  ...
+# Subtest: driver can postpone a break or pause the shift after reporting fatigue
+ok 2 - driver can postpone a break or pause the shift after reporting fatigue
+  ---
+  duration_ms: 2278.5851
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 62823.9295

@@ -1,0 +1,19 @@
+git fetch origin
+fetch_exit=0
+git --no-pager log HEAD..origin/master --oneline
+3ab792d Merge pull request #35 from NocarDvanSiegfried/codex/next-trip-voice
+1830275 feat(deploy): configure voice models from GitHub secrets
+ead2f0a Keep voice offers for the next trip until passenger rating
+e537f72 Merge remote-tracking branch 'origin/master'
+3fffc98 feat(voice): use Vosk for local speech recognition
+5f41d13 Merge remote-tracking branch 'origin/master'
+d816510 feat(voice): enable DeepSeek Flash in local demo
+git rev-list --left-right --count HEAD...origin/master
+13	7
+HEAD
+84a6da2f0074cc667736a7fb6170a218a7a1dfdd
+MERGE_HEAD
+3ab792dc37f077addc112af226f234be15a3d40e
+origin/master
+3ab792dc37f077addc112af226f234be15a3d40e
+git log --name-status MERGE_HEAD..origin/master

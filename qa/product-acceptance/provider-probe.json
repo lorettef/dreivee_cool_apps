@@ -1,0 +1,11 @@
+{
+  "without_keys": 0,
+  "mock_requests": {
+    "GET api.groq.com": 1,
+    "GET api.openai.com": 2,
+    "POST api.groq.com": 2,
+    "POST api.fish.audio": 2,
+    "POST api.openai.com": 2
+  },
+  "external_requests": 0
+}

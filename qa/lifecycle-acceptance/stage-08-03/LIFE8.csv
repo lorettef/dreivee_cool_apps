@@ -1,0 +1,31 @@
+id,status,evidence
+LIFE8-01,PASS,probe-after.log: prepared state no start or visible orders
+LIFE8-02,PASS,probe-after.log: two PATCH requests keep initial timestamp and revision
+LIFE8-03,PASS,probe-after.log: fixed clock samples match 1:1; regression.log: skew and polling E2E
+LIFE8-04,PASS,probe-after.log: before and at 600 s; no late offer or promoted pickup
+LIFE8-05,PASS,lifecycle-browser.tap and browser-state.json: reload and backend restart preserve started_at
+LIFE8-06,PASS,lifecycle-browser.tap: offline gap advances snapshot clock and restores same session
+LIFE8-07,PASS,probe-after.log and test_competition_sources_do_not_depend_on_commands_or_assistant_pause
+LIFE8-08,PASS,probe-after.log: two sessions compare entire recorded_sources and saved timeline
+LIFE8-09,PASS,probe-after.log: notifications and terms remain equal under driver actions
+LIFE8-10,PASS,empty-frame.log plus fixture empty snapshots in probe
+LIFE8-11,PASS,regression.log: final lifecycle E2E with disappearance and reappearance
+LIFE8-12,PASS,regression.log: reissued notice tariff changes from 480 to 510
+LIFE8-13,PASS,probe-after.log: displayed distance changes and stale version rejected
+LIFE8-14,PASS,probe-after.log: notification 530 RUB/510 m vs overlapping feed 480 RUB/290 m
+LIFE8-15,PASS,notice-boundary.log and regression.log: 15 s and exclusive boundary
+LIFE8-16,PASS,probe-after.log: stale version and stale deadline; no persisted offer
+LIFE8-17,PASS,probe-after.log: repeated finish request keeps revision and income
+LIFE8-18,PASS,probe-after.log: auto/manual race; regression.log: voice/manual race in two tabs
+LIFE8-19,PASS,probe-after.log: next offer through manual and deterministic voice while stage is trip
+LIFE8-20,PASS,probe-after.log: confirmed flag and held 530 RUB
+LIFE8-21,PASS,probe-after.log: current trip and completed state preserved until rating
+LIFE8-22,PASS,probe-after.log: one promotion after rating to the selected next order
+LIFE8-23,PASS,probe-before.log vs probe-after.log: next offer clears without modifying current ride
+LIFE8-24,PASS,probe-after.log: only agreed 470 RUB booked; no earnings from cancelled queue
+LIFE8-25,PASS,probe-after.log: same finish request ID leaves one persisted amount and same revision
+LIFE8-26,PASS,probe-after.log: city preference survives promotion; Django preference and route tests
+LIFE8-27,PASS,owner-quota.log and probe-after.log: unrelated cookie cannot read or act
+LIFE8-28,PASS,data-prefix.log: exact-time prefix invariance and ignored historical outcomes
+LIFE8-29,PASS,lifecycle-browser.tap; LEDOROOB_log.csv; probe-after.log; DATA8 browser repeat
+LIFE8-30,PASS,regression.log; extra-exits.json; data8-browser.tap; regression/archive-verification.json

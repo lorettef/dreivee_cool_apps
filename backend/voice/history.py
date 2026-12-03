@@ -9,13 +9,16 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import logging
 import os
 import queue
 import re
+import sqlite3
 import threading
 from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
+from time import monotonic
 
 from django.db import DatabaseError, connection
 
@@ -28,6 +31,7 @@ DRIVER_ID_MAX = 32767
 FEED_SLOTS = 4
 SLOT_WAIT_SECONDS = 0.25
 READ_TIMEOUT_SECONDS = 3
+READER_RETRY_MAX_SECONDS = 8
 _FEED_THREAD = "drivee-history-feed"
 _jobs = queue.Queue(maxsize=FEED_SLOTS - 1)
 _thread = None
@@ -37,8 +41,11 @@ _pending_lock = threading.Lock()
 _close_lock = threading.Lock()
 _reader = None
 _reader_failed = None
+_reader_retry_at = 0.0
+_reader_retry_delay = 0
 _closed = False
 _queries = threading.local()
+logger = logging.getLogger(__name__)
 
 
 class HistoryUnavailable(Exception):
@@ -446,20 +453,39 @@ def _with_reader(fn):
 
 
 def _run_reader(fn):
-    global _reader, _reader_failed
+    global _reader, _reader_failed, _reader_retry_delay
     if _closed:
         return {"available": False, "reason": "feed_closed"}
-    if _reader is None and _reader_failed is None:
+    if _reader is None:
+        if monotonic() < _reader_retry_at:
+            return {"available": False, "reason": _reader_failed}
         try:
             _reader = _open_reader()
         except Exception as exc:
-            _reader_failed = exc.__class__.__name__
-    if _reader_failed is not None:
-        return {"available": False, "reason": _reader_failed}
+            return _reader_failure(exc, "open")
     try:
-        return fn(_reader)
+        result = fn(_reader)
     except Exception as exc:
+        arrow_error = getattr(getattr(_reader, "pa", None), "ArrowException", ())
+        if isinstance(exc, (OSError, sqlite3.Error)) or isinstance(exc, arrow_error):
+            try:
+                _close_reader()
+            except Exception:
+                logger.warning("Historical reader cleanup failed")
+            return _reader_failure(exc, "read")
         return {"available": False, "reason": exc.__class__.__name__}
+    _reader_failed = None
+    _reader_retry_delay = 0
+    return result
+
+
+def _reader_failure(exc, phase):
+    global _reader_failed, _reader_retry_at, _reader_retry_delay
+    _reader_failed = type(exc).__name__
+    _reader_retry_delay = min(READER_RETRY_MAX_SECONDS, max(1, _reader_retry_delay * 2))
+    _reader_retry_at = monotonic() + _reader_retry_delay
+    logger.warning("Historical reader %s failed (%s), retry after %ss", phase, _reader_failed, _reader_retry_delay)
+    return {"available": False, "reason": _reader_failed}
 
 
 def _close_reader():
@@ -581,9 +607,14 @@ def feed_shift(shift_id, cap=DETAIL_LIMIT):
     return _pack("feed_shift", _with_reader(read), query_count())
 
 
-def replay_frames(shift_id, start, end):
+def replay_frames(shift_id, start, end, carry_start=None):
     def read(reader):
         frames = []
+        if carry_start is not None and carry_start < start:
+            row = reader.last_shift_snapshot(shift_id, carry_start, start)
+            if row is not None:
+                pairs = tuple((str(key), distance) for key, distance in zip(row["order_ids"], row["pickup_m"], strict=True))
+                frames.append(((row["ts"] - start).total_seconds(), pairs, row.get("driver_zone")))
         for batch in reader.shift_window(shift_id, start, end):
             for row in batch.to_pylist():
                 pairs = tuple((str(key), distance) for key, distance in zip(row["order_ids"], row["pickup_m"], strict=True))

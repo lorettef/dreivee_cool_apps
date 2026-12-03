@@ -1,0 +1,85 @@
+voice_route request_id=929dc408-5d32-444b-809f-b1e7d6e393d0 path=earnings_configure
+voice_route request_id=e6cae812-6021-4382-ad10-6fb226cbab56 path=earnings_configure
+voice_route request_id=af62d0a5-9102-402c-847a-08dba2c6ec5b path=earnings_configure
+voice_route request_id=41263260-ddec-4720-8f92-4c8eb6bd1bf3 path=earnings_configure
+voice_route request_id=229641ef-4ab2-4e4c-a912-f645e65309d5 path=earnings_configure
+voice_route request_id=f43547ec-9252-40ba-8677-8521c7f481fc path=earnings_configure
+voice_route request_id=4e7cb6d9-4cf9-411e-a748-e41bb4d79b42 path=earnings_configure
+voice_route request_id=526dc448-e58b-4967-9f85-4ff0c4332b30 path=earnings_configure
+voice_route request_id=dc563b70-9865-49f5-ba12-290878558145 path=earnings_configure
+voice_route request_id=b524f362-bb31-4374-ba41-0f90eab77f56 path=earnings_configure
+voice_route request_id=81b479af-db87-4fe8-bae1-45e9bd314743 path=earnings_configure
+voice_route request_id=92d06690-981d-426c-a637-b3ab9f2e874f path=earnings_configure
+voice_route request_id=94b41d0b-4ebf-47f5-87b8-eb0a703a74b3 path=earnings_configure
+voice_route request_id=50f89857-6f43-4fe4-870b-d5f2b86f9107 path=earnings_configure
+voice_route request_id=d116f3cb-183b-4aa9-9ae2-8fc837516ca6 path=earnings_configure
+voice_route request_id=a8def5f4-b51c-4cdc-88cb-c5472b3eba4b path=earnings_configure
+voice_route request_id=20460fc4-a102-4367-8752-023257077142 path=earnings_configure
+voice_route request_id=362a30ec-5a15-49a6-8a6e-247f995b2d8f path=accept
+voice_route request_id=0e6dc8e0-243d-4f45-bf03-21a6f4f85bae path=accept
+voice_route request_id=bf4f75ff-7a55-460c-819c-518a13c7473b path=earnings_configure
+voice_route request_id=d085629e-c391-40e0-8e5c-9badcb75e295 path=earnings_configure
+voice_route request_id=3592a70c-8828-452b-8203-00576c2ba382 path=earnings_configure
+{
+  "checks": {
+    "differential_sources_and_next_lifecycle": true,
+    "cancel_next_while_on_trip": true,
+    "cancel_current_keeps_distinct_confirmed_order": true,
+    "no_pickup_after_cutoff": true,
+    "automatic_and_manual_share_one_committed_offer": true,
+    "passenger_refusal_does_not_change_active_trip_or_income": true
+  },
+  "measurements": {
+    "stale": {
+      "p50_ms": 8.7088685,
+      "p95_ms": 16.859825,
+      "sql": [
+        5
+      ],
+      "count": 18
+    },
+    "next_offer": {
+      "p50_ms": 11.603155,
+      "p95_ms": 20.598054,
+      "sql": [
+        6
+      ],
+      "count": 17
+    },
+    "next_confirm": {
+      "p50_ms": 10.5136055,
+      "p95_ms": 19.690869,
+      "sql": [
+        6
+      ],
+      "count": 18
+    },
+    "finish": {
+      "p50_ms": 11.2048875,
+      "p95_ms": 13.955282,
+      "sql": [
+        6
+      ],
+      "count": 16
+    },
+    "identical": {
+      "p50_ms": 8.6022055,
+      "p95_ms": 12.351984,
+      "sql": [
+        5
+      ],
+      "count": 16
+    },
+    "promote": {
+      "p50_ms": 10.0951375,
+      "p95_ms": 14.732834,
+      "sql": [
+        5,
+        6
+      ],
+      "count": 16
+    }
+  },
+  "cpu_s": 6.8253444309999995,
+  "peak_rss_kib": 169016
+}

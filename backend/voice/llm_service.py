@@ -10,6 +10,7 @@ from asgiref.sync import sync_to_async
 from openai import APIError, OpenAI
 from .synthesis import spoken_text
 
+from .ai_budget import hooks
 
 REPLY_FIELDS = ("text", "tts_text")
 REPLY_FORMAT = {
@@ -31,28 +32,46 @@ class AssistantUnavailable(Exception):
 
 _client = None
 _client_lock = Lock()
+DEEPSEEK_MODEL = "deepseek-v4-pro"
+DEEPSEEK_MODELS = {DEEPSEEK_MODEL, "deepseek-flash", "deepseek-v4-flash"}
+
+
+def deepseek_api_key():
+    if os.getenv("LLM_PROVIDER") == "openai":
+        return ""
+    return os.getenv("DEEPSEEK_API_KEY", "").strip()
+
+
+def configured_model():
+    if deepseek_api_key():
+        return os.getenv("DEEPSEEK_MODEL", "").strip() or DEEPSEEK_MODEL
+    if os.getenv("OPENAI_API_KEY", "").strip():
+        return os.getenv("OPENAI_MODEL", "").strip()
+    return ""
 
 
 def get_openai_client():
     global _client
     with _client_lock:
         if _client is None:
-            transport = httpx.Client(timeout=httpx.Timeout(10, connect=5),
+            transport = httpx.Client(event_hooks=hooks("llm"), timeout=httpx.Timeout(10, connect=5),
                                      limits=httpx.Limits(max_keepalive_connections=10, keepalive_expiry=150))
-            _client = OpenAI(http_client=transport, timeout=10, max_retries=0)
+            deepseek_key = deepseek_api_key()
+            provider = {"api_key": deepseek_key, "base_url": "https://api.deepseek.com"} if deepseek_key else {}
+            _client = OpenAI(http_client=transport, timeout=10, max_retries=0, **provider)
             atexit.register(_client.close)
         return _client
 
 
 def reasoning_options(model):
-    if model == "gpt-6-luna" or model.startswith("gpt-6-luna-"):
+    if model in DEEPSEEK_MODELS or model == "gpt-6-luna" or model.startswith("gpt-6-luna-"):
         return {"reasoning": {"effort": "none"}}
     return {}
 
 
 def warm_openai():
-    model = os.getenv("OPENAI_MODEL", "").strip()
-    if model and os.getenv("OPENAI_API_KEY", "").strip():
+    model = configured_model()
+    if model and model not in DEEPSEEK_MODELS:
         try:
             get_openai_client().models.retrieve(model, timeout=4)
         except (APIError, OSError):
@@ -65,10 +84,9 @@ def system_instructions():
 
 
 def answer_request(transcript, instructions):
-    api_key = os.getenv("OPENAI_API_KEY", "").strip()
-    model = os.getenv("OPENAI_MODEL", "").strip()
-    if not api_key or not model:
-        raise AssistantUnavailable("Configure OPENAI_API_KEY and OPENAI_MODEL.")
+    model = configured_model()
+    if not model:
+        raise AssistantUnavailable("Configure a DeepSeek API key or an OpenAI API key and model.")
 
     return {
         "model": model,
@@ -88,14 +106,20 @@ def generate_answer(transcript, *, instructions=None):
     except (APIError, OSError) as exc:
         raise AssistantUnavailable("Could not generate an assistant answer.") from exc
 
-    return parse_reply(response.output_text)
+    return parse_reply(response.output_text, model=request["model"])
 
 
 async def generate_answer_async(transcript, *, instructions=None):
     return await sync_to_async(generate_answer, thread_sensitive=False)(transcript, instructions=instructions)
 
 
-def parse_reply(output_text):
+def parse_reply(output_text, *, model=None):
+    if model in DEEPSEEK_MODELS:
+        # DeepSeek can prepend a natural-language answer before the JSON object.
+        output_text = output_text.strip().removesuffix("```").rstrip()
+        json_start = output_text.find("{")
+        if json_start >= 0:
+            output_text = output_text[json_start:]
     try:
         reply = json.loads(output_text)
     except json.JSONDecodeError as exc:

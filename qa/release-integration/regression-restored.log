@@ -1,0 +1,51 @@
+django exit=0 seconds=17.555
+----------------------------------------------------------------------
+Ran 217 tests in 11.720s
+
+OK (skipped=1)
+Destroying test database for alias 'default'...
+RESOURCE {"cpu_seconds": 11.437, "rss_high_water_kib": 230844}
+units exit=0 seconds=2.595
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2013.8756
+typescript exit=0 seconds=64.838
+#10 DONE 57.0s
+
+#11 [typecheck 1/1] RUN ./node_modules/.bin/tsc --noEmit
+#11 DONE 7.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/r3xmvjpojeuut8dmfo9qoj9hg
+browser exit=0 seconds=86.176
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 86047.988
+build exit=0 seconds=6.815
+#15 unpacking to docker.io/library/driveassist-shift-qa-frontend:latest 1.1s done
+#15 DONE 4.8s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ driveassist-shift-qa-frontend  Built
+openapi exit=0 seconds=3.105
+archive exit=0 seconds=4.418
+      "actual_feed_at_boundary": 20,
+      "next_frame_offset_s": 23.0,
+      "carry_notices": 0
+    }
+  ]
+}
+legacy exit=0 seconds=280.603
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 280474.2049
+QA command logs: C:\Users\admin\AppData\Local\Temp\driveassist-voice-check-2d4a44cc-d3f9-456c-b736-c70da791e446

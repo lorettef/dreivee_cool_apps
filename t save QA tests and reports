@@ -1,0 +1,116 @@
+ qa/acceptance/datascients-e4a77f1.override.yaml    |    13 [32m+[m
+ .../datascients-e4a77f1/backend/config/__init__.py |     0
+ .../datascients-e4a77f1/backend/config/asgi.py     |    44 [32m+[m
+ .../datascients-e4a77f1/backend/config/settings.py |    93 [32m+[m
+ .../datascients-e4a77f1/backend/config/urls.py     |    57 [32m+[m
+ .../datascients-e4a77f1/backend/voice/__init__.py  |     0
+ .../datascients-e4a77f1/backend/voice/agenda.py    |    69 [32m+[m
+ .../datascients-e4a77f1/backend/voice/apps.py      |     9 [32m+[m
+ .../backend/voice/clip_phrases.json                |   231 [32m+[m
+ .../datascients-e4a77f1/backend/voice/demand.py    |   141 [32m+[m
+ .../datascients-e4a77f1/backend/voice/demo_api.py  |   321 [32m+[m
+ .../backend/voice/demo_intent.py                   |   400 [32m+[m
+ .../datascients-e4a77f1/backend/voice/demo_ride.py |   215 [32m+[m
+ .../backend/voice/driver_tools.py                  |   131 [32m+[m
+ .../datascients-e4a77f1/backend/voice/earnings.py  |   164 [32m+[m
+ .../backend/voice/generate_clips.py                |    48 [32m+[m
+ .../datascients-e4a77f1/backend/voice/harness.py   |    82 [32m+[m
+ .../datascients-e4a77f1/backend/voice/history.py   |   709 [32m+[m
+ .../backend/voice/history_check.py                 |   123 [32m+[m
+ .../backend/voice/llm_service.py                   |   106 [32m+[m
+ .../backend/voice/management/__init__.py           |     0
+ .../backend/voice/management/commands/__init__.py  |     0
+ .../voice/management/commands/check_groq_stt.py    |    30 [32m+[m
+ .../voice/management/commands/import_events.py     |    62 [32m+[m
+ .../voice/management/commands/import_rag_events.py |    26 [32m+[m
+ .../backend/voice/management/commands/index_rag.py |    35 [32m+[m
+ .../management/commands/refresh_rag_sources.py     |    37 [32m+[m
+ .../voice/management/commands/sync_rag_events.py   |    47 [32m+[m
+ .../backend/voice/migrations/0001_demo_ride.py     |    18 [32m+[m
+ .../backend/voice/migrations/0002_event.py         |    39 [32m+[m
+ .../backend/voice/migrations/0003_rag_storage.py   |    77 [32m+[m
+ .../backend/voice/migrations/__init__.py           |     1 [32m+[m
+ .../datascients-e4a77f1/backend/voice/models.py    |    55 [32m+[m
+ .../backend/voice/prepared_speech.py               |    31 [32m+[m
+ .../backend/voice/prompt_profiles.py               |    58 [32m+[m
+ .../backend/voice/prompts/system.md                |   464 [32m+[m
+ .../backend/voice/rag/__init__.py                  |    13 [32m+[m
+ .../backend/voice/rag/benchmark.py                 |   128 [32m+[m
+ .../datascients-e4a77f1/backend/voice/rag/cache.py |    87 [32m+[m
+ .../datascients-e4a77f1/backend/voice/rag/codec.py |    36 [32m+[m
+ .../backend/voice/rag/context.py                   |    50 [32m+[m
+ .../datascients-e4a77f1/backend/voice/rag/core.py  |   154 [32m+[m
+ .../backend/voice/rag/embeddings.py                |    68 [32m+[m
+ .../rag/fixtures/winter_yakutia_2026_verified.json |    18 [32m+[m
+ .../backend/voice/rag/importer.py                  |    49 [32m+[m
+ .../backend/voice/rag/indexer.py                   |    50 [32m+[m
+ .../backend/voice/rag/models.py                    |   112 [32m+[m
+ .../backend/voice/rag/repository.py                |    65 [32m+[m
+ .../backend/voice/rag/sakha_theatre.py             |    49 [32m+[m
+ .../backend/voice/rag/service.py                   |   149 [32m+[m
+ .../backend/voice/rag/sources.py                   |    76 [32m+[m
+ .../backend/voice/rag/test_rag.py                  |   120 [32m+[m
+ .../backend/voice/rag/test_service.py              |    76 [32m+[m
+ .../backend/voice/rag/test_storage.py              |    90 [32m+[m
+ .../backend/voice/rag/ysia_winter.py               |    57 [32m+[m
+ .../datascients-e4a77f1/backend/voice/replay.py    |   104 [32m+[m
+ .../datascients-e4a77f1/backend/voice/synthesis.py |    80 [32m+[m
+ .../backend/voice/test_bid_retry.py                |    81 [32m+[m
+ .../backend/voice/test_demand.py                   |   138 [32m+[m
+ .../backend/voice/test_earnings.py                 |   155 [32m+[m
+ .../backend/voice/test_harness.py                  |   297 [32m+[m
+ .../backend/voice/test_history.py                  |   106 [32m+[m
+ .../backend/voice/test_prepared_speech.py          |    94 [32m+[m
+ .../backend/voice/test_replay.py                   |    72 [32m+[m
+ .../backend/voice/test_synthesis.py                |    25 [32m+[m
+ .../backend/voice/test_transcription.py            |    20 [32m+[m
+ .../datascients-e4a77f1/backend/voice/tests.py     |   141 [32m+[m
+ .../backend/voice/transcription.py                 |    90 [32m+[m
+ .../datascients-e4a77f1/backend/voice/views.py     |   372 [32m+[m
+ .../datascients-e4a77f1/backend/voice/work_area.py |    47 [32m+[m
+ .../datascients-e4a77f1/frontend/.dockerignore     |     3 [32m+[m
+ .../datascients-e4a77f1/frontend/Dockerfile        |    20 [32m+[m
+ .../frontend/app/assistant-avatar.tsx              |    25 [32m+[m
+ .../frontend/app/backend-status.tsx                |    68 [32m+[m
+ .../frontend/app/banner-avatar.tsx                 |    67 [32m+[m
+ .../frontend/app/city-map-background.tsx           |    15 [32m+[m
+ .../frontend/app/conversation-end.ts               |    29 [32m+[m
+ .../frontend/app/demand-hotspots.tsx               |   126 [32m+[m
+ .../datascients-e4a77f1/frontend/app/demo-log.ts   |   136 [32m+[m
+ .../frontend/app/demo-order.tsx                    |   611 [32m+[m
+ .../frontend/app/district-navigation.ts            |    69 [32m+[m
+ .../frontend/app/drive-character.tsx               |    11 [32m+[m
+ .../frontend/app/driver-chat.tsx                   |   250 [32m+[m
+ .../frontend/app/early-transcription.ts            |    36 [32m+[m
+ .../frontend/app/fonts/Inter-LICENSE.txt           |    92 [32m+[m
+ .../frontend/app/fonts/InterVariable.woff2         |   Bin [31m0[m -> [32m352240[m bytes
+ .../datascients-e4a77f1/frontend/app/globals.css   |   463 [32m+[m
+ .../datascients-e4a77f1/frontend/app/icon.svg      |     7 [32m+[m
+ .../datascients-e4a77f1/frontend/app/layout.tsx    |    17 [32m+[m
+ .../frontend/app/logs/logs.module.css              |    34 [32m+[m
+ .../datascients-e4a77f1/frontend/app/logs/page.tsx |   122 [32m+[m
+ .../frontend/app/map-credits.tsx                   |    11 [32m+[m
+ .../frontend/app/map-fallback.tsx                  |     9 [32m+[m
+ .../datascients-e4a77f1/frontend/app/map-sheet.tsx |    15 [32m+[m
+ .../datascients-e4a77f1/frontend/app/page.tsx      |    24 [32m+[m
+ .../frontend/app/play-speech.ts                    |   104 [32m+[m
+ .../frontend/app/portraits/driver.jpg              |   Bin [31m0[m -> [32m7702[m bytes
+ .../frontend/app/portraits/market-passenger.jpg    |   Bin [31m0[m -> [32m7321[m bytes
+ .../frontend/app/portraits/support-1.jpg           |   Bin [31m0[m -> [32m6770[m bytes
+ .../frontend/app/portraits/support-2.jpg           |   Bin [31m0[m -> [32m7560[m bytes
+ .../frontend/app/portraits/theatre-passenger.jpg   |   Bin [31m0[m -> [32m8486[m bytes
+ .../frontend/app/query-provider.tsx                |     9 [32m+[m
+ .../frontend/app/replay/page.tsx                   |     5 [32m+[m
+ .../frontend/app/replay/replay-demo.tsx            |    83 [32m+[m
+ .../datascients-e4a77f1/frontend/app/ride-map.tsx  |   120 [32m+[m
+ .../frontend/app/ride-routes.ts                    |    93 [32m+[m
+ .../frontend/app/shift-insights.module.css         |   157 [32m+[m
+ .../frontend/app/shift-maps.tsx                    |   275 [32m+[m
+ .../frontend/app/shift/basketball.jpg              |   Bin [31m0[m -> [32m37842[m bytes
+ .../frontend/app/shift/concert.jpg                 |   Bin [31m0[m -> [32m38725[m bytes
+ .../frontend/app/shift/data/earnings-history.json  |    14 [32m+[m
+ .../frontend/app/shift/data/events.json            |    18 [32m+[m
+ .../frontend/app/shift/data/yakutsk-districts.json |   448 [32m+[m
+ .../frontend/app/shift/demo-events.ts              |    15 [32m+[m
+ .../frontend/app/shift/driver-screens.ts           |    37 [32m+[m
+ .

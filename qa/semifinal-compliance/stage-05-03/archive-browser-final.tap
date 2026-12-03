@@ -1,0 +1,24 @@
+TAP version 13
+# Subtest: full historical shift advances two windows and restores the same session
+not ok 1 - full historical shift advances two windows and restores the same session
+  ---
+  duration_ms: 5041.3527
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\qa\\semifinal-compliance\\stage-05-03\\archive-browser.cjs:9:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.waitForResponse: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found
+    Response body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\qa\semifinal-compliance\stage-05-03\archive-browser.cjs:36:27)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5768.357

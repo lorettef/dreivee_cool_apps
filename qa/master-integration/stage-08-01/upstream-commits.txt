@@ -1,0 +1,42 @@
+3ab792d Merge pull request #35 from NocarDvanSiegfried/codex/next-trip-voice
+1830275 feat(deploy): configure voice models from GitHub secrets
+
+M	.github/workflows/production.yml
+M	compose.production.yaml
+M	docs/production-deploy.md
+M	infra/smoke.py
+M	infra/test-deploy.sh
+M	infra/write-voice-env.sh
+ead2f0a Keep voice offers for the next trip until passenger rating
+
+M	backend/voice/demo_api.py
+M	backend/voice/demo_ride.py
+M	backend/voice/earnings.py
+M	backend/voice/test_replay.py
+M	frontend/app/demo-order.tsx
+M	frontend/app/globals.css
+M	frontend/app/voice-recorder.tsx
+M	frontend/openapi.yaml
+e537f72 Merge remote-tracking branch 'origin/master'
+3fffc98 feat(voice): use Vosk for local speech recognition
+
+M	backend/Dockerfile
+M	backend/voice/overlap.py
+M	backend/voice/test_transcription.py
+M	backend/voice/transcription.py
+M	backend/voice/views.py
+M	compose.yaml
+M	docs/api-integration.md
+M	docs/project-context.md
+5f41d13 Merge remote-tracking branch 'origin/master'
+d816510 feat(voice): enable DeepSeek Flash in local demo
+
+M	backend/voice/demo_intent.py
+M	backend/voice/harness.py
+M	backend/voice/llm_service.py
+M	backend/voice/prompt_profiles.py
+M	backend/voice/prompts/system.md
+M	backend/voice/tests.py
+M	compose.yaml
+M	docs/api-integration.md
+M	docs/project-context.md

@@ -1,6 +1,5 @@
 import json
 import logging
-import os
 import re
 from time import perf_counter
 
@@ -9,7 +8,10 @@ from openai import APIError
 from . import demand, earnings, harness, prompt_profiles, work_area
 from .driver_tools import COMMAND_SCHEMAS, schemas_for_orders
 from .demo_ride import next_step_reply, order_book, recommendation_options
-from .llm_service import AssistantUnavailable, REPLY_FORMAT, get_openai_client, reasoning_options, system_instructions
+from .llm_service import (
+    AssistantUnavailable, REPLY_FORMAT, configured_model, get_openai_client,
+    reasoning_options, system_instructions,
+)
 from .synthesis import spoken_text
 
 
@@ -59,25 +61,44 @@ NUMBERS = {"одну": 1, "один": 1, "две": 2, "два": 2, "три": 3, 
            "шестьсот пятьдесят": 650}
 
 REQUEST_PREFIX = re.compile(r"^(?:(?:ну|короче|драйви|давай|можешь|можно|пожалуйста) )+")
+STATUS_CHANGE = re.compile(
+    r"(?:^| )(?:поменяй|поменяю|поменяем|поменяемый|измени|сменить|смени|переключи|установи|поставь)"
+    r" (?:мне )?(?:(?:мой )?статус (?:на )?|(?:этот )?что я |на )"
+    r"(занят|занята|свободен|свободна)(?: пожалуйста)?$"
+)
 FEED_POSITION = re.compile(
     r"(?:(прими|принять|беру|бери|возьми|откликнись|отклони|пропусти) )?(?:на )?"
     r"(?:заказ |заявку )?(первый|первую|второй|вторую)(?: заказ| заявку)?"
 )
 SHIFT_INCOME = re.compile(
-    r"(?:сколько (?:я |мы )?заработал[аи]?|(?:какой |покажи )?(?:мой )?(?:доход|заработок))"
+    r"(?:(?:а )?(?:(?:можешь )?(?:посмотреть|проверить|сказать)|посмотри|проверь|скажи) )?"
+    r"(?:сколько (?:сегодня )?(?:я |мы )?(?:сегодня )?заработал[аи]?|(?:какой |покажи )?(?:мой )?(?:доход|заработок))"
     r"(?: за (?:эту |текущую |выбранную )?смену| (?:в|на) (?:этой|выбранной) смене| сегодня)?"
 )
 # Include the observed STT variants of «подведи».
 SHIFT_SUMMARY = re.compile(r"(?:(?:подведи|подведя|отведи|покажи|скажи|расскажи) )?итоги (?:этой |текущей )?смены")
+ARCHIVE_INCOME = re.compile(
+    r"(?:сколько (?:я |мы )?заработал[аи]?|(?:какой |покажи )?(?:мой )?(?:доход|заработок))"
+    r" за (?:всю )?(?:архивную|исходную) смену"
+)
+ARCHIVE_SUMMARY = re.compile(r"(?:(?:подведи|покажи|скажи|расскажи) )?итоги (?:всей )?(?:архивной|исходной) смены")
 
 
 def asks_shift_income(text):
-    return SHIFT_INCOME.fullmatch(REQUEST_PREFIX.sub("", normalize(text))) is not None
+    phrase = REQUEST_PREFIX.sub("", normalize(text))
+    return bool(SHIFT_INCOME.fullmatch(phrase) or ARCHIVE_INCOME.fullmatch(phrase))
 
 
 def asks_shift_summary(text):
-    return SHIFT_SUMMARY.fullmatch(REQUEST_PREFIX.sub("", normalize(text))) is not None
-AMOUNT = r"(?:[0-9]{1,6}|четыреста|пятьсот(?: пятьдесят)?|шестьсот(?: двадцать| пятьдесят)?)"
+    phrase = REQUEST_PREFIX.sub("", normalize(text))
+    return bool(SHIFT_SUMMARY.fullmatch(phrase) or ARCHIVE_SUMMARY.fullmatch(phrase))
+ONES = r"(?:один|одна|два|две|три|четыре|пять|шесть|семь|восемь|девять)"
+TENS = r"(?:двадцать|тридцать|сорок|пятьдесят|шестьдесят|семьдесят|восемьдесят|девяносто)"
+TEENS = tuple("десять одиннадцать двенадцать тринадцать четырнадцать пятнадцать шестнадцать семнадцать восемнадцать девятнадцать".split())
+HUNDREDS = r"(?:сто|двести|триста|четыреста|пятьсот|шестьсот|семьсот|восемьсот|девятьсот)"
+SMALL_AMOUNT = rf"(?:{HUNDREDS}(?: (?:{TENS}(?: {ONES})?|{'|'.join(TEENS)}|{ONES}))?|{TENS}(?: {ONES})?|{'|'.join(TEENS)}|{ONES})"
+THOUSANDS = r"(?:(?:одна )?тысяча|(?:две|три|четыре) тысячи|(?:пять|шесть|семь|восемь|девять) тысяч)"
+AMOUNT = rf"(?:[0-9]{{1,6}}|{THOUSANDS}(?: {SMALL_AMOUNT})?|{SMALL_AMOUNT})"
 PRICE = rf"{AMOUNT}(?: руб(?:лей|ля)?)?"
 BID_HEAD = (
     r"(?:(?:бери|возьми|возми|прими) (?:этот )?заказ и )?"
@@ -89,9 +110,12 @@ BID = re.compile(
 )
 BID_INCOMPLETE = re.compile(rf"{BID_HEAD}(?: (?:в )?{PRICE} (?:нет|ой|то есть|лучше)\b.*)?")
 ACCEPT_FARE = re.compile(rf"(?:прими|принять|бери|беру|возьми) (?:этот )?заказ за (?P<amount>{AMOUNT})(?: руб(?:лей|ля)?)?")
+CORRECTED_BID = re.compile(rf"(?:не {PRICE} а|{PRICE} (?:нет|ой|то есть|лучше)) (?P<amount>{AMOUNT})(?: руб(?:лей|ля)?)?")
 ARRIVAL = {"на месте", "я на месте", "подъехал", "я подъехал", "на точке", "жду клиента"}
 START_TRIP = re.compile(r"(?:(?:я )?(?:приехал|подъехал) )?(?:можем )?(?:начать|начнем|начни|начинаем) поездку")
 FINISH_TRIP = {"мы завершили поездку", "завершили поездку", "заверши заказ", "закончили поездку"}
+TRIP_ACTION = re.compile(r"(?:не )?(?:заверш(?:и|ай|ить)|закончи|отмен(?:и|яй|ить))(?: (?:поездку|заказ))?\b")
+TRIP_CORRECTION = re.compile(r"\b(?:передумал[аи]?|пока не надо|не отменяй|не завершай|не надо (?:отменять|завершать))\b")
 CLOSE_DIALOG = re.compile(
     r"(?:помолчи|помолчать|замолчи|все пока|хватит|отбой|"
     r"(?:заверши(?:ть)?|закончи(?:ть)?|закрой) (?:голосовой )?(?:разговор|диалог))"
@@ -99,7 +123,36 @@ CLOSE_DIALOG = re.compile(
 
 
 def amount_value(token):
-    return int(token) if token.isdecimal() else NUMBERS[token]
+    if token.isdecimal():
+        return int(token)
+    total = group = 0
+    for word in token.split():
+        if word in ("тысяча", "тысячи", "тысяч"):
+            total += (group or 1) * 1000
+            group = 0
+        elif word in TEENS:
+            group += 10 + TEENS.index(word)
+        else:
+            group += 1 if word == "одна" else earnings.WORDS.get(word) or NUMBERS[word]
+    return total + group
+
+
+def spoken_bid_amount(text, *, awaiting_bid=False):
+    phrase = REQUEST_PREFIX.sub("", normalize(text))
+    bid = BID.fullmatch(phrase)
+    if bid:
+        return amount_value(bid["correction"] or bid["amount"])
+    accepted = ACCEPT_FARE.fullmatch(phrase)
+    if accepted:
+        return amount_value(accepted["amount"])
+    if awaiting_bid:
+        corrected = CORRECTED_BID.fullmatch(phrase)
+        if corrected:
+            return amount_value(corrected["amount"])
+        bare = re.fullmatch(rf"(?P<amount>{AMOUNT})(?: руб(?:лей|ля)?)?", phrase)
+        if bare:
+            return amount_value(bare["amount"])
+    return None
 
 
 def can_confirm_early(text):
@@ -149,7 +202,11 @@ def local_intent(text, state):
             if request in {"да", "подтверждаю", "причина отмены"}:
                 return {"action": "request_cancel"}
     if "?" not in text:
-        if request in {"начнем смену", "начни смену", "начать смену", "запустим смену", "запусти смену", "выйди на линию"}:
+        status_change = STATUS_CHANGE.search(request)
+        if status_change and not request[:status_change.start()].endswith("не"):
+            return {"action": "smart_disable" if status_change[1] in {"занят", "занята"} else "smart_enable"}
+        if re.fullmatch(r"(?:(?:начнем|начни|начать|начинаем|открой|открыть|запустим|запусти|запустить) "
+                        r"(?:новую )?смену|выйди на линию|выходим на линию)", request):
             return {"action": "shift_start"}
         if request in {"не откликайся сама", "откликайся только по команде", "откликайся только по моей команде"}:
             return {"action": "earnings_stop"}
@@ -187,6 +244,10 @@ def local_intent(text, state):
             return mode_command
     if SHIFT_SUMMARY.fullmatch(request):
         return {"action": "shift_summary"}
+    if ARCHIVE_SUMMARY.fullmatch(request):
+        return {"action": "archive_shift_summary"}
+    if ARCHIVE_INCOME.fullmatch(request):
+        return {"action": "archive_shift_income"}
     if SHIFT_INCOME.fullmatch(request):
         return {"action": "shift_income"}
     if not state["draft"]:
@@ -249,6 +310,10 @@ def local_intent(text, state):
                     "value": value}
         if stage == "offer" and (BID_INCOMPLETE.fullmatch(bid_request) or (nominal_bid and bid)):
             return {"action": "clarify_bid"}
+        if stage == "offer" and (state.get("spoken_order") or state.get("proactive_offer")
+                                 or (state.get("pending") or {}).get("action") == "bid"):
+            if (value := spoken_bid_amount(text, awaiting_bid=True)) is not None:
+                return {"action": "bid", "order": (state.get("pending") or {}).get("order"), "value": value}
     if phrase in EXACT and ("?" not in text or EXACT[phrase] in ("recommend", "meeting", "destination")):
         if EXACT[phrase] == "draft_passenger" and state["order"]:
             meeting = order_book(state)[state["order"]]["meeting"]
@@ -390,8 +455,8 @@ def prepare_recommendation(text, state, *, use_model, request_id, streaming=Fals
     )
     if not candidates:
         return cmd
-    model = os.getenv("OPENAI_MODEL")
-    if not model or not os.getenv("OPENAI_API_KEY"):
+    model = configured_model()
+    if not model:
         return {**cmd, "selection_unavailable": True}
     preferences = {key: (state.get("earnings") or {}).get(key)
                    for key in earnings.PREFERENCE_FIELDS}
@@ -430,6 +495,18 @@ def prepare_recommendation(text, state, *, use_model, request_id, streaming=Fals
 
 def interpret(text, state, history, streaming, request_id):
     phrase = normalize(text)
+    request = REQUEST_PREFIX.sub("", phrase)
+    if request == "сколько осталось до завершения поездки":
+        reply = "Оставшееся время поездки сейчас недоступно."
+        return None, {"text": reply, "tts_text": reply}
+    if TRIP_ACTION.match(request) and (
+        request.startswith("не ") or TRIP_CORRECTION.search(request)
+        or re.search(r"[,.…—-]\s*нет(?:\s*[,!.…—-]|\s*$)", text, re.I) or "?" in text
+    ):
+        if state.get("trip_prompt") and "?" not in text:
+            return {"action": "dismiss_trip_prompt"}, None
+        reply = "Поездку не меняю."
+        return None, {"text": reply, "tts_text": reply}
     wellbeing_action = None
     if re.fullmatch(r"(?:(?:у меня|мне) )?(?:(?:сердце|в груди) болит|болит (?:сердце|в груди)|боль в груди)(?: сейчас)?", phrase):
         reply = "Если едешь, безопасно остановись. Вызови скорую и опиши симптомы."
@@ -460,10 +537,13 @@ def interpret(text, state, history, streaming, request_id):
         if cmd["action"] == "recommend":
             cmd = yield from prepare_recommendation(text, state, use_model=True, request_id=request_id, streaming=streaming)
         return cmd, None
-    model = os.getenv("OPENAI_MODEL")
-    if not model or not os.getenv("OPENAI_API_KEY"):
+    model = configured_model()
+    if not model:
         raise AssistantUnavailable()
     profile = prompt_profiles.select_profile(phrase, state)
+    if state.get("replay", {}).get("shift_id") and profile != prompt_profiles.CHAT_ONLY:
+        # A replay order answer can require a freshness check before the first phrase.
+        streaming = False
     orders = order_book(state)
     model_input = text
     if state.get("wellbeing_pending"):
@@ -550,6 +630,10 @@ def full_instructions():
         "даже если говорит «Давай на этом закончим, дальше я сам». "
         "Просьбы закончить поездку, отключить автоотклики или отменить маршрут относятся к своим инструментам. "
         "Не завершай диалог по одной благодарности, вопросу о функции или цитате. "
+        "Начало смены выводит водителя на линию и запускает автоматические отклики по сохранённым условиям. "
+        "Если минимальная сумма неизвестна, приложение сначала спрашивает её у водителя. "
+        "Не сообщай, что смена началась или режим изменился, если сервер не выполнил команду. "
+        "При вопросе включены ли автоматические отклики используй earnings_status. "
         "В этом симуляторе есть автоотклик: помощница сама откликается, торгуется и пропускает заказы. "
         "Просьбу запустить его, в том числе вежливую или косвенную, исполняй через earnings_configure; "
         "остановку — через earnings_stop. При неподдерживаемом условии используй earnings_clarify. "

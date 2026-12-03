@@ -1,0 +1,6 @@
+# The manifest and the original QA downloads cover the exact bytes.
+LEDOROOB_log.csv -text
+package/*.csv -text
+contest/*.csv -text
+regression/mock-native-log.csv -text
+voice-repeat/mock-native-log.csv -text

@@ -1,0 +1,118 @@
+{
+  "version": "2026-12-03",
+  "origin": "synthetic_fixture",
+  "session_id": "d73f8e8e-f7f4-4022-a193-bf9ac26b6a7b",
+  "mode": "evaluate",
+  "log_sha256": "1a2a212a1b0e7d2ae0b17c96a6974ff2ee2face661ad1545acf12aee3ef63d24",
+  "validation": "PASS",
+  "issues": [],
+  "unique_rows": 8,
+  "phrases": 8,
+  "journal_assessment": {
+    "structure": "PASS",
+    "semantics": "PASS",
+    "spoken_verification": "NOT_EVALUABLE"
+  },
+  "recommendation_rows": [
+    {
+      "line": 2,
+      "order_id": "101",
+      "available": true,
+      "eligible": false
+    },
+    {
+      "line": 6,
+      "order_id": "102",
+      "available": true,
+      "eligible": true
+    }
+  ],
+  "accuracy": {
+    "status": "NOT_EVALUABLE",
+    "eligible": 1,
+    "valid_recommendations": 1,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "score": null,
+    "tp": null,
+    "fp": null,
+    "fn": null,
+    "missing_labels": null
+  },
+  "accuracy_longest_occurrence": {
+    "status": "NOT_EVALUABLE",
+    "eligible": 1,
+    "valid_recommendations": 1,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "score": null,
+    "tp": null,
+    "fp": null,
+    "fn": null,
+    "missing_labels": null
+  },
+  "understanding": {
+    "score": null,
+    "first_attempt_success_rate": null,
+    "causal_latency": {
+      "n": 0,
+      "median_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "max_ms": null
+    }
+  },
+  "speed": {
+    "score": 16,
+    "base": 16,
+    "pairs": [
+      {
+        "driver_line": 4,
+        "assistant_line": 5,
+        "ms": 1073,
+        "reason": null,
+        "next_is_advice": false
+      },
+      {
+        "driver_line": 8,
+        "assistant_line": 9,
+        "ms": 1106,
+        "reason": null,
+        "next_is_advice": false
+      }
+    ],
+    "shared_next_assistant_lines": [],
+    "n": 2,
+    "median_ms": 1089.5,
+    "p50_ms": 1089.5,
+    "p95_ms": 1106,
+    "p99_ms": 1106,
+    "max_ms": 1106
+  },
+  "intrusiveness": {
+    "count": 2,
+    "phrases": 2,
+    "avg_words": 4.0,
+    "word_penalty": 0,
+    "score": null,
+    "first_expired": [],
+    "first_unavailable_other": [],
+    "speed_penalty": 0
+  },
+  "total": null,
+  "resources": {
+    "read_s": 0.06883738900069147,
+    "timeline_s": 5.666799916070886e-05,
+    "metrics_s": 0.00017362600192427635,
+    "wall_s": 0.06906794599854038,
+    "cpu_s": 0.016918813000000033,
+    "peak_rss_bytes": 26886144
+  },
+  "evidence_limits": [
+    "CSV cannot establish actual spoken words or reconstruct interrupted audio",
+    "Unmarked prosody, barge-in and waiting cues require independent evidence"
+  ]
+}

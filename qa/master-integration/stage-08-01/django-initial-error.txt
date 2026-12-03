@@ -1,0 +1,45 @@
+ERROR: test_provider_clients_admit_stt_llm_tts_embeddings_and_warmup (voice.test_ai_budget.AIRequestBudgetTests.test_provider_clients_admit_stt_llm_tts_embeddings_and_warmup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/voice/transcription.py", line 64, in transcribe_vosk
+    for samples in decoded_mono(audio, "s16"):
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/voice/overlap.py", line 57, in decoded_mono
+    with av.open(audio, options={"format_whitelist": "matroska,webm,mov,mp4,m4a,3gp,3g2,mj2,ogg,wav,mp3,flac,mpeg", "protocol_whitelist": "pipe"}) as media:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 591, in av.container.core.open
+    return InputContainer(
+    ^^^^^^^^^^^
+  File "av/container/core.py", line 332, in av.container.core.Container.__cinit__
+    self.file = PyIOFile(file_, buffer_size, writeable)
+    ^^^^^^^^^^^
+  File "av/container/pyio.py", line 53, in av.container.pyio.PyIOFile.__cinit__
+    raise ValueError(
+    ^^^^^^^^^^^
+ValueError: File object has no read() method, or readable() returned False.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/unittest/mock.py", line 1861, in _inner
+    return f(*args, **kw)
+           ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/unittest/mock.py", line 1861, in _inner
+    return f(*args, **kw)
+           ^^^^^^^^^^^^^^
+  File "/app/voice/test_ai_budget.py", line 68, in test_provider_clients_admit_stt_llm_tts_embeddings_and_warmup
+    self.assertEqual(transcription.transcribe(b"audio", "test.webm")["transcript"], "mock transcript")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/voice/transcription.py", line 114, in transcribe
+    return transcribe_vosk(audio)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/voice/transcription.py", line 69, in transcribe_vosk
+    raise TranscriptionError("Vosk could not transcribe the audio.") from exc
+voice.transcription.TranscriptionError: Vosk could not transcribe the audio.
+
+----------------------------------------------------------------------
+Ran 225 tests in 10.443s
+
+FAILED (errors=1, skipped=1)
+Destroying test database for alias 'default'...
+RESOURCE {"cpu_seconds": 9.542, "rss_high_water_kib": 413708}

@@ -1,0 +1,39 @@
+ Container driveassist-shift-qa-postgres-1  Running
+ Container driveassist-shift-qa-redis-1  Running
+usage: __main__.py ai_budget [-h] [--total TOTAL] [--stt STT] [--llm LLM]
+                             [--tts TTS] [--embeddings EMBEDDINGS]
+                             [--warmup WARMUP] [--version] [-v {0,1,2,3}]
+                             [--settings SETTINGS] [--pythonpath PYTHONPATH]
+                             [--traceback] [--no-color] [--force-color]
+                             [--skip-checks]
+                             {open,status,close,arm} run_id
+
+Open, inspect or close a controlled AI run, or arm one manual STT upload.
+
+positional arguments:
+  {open,status,close,arm}
+  run_id
+
+options:
+  -h, --help            show this help message and exit
+  --total TOTAL
+  --stt STT
+  --llm LLM
+  --tts TTS
+  --embeddings EMBEDDINGS
+  --warmup WARMUP
+  --version             Show program's version number and exit.
+  -v {0,1,2,3}, --verbosity {0,1,2,3}
+                        Verbosity level; 0=minimal output, 1=normal output,
+                        2=verbose output, 3=very verbose output
+  --settings SETTINGS   The Python path to a settings module, e.g.
+                        "myproject.settings.main". If this isn't provided, the
+                        DJANGO_SETTINGS_MODULE environment variable will be
+                        used.
+  --pythonpath PYTHONPATH
+                        A directory to add to the Python path, e.g.
+                        "/home/djangoprojects/myproject".
+  --traceback           Display a full stack trace on CommandError exceptions.
+  --no-color            Don't colorize the command output.
+  --force-color         Force colorization of the command output.
+  --skip-checks         Skip system checks.

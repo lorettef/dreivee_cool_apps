@@ -1,0 +1,11 @@
+number,phrase,expected_action,actual_action,order_id,expected_bid,actual_bid,state_before,state_after,retries,retry_reason,result,points,evidence,verified,driver_real_ts,assistant_real_ts
+1,,,,,,,,,,,,,,,,
+2,,,,,,,,,,,,,,,,
+3,,,,,,,,,,,,,,,,
+4,,,,,,,,,,,,,,,,
+5,,,,,,,,,,,,,,,,
+6,,,,,,,,,,,,,,,,
+7,,,,,,,,,,,,,,,,
+8,,,,,,,,,,,,,,,,
+9,,,,,,,,,,,,,,,,
+10,,,,,,,,,,,,,,,,

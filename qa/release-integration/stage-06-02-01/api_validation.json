@@ -1,0 +1,21 @@
+{
+  "statuses": {
+    "valid_audio": 200,
+    "too_large": 413,
+    "unsupported_suffix": 415,
+    "malformed_json": 400,
+    "invalid_uuid": 400
+  },
+  "rate_limit": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    429
+  ],
+  "mock_stt": 8,
+  "external_requests": 0
+}

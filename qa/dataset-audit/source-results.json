@@ -1,0 +1,99 @@
+{
+  "files": {
+    "bids.csv": {
+      "bytes": 35520588,
+      "rows": 459226,
+      "columns": [
+        "order_id",
+        "driver_id",
+        "shift_id",
+        "bid_ts",
+        "source",
+        "bid_price",
+        "pickup_m",
+        "pickup_s",
+        "outcome",
+        "accept_ts",
+        "done_ts"
+      ]
+    },
+    "orders.csv": {
+      "bytes": 100769658,
+      "rows": 1532344,
+      "columns": [
+        "order_id",
+        "created_ts",
+        "from_zone",
+        "to_zone",
+        "trip_distance_m",
+        "trip_duration_s",
+        "passenger_price",
+        "recommended_price",
+        "status",
+        "final_price",
+        "cancel_ts"
+      ]
+    },
+    "shifts.csv": {
+      "bytes": 2033243,
+      "rows": 35705,
+      "columns": [
+        "shift_id",
+        "driver_id",
+        "shift_start",
+        "shift_end",
+        "rides",
+        "earnings"
+      ]
+    },
+    "smart_notifications.csv": {
+      "bytes": 84150824,
+      "rows": 1187661,
+      "columns": [
+        "shift_id",
+        "driver_id",
+        "order_id",
+        "sent_ts",
+        "reaction_ts",
+        "status",
+        "driver_zone",
+        "price",
+        "pickup_m",
+        "wave"
+      ]
+    },
+    "zone_demand.csv": {
+      "bytes": 2324483,
+      "rows": 58020,
+      "columns": [
+        "zone",
+        "slot_start",
+        "orders",
+        "rides",
+        "cancelled_no_driver",
+        "avg_passenger_price",
+        "drivers_in_feed",
+        "drivers_with_bids"
+      ]
+    },
+    "zone_distances.csv": {
+      "bytes": 36452,
+      "rows": 3249,
+      "columns": [
+        "zone_a",
+        "zone_b",
+        "distance_km"
+      ]
+    },
+    "feed_snapshots.csv": {
+      "bytes": 3367100778,
+      "data_lines": 15794372,
+      "hash_matches_manifest": true,
+      "size_matches_manifest": true
+    },
+    "drivee_data.dump": {
+      "bytes": 67142020
+    }
+  },
+  "seconds": 66.015
+}

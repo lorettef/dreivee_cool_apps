@@ -126,8 +126,12 @@ class FeedSnapshots:
         self.manifest_path = self.data_dir / "manifest.json"
         self._check_manifest()
         self._index = self._open_index()
-        self.days = self._load_days()
-        self.groups_per_day = self._load_group_counts()
+        try:
+            self.days = self._load_days()
+            self.groups_per_day = self._load_group_counts()
+        except Exception:
+            self.close()
+            raise
         self.stats = {
             "strategy": None,
             "candidates": 0,
@@ -188,6 +192,28 @@ class FeedSnapshots:
 
     def between(self, start: datetime, end: datetime, columns: tuple[str, ...] | None = None):
         yield from self._time(start, end, columns)
+
+    def last_shift_snapshot(self, shift_id: int, start: datetime, end: datetime):
+        days = self._days_covering(start, end)
+        candidates = self._candidate_groups("shift_group", "shift_id", shift_id, days)
+        for day in reversed(days):
+            groups = {group for name, group in candidates if name == day}
+            if not groups:
+                continue
+            handle = self.files.get(self.data_dir / f"{day}.parquet")
+            for group in sorted(groups.intersection(self._groups_overlapping(handle, start, end)), reverse=True):
+                chosen = None
+                for batch in handle.iter_batches(batch_size=8192, row_groups=[group],
+                                                 columns=["shift_id", "ts", "order_ids", "pickup_m", "driver_zone"],
+                                                 use_threads=False):
+                    stamps = batch.column("ts")
+                    mask = self.pc.and_(self.pc.greater_equal(stamps, start), self.pc.less(stamps, end))
+                    kept = batch.filter(self.pc.and_(mask, self.pc.equal(batch.column("shift_id"), shift_id)))
+                    if kept.num_rows:
+                        chosen = kept.slice(kept.num_rows - 1, 1)
+                if chosen is not None:
+                    return chosen.to_pylist()[0]
+        return None
 
     def last_snapshot(self, driver_id: int, start: datetime, end: datetime):
         """Return the last in-range row, or None. Scan groups from the end and stop."""

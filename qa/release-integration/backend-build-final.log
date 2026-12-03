@@ -1,0 +1,96 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 915B 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.77kB done
+#2 DONE 0.0s
+
+#3 [context shift_data] load .dockerignore
+#3 transferring shift_data: 2B done
+#3 DONE 0.0s
+
+#4 [context drivee_reader] load .dockerignore
+#4 transferring drivee_reader: 70B done
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/python:3.12-slim
+#5 DONE 3.2s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [stage-0  6/12] ADD --checksum=sha256:9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6 --chmod=0444 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx /opt/voice-models/silero_vad.onnx
+#7 DONE 0.0s
+
+#8 [stage-0  7/12] ADD --checksum=sha256:24615ee884c897d9d2ba09bb4d30da6bb1b15e685065962db5b02e76e4996488 https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-segmentation-models/sherpa-onnx-pyannote-segmentation-3-0.tar.bz2 /tmp/segmentation.tar.bz2
+#8 DONE 0.0s
+
+#9 [stage-0  5/12] ADD --checksum=sha256:98daf9bcf1c8abf3db374fec4c27a5eda7c58705bb3f180d057b085a72a88bb5 --chmod=0444 https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_en_voxceleb_16k.onnx /opt/voice-models/campplus.onnx
+#9 DONE 0.0s
+
+#10 [context drivee_reader] load from client
+#10 transferring drivee_reader: 47B done
+#10 DONE 0.0s
+
+#11 [stage-0  1/12] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#11 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#11 DONE 0.0s
+
+#12 [context shift_data] load from client
+#12 transferring shift_data: 161B done
+#12 DONE 0.0s
+
+#13 [internal] load build context
+#13 transferring context: 11.86kB 0.1s done
+#13 DONE 0.1s
+
+#14 [stage-0  5/12] ADD --checksum=sha256:98daf9bcf1c8abf3db374fec4c27a5eda7c58705bb3f180d057b085a72a88bb5 --chmod=0444 https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_en_voxceleb_16k.onnx /opt/voice-models/campplus.onnx
+#14 CACHED
+
+#15 [stage-0  7/12] ADD --checksum=sha256:24615ee884c897d9d2ba09bb4d30da6bb1b15e685065962db5b02e76e4996488 https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-segmentation-models/sherpa-onnx-pyannote-segmentation-3-0.tar.bz2 /tmp/segmentation.tar.bz2
+#15 CACHED
+
+#16 [stage-0  3/12] COPY requirements.txt .
+#16 CACHED
+
+#17 [stage-0  8/12] RUN python -m tarfile -e /tmp/segmentation.tar.bz2 /tmp/segmentation     && cp /tmp/segmentation/sherpa-onnx-pyannote-segmentation-3-0/model.onnx /opt/voice-models/     && cp /tmp/segmentation/sherpa-onnx-pyannote-segmentation-3-0/LICENSE /opt/voice-models/pyannote-LICENSE     && rm -r /tmp/segmentation /tmp/segmentation.tar.bz2     && chmod 0555 /opt/voice-models && useradd --create-home app && install -d -o app -g app /srv/uploads
+#17 CACHED
+
+#18 [stage-0  6/12] ADD --checksum=sha256:9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6 --chmod=0444 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx /opt/voice-models/silero_vad.onnx
+#18 CACHED
+
+#19 [stage-0  2/12] WORKDIR /app
+#19 CACHED
+
+#20 [stage-0  4/12] RUN pip install --no-cache-dir -r requirements.txt
+#20 CACHED
+
+#21 [stage-0  9/12] COPY config ./config
+#21 CACHED
+
+#22 [stage-0 10/12] COPY voice ./voice
+#22 DONE 0.1s
+
+#23 [stage-0 11/12] COPY --from=shift_data *.json /frontend/app/shift/data/
+#23 DONE 0.0s
+
+#24 [stage-0 12/12] COPY --from=drivee_reader feed_snapshots_reader.py /app/drivee_reader/feed_snapshots_reader.py
+#24 DONE 0.0s
+
+#25 exporting to image
+#25 exporting layers
+#25 exporting layers 0.2s done
+#25 exporting manifest sha256:8f9bb8b0b996fc1521bbd3fd173c6f2a17457f1394e9323d36597620adfb2bfe 0.0s done
+#25 exporting config sha256:9172170270a97093fa370566efa3f7dda0f5ea5309365f3cb3503b252ca23db6 0.0s done
+#25 exporting attestation manifest sha256:9e768c49a403b982eccf9e65eff0f603c90e8c399ca921276634406eb5ddb532 0.0s done
+#25 exporting manifest list sha256:eb0b2791354d4a4b796e716ba8c0a7565b7216d4c931a13e3f7e211e866929ff 0.0s done
+#25 naming to docker.io/library/driveassist-shift-qa-backend:latest
+#25 naming to docker.io/library/driveassist-shift-qa-backend:latest done
+#25 unpacking to docker.io/library/driveassist-shift-qa-backend:latest 0.1s done
+#25 DONE 0.5s
+
+#26 resolving provenance for metadata file
+#26 DONE 0.0s
+ driveassist-shift-qa-backend  Built

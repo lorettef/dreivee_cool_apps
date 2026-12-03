@@ -1,0 +1,101 @@
+{
+  "window_bytes": {
+    "39606": 891,
+    "32059": 206952,
+    "61871": 198761,
+    "19921": 13605,
+    "63357": 471141,
+    "70746": 1049867
+  },
+  "lru2": {
+    "alternating": {
+      "ms": 350.939,
+      "peak_cache_bytes": 405713,
+      "loads": 12
+    },
+    "same_window_concurrent": {
+      "ms": 105.778,
+      "peak_cache_bytes": 471141,
+      "loads": 3
+    }
+  },
+  "lru3": {
+    "alternating": {
+      "ms": 81.98,
+      "peak_cache_bytes": 406604,
+      "loads": 3,
+      "hits": 9
+    },
+    "same_window_concurrent": {
+      "ms": 121.185,
+      "peak_cache_bytes": 471141,
+      "loads": 3
+    }
+  },
+  "lru4": {
+    "alternating": {
+      "ms": 83.543,
+      "peak_cache_bytes": 406604,
+      "loads": 3,
+      "hits": 9
+    },
+    "same_window_concurrent": {
+      "ms": 97.926,
+      "peak_cache_bytes": 471141,
+      "loads": 3
+    }
+  },
+  "byte_budget": {
+    "alternating": {
+      "ms": 123.572,
+      "peak_cache_bytes": 406604,
+      "loads": 3,
+      "hits": 9
+    },
+    "same_window_concurrent": {
+      "ms": 128.99,
+      "peak_cache_bytes": 471141,
+      "loads": 3
+    }
+  },
+  "singleflight": {
+    "alternating": {
+      "ms": 334.126,
+      "peak_cache_bytes": 0,
+      "loads": 12
+    },
+    "same_window_concurrent": {
+      "ms": 49.24,
+      "peak_cache_bytes": 0,
+      "loads": 1,
+      "joined": 2
+    }
+  },
+  "lru2_singleflight": {
+    "alternating": {
+      "ms": 576.894,
+      "peak_cache_bytes": 405713,
+      "loads": 12
+    },
+    "same_window_concurrent": {
+      "ms": 56.538,
+      "peak_cache_bytes": 471141,
+      "loads": 1,
+      "joined": 2
+    }
+  },
+  "bounded_singleflight": {
+    "alternating": {
+      "ms": 83.89,
+      "peak_cache_bytes": 406604,
+      "loads": 3,
+      "hits": 9
+    },
+    "same_window_concurrent": {
+      "ms": 46.103,
+      "peak_cache_bytes": 471141,
+      "loads": 1,
+      "joined": 2
+    }
+  }
+}

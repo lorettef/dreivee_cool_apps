@@ -1,0 +1,37 @@
+{
+  "run_id": "9a3859c8-c65b-4c81-ace6-cfd64db498e8",
+  "session_id": "7ba5bc2d-3866-4155-b582-a7016c4e5958",
+  "origin": "synthetic_fixture",
+  "run_type": "synthetic",
+  "app_version": "fc7809ba2f5be8ce5009e7355c709675d5d46065",
+  "captured_at": "2026-12-03T15:04:46.532Z",
+  "shift_start": "2025-12-01 10:00:00",
+  "shift_end": "2025-12-01 10:10:00",
+  "real_start": "2026-12-03T15:04:20.363",
+  "browser": {
+    "channel": "msedge",
+    "version": "158.0.4370.45"
+  },
+  "device": {
+    "platform": "win32",
+    "architecture": "x64",
+    "viewport": "390x844"
+  },
+  "providers": {
+    "stt": "fixture transcript",
+    "llm": "disabled",
+    "tts": "fixture MP3"
+  },
+  "label_source": null,
+  "reviewer": "Codex QA",
+  "diagnostics": [
+    "contest/mock-final-metrics.json"
+  ],
+  "package_sha256": {
+    "zone_distances.csv": "b9e5ee08f71693a7880a36e6b7b45085b7a3e7cebaacd3e911737f0b2e6b48a6",
+    "feed_snapshots.csv": "e61528b399eaeae3067b73023b8667a698e52cdabede8a05a9a9c8d9ee8aea3a",
+    "smart_notifications.csv": "851ef50708d780908c9ed05e4adf4d991eca073d555c69f50b1154e5644c8c7f",
+    "orders.csv": "b9baa25d6ea792f2b5c7e073afc224d858bb72d98db8179df8ff68752e4b821d"
+  },
+  "log_sha256": "47f7b7376c56f392e86ce3e5052669ca20d4d48f30f6480a7cf291ba198ccd59"
+}

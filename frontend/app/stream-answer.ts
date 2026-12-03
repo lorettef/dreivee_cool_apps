@@ -21,7 +21,7 @@ export async function streamAnswer(origin: string, request: AnswerVoiceTranscrip
 async function readAnswer(origin: string, request: AnswerVoiceTranscriptMutationRequest,
   onSpeech: (text: string) => void, onWorking?: () => void): Promise<VoiceAnswerResponse> {
   const response = await fetch(origin + "/api/voice/answer/", {
-    method: "POST",
+    method: "POST", credentials: "include",
     headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
     body: JSON.stringify(request),
     signal: typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(15000) : undefined,

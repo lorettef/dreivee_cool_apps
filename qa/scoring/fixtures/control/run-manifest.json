@@ -1,0 +1,12 @@
+{
+  "origin": "synthetic_fixture",
+  "session_id": "control",
+  "log_sha256": "4b5313a44240c3abf66d5c9feeb6cc1a0dee27a1d6cb4e6827acf27ceaf1fe86",
+  "label_source": "synthetic",
+  "package_sha256": {
+    "feed_snapshots.csv": "c8351523437a3042bfa7f766e63d18b623f19a2cc518c0fd8ff3e49c53b83280",
+    "smart_notifications.csv": "6ae12462e2d21fe35889a677982f3618588fed26174c04ba8da52eb8c2425845",
+    "orders.csv": "5ae546938e23f2b986e58cc7d55f15e0b2a1ca1a2fb3429de290f9ef12098146",
+    "zone_distances.csv": "555eac456244786aeba9404d44e69f53dcaee1b0859e78023bf3df6e775c147d"
+  }
+}

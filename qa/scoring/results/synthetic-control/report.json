@@ -1,0 +1,228 @@
+{
+  "version": "2026-12-03",
+  "origin": "synthetic_fixture",
+  "session_id": "control",
+  "mode": "evaluate",
+  "log_sha256": "4b5313a44240c3abf66d5c9feeb6cc1a0dee27a1d6cb4e6827acf27ceaf1fe86",
+  "validation": "PASS",
+  "issues": [],
+  "unique_rows": 20,
+  "phrases": 20,
+  "journal_assessment": {
+    "structure": "PASS",
+    "semantics": "PASS",
+    "spoken_verification": "NOT_EVALUABLE"
+  },
+  "recommendation_rows": [
+    {
+      "line": 3,
+      "order_id": "1",
+      "available": true,
+      "eligible": true
+    },
+    {
+      "line": 5,
+      "order_id": "1",
+      "available": true,
+      "eligible": true
+    },
+    {
+      "line": 7,
+      "order_id": "1",
+      "available": true,
+      "eligible": true
+    },
+    {
+      "line": 9,
+      "order_id": "1",
+      "available": true,
+      "eligible": true
+    },
+    {
+      "line": 11,
+      "order_id": "1",
+      "available": true,
+      "eligible": true
+    },
+    {
+      "line": 13,
+      "order_id": "1",
+      "available": true,
+      "eligible": true
+    },
+    {
+      "line": 15,
+      "order_id": "1",
+      "available": true,
+      "eligible": true
+    },
+    {
+      "line": 17,
+      "order_id": "1",
+      "available": true,
+      "eligible": true
+    },
+    {
+      "line": 19,
+      "order_id": "1",
+      "available": true,
+      "eligible": true
+    },
+    {
+      "line": 21,
+      "order_id": "1",
+      "available": true,
+      "eligible": true
+    }
+  ],
+  "accuracy": {
+    "status": "EVALUATED",
+    "eligible": 1,
+    "valid_recommendations": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "score": 40.0,
+    "tp": [
+      "1"
+    ],
+    "fp": [],
+    "fn": []
+  },
+  "accuracy_longest_occurrence": {
+    "status": "EVALUATED",
+    "eligible": 1,
+    "valid_recommendations": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "score": 40.0,
+    "tp": [
+      "1"
+    ],
+    "fp": [],
+    "fn": []
+  },
+  "understanding": {
+    "score": 20,
+    "missing": [],
+    "repeats": 0,
+    "first_attempt_success_rate": 1.0,
+    "first_attempt_denominator": 10,
+    "causal_latency": {
+      "n": 10,
+      "median_ms": 900.0,
+      "p50_ms": 900.0,
+      "p95_ms": 900,
+      "p99_ms": 900,
+      "max_ms": 900
+    },
+    "causal_excluded": []
+  },
+  "speed": {
+    "score": 20,
+    "base": 20,
+    "pairs": [
+      {
+        "driver_line": 2,
+        "assistant_line": 3,
+        "ms": 900,
+        "reason": null,
+        "next_is_advice": true
+      },
+      {
+        "driver_line": 4,
+        "assistant_line": 5,
+        "ms": 900,
+        "reason": null,
+        "next_is_advice": true
+      },
+      {
+        "driver_line": 6,
+        "assistant_line": 7,
+        "ms": 900,
+        "reason": null,
+        "next_is_advice": true
+      },
+      {
+        "driver_line": 8,
+        "assistant_line": 9,
+        "ms": 900,
+        "reason": null,
+        "next_is_advice": true
+      },
+      {
+        "driver_line": 10,
+        "assistant_line": 11,
+        "ms": 900,
+        "reason": null,
+        "next_is_advice": true
+      },
+      {
+        "driver_line": 12,
+        "assistant_line": 13,
+        "ms": 900,
+        "reason": null,
+        "next_is_advice": true
+      },
+      {
+        "driver_line": 14,
+        "assistant_line": 15,
+        "ms": 900,
+        "reason": null,
+        "next_is_advice": true
+      },
+      {
+        "driver_line": 16,
+        "assistant_line": 17,
+        "ms": 900,
+        "reason": null,
+        "next_is_advice": true
+      },
+      {
+        "driver_line": 18,
+        "assistant_line": 19,
+        "ms": 900,
+        "reason": null,
+        "next_is_advice": true
+      },
+      {
+        "driver_line": 20,
+        "assistant_line": 21,
+        "ms": 900,
+        "reason": null,
+        "next_is_advice": true
+      }
+    ],
+    "shared_next_assistant_lines": [],
+    "n": 10,
+    "median_ms": 900.0,
+    "p50_ms": 900.0,
+    "p95_ms": 900,
+    "p99_ms": 900,
+    "max_ms": 900
+  },
+  "intrusiveness": {
+    "count": 1,
+    "phrases": 10,
+    "avg_words": 5.0,
+    "word_penalty": 0,
+    "score": 20.0,
+    "first_expired": [],
+    "first_unavailable_other": [],
+    "speed_penalty": 0
+  },
+  "total": 100.0,
+  "resources": {
+    "read_s": 0.03244269999959215,
+    "timeline_s": 2.8700000257231295e-05,
+    "metrics_s": 0.005579300000135845,
+    "wall_s": 0.038051199999245,
+    "cpu_s": 0.015625,
+    "peak_rss_bytes": 25378816
+  },
+  "evidence_limits": [
+    "CSV cannot establish actual spoken words or reconstruct interrupted audio",
+    "Unmarked prosody, barge-in and waiting cues require independent evidence"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "checks": {
+    "differential_sources_and_next_lifecycle": true,
+    "cancel_next_while_on_trip": false,
+    "no_pickup_after_cutoff": false
+  },
+  "measurements": {
+    "stale": {
+      "p50_ms": 8.910089,
+      "p95_ms": 15.652711,
+      "sql": [
+        5
+      ],
+      "count": 17
+    },
+    "next_offer": {
+      "p50_ms": 10.872262,
+      "p95_ms": 14.576206,
+      "sql": [
+        6
+      ],
+      "count": 17
+    },
+    "next_confirm": {
+      "p50_ms": 10.354993,
+      "p95_ms": 20.525795,
+      "sql": [
+        6
+      ],
+      "count": 17
+    },
+    "finish": {
+      "p50_ms": 10.938879,
+      "p95_ms": 23.073037,
+      "sql": [
+        6
+      ],
+      "count": 16
+    },
+    "identical": {
+      "p50_ms": 9.2229385,
+      "p95_ms": 15.082675,
+      "sql": [
+        5
+      ],
+      "count": 16
+    },
+    "promote": {
+      "p50_ms": 11.053937999999999,
+      "p95_ms": 16.29055,
+      "sql": [
+        6
+      ],
+      "count": 16
+    }
+  },
+  "cpu_s": 6.05758419,
+  "peak_rss_kib": 169708
+}

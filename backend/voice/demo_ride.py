@@ -31,10 +31,14 @@ def message(text):
 
 
 def recommendation_options(state, cmd, origin, on_route, enroute_order, destination_zone=None):
+    if not order_scoring.can_recommend_now(state):
+        return {}, next_step_reply(state)
     mode = state.get("earnings") or {}
     direction = cmd.get("direction") or mode.get("home_direction")
     if cmd.get("unknown_direction"):
         return {}, "Не нашла этот район на карте демо. Назови район Якутска."
+    if work_area.has_incompatible_area(state, mode, direction):
+        return {}, work_area.REPLAY_AREA_WARNING
     if cmd.get("needs_direction") and not direction and not destination_zone and not (on_route and not cmd.get("home_requested")):
         if state.get("replay", {}).get("shift_id"):
             return {}, "В какую зону искать заказы по пути?"
@@ -115,6 +119,8 @@ def apply_command(state, cmd, *, on_district_route=False, enroute_order=None, ne
     if action == "clarify_finish":
         return "Если приехали, скажи «Заверши поездку»."
     if action == "earnings_status":
+        if work_area.has_incompatible_area(state, mode):
+            return work_area.REPLAY_AREA_WARNING
         if mode["enabled"]:
             if state.get("work_state") == "paused" or not smart_enabled or not state.get("driver_free", True):
                 return "Отклики приостановлены. Ваши условия сохранены."
@@ -126,12 +132,18 @@ def apply_command(state, cmd, *, on_district_route=False, enroute_order=None, ne
         return "Могу откликаться за вас. Скажите «Откликайся сама»."
     if state.get("work_state") and action in ("earnings_configure", "accept", "bid"):
         return next_step_reply(state)
+    if state.get("replay_ended") and stage == "offer" and action in ("earnings_configure", "accept", "bid", "recommend"):
+        return next_step_reply(state)
     if action == "earnings_step":
         if not mode["offer"] and (not smart_enabled or not state.get("driver_free", True)):
             return ""
         return earnings.advance(state, orders, cmd.get("order"), origin, destination_zone)
     if action in ("earnings_configure", "earnings_clarify", "earnings_stop"):
-        return earnings.configure(mode, cmd, (orders[key] for key in visible if key != current), origin)
+        reply = earnings.configure(mode, cmd, (orders[key] for key in visible if key != current), origin)
+        if action == "earnings_configure" and work_area.has_incompatible_area(
+                state, {**mode, **mode.get("pending_preferences", {})}):
+            return f"{reply} {work_area.REPLAY_AREA_WARNING}" if reply else work_area.REPLAY_AREA_WARNING
+        return reply
     previous_bid = existing_bid_reply(state, cmd, enroute_order)
     if previous_bid:
         return previous_bid
@@ -141,6 +153,8 @@ def apply_command(state, cmd, *, on_district_route=False, enroute_order=None, ne
         state.update(initial_state(), earnings=mode)
         return "Демозаказы снова доступны."
     if action == "recommend" and stage == "offer":
+        if not order_scoring.can_recommend_now(state):
+            return next_step_reply(state)
         if cmd.get("selection_unavailable"):
             state.update(focus=None, pending=None)
             return "Не удалось подобрать заказ по этому условию. Повтори или упрости запрос."
@@ -159,6 +173,8 @@ def apply_command(state, cmd, *, on_district_route=False, enroute_order=None, ne
         return f'{amount}. {duration}. {item["pickup"]}.'
     next_trip = (stage == "trip" and next_notice and smart_enabled and cmd.get("order") != current
                  and cmd.get("order") in state.get("notification_ids", ()))
+    if next_trip and action in ("accept", "bid") and mode["offer"]:
+        return "На следующий заказ уже отправлен отклик."
     if action in ("accept", "decline", "bid") and (stage == "offer" or next_trip):
         if next_notice and cmd.get("order") in orders:
             key = cmd["order"]
@@ -214,6 +230,17 @@ def apply_command(state, cmd, *, on_district_route=False, enroute_order=None, ne
             return earnings.OFFER_SENT
         state.update(stage="pickup", order=target, focus=target, price=price, messages=[], draft=None)
         return f'Заказ принят за {price} рублей. Подача: {item["pickup"]}.'
+    offer = mode["offer"]
+    if (action == "cancel_trip" and stage in ("trip", "completed") and offer
+            and cmd.get("order") == offer["order"] and offer["order"] != current):
+        target = offer["order"]
+        mode["offer"] = None
+        if target in visible:
+            visible.remove(target)
+        if "replay" in state and target not in state.setdefault("replay_hidden", []):
+            state["replay_hidden"].append(target)
+        return "Следующий заказ отменён."
+
     if cmd.get("order") and cmd["order"] != current:
         return "Команда относится к другому заказу."
     if action in ("request_finish", "request_cancel") and stage in ACTIVE:
@@ -290,7 +317,7 @@ def apply_command(state, cmd, *, on_district_route=False, enroute_order=None, ne
 
 
 def next_step_reply(state):
-    if state.get("work_state") == "ended":
+    if state.get("work_state") == "ended" or (state.get("replay_ended") and state["stage"] == "offer"):
         return "Смена завершена. Начни заново."
     if state.get("work_state") == "paused":
         return PAUSED_HINT

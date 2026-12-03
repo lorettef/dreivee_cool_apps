@@ -1,0 +1,22 @@
+{
+  "owned_snapshot": {
+    "p50_ms": 4.832,
+    "p95_ms": 7.32,
+    "sql_per_request": [
+      1
+    ]
+  },
+  "stt_budget_mock": {
+    "p50_ms": 4.092,
+    "p95_ms": 5.359,
+    "sql_per_request": [
+      4
+    ]
+  },
+  "attempts": {
+    "stt": 32
+  },
+  "external_requests": 0,
+  "cpu_s": 2.489,
+  "process_max_rss_kib": 158096
+}

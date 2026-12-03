@@ -59,6 +59,8 @@ def issue(secret, subject):
 @never_cache
 @require_http_methods(["GET", "POST"])
 def wake_token(request):
+    if os.getenv("DRIVEE_QA_MANUAL_VOICE") == "1":
+        return JsonResponse({"error": "wake_unavailable"}, status=404)
     secret = os.environ.get("WAKE_JWT_SECRET", "")
     if os.environ.get("DJANGO_PRODUCTION") == "1":
         if len(secret.encode()) < 32:

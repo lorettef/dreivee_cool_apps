@@ -1,0 +1,52 @@
+ok 1 - compact avatar holds its thinking hand until the reply starts
+ok 2 - voice advice waits until the driver ends the conversation and opts in
+ok 3 - voice starts on the first SSE phrase and speaks the remainder once
+ok 4 - interrupting a streaming answer keeps the next command and suppresses the late reply
+ok 5 - MP3 plays before the stream ends and closing voice cancels the download
+ok 6 - after reload the demo avatar appears only when the presentation avatar lands
+ok 7 - mobile presentation opens the embedded map without prompting for an unavailable wake service
+ok 8 - single taps play the greeting and farewell; a double tap only expands the conversation
+ok 9 - 360px launcher starts voice in one tap, releases the mic on close and preserves the selected order
+ok 10 - the map panel can be closed immediately after opening
+ok 11 - close button receives the click while a map transcription is pending
+ok 12 - map voice reacts to microphone input, transcribes and speaks without hiding orders
+ok 13 - noisy cabin ignores an unaddressed bid, then sends the addressed bid once
+ok 14 - driver voice enrollment gates the full microphone turn and survives reload
+ok 15 - lost transcription upload asks to repeat and the next utterance works
+ok 16 - voice bid outage: delivered=false, online for retry=false
+ok 17 - voice bid outage: delivered=false, online for retry=true
+ok 18 - voice bid outage: delivered=true, online for retry=false
+ok 19 - voice bid outage: delivered=true, online for retry=true
+ok 20 - a corrected bid gets a second early upload and dispatches only the complete command
+ok 21 - an explicit farewell closes on the short silence window
+ok 22 - chat selects a specific order, reload clears chat and restores the trip
+ok 23 - one microphone session recommends, accepts, drives and skips the rating
+ok 24 - ending voice allows text-only chat and reloading never restarts the mic
+ok 25 - mobile can interrupt a spoken reply, discard its echo and accept the next command once
+ok 26 - mobile replies release the microphone and automatically listen for the next command
+ok 27 - processing and spoken replies keep one device and one microphone setting
+ok 28 - mute during transcription survives reply and a round trip through the orb
+ok 29 - typing stays in voice; exit discards unfinished audio and keeps chat and draft
+ok 30 - chat docks its orb in the header and keeps active voice controls on one input row
+ok 31 - exit during permission prompt releases a late stream
+ok 32 - voice panel stays above the ride sheet during pickup, waiting and the trip
+ok 33 - order cards fit the viewport, decline by command, and restart creates a fresh shift
+ok 34 - driver can postpone a break or pause the shift after reporting fatigue
+ok 35 - district drive hides the header, filters and bottom navigation until the driver cancels the route
+ok 36 - district drive uses the full smart notice while busy and continues after a skip
+ok 37 - driver confirms the trip and rates the order from the feed
+not ok 38 - after a park dropoff the driver can take the suggested route by button
+ok 39 - after a park dropoff the assistant understands Поехали туда
+ok 40 - CSV shift 65266 gives relocation advice after order 54077
+ok 41 - CSV shift 65266 gives relocation advice after order 54077 by voice
+ok 42 - CSV shift 65266 gives relocation advice after order 411236
+ok 43 - CSV demand question opens zone demand and searches the suggested zone
+ok 44 - 360px order flow changes shortcuts and requires confirmation before a demo passenger message
+ok 45 - permission denial offers an explicit retry and text still works
+ok 46 - rapid mute changes while permission is pending never attach an obsolete track
+ok 47 - the chat shows plain text and uses the voice version for both playback modes
+ok 48 - partial provider answer is shown as failure and never synthesized
+# tests 48
+# pass 47
+# fail 1
+# skipped 0

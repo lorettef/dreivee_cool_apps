@@ -25,21 +25,22 @@ function PlaceMarker({ point, label, caption, distance, destination = false }: {
   </MapMarker>;
 }
 
-function MovingCar({ coordinates, startedAt, duration, leg = "trip" }: {
+function MovingCar({ coordinates, startedAt, duration, clock, leg = "trip" }: {
   coordinates: RidePoint[]; startedAt: number; duration: number; leg?: keyof typeof rideRouteColors;
+  clock: Ride["clock"];
 }) {
   const [progress, setProgress] = useState(0);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const update = () => {
-      const fraction = Math.min(1, Math.max(0, (Date.now() - startedAt) / duration));
+      const fraction = Math.min(1, Math.max(0, (clock.now() - startedAt) / duration));
       setProgress(fraction);
       if (fraction === 1) window.clearInterval(timer);
     };
     const timer = window.setInterval(update, 120);
     update();
     return () => window.clearInterval(timer);
-  }, [startedAt, duration]);
+  }, [clock, startedAt, duration]);
   return <MapRoute coordinates={coordinates} width={5} color={rideRouteColors[leg]} opacity={1} interactive={false} progress={progress}>
     <RouteProgress color={leg === "pickup" ? "#9ec9e7" : "#b6d88d"} />
     <RouteMarker at="progress"><MarkerContent><CarMarker /></MarkerContent></RouteMarker>
@@ -104,7 +105,7 @@ export function RideMap({ ride, preview, origin, embedded = false }: { ride: Rid
       touchPitch={false} maxPitch={0} interactive={stage !== "completed"}>
       <RideCamera coordinates={framePoints} embedded={embedded} accountForFeed={!embedded && Boolean(preview || (ride.replay?.shift_id && offers && !drive))} />
       {drive && districtTarget ? <>
-        <MovingCar coordinates={drive.coordinates} startedAt={drive.startedAt} duration={travelDuration} />
+        <MovingCar clock={ride.clock} coordinates={drive.coordinates} startedAt={drive.startedAt} duration={travelDuration} />
         <MapMarker longitude={districtTarget[0]} latitude={districtTarget[1]} anchor="bottom">
           <MarkerContent><span className="ride-place-icon" role="img" aria-label={drive.exitName ?? drive.district} title={drive.exitName ?? drive.district}><Flag size={16} /></span></MarkerContent>
         </MapMarker>
@@ -118,7 +119,7 @@ export function RideMap({ ride, preview, origin, embedded = false }: { ride: Rid
           caption={`${order.tripMinutes} мин`}
           distance={order.tripKm ? `${new Intl.NumberFormat("ru-RU").format(order.tripKm)} км` : undefined} destination />
       </>}
-      {moving ? <MovingCar key={stage + order.id} coordinates={coordinates} startedAt={ride.legStartedAt}
+      {moving ? <MovingCar key={stage + order.id} clock={ride.clock} coordinates={coordinates} startedAt={ride.legStartedAt}
         duration={stage === "pickup" ? order.minutes * 60_000 : 26000} leg={stage === "pickup" ? "pickup" : "trip"} /> : <>
         {stage === "completed" && <MapRoute coordinates={coordinates} width={4} color={rideRouteColors.trip} interactive={false} />}
         <MapMarker longitude={stationaryCar[0]} latitude={stationaryCar[1]} offset={offers ? undefined : [-27, 0]}>

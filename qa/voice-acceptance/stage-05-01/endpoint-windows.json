@@ -1,0 +1,675 @@
+{
+  "kind": "offline fixture simulation and browser baseline projection",
+  "results": [
+    {
+      "window_ms": 1000,
+      "cases": 12,
+      "cutoffs": 0,
+      "first_turn_matches": 12,
+      "possible_false_writes": 0,
+      "projected_browser_ms": {
+        "p50": 1090,
+        "p95": 1107,
+        "p99": 1107
+      },
+      "rows": [
+        {
+          "name": "take first",
+          "cut": false,
+          "expected": "accept",
+          "outcome": "accept",
+          "silence_ms": 1000,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "bid 500",
+          "cut": false,
+          "expected": "bid500",
+          "outcome": "bid500",
+          "silence_ms": 1000,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "correct amount",
+          "cut": false,
+          "expected": "bid550",
+          "outcome": "bid550",
+          "silence_ms": 1000,
+          "uploads": 2,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "internal pause",
+          "cut": false,
+          "expected": "accept",
+          "outcome": "accept",
+          "silence_ms": 1000,
+          "uploads": 2,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "unfinished",
+          "cut": false,
+          "expected": "clarify",
+          "outcome": "clarify",
+          "silence_ms": 1000,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "negation after pause",
+          "cut": false,
+          "expected": "none",
+          "outcome": "none",
+          "silence_ms": 1000,
+          "uploads": 2,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "clarification",
+          "cut": false,
+          "expected": "clarify",
+          "outcome": "clarify",
+          "silence_ms": 1000,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "interrupt and correct",
+          "cut": false,
+          "expected": "bid550",
+          "outcome": "bid550",
+          "silence_ms": 1000,
+          "uploads": 2,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "overlap flagged by STT",
+          "cut": false,
+          "expected": "none",
+          "outcome": "none",
+          "silence_ms": 1000,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "slow speaker",
+          "cut": false,
+          "expected": "bid550",
+          "outcome": "bid550",
+          "silence_ms": 1000,
+          "uploads": 2,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "failed early upload",
+          "cut": false,
+          "expected": "bid500",
+          "outcome": "bid500",
+          "silence_ms": 1000,
+          "uploads": 2,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "safe lookup",
+          "cut": false,
+          "expected": "lookup",
+          "outcome": "lookup",
+          "silence_ms": 700,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        }
+      ]
+    },
+    {
+      "window_ms": 900,
+      "cases": 12,
+      "cutoffs": 2,
+      "first_turn_matches": 10,
+      "possible_false_writes": 0,
+      "projected_browser_ms": {
+        "p50": 990,
+        "p95": 1007,
+        "p99": 1007
+      },
+      "rows": [
+        {
+          "name": "take first",
+          "cut": false,
+          "expected": "accept",
+          "outcome": "accept",
+          "silence_ms": 900,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "bid 500",
+          "cut": false,
+          "expected": "bid500",
+          "outcome": "bid500",
+          "silence_ms": 900,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "correct amount",
+          "cut": false,
+          "expected": "bid550",
+          "outcome": "bid550",
+          "silence_ms": 900,
+          "uploads": 2,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "internal pause",
+          "cut": true,
+          "expected": "accept",
+          "outcome": "clarify",
+          "silence_ms": 900,
+          "uploads": 1,
+          "first_turn_matches": false,
+          "possible_false_write": false
+        },
+        {
+          "name": "unfinished",
+          "cut": false,
+          "expected": "clarify",
+          "outcome": "clarify",
+          "silence_ms": 900,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "negation after pause",
+          "cut": false,
+          "expected": "none",
+          "outcome": "none",
+          "silence_ms": 900,
+          "uploads": 2,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "clarification",
+          "cut": false,
+          "expected": "clarify",
+          "outcome": "clarify",
+          "silence_ms": 900,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "interrupt and correct",
+          "cut": false,
+          "expected": "bid550",
+          "outcome": "bid550",
+          "silence_ms": 900,
+          "uploads": 2,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "overlap flagged by STT",
+          "cut": false,
+          "expected": "none",
+          "outcome": "none",
+          "silence_ms": 900,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "slow speaker",
+          "cut": true,
+          "expected": "bid550",
+          "outcome": "clarify",
+          "silence_ms": 900,
+          "uploads": 1,
+          "first_turn_matches": false,
+          "possible_false_write": false
+        },
+        {
+          "name": "failed early upload",
+          "cut": false,
+          "expected": "bid500",
+          "outcome": "bid500",
+          "silence_ms": 900,
+          "uploads": 2,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "safe lookup",
+          "cut": false,
+          "expected": "lookup",
+          "outcome": "lookup",
+          "silence_ms": 700,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        }
+      ]
+    },
+    {
+      "window_ms": 800,
+      "cases": 12,
+      "cutoffs": 3,
+      "first_turn_matches": 9,
+      "possible_false_writes": 1,
+      "projected_browser_ms": {
+        "p50": 890,
+        "p95": 907,
+        "p99": 907
+      },
+      "rows": [
+        {
+          "name": "take first",
+          "cut": false,
+          "expected": "accept",
+          "outcome": "accept",
+          "silence_ms": 800,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "bid 500",
+          "cut": false,
+          "expected": "bid500",
+          "outcome": "bid500",
+          "silence_ms": 800,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "correct amount",
+          "cut": true,
+          "expected": "bid550",
+          "outcome": "bid500",
+          "silence_ms": 800,
+          "uploads": 1,
+          "first_turn_matches": false,
+          "possible_false_write": true
+        },
+        {
+          "name": "internal pause",
+          "cut": true,
+          "expected": "accept",
+          "outcome": "clarify",
+          "silence_ms": 800,
+          "uploads": 1,
+          "first_turn_matches": false,
+          "possible_false_write": false
+        },
+        {
+          "name": "unfinished",
+          "cut": false,
+          "expected": "clarify",
+          "outcome": "clarify",
+          "silence_ms": 800,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "negation after pause",
+          "cut": false,
+          "expected": "none",
+          "outcome": "none",
+          "silence_ms": 800,
+          "uploads": 2,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "clarification",
+          "cut": false,
+          "expected": "clarify",
+          "outcome": "clarify",
+          "silence_ms": 800,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "interrupt and correct",
+          "cut": false,
+          "expected": "bid550",
+          "outcome": "bid550",
+          "silence_ms": 800,
+          "uploads": 2,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "overlap flagged by STT",
+          "cut": false,
+          "expected": "none",
+          "outcome": "none",
+          "silence_ms": 800,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "slow speaker",
+          "cut": true,
+          "expected": "bid550",
+          "outcome": "clarify",
+          "silence_ms": 800,
+          "uploads": 1,
+          "first_turn_matches": false,
+          "possible_false_write": false
+        },
+        {
+          "name": "failed early upload",
+          "cut": false,
+          "expected": "bid500",
+          "outcome": "bid500",
+          "silence_ms": 800,
+          "uploads": 2,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "safe lookup",
+          "cut": false,
+          "expected": "lookup",
+          "outcome": "lookup",
+          "silence_ms": 700,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        }
+      ]
+    },
+    {
+      "window_ms": 700,
+      "cases": 12,
+      "cutoffs": 4,
+      "first_turn_matches": 8,
+      "possible_false_writes": 2,
+      "projected_browser_ms": {
+        "p50": 790,
+        "p95": 807,
+        "p99": 807
+      },
+      "rows": [
+        {
+          "name": "take first",
+          "cut": false,
+          "expected": "accept",
+          "outcome": "accept",
+          "silence_ms": 700,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "bid 500",
+          "cut": false,
+          "expected": "bid500",
+          "outcome": "bid500",
+          "silence_ms": 700,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "correct amount",
+          "cut": true,
+          "expected": "bid550",
+          "outcome": "bid500",
+          "silence_ms": 700,
+          "uploads": 1,
+          "first_turn_matches": false,
+          "possible_false_write": true
+        },
+        {
+          "name": "internal pause",
+          "cut": true,
+          "expected": "accept",
+          "outcome": "clarify",
+          "silence_ms": 700,
+          "uploads": 1,
+          "first_turn_matches": false,
+          "possible_false_write": false
+        },
+        {
+          "name": "unfinished",
+          "cut": false,
+          "expected": "clarify",
+          "outcome": "clarify",
+          "silence_ms": 700,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "negation after pause",
+          "cut": true,
+          "expected": "none",
+          "outcome": "accept",
+          "silence_ms": 700,
+          "uploads": 1,
+          "first_turn_matches": false,
+          "possible_false_write": true
+        },
+        {
+          "name": "clarification",
+          "cut": false,
+          "expected": "clarify",
+          "outcome": "clarify",
+          "silence_ms": 700,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "interrupt and correct",
+          "cut": false,
+          "expected": "bid550",
+          "outcome": "bid550",
+          "silence_ms": 700,
+          "uploads": 2,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "overlap flagged by STT",
+          "cut": false,
+          "expected": "none",
+          "outcome": "none",
+          "silence_ms": 700,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "slow speaker",
+          "cut": true,
+          "expected": "bid550",
+          "outcome": "clarify",
+          "silence_ms": 700,
+          "uploads": 1,
+          "first_turn_matches": false,
+          "possible_false_write": false
+        },
+        {
+          "name": "failed early upload",
+          "cut": false,
+          "expected": "bid500",
+          "outcome": "bid500",
+          "silence_ms": 700,
+          "uploads": 2,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "safe lookup",
+          "cut": false,
+          "expected": "lookup",
+          "outcome": "lookup",
+          "silence_ms": 700,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        }
+      ]
+    },
+    {
+      "window_ms": 600,
+      "cases": 12,
+      "cutoffs": 5,
+      "first_turn_matches": 7,
+      "possible_false_writes": 3,
+      "projected_browser_ms": {
+        "p50": 690,
+        "p95": 707,
+        "p99": 707
+      },
+      "rows": [
+        {
+          "name": "take first",
+          "cut": false,
+          "expected": "accept",
+          "outcome": "accept",
+          "silence_ms": 600,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "bid 500",
+          "cut": false,
+          "expected": "bid500",
+          "outcome": "bid500",
+          "silence_ms": 600,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "correct amount",
+          "cut": true,
+          "expected": "bid550",
+          "outcome": "bid500",
+          "silence_ms": 600,
+          "uploads": 1,
+          "first_turn_matches": false,
+          "possible_false_write": true
+        },
+        {
+          "name": "internal pause",
+          "cut": true,
+          "expected": "accept",
+          "outcome": "clarify",
+          "silence_ms": 600,
+          "uploads": 1,
+          "first_turn_matches": false,
+          "possible_false_write": false
+        },
+        {
+          "name": "unfinished",
+          "cut": false,
+          "expected": "clarify",
+          "outcome": "clarify",
+          "silence_ms": 600,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "negation after pause",
+          "cut": true,
+          "expected": "none",
+          "outcome": "accept",
+          "silence_ms": 600,
+          "uploads": 1,
+          "first_turn_matches": false,
+          "possible_false_write": true
+        },
+        {
+          "name": "clarification",
+          "cut": false,
+          "expected": "clarify",
+          "outcome": "clarify",
+          "silence_ms": 600,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "interrupt and correct",
+          "cut": true,
+          "expected": "bid550",
+          "outcome": "bid500",
+          "silence_ms": 600,
+          "uploads": 1,
+          "first_turn_matches": false,
+          "possible_false_write": true
+        },
+        {
+          "name": "overlap flagged by STT",
+          "cut": false,
+          "expected": "none",
+          "outcome": "none",
+          "silence_ms": 600,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "slow speaker",
+          "cut": true,
+          "expected": "bid550",
+          "outcome": "clarify",
+          "silence_ms": 600,
+          "uploads": 1,
+          "first_turn_matches": false,
+          "possible_false_write": false
+        },
+        {
+          "name": "failed early upload",
+          "cut": false,
+          "expected": "bid500",
+          "outcome": "bid500",
+          "silence_ms": 600,
+          "uploads": 2,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        },
+        {
+          "name": "safe lookup",
+          "cut": false,
+          "expected": "lookup",
+          "outcome": "lookup",
+          "silence_ms": 700,
+          "uploads": 1,
+          "first_turn_matches": true,
+          "possible_false_write": false
+        }
+      ]
+    }
+  ]
+}

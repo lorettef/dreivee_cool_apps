@@ -2,7 +2,8 @@
 
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowLeft, Mic, MicOff, SendHorizontal, X } from "lucide-react";
-import { answerVoiceTranscript } from "@/shared/api/generated/clients/answerVoiceTranscript";
+import axios from "axios";
+import type { VoiceAnswerResponse } from "@/shared/api/generated/types";
 import { streamAnswer, VoiceConnectionLost } from "./stream-answer";
 import type { VoiceTiming } from "./voice-timing";
 import { recommendationSource } from "./demo-log";
@@ -38,7 +39,8 @@ export function useConversation(ride: Ride, apiOrigin: string, session: { curren
   active: boolean, play: ReturnType<typeof useReplySpeech>["play"],
   stop: () => void, waitingCue: (timing?: VoiceTiming) => (() => void) | undefined,
   endConversation: (timing?: VoiceTiming) => Promise<void>,
-  setSmartStatus: (enabled: boolean, state?: { work_state?: Ride["workState"]; stage: Ride["stage"] }, answer?: string) => void) {
+  setSmartStatus: (enabled: boolean, state?: { work_state?: Ride["workState"]; stage: Ride["stage"] }, answer?: string) => void,
+  rememberOrder: (id: string, version: string) => void) {
   const [turns, setTurns] = useState<Turn[]>([]);
   const pending = useRef<{ done: Promise<void>; interrupted: boolean } | null>(null);
   function interrupt() {
@@ -64,6 +66,8 @@ export function useConversation(ride: Ride, apiOrigin: string, session: { curren
     let clipUrl: string | undefined;
     let shouldEnd = false;
     let noticeDeadline: number | undefined;
+    let orderVersion: string | undefined;
+    let recommendedOrder: string | undefined;
     let prefix = "";
     let finishSpeech: ((text: string) => void) | undefined;
     let cancelCue: (() => void) | undefined;
@@ -81,13 +85,15 @@ export function useConversation(ride: Ride, apiOrigin: string, session: { curren
         play(phrase, remainder, timing);
       }, () => {
         if (voiceActive() && !prefix && !cancelCue) cancelCue = waitingCue(timing);
-      }, voiceActive) : await answerVoiceTranscript(payload, { baseURL: apiOrigin });
+      }, voiceActive) : (await axios.post<VoiceAnswerResponse>(apiOrigin + "/api/voice/answer/", payload, { withCredentials: true })).data;
       timing?.answerReady();
-      if (result.state) ride.sync(result.state);
-      if (session.current === voiceSession && result.smart_enabled !== undefined) {
+      const current = !result.state || ride.sync(result.state);
+      if (current && session.current === voiceSession && result.smart_enabled !== undefined) {
         setSmartStatus(result.smart_enabled, result.state, result.answer);
       }
       noticeDeadline = result.log_details?.notice_expires_at_ms;
+      orderVersion = result.log_details?.order_version;
+      recommendedOrder = result.log_details?.order_id;
       if (result.log_details) {
         const details = result.log_details;
         timing?.log.details(details.action === "recommend"
@@ -121,19 +127,38 @@ export function useConversation(ride: Ride, apiOrigin: string, session: { curren
     if (voiceActive()) {
       if (prefix && !matches) stop();
       if (speech && (!prefix || !matches)) {
-        if (noticeDeadline === undefined) {
+        if (noticeDeadline === undefined && !orderVersion) {
           void play(speech, undefined, timing, clipUrl);
         } else {
           const deadline = noticeDeadline;
-          let expired = Date.now() >= deadline;
+          let expired = deadline !== undefined && ride.clock.now() >= deadline;
+          let unavailable = false;
           if (!expired) {
-            await play(speech, undefined, timing, clipUrl, undefined, timing?.log, async () => {
-              expired = Date.now() >= deadline;
-              return voiceActive() && !expired;
+            const started = await play(speech, undefined, timing, clipUrl, undefined, timing?.log, async signal => {
+              expired = deadline !== undefined && ride.clock.now() >= deadline;
+              if (!voiceActive() || request.interrupted || expired) return false;
+              if (orderVersion && recommendedOrder) {
+                try {
+                  const response = await fetch(`${apiOrigin}/api/demo/recommendation/`, {
+                    method: "POST", credentials: "include", headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ ...await ride.context(), candidate: recommendedOrder,
+                      order_version: orderVersion, validate_only: true }), signal,
+                  });
+                  unavailable = response.status !== 200;
+                } catch {
+                  unavailable = !signal.aborted;
+                  return false;
+                }
+              }
+              expired = deadline !== undefined && ride.clock.now() >= deadline;
+              return voiceActive() && !request.interrupted && !expired && !unavailable;
+            }, () => {
+              if (recommendedOrder && orderVersion) rememberOrder(recommendedOrder, orderVersion);
             });
+            if (!started && !expired && !unavailable) timing?.finish("cancelled");
           }
-          if (expired && voiceActive()) {
-            const message = "Время отклика на уведомление истекло.";
+          if ((expired || unavailable) && voiceActive() && !request.interrupted) {
+            const message = expired ? "Время отклика на уведомление истекло." : "Заказ уже недоступен.";
             setTurns(previous => previous.map(turn => turn.sentAt === sentAt
               ? { ...turn, reply: message, speech: message, clipUrl: undefined } : turn));
             timing?.log.details({ action: "info" });

@@ -1,0 +1,348 @@
+{
+  "containers": [
+    "driveassist-shift-qa-backend-1 0.15% 125.6MiB / 7.622GiB 0B / 24.6kB",
+    "driveassist-shift-qa-frontend-1 0.00% 89.65MiB / 7.622GiB 4.1kB / 868kB",
+    "driveassist-shift-qa-postgres-1 0.02% 574.8MiB / 7.622GiB 177MB / 1.45GB",
+    "driveassist-shift-qa-redis-1 0.42% 4.277MiB / 7.622GiB 578kB / 0B"
+  ],
+  "after_restart": [
+    {
+      "cold_prepare_ms": 209.665,
+      "first_snapshot_ms": 26.26,
+      "warm_poll_ms": [
+        16.373,
+        21.089,
+        14.084,
+        14.45,
+        14.495,
+        16.528
+      ],
+      "parallel_poll_ms": [
+        66.043,
+        27.395,
+        28.157
+      ],
+      "controlled_preview": [
+        {
+          "offset": 0,
+          "refresh_ms": 279.064,
+          "feed": 1,
+          "notices": 0,
+          "finished": false
+        },
+        {
+          "offset": 30,
+          "refresh_ms": 0.279,
+          "feed": 14,
+          "notices": 0,
+          "finished": false
+        },
+        {
+          "offset": 180,
+          "refresh_ms": 0.298,
+          "feed": 15,
+          "notices": 0,
+          "finished": false
+        },
+        {
+          "offset": 300,
+          "refresh_ms": 0.271,
+          "feed": 19,
+          "notices": 0,
+          "finished": false
+        },
+        {
+          "offset": 599,
+          "refresh_ms": 0.206,
+          "feed": 16,
+          "notices": 0,
+          "finished": false
+        },
+        {
+          "offset": 600,
+          "refresh_ms": 0.01,
+          "feed": 0,
+          "notices": 0,
+          "finished": true
+        },
+        {
+          "offset": 900,
+          "refresh_ms": 0.005,
+          "feed": 0,
+          "notices": 0,
+          "finished": true
+        }
+      ],
+      "sqlite_plan": [
+        [
+          4,
+          0,
+          0,
+          "SEARCH shift_group USING COVERING INDEX sqlite_autoindex_shift_group_1 (shift_id=?)"
+        ],
+        [
+          10,
+          0,
+          0,
+          "SEARCH files USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      ],
+      "preview_tie_examples": [
+        {
+          "shift_id": 35098,
+          "offset": 3.0,
+          "frames": 2,
+          "absent_from_last": 6,
+          "absent_from_feed": 6,
+          "last_frame_orders": 11,
+          "actual_feed_orders": 11
+        },
+        {
+          "shift_id": 47033,
+          "offset": 343.0,
+          "frames": 2,
+          "absent_from_last": 5,
+          "absent_from_feed": 5,
+          "last_frame_orders": 19,
+          "actual_feed_orders": 19
+        },
+        {
+          "shift_id": 70746,
+          "offset": 190.0,
+          "frames": 2,
+          "absent_from_last": 4,
+          "absent_from_feed": 4,
+          "last_frame_orders": 16,
+          "actual_feed_orders": 16
+        }
+      ]
+    },
+    {
+      "cold_prepare_ms": 238.681,
+      "first_snapshot_ms": 27.476,
+      "warm_poll_ms": [
+        21.054,
+        15.135,
+        16.241,
+        16.0,
+        16.061,
+        14.874
+      ],
+      "parallel_poll_ms": [
+        53.403,
+        23.63,
+        22.763
+      ],
+      "controlled_preview": [
+        {
+          "offset": 0,
+          "refresh_ms": 294.885,
+          "feed": 1,
+          "notices": 0,
+          "finished": false
+        },
+        {
+          "offset": 30,
+          "refresh_ms": 0.211,
+          "feed": 14,
+          "notices": 0,
+          "finished": false
+        },
+        {
+          "offset": 180,
+          "refresh_ms": 0.182,
+          "feed": 15,
+          "notices": 0,
+          "finished": false
+        },
+        {
+          "offset": 300,
+          "refresh_ms": 0.217,
+          "feed": 19,
+          "notices": 0,
+          "finished": false
+        },
+        {
+          "offset": 599,
+          "refresh_ms": 0.211,
+          "feed": 16,
+          "notices": 0,
+          "finished": false
+        },
+        {
+          "offset": 600,
+          "refresh_ms": 0.01,
+          "feed": 0,
+          "notices": 0,
+          "finished": true
+        },
+        {
+          "offset": 900,
+          "refresh_ms": 0.005,
+          "feed": 0,
+          "notices": 0,
+          "finished": true
+        }
+      ],
+      "sqlite_plan": [
+        [
+          4,
+          0,
+          0,
+          "SEARCH shift_group USING COVERING INDEX sqlite_autoindex_shift_group_1 (shift_id=?)"
+        ],
+        [
+          10,
+          0,
+          0,
+          "SEARCH files USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      ],
+      "preview_tie_examples": [
+        {
+          "shift_id": 35098,
+          "offset": 3.0,
+          "frames": 2,
+          "absent_from_last": 6,
+          "absent_from_feed": 6,
+          "last_frame_orders": 11,
+          "actual_feed_orders": 11
+        },
+        {
+          "shift_id": 47033,
+          "offset": 343.0,
+          "frames": 2,
+          "absent_from_last": 5,
+          "absent_from_feed": 5,
+          "last_frame_orders": 19,
+          "actual_feed_orders": 19
+        },
+        {
+          "shift_id": 70746,
+          "offset": 190.0,
+          "frames": 2,
+          "absent_from_last": 4,
+          "absent_from_feed": 4,
+          "last_frame_orders": 16,
+          "actual_feed_orders": 16
+        }
+      ]
+    },
+    {
+      "cold_prepare_ms": 232.891,
+      "first_snapshot_ms": 25.966,
+      "warm_poll_ms": [
+        17.312,
+        15.532,
+        15.262,
+        18.044,
+        17.809,
+        17.192
+      ],
+      "parallel_poll_ms": [
+        67.512,
+        24.712,
+        25.463
+      ],
+      "controlled_preview": [
+        {
+          "offset": 0,
+          "refresh_ms": 310.503,
+          "feed": 1,
+          "notices": 0,
+          "finished": false
+        },
+        {
+          "offset": 30,
+          "refresh_ms": 0.218,
+          "feed": 14,
+          "notices": 0,
+          "finished": false
+        },
+        {
+          "offset": 180,
+          "refresh_ms": 0.188,
+          "feed": 15,
+          "notices": 0,
+          "finished": false
+        },
+        {
+          "offset": 300,
+          "refresh_ms": 0.257,
+          "feed": 19,
+          "notices": 0,
+          "finished": false
+        },
+        {
+          "offset": 599,
+          "refresh_ms": 0.197,
+          "feed": 16,
+          "notices": 0,
+          "finished": false
+        },
+        {
+          "offset": 600,
+          "refresh_ms": 0.009,
+          "feed": 0,
+          "notices": 0,
+          "finished": true
+        },
+        {
+          "offset": 900,
+          "refresh_ms": 0.006,
+          "feed": 0,
+          "notices": 0,
+          "finished": true
+        }
+      ],
+      "sqlite_plan": [
+        [
+          4,
+          0,
+          0,
+          "SEARCH shift_group USING COVERING INDEX sqlite_autoindex_shift_group_1 (shift_id=?)"
+        ],
+        [
+          10,
+          0,
+          0,
+          "SEARCH files USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      ],
+      "preview_tie_examples": [
+        {
+          "shift_id": 35098,
+          "offset": 3.0,
+          "frames": 2,
+          "absent_from_last": 6,
+          "absent_from_feed": 6,
+          "last_frame_orders": 11,
+          "actual_feed_orders": 11
+        },
+        {
+          "shift_id": 47033,
+          "offset": 343.0,
+          "frames": 2,
+          "absent_from_last": 5,
+          "absent_from_feed": 5,
+          "last_frame_orders": 19,
+          "actual_feed_orders": 19
+        },
+        {
+          "shift_id": 70746,
+          "offset": 190.0,
+          "frames": 2,
+          "absent_from_last": 4,
+          "absent_from_feed": 4,
+          "last_frame_orders": 16,
+          "actual_feed_orders": 16
+        }
+      ]
+    }
+  ],
+  "redis_keys": "0",
+  "redis_stats": [
+    "keyspace_hits:0",
+    "keyspace_misses:0"
+  ]
+}

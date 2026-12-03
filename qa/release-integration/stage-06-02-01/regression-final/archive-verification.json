@@ -1,0 +1,60 @@
+{
+  "carry_in": {
+    "shifts": 1142,
+    "expected": 1155,
+    "selected": 1155,
+    "missing": 0,
+    "unexpected": 0
+  },
+  "real_api": {
+    "shift": 379,
+    "ready": 201,
+    "started": 200,
+    "active_notices": 1,
+    "remaining_ms": [
+      14000
+    ]
+  },
+  "reader_recovery": {
+    "first": {
+      "available": false,
+      "reason": "FileNotFoundError"
+    },
+    "during_backoff": {
+      "available": false,
+      "reason": "FileNotFoundError"
+    },
+    "after_backoff": {
+      "available": true
+    }
+  },
+  "window_prototype": [
+    {
+      "shift": 61871,
+      "previous_frames": 25,
+      "following_frames": 0,
+      "prior_frame_retained_by_prototype": true,
+      "actual_feed_at_boundary": 16,
+      "next_frame_offset_s": null,
+      "carry_notices": 0
+    },
+    {
+      "shift": 19921,
+      "previous_frames": 5,
+      "following_frames": 73,
+      "prior_frame_retained_by_prototype": true,
+      "actual_feed_at_boundary": 5,
+      "next_frame_offset_s": 254.0,
+      "carry_notices": 0
+    },
+    {
+      "shift": 63357,
+      "previous_frames": 91,
+      "following_frames": 153,
+      "prior_frame_retained_by_prototype": true,
+      "actual_feed_at_boundary": 20,
+      "next_frame_offset_s": 23.0,
+      "carry_notices": 0
+    }
+  ]
+}

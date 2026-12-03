@@ -1,0 +1,32 @@
+[
+  {
+    "service": "frontend",
+    "memory_peak_bytes": 99299328,
+    "cpu_usage_us": 11920883,
+    "pid1_rss_peak": "132604 kB"
+  },
+  {
+    "service": "backend",
+    "memory_peak_bytes": 257626112,
+    "cpu_usage_us": 29196242,
+    "pid1_rss_peak": "245032 kB"
+  },
+  {
+    "service": "caddy",
+    "memory_peak_bytes": 67133440,
+    "cpu_usage_us": 31230369,
+    "pid1_rss_peak": "54440 kB"
+  },
+  {
+    "service": "postgres",
+    "memory_peak_bytes": 406364160,
+    "cpu_usage_us": 72956708,
+    "pid1_rss_peak": "26968 kB"
+  },
+  {
+    "service": "redis",
+    "memory_peak_bytes": 19374080,
+    "cpu_usage_us": 34900452,
+    "pid1_rss_peak": "9132 kB"
+  }
+]

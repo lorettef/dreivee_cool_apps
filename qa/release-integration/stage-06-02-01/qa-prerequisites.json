@@ -1,0 +1,7 @@
+{
+  "QA_GROQ_API_KEY": false,
+  "QA_OPENAI_API_KEY": false,
+  "QA_OPENAI_MODEL": false,
+  "QA_FISH_AUDIO_API_KEY": false,
+  "local_wake_model": false
+}

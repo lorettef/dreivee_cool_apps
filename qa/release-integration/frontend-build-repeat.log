@@ -1,0 +1,238 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 656B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 707B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:22-bookworm-slim
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 68B done
+#4 DONE 0.0s
+
+#5 [development 1/4] FROM docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+#5 resolve docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 33.20kB 0.0s done
+#6 DONE 0.0s
+
+#7 [development 2/4] WORKDIR /app
+#7 CACHED
+
+#8 [development 3/4] COPY package.json package-lock.json ./
+#8 CACHED
+
+#9 [development 4/4] RUN npm ci --no-audit --no-fund
+#9 CACHED
+
+#10 [build 1/2] COPY . .
+#10 DONE 0.3s
+
+#11 [build 2/2] RUN npm run build
+#11 0.346
+#11 0.346 > prebuild
+#11 0.346 > npm run api:generate
+#11 0.346
+#11 0.463
+#11 0.463 > api:generate
+#11 0.463 > kubb generate
+#11 0.463
+#11 3.536 Configuration started
+#11 3.536 ℹ Config loaded kubb.config.ts
+#11 3.536 ✓ Config loaded successfully kubb.config.ts
+#11 3.536 Configuration completed
+#11 3.537 Kubb CLI 🧩
+#11 3.540 Generation started
+#11 3.540 ℹ Setup generation ./openapi.yaml
+#11 3.549 ℹ Build generation ./openapi.yaml
+#11 3.550 Generating plugin-oas
+#11 3.798 plugin-oas completed in 248ms
+#11 3.798 Generating plugin-ts
+#11 4.156 plugin-ts completed in 358ms
+#11 4.156 Generating plugin-client
+#11 4.264 plugin-client completed in 108ms
+#11 4.264 Generating plugin-react-query
+#11 4.393 plugin-react-query completed in 129ms
+#11 4.398 Writing 117 files
+#11 4.415 Writing src/shared/api/generated/index.ts
+#11 4.425 Writing src/shared/api/generated/types/index.ts
+#11 4.431 Writing src/shared/api/generated/hooks/index.ts
+#11 4.434 Writing src/shared/api/generated/.kubb/config.ts
+#11 4.439 Writing src/shared/api/generated/clients/index.ts
+#11 4.443 Writing src/shared/api/generated/types/NullEnum.ts
+#11 4.449 Writing src/shared/api/generated/types/HealthOk.ts
+#11 4.452 Writing src/shared/api/generated/types/RoleEnum.ts
+#11 4.458 Writing src/shared/api/generated/types/DemoDraft.ts
+#11 4.462 Writing src/shared/api/generated/types/StageEnum.ts
+#11 4.465 Writing src/shared/api/generated/types/DemoReply.ts
+#11 4.469 Writing src/shared/api/generated/types/GetHealth.ts
+#11 4.472 Writing src/shared/api/generated/types/ZoneAdvice.ts
+#11 4.475 Writing src/shared/api/generated/types/VoiceError.ts
+#11 4.478 Writing src/shared/api/generated/types/DemoMessage.ts
+#11 4.481 Writing src/shared/api/generated/types/ReplayShift.ts
+#11 4.486 Writing src/shared/api/generated/clients/getHealth.ts
+#11 4.491 Writing src/shared/api/generated/schemas/healthOk.json
+#11 4.493 Writing src/shared/api/generated/schemas/nullEnum.json
+#11 4.496 Writing src/shared/api/generated/schemas/roleEnum.json
+#11 4.500 Writing src/shared/api/generated/types/DecisionEnum.ts
+#11 4.504 Writing src/shared/api/generated/types/EarningsMode.ts
+#11 4.508 Writing src/shared/api/generated/types/DemoSnapshot.ts
+#11 4.513 Writing src/shared/api/generated/hooks/useGetHealth.ts
+#11 4.516 Writing src/shared/api/generated/schemas/demoDraft.json
+#11 4.520 Writing src/shared/api/generated/schemas/demoReply.json
+#11 4.523 Writing src/shared/api/generated/schemas/stageEnum.json
+#11 4.527 Writing src/shared/api/generated/types/CompletedTrip.ts
+#11 4.531 Writing src/shared/api/generated/types/RecipientEnum.ts
+#11 4.536 Writing src/shared/api/generated/types/WorkStateEnum.ts
+#11 4.540 Writing src/shared/api/generated/types/SpeakerResult.ts
+#11 4.542 Writing src/shared/api/generated/schemas/voiceError.json
+#11 4.545 Writing src/shared/api/generated/schemas/zoneAdvice.json
+#11 4.550 Writing src/shared/api/generated/types/DemoLogDetails.ts
+#11 4.554 Writing src/shared/api/generated/types/TripPromptEnum.ts
+#11 4.559 Writing src/shared/api/generated/types/SubmittedOffer.ts
+#11 4.563 Writing src/shared/api/generated/schemas/demoMessage.json
+#11 4.567 Writing src/shared/api/generated/schemas/replayShift.json
+#11 4.571 Writing src/shared/api/generated/types/DemandEventEnum.ts
+#11 4.575 Writing src/shared/api/generated/types/DemandSelection.ts
+#11 4.577 Writing src/shared/api/generated/types/VoiceTranscript.ts
+#11 4.582 Writing src/shared/api/generated/types/SynthesizeVoice.ts
+#11 4.586 Writing src/shared/api/generated/types/TranscribeVoice.ts
+#11 4.590 Writing src/shared/api/generated/schemas/decisionEnum.json
+#11 4.592 Writing src/shared/api/generated/schemas/demoSnapshot.json
+#11 4.595 Writing src/shared/api/generated/schemas/earningsMode.json
+#11 4.598 Writing src/shared/api/generated/types/DemandPeriodEnum.ts
+#11 4.601 Writing src/shared/api/generated/types/FinalReplayReply.ts
+#11 4.606 Writing src/shared/api/generated/types/ApplyDemoCommand.ts
+#11 4.610 Writing src/shared/api/generated/types/CheckDriverVoice.ts
+#11 4.613 Writing src/shared/api/generated/schemas/completedTrip.json
+#11 4.618 Writing src/shared/api/generated/schemas/recipientEnum.json
+#11 4.623 Writing src/shared/api/generated/schemas/speakerResult.json
+#11 4.626 Writing src/shared/api/generated/schemas/workStateEnum.json
+#11 4.629 Writing src/shared/api/generated/types/HealthUnavailable.ts
+#11 4.634 Writing src/shared/api/generated/types/AskVoiceAssistant.ts
+#11 4.639 Writing src/shared/api/generated/clients/synthesizeVoice.ts
+#11 4.643 Writing src/shared/api/generated/clients/transcribeVoice.ts
+#11 4.647 Writing src/shared/api/generated/schemas/demoLogDetails.json
+#11 4.649 Writing src/shared/api/generated/schemas/submittedOffer.json
+#11 4.652 Writing src/shared/api/generated/schemas/tripPromptEnum.json
+#11 4.656 Writing src/shared/api/generated/types/DemandDistrictEnum.ts
+#11 4.660 Writing src/shared/api/generated/types/DemoContextRequest.ts
+#11 4.664 Writing src/shared/api/generated/types/HealthOkStatusEnum.ts
+#11 4.666 Writing src/shared/api/generated/types/VoiceUploadRequest.ts
+#11 4.669 Writing src/shared/api/generated/types/PrepareFinalReplay.ts
+#11 4.676 Writing src/shared/api/generated/clients/applyDemoCommand.ts
+#11 4.679 Writing src/shared/api/generated/clients/checkDriverVoice.ts
+#11 4.683 Writing src/shared/api/generated/hooks/useSynthesizeVoice.ts
+#11 4.688 Writing src/shared/api/generated/hooks/useTranscribeVoice.ts
+#11 4.693 Writing src/shared/api/generated/schemas/demandEventEnum.json
+#11 4.699 Writing src/shared/api/generated/schemas/demandSelection.json
+#11 4.701 Writing src/shared/api/generated/schemas/voiceTranscript.json
+#11 4.705 Writing src/shared/api/generated/types/VoiceAnswerResponse.ts
+#11 4.707 Writing src/shared/api/generated/clients/askVoiceAssistant.ts
+#11 4.713 Writing src/shared/api/generated/hooks/useApplyDemoCommand.ts
+#11 4.718 Writing src/shared/api/generated/hooks/useCheckDriverVoice.ts
+#11 4.721 Writing src/shared/api/generated/schemas/demandPeriodEnum.json
+#11 4.724 Writing src/shared/api/generated/schemas/finalReplayReply.json
+#11 4.727 Writing src/shared/api/generated/types/StreamVoiceAssistant.ts
+#11 4.731 Writing src/shared/api/generated/clients/prepareFinalReplay.ts
+#11 4.736 Writing src/shared/api/generated/hooks/useGetHealthSuspense.ts
+#11 4.741 Writing src/shared/api/generated/hooks/useAskVoiceAssistant.ts
+#11 4.744 Writing src/shared/api/generated/schemas/healthUnavailable.json
+#11 4.747 Writing src/shared/api/generated/types/HistoryMessageRequest.ts
+#11 4.750 Writing src/shared/api/generated/types/SpeakerRequestRequest.ts
+#11 4.754 Writing src/shared/api/generated/types/AnswerVoiceTranscript.ts
+#11 4.757 Writing src/shared/api/generated/hooks/usePrepareFinalReplay.ts
+#11 4.760 Writing src/shared/api/generated/schemas/demandDistrictEnum.json
+#11 4.763 Writing src/shared/api/generated/schemas/demoContextRequest.json
+#11 4.765 Writing src/shared/api/generated/schemas/healthOkStatusEnum.json
+#11 4.767 Writing src/shared/api/generated/schemas/voiceUploadRequest.json
+#11 4.770 Writing src/shared/api/generated/types/VoiceAssistantResponse.ts
+#11 4.773 Writing src/shared/api/generated/clients/streamVoiceAssistant.ts
+#11 4.776 Writing src/shared/api/generated/schemas/voiceAnswerResponse.json
+#11 4.779 Writing src/shared/api/generated/clients/answerVoiceTranscript.ts
+#11 4.782 Writing src/shared/api/generated/hooks/useStreamVoiceAssistant.ts
+#11 4.784 Writing src/shared/api/generated/types/DemoLogDetailsActionEnum.ts
+#11 4.787 Writing src/shared/api/generated/hooks/useAnswerVoiceTranscript.ts
+#11 4.790 Writing src/shared/api/generated/schemas/historyMessageRequest.json
+#11 4.796 Writing src/shared/api/generated/schemas/speakerRequestRequest.json
+#11 4.798 Writing src/shared/api/generated/types/DemandSelectionActionEnum.ts
+#11 4.802 Writing src/shared/api/generated/types/DemoCommandRequestRequest.ts
+#11 4.805 Writing src/shared/api/generated/types/VoiceAnswerRequestRequest.ts
+#11 4.807 Writing src/shared/api/generated/schemas/voiceAssistantResponse.json
+#11 4.810 Writing src/shared/api/generated/types/HealthUnavailableStatusEnum.ts
+#11 4.815 Writing src/shared/api/generated/schemas/demoLogDetailsActionEnum.json
+#11 4.818 Writing src/shared/api/generated/types/DemoCommandRequestActionEnum.ts
+#11 4.821 Writing src/shared/api/generated/types/VoiceSynthesisRequestRequest.ts
+#11 4.823 Writing src/shared/api/generated/schemas/demandSelectionActionEnum.json
+#11 4.826 Writing src/shared/api/generated/schemas/demoCommandRequestRequest.json
+#11 4.828 Writing src/shared/api/generated/schemas/voiceAnswerRequestRequest.json
+#11 4.831 Writing src/shared/api/generated/schemas/healthUnavailableStatusEnum.json
+#11 4.833 Writing src/shared/api/generated/schemas/demoCommandRequestActionEnum.json
+#11 4.836 Writing src/shared/api/generated/schemas/voiceSynthesisRequestRequest.json
+#11 4.838 Writing src/shared/api/generated/types/VoiceAssistantResponseStatusEnum.ts
+#11 4.840 Writing src/shared/api/generated/schemas/voiceAssistantResponseStatusEnum.json
+#11 4.841 Files written successfully
+#11 4.841 ℹ Load summary
+#11 4.841 ✓ Generation successfully ./openapi.yaml
+#11 4.842 Generation completed
+#11 4.842 ───────────────────────────
+#11 4.842 Plugins:          4 successful, 4 total
+#11 4.842 Generated:        117 files in 1.30s
+#11 4.842 Output:           /app/src/shared/api/generated
+#11 4.842 ───────────────────────────
+#11 6.721
+#11 6.721 > build
+#11 6.721 > next build --webpack
+#11 6.721
+#11 7.308 ▲ Next.js 16.4.6 (webpack)
+#11 7.336 ✓ Running next.config.mjs took 26ms
+#11 7.387
+#11 7.428   Creating an optimized production build ...
+#11 28.62 ✓ Compiled successfully in 18.2s
+#11 28.62   Running TypeScript ...
+#11 35.40 app/demo-order.tsx(365,94): error TS2353: Object literal may only specify known properties, and 'withCredentials' does not exist in type 'Partial<RequestConfig<DemoCommandRequestRequest>> & { client?: Client | undefined; }'.
+#11 35.40 app/driver-chat.tsx(87,84): error TS2353: Object literal may only specify known properties, and 'withCredentials' does not exist in type 'Partial<RequestConfig<VoiceAnswerRequestRequest>> & { client?: Client | undefined; }'.
+#11 35.40 app/voice-recorder.tsx(155,7): error TS2353: Object literal may only specify known properties, and 'withCredentials' does not exist in type 'Partial<RequestConfig<VoiceUploadRequest>> & { client?: Client | undefined; }'.
+#11 35.40 app/voice-recorder.tsx(600,31): error TS2339: Property 'response' does not exist on type 'Error'.
+#11 35.42 Failed to type check.
+#11 35.42
+#11 ERROR: process "/bin/sh -c npm run build" did not complete successfully: exit code: 1
+------
+ > [build 2/2] RUN npm run build:
+7.387
+7.428   Creating an optimized production build ...
+28.62 ✓ Compiled successfully in 18.2s
+28.62   Running TypeScript ...
+35.40 app/demo-order.tsx(365,94): error TS2353: Object literal may only specify known properties, and 'withCredentials' does not exist in type 'Partial<RequestConfig<DemoCommandRequestRequest>> & { client?: Client | undefined; }'.
+35.40 app/driver-chat.tsx(87,84): error TS2353: Object literal may only specify known properties, and 'withCredentials' does not exist in type 'Partial<RequestConfig<VoiceAnswerRequestRequest>> & { client?: Client | undefined; }'.
+35.40 app/voice-recorder.tsx(155,7): error TS2353: Object literal may only specify known properties, and 'withCredentials' does not exist in type 'Partial<RequestConfig<VoiceUploadRequest>> & { client?: Client | undefined; }'.
+35.40 app/voice-recorder.tsx(600,31): error TS2339: Property 'response' does not exist on type 'Error'.
+35.42 Failed to type check.
+35.42
+------
+Dockerfile:11
+
+--------------------
+
+   9 |     COPY . .
+
+  10 |     ARG NEXT_PUBLIC_API_ORIGIN
+
+  11 | >>> RUN npm run build
+
+  12 |
+
+  13 |     FROM node:22-bookworm-slim
+
+--------------------
+
+failed to solve: process "/bin/sh -c npm run build" did not complete successfully: exit code: 1
+
+
+
+View build details: docker-desktop://dashboard/build/default/default/4vtlco5v857rnegwqq1h95x64

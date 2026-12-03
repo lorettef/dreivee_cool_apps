@@ -14,7 +14,8 @@ type EarlyResult = { reply: VoiceTranscript; upload: number; received: number };
 type Interruption = { text: string; done?: Promise<void> };
 
 export function useVoiceInput(enabled: boolean, waiting: boolean, workspaceRef: RefObject<HTMLDivElement | null>,
-  onAudio: (audio: File, speechEnd: number, source: "vad" | "manual", early?: Promise<EarlyResult | undefined>, interruption?: Interruption) => void,
+  onAudio: (audio: File, speechEnd: number, source: "vad" | "manual", sentManually: boolean,
+    early?: Promise<EarlyResult | undefined>, interruption?: Interruption) => void,
   onFailure: (message: string) => void,
   onEarlyAudio: (audio: File, signal: AbortSignal) => Promise<VoiceTranscript>,
   sharedAudioContext: RefObject<AudioContext | null>, noisyCabin: boolean, verifySpeaker: boolean,
@@ -99,7 +100,8 @@ export function useVoiceInput(enabled: boolean, waiting: boolean, workspaceRef: 
     let lastVoice = 0;
     let manualEnd: number | undefined;
     let started = performance.now();
-    const earlyDelay = verifySpeaker ? undefined : earlyPauseMs(mimeType, window.location.search);
+    const manualQA = new URLSearchParams(location.search).get("qa_manual_voice") === "1";
+    const earlyDelay = verifySpeaker || manualQA ? undefined : earlyPauseMs(mimeType, window.location.search);
     const early = createEarlyTranscription<EarlyResult>();
     let requestedEarly = false;
     let flushAt: number | undefined;
@@ -132,7 +134,7 @@ export function useVoiceInput(enabled: boolean, waiting: boolean, workspaceRef: 
           if (audio.size) {
             const uploadable = await withWebmDuration(audio, performance.now() - started);
             if (!disposed) {
-              submit(uploadable, manualEnd ?? lastVoice, manualEnd === undefined ? "vad" : "manual", early.take(), interruption);
+              submit(uploadable, lastVoice || manualEnd || started, lastVoice ? "vad" : "manual", manualEnd !== undefined, early.take(), interruption);
               setInterrupting(false);
             }
           }
@@ -141,6 +143,8 @@ export function useVoiceInput(enabled: boolean, waiting: boolean, workspaceRef: 
           // Bound silent buffers without releasing the device or posting silence.
           chunks = [];
           loudSince = undefined;
+          lastVoice = 0;
+          capturingSpeech.current = false;
           started = performance.now();
           recorder.start();
           setRecording(recorder.state === "recording");
@@ -175,7 +179,7 @@ export function useVoiceInput(enabled: boolean, waiting: boolean, workspaceRef: 
       source = audioContext.createMediaStreamSource(stream);
       source.connect(meter);
       const samples = new Float32Array(meter.fftSize);
-      const updateDetection = () => setManual(audioContext.state !== "running");
+      const updateDetection = () => setManual(manualQA || audioContext.state !== "running");
       onAudioState = updateDetection;
       audioContext.addEventListener("statechange", updateDetection);
       updateDetection();
@@ -209,6 +213,13 @@ export function useVoiceInput(enabled: boolean, waiting: boolean, workspaceRef: 
             early.cancel();
             requestedEarly = false;
           }
+        }
+        if (manualQA) {
+          if (now - started >= 15_000) {
+            hasSpeech = false;
+            recorder.stop();
+          }
+          return;
         }
         const silence = now - lastVoice;
         if (hasSpeech ? silence >= early.silenceMs(({ reply }) => reply.fast_end === true || endsConversation(reply.transcript)) ||

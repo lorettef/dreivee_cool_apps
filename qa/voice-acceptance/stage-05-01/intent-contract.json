@@ -1,0 +1,58 @@
+[
+  {
+    "phrase": "Возьми первый заказ",
+    "fast_end": false,
+    "local_intent": {
+      "action": "accept",
+      "order": "market"
+    }
+  },
+  {
+    "phrase": "Предложи 500 рублей",
+    "fast_end": false,
+    "local_intent": {
+      "action": "bid",
+      "order": null,
+      "value": 500
+    }
+  },
+  {
+    "phrase": "Предложи 500… нет, 550",
+    "fast_end": false,
+    "local_intent": {
+      "action": "bid",
+      "order": null,
+      "value": 550
+    }
+  },
+  {
+    "phrase": "Предложи",
+    "fast_end": false,
+    "local_intent": {
+      "action": "clarify_bid"
+    }
+  },
+  {
+    "phrase": "Нет",
+    "fast_end": false,
+    "local_intent": null
+  },
+  {
+    "phrase": "Не бери заказ",
+    "fast_end": false,
+    "local_intent": null
+  },
+  {
+    "phrase": "У театра",
+    "fast_end": false,
+    "local_intent": null
+  },
+  {
+    "phrase": "Какой заказ лучше?",
+    "fast_end": true,
+    "local_intent": {
+      "action": "recommend"
+    }
+  }
+]
+

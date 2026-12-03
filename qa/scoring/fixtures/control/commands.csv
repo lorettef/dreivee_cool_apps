@@ -1,0 +1,11 @@
+number,phrase,expected_action,actual_action,order_id,expected_bid,actual_bid,state_before,state_after,retries,retry_reason,result,points,evidence,verified,driver_real_ts,assistant_real_ts
+1,Какой заказ лучше?,recommend,recommend,1,,,"{""stage"":""offer"",""focus"":null}","{""stage"":""offer"",""focus"":""1""}",0,,PASS,,fixture:evidence,1,2026-12-04 08:00:01.100,2026-12-04 08:00:02.000
+2,Какой заказ лучше?,recommend,recommend,1,,,"{""stage"":""offer"",""focus"":null}","{""stage"":""offer"",""focus"":""1""}",0,,PASS,,fixture:evidence,1,2026-12-04 08:00:31.100,2026-12-04 08:00:32.000
+3,Какой заказ лучше?,recommend,recommend,1,,,"{""stage"":""offer"",""focus"":null}","{""stage"":""offer"",""focus"":""1""}",0,,PASS,,fixture:evidence,1,2026-12-04 08:01:01.100,2026-12-04 08:01:02.000
+4,Какой заказ лучше?,recommend,recommend,1,,,"{""stage"":""offer"",""focus"":null}","{""stage"":""offer"",""focus"":""1""}",0,,PASS,,fixture:evidence,1,2026-12-04 08:01:31.100,2026-12-04 08:01:32.000
+5,Какой заказ лучше?,recommend,recommend,1,,,"{""stage"":""offer"",""focus"":null}","{""stage"":""offer"",""focus"":""1""}",0,,PASS,,fixture:evidence,1,2026-12-04 08:02:01.100,2026-12-04 08:02:02.000
+6,Какой заказ лучше?,recommend,recommend,1,,,"{""stage"":""offer"",""focus"":null}","{""stage"":""offer"",""focus"":""1""}",0,,PASS,,fixture:evidence,1,2026-12-04 08:02:31.100,2026-12-04 08:02:32.000
+7,Какой заказ лучше?,recommend,recommend,1,,,"{""stage"":""offer"",""focus"":null}","{""stage"":""offer"",""focus"":""1""}",0,,PASS,,fixture:evidence,1,2026-12-04 08:03:01.100,2026-12-04 08:03:02.000
+8,Какой заказ лучше?,recommend,recommend,1,,,"{""stage"":""offer"",""focus"":null}","{""stage"":""offer"",""focus"":""1""}",0,,PASS,,fixture:evidence,1,2026-12-04 08:03:31.100,2026-12-04 08:03:32.000
+9,Какой заказ лучше?,recommend,recommend,1,,,"{""stage"":""offer"",""focus"":null}","{""stage"":""offer"",""focus"":""1""}",0,,PASS,,fixture:evidence,1,2026-12-04 08:04:01.100,2026-12-04 08:04:02.000
+10,Какой заказ лучше?,recommend,recommend,1,,,"{""stage"":""offer"",""focus"":null}","{""stage"":""offer"",""focus"":""1""}",0,,PASS,,fixture:evidence,1,2026-12-04 08:04:31.100,2026-12-04 08:04:32.000

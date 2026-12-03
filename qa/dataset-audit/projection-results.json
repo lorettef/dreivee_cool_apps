@@ -1,0 +1,31 @@
+{
+  "carry_in": {
+    "near_start_notices": 1182,
+    "near_start_shifts": 1168,
+    "active_at_start_notices": 1155,
+    "active_at_start_shifts": 1142,
+    "wrong_driver": 0,
+    "future_order": 0,
+    "should_carry_notices": 3,
+    "active_notice_ids_in_backend": 0,
+    "archive_total_present_before_first_trip": true,
+    "archive_total_differs_from_fragment": true
+  },
+  "projection": {
+    "sample_offset_seconds": 0,
+    "feed_orders_compared": 20,
+    "differences": {
+      "distance": 0,
+      "fare": 0,
+      "suggested_fare": 0,
+      "trip_minutes": 0,
+      "zones": 0
+    },
+    "zone_on_source_frame": true,
+    "zone_in_replay_state": false,
+    "orders_with_on_way_zones": 20,
+    "ranked_without_preferences": 20,
+    "ranked_in_named_area": 0,
+    "ranked_with_named_direction": 0
+  }
+}

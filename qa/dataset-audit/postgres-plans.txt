@@ -1,0 +1,190 @@
+Pager usage is off.
+BEGIN
+SET
+SET
+replay.archive_shift
+QUERY PLAN
+Index Scan using shifts_pkey on shifts  (cost=0.29..8.31 rows=1 width=26) (actual time=0.017..0.019 rows=1 loops=1)
+  Index Cond: (shift_id = 42662)
+  Buffers: shared hit=3
+Settings: max_parallel_workers_per_gather = '0'
+Planning:
+  Buffers: shared hit=12
+Planning Time: 0.188 ms
+Execution Time: 0.092 ms
+(8 rows)
+replay.archive_slice smart notifications
+QUERY PLAN
+Sort  (cost=30.84..30.84 rows=1 width=16) (actual time=0.276..0.277 rows=6 loops=1)
+  Sort Key: sent_ts, order_id
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=8 read=6
+  ->  Index Scan using smart_notifications_pkey on smart_notifications  (cost=0.43..30.83 rows=1 width=16) (actual time=0.144..0.185 rows=6 loops=1)
+        Index Cond: ((shift_id = 42662) AND (sent_ts >= '2025-12-12 06:51:12'::timestamp without time zone) AND (sent_ts < '2025-12-12 07:01:12'::timestamp without time zone))
+        Buffers: shared hit=2 read=6
+Settings: max_parallel_workers_per_gather = '0'
+Planning:
+  Buffers: shared hit=84
+Planning Time: 0.548 ms
+Execution Time: 0.314 ms
+(12 rows)
+replay.archive_slice order fetch with sample key array from notices
+QUERY PLAN
+Index Scan using orders_pkey on orders  (cost=0.43..50.67 rows=6 width=22) (actual time=0.066..0.272 rows=6 loops=1)
+  Index Cond: (order_id = ANY ('{keys omitted}'::integer[]))
+  Buffers: shared hit=13 read=8
+Settings: max_parallel_workers_per_gather = '0'
+Planning:
+  Buffers: shared hit=54
+Planning Time: 0.545 ms
+Execution Time: 0.304 ms
+(8 rows)
+history.driver_shifts
+QUERY PLAN
+Limit  (cost=0.29..42.41 rows=10 width=24) (actual time=0.101..0.271 rows=10 loops=1)
+  Buffers: shared hit=14 read=1
+  ->  Index Scan Backward using shifts_driver_start_idx on shifts  (cost=0.29..88.75 rows=21 width=24) (actual time=0.099..0.268 rows=10 loops=1)
+        Index Cond: ((driver_id = <synthetic-driver>) AND (shift_start >= '2025-12-01 00:00:00'::timestamp without time zone) AND (shift_start < '2025-12-22 00:00:00'::timestamp without time zone))
+        Buffers: shared hit=14 read=1
+Settings: max_parallel_workers_per_gather = '0'
+Planning:
+  Buffers: shared hit=9
+Planning Time: 0.178 ms
+Execution Time: 0.297 ms
+(10 rows)
+history.driver_earnings
+QUERY PLAN
+Aggregate  (cost=71.39..71.41 rows=1 width=16) (actual time=0.168..0.170 rows=1 loops=1)
+  Buffers: shared hit=22
+  ->  Bitmap Heap Scan on shifts  (cost=4.56..71.12 rows=21 width=4) (actual time=0.041..0.157 rows=20 loops=1)
+        Recheck Cond: ((driver_id = <synthetic-driver>) AND (shift_start >= '2025-12-01 00:00:00'::timestamp without time zone) AND (shift_start < '2025-12-22 00:00:00'::timestamp without time zone))
+        Heap Blocks: exact=20
+        Buffers: shared hit=22
+        ->  Bitmap Index Scan on shifts_driver_start_idx  (cost=0.00..4.55 rows=21 width=0) (actual time=0.025..0.026 rows=20 loops=1)
+              Index Cond: ((driver_id = <synthetic-driver>) AND (shift_start >= '2025-12-01 00:00:00'::timestamp without time zone) AND (shift_start < '2025-12-22 00:00:00'::timestamp without time zone))
+              Buffers: shared hit=2
+Settings: max_parallel_workers_per_gather = '0'
+Planning:
+  Buffers: shared hit=5 read=1
+Planning Time: 0.320 ms
+Execution Time: 0.254 ms
+(14 rows)
+history.bid_stats
+QUERY PLAN
+Limit  (cost=4267.73..4267.75 rows=5 width=23) (actual time=18.501..18.505 rows=5 loops=1)
+  Buffers: shared hit=3 read=1464
+  ->  Sort  (cost=4267.73..4267.75 rows=5 width=23) (actual time=18.499..18.501 rows=5 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=3 read=1464
+        ->  HashAggregate  (cost=4267.58..4267.68 rows=5 width=23) (actual time=18.457..18.462 rows=5 loops=1)
+              Group Key: outcome
+              Batches: 1  Memory Usage: 24kB
+              Buffers: shared read=1464
+              ->  Bitmap Heap Scan on bids  (cost=71.06..4249.55 rows=2403 width=9) (actual time=0.543..17.168 rows=2388 loops=1)
+                    Recheck Cond: ((driver_id = <synthetic-driver>) AND (bid_ts >= '2025-12-01 00:00:00'::timestamp without time zone) AND (bid_ts < '2025-12-22 00:00:00'::timestamp without time zone))
+                    Heap Blocks: exact=1452
+                    Buffers: shared read=1464
+                    ->  Bitmap Index Scan on bids_driver_ts_idx  (cost=0.00..70.46 rows=2403 width=0) (actual time=0.408..0.408 rows=2388 loops=1)
+                          Index Cond: ((driver_id = <synthetic-driver>) AND (bid_ts >= '2025-12-01 00:00:00'::timestamp without time zone) AND (bid_ts < '2025-12-22 00:00:00'::timestamp without time zone))
+                          Buffers: shared read=12
+Settings: max_parallel_workers_per_gather = '0'
+Planning:
+  Buffers: shared hit=85 read=2
+Planning Time: 0.833 ms
+Execution Time: 18.637 ms
+(22 rows)
+history.driver_orders
+QUERY PLAN
+Limit  (cost=0.85..106.30 rows=10 width=31) (actual time=0.068..0.372 rows=10 loops=1)
+  Buffers: shared hit=41 read=7
+  ->  Nested Loop  (cost=0.85..25340.24 rows=2403 width=31) (actual time=0.066..0.368 rows=10 loops=1)
+        Buffers: shared hit=41 read=7
+        ->  Index Scan Backward using bids_driver_ts_idx on bids b  (cost=0.42..7846.91 rows=2403 width=12) (actual time=0.036..0.044 rows=10 loops=1)
+              Index Cond: ((driver_id = <synthetic-driver>) AND (bid_ts >= '2025-12-01 00:00:00'::timestamp without time zone) AND (bid_ts < '2025-12-22 00:00:00'::timestamp without time zone))
+              Buffers: shared hit=8
+        ->  Index Scan using orders_pkey on orders o  (cost=0.43..7.28 rows=1 width=23) (actual time=0.031..0.031 rows=1 loops=10)
+              Index Cond: (order_id = b.order_id)
+              Buffers: shared hit=33 read=7
+Settings: max_parallel_workers_per_gather = '0'
+Planning:
+  Buffers: shared hit=36 read=4
+Planning Time: 1.562 ms
+Execution Time: 0.479 ms
+(15 rows)
+history.notification_stats
+QUERY PLAN
+Limit  (cost=13358.37..13358.38 rows=4 width=19) (actual time=33.202..33.206 rows=4 loops=1)
+  Buffers: shared hit=3799 read=493
+  ->  Sort  (cost=13358.37..13358.38 rows=4 width=19) (actual time=33.199..33.201 rows=4 loops=1)
+        Sort Key: (count(*)) DESC
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=3799 read=493
+        ->  HashAggregate  (cost=13358.28..13358.33 rows=4 width=19) (actual time=33.171..33.174 rows=4 loops=1)
+              Group Key: status
+              Batches: 1  Memory Usage: 24kB
+              Buffers: shared hit=3799 read=493
+              ->  Bitmap Heap Scan on smart_notifications  (cost=412.67..13284.46 rows=14764 width=7) (actual time=3.707..29.410 rows=13451 loops=1)
+                    Recheck Cond: ((driver_id = <synthetic-driver>) AND (sent_ts >= '2025-12-01 00:00:00'::timestamp without time zone) AND (sent_ts < '2025-12-22 00:00:00'::timestamp without time zone))
+                    Heap Blocks: exact=4239
+                    Buffers: shared hit=3799 read=493
+                    ->  Bitmap Index Scan on smart_notifications_driver_sent_idx  (cost=0.00..408.98 rows=14764 width=0) (actual time=3.038..3.039 rows=13451 loops=1)
+                          Index Cond: ((driver_id = <synthetic-driver>) AND (sent_ts >= '2025-12-01 00:00:00'::timestamp without time zone) AND (sent_ts < '2025-12-22 00:00:00'::timestamp without time zone))
+                          Buffers: shared hit=1 read=52
+Settings: max_parallel_workers_per_gather = '0'
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.492 ms
+Execution Time: 33.476 ms
+(22 rows)
+shift_summary.archived_idle
+QUERY PLAN
+Nested Loop  (cost=6.09..370.33 rows=1 width=28) (actual time=0.155..1.058 rows=39 loops=1)
+  Buffers: shared hit=218 read=29
+  ->  Bitmap Heap Scan on bids b  (cost=5.66..361.88 rows=1 width=20) (actual time=0.065..0.213 rows=39 loops=1)
+        Recheck Cond: ((driver_id = <synthetic-driver>) AND (bid_ts >= '2025-12-12 06:51:12'::timestamp without time zone) AND (bid_ts < '2025-12-12 19:59:45'::timestamp without time zone))
+        Filter: ((accept_ts IS NOT NULL) AND (shift_id = 42662))
+        Rows Removed by Filter: 125
+        Heap Blocks: exact=87
+        Buffers: shared hit=91
+        ->  Bitmap Index Scan on bids_driver_ts_idx  (cost=0.00..5.66 rows=99 width=0) (actual time=0.040..0.041 rows=164 loops=1)
+              Index Cond: ((driver_id = <synthetic-driver>) AND (bid_ts >= '2025-12-12 06:51:12'::timestamp without time zone) AND (bid_ts < '2025-12-12 19:59:45'::timestamp without time zone))
+              Buffers: shared hit=4
+  ->  Index Scan using orders_pkey on orders o  (cost=0.43..8.45 rows=1 width=12) (actual time=0.021..0.021 rows=1 loops=39)
+        Index Cond: (order_id = b.order_id)
+        Buffers: shared hit=127 read=29
+Settings: max_parallel_workers_per_gather = '0'
+Planning:
+  Buffers: shared hit=28
+Planning Time: 0.633 ms
+Execution Time: 1.177 ms
+(19 rows)
+history.zone_demand
+QUERY PLAN
+Aggregate  (cost=15.79..15.81 rows=1 width=12) (actual time=1.479..1.481 rows=1 loops=1)
+  Buffers: shared hit=1 read=3
+  ->  Bitmap Heap Scan on zone_demand  (cost=4.45..15.77 rows=3 width=4) (actual time=1.433..1.462 rows=4 loops=1)
+        Recheck Cond: ((zone = '1'::text) AND (slot_start >= '2025-12-12 06:00:00'::timestamp without time zone) AND (slot_start < '2025-12-12 07:00:00'::timestamp without time zone))
+        Heap Blocks: exact=1
+        Buffers: shared hit=1 read=3
+        ->  Bitmap Index Scan on zone_demand_pkey  (cost=0.00..4.45 rows=3 width=0) (actual time=1.374..1.375 rows=4 loops=1)
+              Index Cond: ((zone = '1'::text) AND (slot_start >= '2025-12-12 06:00:00'::timestamp without time zone) AND (slot_start < '2025-12-12 07:00:00'::timestamp without time zone))
+              Buffers: shared read=3
+Settings: max_parallel_workers_per_gather = '0'
+Planning:
+  Buffers: shared hit=35 read=1
+Planning Time: 0.555 ms
+Execution Time: 1.548 ms
+(14 rows)
+before-start notices that can overlap the simulator
+pre_shift_notifications|still_active_on_entry|affected_shifts
+1274|1155|1142
+(1 row)
+null_recommended|nonpositive_recommended
+30|1
+(1 row)
+coverage of archive idle calculation with the current replay bounds
+ride_count_mismatch|matching_count_missing_stop|no_idle_estimate
+1668|0|1668
+(1 row)
+ROLLBACK

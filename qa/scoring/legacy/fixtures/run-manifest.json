@@ -1,0 +1,8 @@
+{
+  "log_sha256": "3b03bf53ff637afdedfb60c5eab1698a0e4269435f55333cddce96cdeec6a0d3",
+  "origin": "synthetic_fixture",
+  "session_id": "demo",
+  "app_version": "f685f85de6590d63fa95720a8f6fd52aa9e89f9f",
+  "environment": "local",
+  "labels_complete": true
+}

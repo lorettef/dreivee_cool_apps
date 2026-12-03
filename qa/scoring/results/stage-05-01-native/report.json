@@ -1,0 +1,239 @@
+{
+  "version": "2026-12-03",
+  "origin": "internal",
+  "session_id": null,
+  "mode": "journal_only",
+  "log_sha256": "12fd0a80fee8b73eadf398d12d583894c14e297770328e7c16b870586d85c8fa",
+  "validation": "PASS",
+  "issues": [
+    {
+      "severity": "WARN",
+      "code": "RUN_PROVENANCE_UNCONFIRMED",
+      "line": null,
+      "detail": null
+    },
+    {
+      "severity": "WARN",
+      "code": "LEGACY_REAL_TS",
+      "line": 2,
+      "detail": null
+    },
+    {
+      "severity": "WARN",
+      "code": "DEMO_ALIAS",
+      "line": 2,
+      "detail": null
+    },
+    {
+      "severity": "WARN",
+      "code": "BID_UNVERIFIED",
+      "line": 2,
+      "detail": null
+    },
+    {
+      "severity": "WARN",
+      "code": "LEGACY_REAL_TS",
+      "line": 3,
+      "detail": null
+    },
+    {
+      "severity": "WARN",
+      "code": "DEMO_ALIAS",
+      "line": 3,
+      "detail": null
+    },
+    {
+      "severity": "WARN",
+      "code": "LEGACY_REAL_TS",
+      "line": 4,
+      "detail": null
+    },
+    {
+      "severity": "WARN",
+      "code": "DEMO_ALIAS",
+      "line": 4,
+      "detail": null
+    },
+    {
+      "severity": "WARN",
+      "code": "BID_UNVERIFIED",
+      "line": 4,
+      "detail": null
+    },
+    {
+      "severity": "WARN",
+      "code": "LEGACY_REAL_TS",
+      "line": 5,
+      "detail": null
+    },
+    {
+      "severity": "WARN",
+      "code": "DEMO_ALIAS",
+      "line": 5,
+      "detail": null
+    },
+    {
+      "severity": "WARN",
+      "code": "LEGACY_REAL_TS",
+      "line": 6,
+      "detail": null
+    },
+    {
+      "severity": "WARN",
+      "code": "DEMO_ALIAS",
+      "line": 6,
+      "detail": null
+    },
+    {
+      "severity": "WARN",
+      "code": "BID_UNVERIFIED",
+      "line": 6,
+      "detail": null
+    },
+    {
+      "severity": "WARN",
+      "code": "LEGACY_REAL_TS",
+      "line": 7,
+      "detail": null
+    },
+    {
+      "severity": "WARN",
+      "code": "DEMO_ALIAS",
+      "line": 7,
+      "detail": null
+    },
+    {
+      "severity": "WARN",
+      "code": "LEGACY_REAL_TS",
+      "line": 8,
+      "detail": null
+    },
+    {
+      "severity": "WARN",
+      "code": "DEMO_ALIAS",
+      "line": 8,
+      "detail": null
+    },
+    {
+      "severity": "WARN",
+      "code": "LEGACY_REAL_TS",
+      "line": 9,
+      "detail": null
+    },
+    {
+      "severity": "WARN",
+      "code": "DEMO_ALIAS",
+      "line": 9,
+      "detail": null
+    },
+    {
+      "severity": "WARN",
+      "code": "LEGACY_REAL_TS",
+      "line": 10,
+      "detail": null
+    },
+    {
+      "severity": "WARN",
+      "code": "DEMO_ALIAS",
+      "line": 10,
+      "detail": null
+    }
+  ],
+  "unique_rows": 9,
+  "phrases": 9,
+  "journal_assessment": {
+    "structure": "PASS",
+    "semantics": "REVIEW",
+    "spoken_verification": "NOT_EVALUABLE"
+  },
+  "recommendation_rows": [],
+  "accuracy": {
+    "status": "NOT_EVALUABLE",
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "score": null
+  },
+  "accuracy_longest_occurrence": null,
+  "understanding": {
+    "score": null,
+    "first_attempt_success_rate": null,
+    "causal_latency": {
+      "n": 0,
+      "median_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "max_ms": null
+    }
+  },
+  "speed": {
+    "score": null,
+    "base": 16,
+    "pairs": [
+      {
+        "driver_line": 2,
+        "assistant_line": 3,
+        "ms": 1152,
+        "reason": null,
+        "next_is_advice": true
+      },
+      {
+        "driver_line": 4,
+        "assistant_line": 5,
+        "ms": 1126,
+        "reason": null,
+        "next_is_advice": false
+      },
+      {
+        "driver_line": 7,
+        "assistant_line": 8,
+        "ms": 1148,
+        "reason": null,
+        "next_is_advice": false
+      },
+      {
+        "driver_line": 9,
+        "assistant_line": 10,
+        "ms": 1111,
+        "reason": null,
+        "next_is_advice": false
+      }
+    ],
+    "shared_next_assistant_lines": [],
+    "n": 4,
+    "median_ms": 1137.0,
+    "p50_ms": 1137.0,
+    "p95_ms": 1152,
+    "p99_ms": 1152,
+    "max_ms": 1152
+  },
+  "intrusiveness": {
+    "count": 1,
+    "phrases": 1,
+    "avg_words": 3.0,
+    "word_penalty": 0,
+    "score": null,
+    "first_expired": null,
+    "first_unavailable_other": null,
+    "speed_penalty": null
+  },
+  "total": null,
+  "resources": {
+    "read_s": 0.0014745999997103354,
+    "timeline_s": 2.999995558639057e-07,
+    "metrics_s": 0.00010590000056254212,
+    "wall_s": 0.0015809999995326507,
+    "cpu_s": 0.0,
+    "peak_rss_bytes": 24977408
+  },
+  "evidence_limits": [
+    "CSV cannot establish actual spoken words or reconstruct interrupted audio",
+    "Unmarked prosody, barge-in and waiting cues require independent evidence"
+  ],
+  "qa_evidence": {
+    "log": "qa/voice-acceptance/stage-05-01/mock-native-log.csv",
+    "package": null,
+    "session_manifest_retained": false
+  }
+}

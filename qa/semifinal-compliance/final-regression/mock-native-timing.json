@@ -1,0 +1,62 @@
+[
+  {
+    "request_id": "36d0f618-b8f2-46c3-8255-7162605c29c7",
+    "outcome": "playing",
+    "end_source": "vad",
+    "speech_end_at": "2026-12-03T13:45:38.519Z",
+    "capture_ms": 203,
+    "stt_ms": 9,
+    "provider_stt_ms": 0,
+    "answer_ms": 842,
+    "audio_start_ms": 106,
+    "audio_source": "tts",
+    "elapsed_ms": 1160
+  },
+  {
+    "request_id": "028034a7-7ccb-43c0-9815-771f2b9ee184",
+    "outcome": "playing",
+    "end_source": "vad",
+    "speech_end_at": "2026-12-03T13:45:42.030Z",
+    "capture_ms": 202,
+    "stt_ms": 29,
+    "provider_stt_ms": 0,
+    "answer_ms": 838,
+    "audio_start_ms": 64,
+    "audio_source": "clip",
+    "elapsed_ms": 1133
+  },
+  {
+    "request_id": "2a2ca45a-155e-4ab6-9191-467e2e941d47",
+    "outcome": "playing",
+    "end_source": "vad",
+    "speech_end_at": "2026-12-03T13:45:51.517Z",
+    "capture_ms": 202,
+    "stt_ms": 31,
+    "provider_stt_ms": 0,
+    "answer_ms": 829,
+    "audio_start_ms": 74,
+    "audio_source": "clip",
+    "elapsed_ms": 1136
+  },
+  {
+    "request_id": "75581ab5-ff95-4e63-8aaa-3ee9b5ca19d6",
+    "outcome": "playing",
+    "end_source": "vad",
+    "speech_end_at": "2026-12-03T13:45:57.011Z",
+    "capture_ms": 202,
+    "stt_ms": 7,
+    "provider_stt_ms": 0,
+    "answer_ms": 846,
+    "audio_start_ms": 72,
+    "audio_source": "clip",
+    "elapsed_ms": 1127
+  },
+  {
+    "request_id": "e4fa460d-fb65-40ad-881b-0d78403345e0",
+    "outcome": "stt_error",
+    "end_source": "vad",
+    "speech_end_at": "2026-12-03T13:46:02.407Z",
+    "capture_ms": 1010,
+    "elapsed_ms": 1026
+  }
+]

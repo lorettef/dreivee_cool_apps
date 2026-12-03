@@ -700,6 +700,9 @@
 .ride-active-top { display: flex; justify-content: flex-end; padding: max(6px, var(--device-top-height)) 10px 6px; background: var(--surface); }
 .ride-active-top button { min-height: 36px; padding: 6px 12px; border-radius: 20px; font-size: .85rem; font-weight: 600; cursor: pointer; }
 .ride-active-top button { color: #a33b47; background: #f9edef; }
+.ride-active-top { align-items: center; gap: 8px; }
+.ride-active-top button { flex-shrink: 0; }
+.ride-next-order { margin-inline-end: auto; font-size: .8rem; font-weight: 600; }
 .ride-stage-banner {
   position: absolute; inset: 8px 10px auto; display: grid; grid-template-columns: 1fr auto;
   align-items: center; gap: 2px 10px; padding: 12px 14px; border-radius: 12px;
@@ -729,6 +732,9 @@
 .trip-dialog[data-cancel] { padding-top: 18px; }
 .trip-dialog[data-cancel] .sheet-grip { display: none; }
 .trip-dialog[data-cancel] button { min-height: 46px; border-radius: 12px; }
+.trip-dialog-header { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 6px; }
+.trip-dialog-header h2 { grid-column: 2; margin: 0; }
+.trip-dialog .trip-dialog-assistant { display: grid; place-items: center; width: 44px; min-height: 44px; padding: 0; border-radius: 50%; cursor: pointer; }
 .trip-reason-form { display: grid; gap: 8px; text-align: start; }
 .trip-reason-form textarea { min-height: 72px; padding: 10px; border-radius: 8px; background: var(--muted); }
 .ride-rating { display: flex; justify-content: space-evenly; }
@@ -853,6 +859,9 @@
 .demo-device .ride-workspace > .order-feed:has(.demo-order-search) { display: grid; place-items: center; align-self: stretch; background: var(--surface); pointer-events: none; }
 .demo-device-screen[data-driver-chrome] .ride-workspace[data-feed-view] > .order-feed:has(.demo-order-search) { pointer-events: auto; }
 .demo-order-search { display: grid; justify-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px; background: var(--surface); color: var(--muted-foreground); font-size: .85rem; font-weight: 600; }
+.shift-break-reminder { margin: 8px; padding: 12px; border-radius: 12px; background: var(--accent); font-size: .88rem; pointer-events: auto; }
+.shift-break-reminder p { margin: 4px 0 8px; }
+.shift-break-reminder > div { display: flex; flex-wrap: wrap; gap: 6px; }
 .demo-search-spinner { width: 24px; height: 24px; border: 3px solid var(--border); border-top-color: var(--smoky-gray); border-radius: 50%; animation: demo-search-spin 850ms linear infinite; }
 @keyframes demo-search-spin { to { transform: rotate(1turn); } }
 .counter-fare-form { display: grid; gap: 6px; margin-block: 4px 8px; }

@@ -172,24 +172,31 @@ def configure(mode, cmd, available, origin):
 def advance(state, orders, order_id=None, origin=work_area.DRIVER_START, destination_zone=None):
     mode = state["earnings"]
     visible = state["visible"]
-    if state["stage"] != "offer":
-        return ""
     offer = mode["offer"]
+    on_trip = state["stage"] == "trip"
+    if state["stage"] != "offer" and not (on_trip and offer and not offer.get("confirmed")):
+        return ""
     if offer:
         # A submitted reply gets a separate simulated passenger confirmation.
         target, price = offer["order"], offer["price"]
-        mode["offer"] = None
+        if not on_trip:
+            mode["offer"] = None
         if target not in orders or (target not in visible and "replay" not in state):
+            mode["offer"] = None
             return "Заказ уже недоступен."
-        if "replay" in state:
+        if "replay" in state and not offer.get("confirmed"):
             item = orders[target]
             # Simulated willingness to pay. The case data includes no passenger response.
             limit = item["counter_limit"]
             if price > limit:
+                mode["offer"] = None
                 if target in visible:
                     visible.remove(target)
                 state["focus"] = None
                 return f"Пассажир отказался от ставки {price} ₽."
+        if on_trip:
+            offer["confirmed"] = True
+            return "Следующий заказ подтверждён."
         state.update(stage="pickup", order=target, focus=target, pending=None, draft=None, price=price, messages=[])
         return f'Пассажир подтвердил. Подача — {orders[target]["pickup"]}.'
     if state.get("work_state") or not mode["enabled"] or not visible or (order_id and order_id not in visible):

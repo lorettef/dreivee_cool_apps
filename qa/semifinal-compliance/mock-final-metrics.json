@@ -1,0 +1,17 @@
+{
+  "recommendations": [
+    {
+      "order_id": "101",
+      "ts": "2025-12-01 10:00:00",
+      "real_ts": "2026-12-03T13:55:02.072Z"
+    },
+    {
+      "order_id": "102",
+      "ts": "2025-12-01 10:00:08",
+      "real_ts": "2026-12-03T13:55:09.837Z"
+    }
+  ],
+  "syntheticEligibleOrders": 2,
+  "localSynthesisRequests": 4,
+  "paidProviderRequests": 0
+}

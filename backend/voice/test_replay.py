@@ -8,8 +8,27 @@ from django.test import TestCase
 from django.core.files.uploadedfile import SimpleUploadedFile
 
 
+DISTANCES = ("zone_a,zone_b,distance_km\n" + "".join(
+    f"{a},{b},{abs(a - b)}\n" for a in range(1, 58) for b in range(1, 58)
+)).encode()
+
+
+class FinalReplayClient:
+    def __init__(self, client):
+        self.client = client
+
+    def __getattr__(self, name):
+        return getattr(self.client, name)
+
+    def post(self, url, data=None, **options):
+        if url.split("?")[0] == "/api/demo/replay/final/" and data:
+            data = {"defer_start": "false", **data}
+        return self.client.post(url, data, **options)
+
+
 def write_replay_files(folder):
     root = Path(folder)
+    (root / "zone_distances.csv").write_bytes(DISTANCES)
     sources = {
         "sample.json": '{"shift_id":70736,"start":"2025-12-01 07:00:00","end":"2025-12-01 07:10:00"}',
         "orders.csv": (
@@ -38,6 +57,506 @@ def write_replay_files(folder):
 
 
 class ReplayTests(TestCase):
+    def setUp(self):
+        self.client = FinalReplayClient(self.client)
+
+    def test_imported_geography_is_session_local(self):
+        def distance_rows(detour):
+            return ("zone_a,zone_b,distance_km\n" + "".join(
+                f"{a},{b},{detour if (a, b) == (1, 2) else abs(a - b)}\n"
+                for a in range(1, 5) for b in range(1, 5)
+            )).encode()
+
+        with patch("voice.demo_api.time.time", return_value=10000), patch(
+                "voice.replay.zone_distances", side_effect=AssertionError("archive matrix used")):
+            for detour, expected in ((1, [3, 4]), (10, []), (1, [3, 4])):
+                with self.subTest(detour=detour):
+                    files = {
+                        "zone_distances": distance_rows(detour),
+                        "feed_snapshots": b"ts,order_ids,pickup_m,driver_zone\n2025-12-01 07:00:00,101,300,1\n",
+                        "smart_notifications": b"sent_ts,order_id,pickup_m,price\n",
+                        "orders": (b"order_id,created_ts,from_zone,to_zone,passenger_price,recommended_price,trip_duration_s\n"
+                                   b"101,2025-12-01 06:59:59,2,3,500,,180\n"),
+                    }
+                    response = self.client.post("/api/demo/replay/final/", {
+                        name: SimpleUploadedFile(name + ".csv", value) for name, value in files.items()
+                    })
+                    self.assertEqual(response.status_code, 201, response.content)
+                    opened = response.json()
+                    state = opened["state"]
+                    self.assertEqual(state["orders"]["101"]["on_way_zones"], expected)
+                    for zone, answer in ((4, "Ищу заказы по пути в зону 4."),
+                                         (99, "Этой зоны нет в матрице текущей смены."),
+                                         ("other", "В этой смене укажите номер зоны.")):
+                        result = self.client.post("/api/voice/answer/", {
+                            "demo": {"session": opened["session"], "revision": state["revision"],
+                                     "request_id": str(uuid4())},
+                            "transcript": f"Найди заказы по пути в зону {zone}",
+                        }, content_type="application/json").json()
+                        self.assertEqual(result["answer"], answer)
+                        state = result["state"]
+                        self.assertEqual(state["demand"]["district"], "Зона 4")
+
+    def test_competition_sources_do_not_depend_on_commands_or_assistant_pause(self):
+        with TemporaryDirectory() as folder, patch("voice.demo_api.time.time", return_value=10000) as clock:
+            write_replay_files(folder)
+
+            def open_shift():
+                return self.client.post("/api/demo/replay/final/", {
+                    file.stem: SimpleUploadedFile(file.name, file.read_bytes())
+                    for file in Path(folder).glob("*.csv")
+                }).json()
+
+            control, driven = open_shift(), open_shift()
+            state = driven["state"]
+            command = {"session": driven["session"], "revision": state["revision"], "request_id": str(uuid4())}
+            response = self.client.post("/api/demo/command/", {**command, "action": "decline", "order": "101"},
+                                        content_type="application/json").json()
+            self.assertNotIn("101", response["state"]["visible"])
+            self.assertEqual(response["state"]["recorded_sources"], control["state"]["recorded_sources"])
+            filtered = self.client.post("/api/voice/answer/", {
+                "transcript": "В область не беру", "demo": {
+                    **command, "request_id": str(uuid4()), "revision": response["state"]["revision"],
+                },
+            }, content_type="application/json").json()
+            self.assertTrue(filtered["state"]["earnings"]["city_only"])
+            paused = self.client.post("/api/demo/command/", {
+                **command, "request_id": str(uuid4()), "revision": filtered["state"]["revision"], "action": "shift_pause",
+            }, content_type="application/json").json()
+            self.assertEqual(paused["state"]["work_state"], "paused")
+            clock.return_value = 10000.5
+            snapshots = [self.client.get(f"/api/demo/replay/{run['session']}/").json()["state"] for run in (control, driven)]
+            self.assertEqual(snapshots[0]["recorded_sources"], snapshots[1]["recorded_sources"])
+            self.assertEqual(snapshots[1]["replay"]["started_at"], 10000)
+            self.assertEqual(snapshots[1]["work_state"], "paused")
+            clock.return_value = 10001
+            resumed = self.client.post("/api/demo/command/", {
+                **command, "request_id": str(uuid4()), "revision": paused["state"]["revision"], "action": "smart_enable",
+            }, content_type="application/json").json()
+            bid = self.client.post("/api/demo/command/", {
+                **command, "request_id": str(uuid4()), "revision": resumed["state"]["revision"],
+                "action": "bid", "order": "102", "value": 525,
+            }, content_type="application/json").json()
+            self.assertEqual(bid["state"]["earnings"]["offer"], {"order": "102", "price": 525})
+            for offset in (1, 5, 16, 22, 23, 60, 599.999, 600):
+                clock.return_value = 10000 + offset
+                states = [self.client.get(f"/api/demo/replay/{run['session']}/").json()["state"] for run in (control, driven)]
+                self.assertEqual(states[0]["recorded_sources"], states[1]["recorded_sources"])
+                self.assertEqual(states[1]["replay_ended"], offset == 600)
+            self.assertTrue(states[1]["earnings"]["city_only"])
+
+    def test_competition_restart_is_forbidden_after_two_minutes(self):
+        with TemporaryDirectory() as folder, patch("voice.demo_api.time.time", return_value=10000) as clock:
+            write_replay_files(folder)
+            run = self.client.post("/api/demo/replay/final/", {
+                file.stem: SimpleUploadedFile(file.name, file.read_bytes())
+                for file in Path(folder).glob("*.csv")
+            }).json()
+            clock.return_value = 10120
+            response = self.client.post("/api/demo/replay/final/", {
+                "source_session": run["session"], "session": str(uuid4()),
+            })
+            self.assertEqual(response.status_code, 409)
+
+    def test_competition_preferences_survive_new_frames_and_explicit_cancellation(self):
+        with TemporaryDirectory() as folder, patch("voice.demo_api.time.time", return_value=10000) as clock:
+            write_replay_files(folder)
+            feed = Path(folder) / "feed_snapshots.csv"
+            with feed.open("a", encoding="utf-8") as file:
+                file.write("2025-12-01 07:07:00,103,450\n2025-12-01 07:08:00,103,300\n")
+            run = self.client.post("/api/demo/replay/final/", {
+                file.stem: SimpleUploadedFile(file.name, file.read_bytes())
+                for file in Path(folder).glob("*.csv")
+            }).json()
+            url = f"/api/demo/replay/{run['session']}/"
+
+            def speak(phrase):
+                current = self.client.get(url).json()["state"]
+                response = self.client.post("/api/voice/answer/", {
+                    "transcript": phrase, "demo": {
+                        "session": run["session"], "revision": current["revision"], "request_id": str(uuid4()),
+                    },
+                }, content_type="application/json")
+                self.assertEqual(response.status_code, 200, response.content)
+                return response.json()["state"]
+
+            clock.return_value = 10420
+            speak("Начни работать, не дальше двух километров, от 500 рублей")
+            speak("Включи автоотклики, подача до 5 минут")
+            self.assertTrue(speak("В область не беру")["earnings"]["city_only"])
+            clock.return_value = 10480
+            current = self.client.get(url).json()["state"]
+            limits = ("min_fare", "max_pickup_m", "max_pickup")
+            self.assertEqual(tuple(current["earnings"][key] for key in limits), (500, 2000, 5))
+            self.assertEqual(current["recorded_sources"]["frame"]["orders"][0]["pickup_m"], 300)
+            self.assertTrue(current["earnings"]["city_only"])
+            clock.return_value = 10550
+            updated = speak("В область теперь можно")
+            self.assertFalse(updated["earnings"]["city_only"])
+            self.assertEqual(tuple(updated["earnings"][key] for key in limits), (500, 2000, 5))
+
+    def test_competition_voice_does_not_substitute_a_new_order(self):
+        with TemporaryDirectory() as folder, patch("voice.demo_api.time.time", return_value=10000) as clock:
+            write_replay_files(folder)
+            run = self.client.post("/api/demo/replay/final/", {
+                file.stem: SimpleUploadedFile(file.name, file.read_bytes())
+                for file in Path(folder).glob("*.csv")
+            }).json()
+            url = f"/api/demo/replay/{run['session']}/"
+            version = run["state"]["order_versions"]["101"]
+
+            def speak(phrase, **context):
+                state = self.client.get(url).json()["state"]
+                return self.client.post("/api/voice/answer/", {
+                    "transcript": phrase, "demo": {
+                        "session": run["session"], "revision": state["revision"], "request_id": str(uuid4()), **context,
+                    },
+                }, content_type="application/json").json()
+
+            shown = {"shown_notice": "102", "shown_notice_deadline": 10015000}
+            without_speech = speak("Бери", **shown)
+            self.assertIn("попроси рекомендацию", without_speech["answer"])
+            heard = {"spoken_order": "101", "spoken_order_version": version}
+            self.assertEqual(speak("А далеко ехать?", **heard)["log_details"]["order_id"], "101")
+            clock.return_value += 5
+            stale = speak("Бери", **shown, **heard)
+            self.assertIn("Условия заказа изменились", stale["answer"])
+            self.assertIsNone(stale["state"]["earnings"]["offer"])
+
+    def test_final_offer_rejects_stale_terms_and_preserves_a_submitted_order(self):
+        with TemporaryDirectory() as folder, patch("voice.demo_api.time.time", return_value=10000) as clock:
+            write_replay_files(folder)
+            session = self.client.post("/api/demo/replay/final/", {
+                file.stem: SimpleUploadedFile(file.name, file.read_bytes())
+                for file in Path(folder).glob("*.csv")
+            }).json()
+            snapshot_url = f"/api/demo/replay/{session['session']}/"
+            action = {"session": session["session"], "revision": 0, "action": "bid", "order": "101",
+                      "request_id": str(uuid4()), "value": 450}
+            old_version = session["state"]["order_versions"]["101"]
+            clock.return_value += 5
+            stale = self.client.post("/api/demo/command/", {**action, "order_version": old_version}).json()
+            self.assertIn("Условия заказа изменились", stale["answer"])
+            self.assertIsNone(stale["state"]["earnings"]["offer"])
+            current = self.client.get(snapshot_url).json()["state"]
+            sent = {**action, "order_version": current["order_versions"]["101"]}
+            accepted = self.client.post("/api/demo/command/", sent).json()
+            self.assertEqual(accepted["state"]["earnings"]["offer"], {"order": "101", "price": 450})
+            clock.return_value = 10023
+            moved = self.client.get(snapshot_url).json()["state"]
+            self.assertNotIn("101", moved["visible"])
+            self.assertEqual(moved["orders"]["101"]["pickup_m"], 450)
+            retried = self.client.post("/api/demo/command/", sent).json()
+            self.assertEqual(retried["state"]["revision"], accepted["state"]["revision"])
+            self.assertEqual(retried["answer"], accepted["answer"])
+            concurrent = self.client.post("/api/demo/command/", {**sent, "request_id": str(uuid4())}).json()
+            self.assertIn("уже отправлен", concurrent["answer"])
+            self.assertEqual(concurrent["state"]["revision"], accepted["state"]["revision"])
+            self.assertEqual(concurrent["log_details"]["bid"], 450)
+
+    def test_final_decline_and_recommendation_are_scoped_to_the_effective_feed_occurrence(self):
+        with TemporaryDirectory() as folder, patch("voice.demo_api.time.time", return_value=10000) as clock:
+            write_replay_files(folder)
+            uploads = {file.stem: SimpleUploadedFile(file.name, file.read_bytes())
+                       for file in Path(folder).glob("*.csv")}
+            uploads["smart_notifications"] = SimpleUploadedFile(
+                "smart_notifications.csv", b"sent_ts,order_id,pickup_m,price\n")
+            session = self.client.post("/api/demo/replay/final/", uploads).json()
+            context = {"session": session["session"], "revision": 0, "request_id": str(uuid4())}
+            endpoint = "/api/demo/recommendation/"
+            first = self.client.post(endpoint, context).json()
+            self.assertEqual(self.client.post(endpoint, {
+                **context, "candidate": first["order"], "bid": first["bid"], "order_version": first["order_version"],
+            }).status_code, 200)
+            clock.return_value += 5
+            self.assertEqual(self.client.post(endpoint, context).status_code, 204)
+            declined = self.client.post("/api/demo/command/", {
+                **context, "request_id": str(uuid4()), "order": "101", "action": "decline",
+            }).json()
+            self.assertNotIn("101", declined["state"]["visible"])
+            clock.return_value = 10023
+            repeated = self.client.post(endpoint, {**context, "revision": declined["state"]["revision"]}).json()
+            self.assertEqual(repeated["order"], "101")
+            self.assertNotEqual(repeated["order_version"], first["order_version"])
+
+    def test_named_preference_is_preserved_and_explained_in_both_csv_modes(self):
+        from .models import DemoDriverPreferences
+        from .session_access import browser_owner, preference_key
+        opened = self.client.put(f"/api/demo/feed/{uuid4()}/")
+        owner = browser_owner(opened.wsgi_request)
+
+        client_profile = uuid4()
+        profile = DemoDriverPreferences.objects.create(
+            id=preference_key(owner, client_profile), conditions={"work_area": "Сайсары"})
+        suffix = f"?preference_profile={client_profile}"
+        home = self.client.put(f"/api/demo/feed/{uuid4()}/{suffix}").json()
+        self.assertEqual(home["state"]["earnings"]["work_area"], "Сайсары")
+        archived = self.client.post(f"/api/demo/replay/{suffix}", {"shift_id": 70736}).json()
+        with TemporaryDirectory() as folder:
+            write_replay_files(folder)
+            uploads = {file.stem: SimpleUploadedFile(file.name, file.read_bytes())
+                       for file in Path(folder).glob("*.csv")}
+            final = self.client.post(f"/api/demo/replay/final/{suffix}", uploads).json()
+        for opened in (archived, final):
+            with self.subTest(shift=opened["state"]["replay"]["shift_id"]):
+                result = self.client.post("/api/demo/command/", {
+                    "session": opened["session"], "revision": opened["state"]["revision"],
+                    "request_id": str(uuid4()), "action": "recommend",
+                }).json()
+                self.assertIn("номера зон", result["answer"])
+                self.assertNotEqual(result.get("log_details", {}).get("action"), "recommend")
+                self.assertEqual(result["state"]["earnings"]["work_area"], "Сайсары")
+        profile.refresh_from_db()
+        self.assertEqual(profile.conditions["work_area"], "Сайсары")
+
+    def test_notice_clock_and_reservation_share_the_official_deadline(self):
+        with TemporaryDirectory() as folder:
+            write_replay_files(folder)
+            uploads = {file.stem: SimpleUploadedFile(file.name, file.read_bytes())
+                       for file in Path(folder).glob("*.csv")}
+            with patch("voice.demo_api.time.time", return_value=10000) as clock:
+                session = self.client.post("/api/demo/replay/final/", uploads).json()
+                url = f"/api/demo/replay/{session['session']}/"
+                state = session["state"]
+                deadline = state["orders"]["102"]["notification_expires_at_ms"]
+                self.assertEqual(state["snapshot_at_ms"], 10000000)
+                self.assertEqual(deadline, 10015000)
+                context = {"session": session["session"], "revision": state["revision"], "request_id": str(uuid4())}
+                validation = {**context, "candidate": "102", "validate_only": True,
+                              "order_version": state["order_versions"]["102"]}
+
+                clock.return_value = 10014.999
+                paused = self.client.post(url, {
+                    "order": "102", "deadline": deadline, "paused": True, "revision": state["revision"],
+                }).json()["state"]
+                self.assertIn("102", paused["notification_ids"])
+                self.assertEqual(self.client.post("/api/demo/recommendation/", validation).status_code, 200)
+
+                clock.return_value = 10015
+                expired = self.client.get(url).json()["state"]
+                self.assertNotIn("102", expired["visible"])
+                self.assertEqual(self.client.post("/api/demo/recommendation/", validation).status_code, 204)
+                rejected = self.client.post("/api/demo/command/", {
+                    **context, "revision": expired["revision"], "order": "102", "action": "accept",
+                    "notification_expires_at_ms": deadline,
+                }).json()
+                self.assertEqual(rejected["answer"], "Время отклика на уведомление истекло.")
+                self.assertIsNone(rejected["state"]["earnings"]["offer"])
+
+                clock.return_value = 10016
+                repeated = self.client.get(url).json()["state"]
+                self.assertIn("102", repeated["notification_ids"])
+                self.assertNotIn("fare_paused_at_ms", repeated["orders"]["102"])
+                self.assertEqual(self.client.post("/api/demo/recommendation/", validation).status_code, 204)
+                skipped = self.client.post("/api/demo/command/", {
+                    **context, "request_id": str(uuid4()), "revision": repeated["revision"], "order": "101",
+                    "action": "notice_skip", "notification_expires_at_ms": repeated["orders"]["101"]["notification_expires_at_ms"],
+                }).json()["state"]
+                self.assertIn("101", skipped["feed_ids"])
+                self.assertIn("101", skipped["visible"])
+                self.assertNotIn("101", skipped["notification_ids"])
+
+    def test_feed_update_invalidates_spoken_terms_even_when_the_order_remains(self):
+        with TemporaryDirectory() as folder:
+            write_replay_files(folder)
+            uploads = {file.stem: SimpleUploadedFile(file.name, file.read_bytes())
+                       for file in Path(folder).glob("*.csv")}
+            uploads["smart_notifications"] = SimpleUploadedFile(
+                "smart_notifications.csv", b"sent_ts,order_id,pickup_m,price\n")
+            with patch("voice.demo_api.time.time", return_value=10000) as clock:
+                session = self.client.post("/api/demo/replay/final/", uploads).json()
+                context = {"session": session["session"], "revision": 0, "request_id": str(uuid4())}
+                url = "/api/demo/recommendation/"
+                first = self.client.post(url, context).json()
+                self.assertEqual(first["order"], "101")
+                validation = {**context, "candidate": "101", "validate_only": True, "order_version": first["order_version"]}
+                self.assertEqual(self.client.post(url, validation).status_code, 200)
+                clock.return_value = 10005
+                self.assertEqual(self.client.post(url, validation).status_code, 204)
+                updated = self.client.post(url, context).json()
+                self.assertEqual(updated["order"], "101")
+                self.assertEqual(self.client.post(url, {**validation, "order_version": updated["order_version"]}).status_code, 200)
+
+    def test_prepared_final_waits_for_explicit_idempotent_start(self):
+        with TemporaryDirectory() as folder:
+            write_replay_files(folder)
+            session = str(uuid4())
+            url = f"/api/demo/replay/{session}/"
+            uploads = {file.stem: SimpleUploadedFile(file.name, file.read_bytes())
+                       for file in Path(folder).glob("*.csv")}
+            with patch("voice.demo_api.time.time", return_value=10000) as clock:
+                prepared = self.client.post("/api/demo/replay/final/", {
+                    **uploads, "session": session, "defer_start": "true",
+                })
+                self.assertEqual(prepared.status_code, 201, prepared.content)
+                self.assertIsNone(prepared.json()["state"]["replay"]["started_at"])
+                clock.return_value = 11000
+                self.assertEqual(self.client.get(url).json()["state"]["feed_ids"], [])
+                started = self.client.patch(url)
+                self.assertEqual(started.status_code, 200, started.content)
+                self.assertEqual(started.json()["state"]["feed_ids"], ["101"])
+                self.assertEqual(started.json()["state"]["smart_order_ids"], ["102"])
+                clock.return_value = 11005
+                self.assertEqual(self.client.patch(url).json()["state"]["replay"]["started_at"], 11000)
+                self.assertEqual(self.client.get(url).json()["state"]["orders"]["101"]["pickup_m"], 450)
+                clock.return_value = 11599.999
+                self.assertFalse(self.client.get(url).json()["state"]["replay_ended"])
+                clock.return_value = 11600
+                finished = self.client.get(url).json()["state"]
+                self.assertTrue(finished["replay_ended"])
+                self.assertEqual(finished["visible"], [])
+
+    def test_final_clone_and_upload_retry_do_not_inherit_the_previous_shift(self):
+        from .models import DemoRide, FinalReplay
+
+        with TemporaryDirectory() as folder:
+            write_replay_files(folder)
+            uploads = {file.stem: SimpleUploadedFile(file.name, file.read_bytes())
+                       for file in Path(folder).glob("*.csv")}
+            url = "/api/demo/replay/final/"
+            original = self.client.post(url, uploads).json()
+            source = DemoRide.objects.get(pk=original["session"])
+            source.state["completed_fares"] = {"101": 450}
+            source.state["work_state"] = "ended"
+            source.save(update_fields=["state"])
+            payload = {"source_session": original["session"], "session": str(uuid4()), "defer_start": "true"}
+            cloned = self.client.post(url, payload)
+            self.assertEqual(cloned.status_code, 201, cloned.content)
+            self.assertIsNone(cloned.json()["state"]["replay"]["started_at"])
+            self.assertEqual(cloned.json()["state"]["completed_fares"], {})
+            self.assertNotIn("work_state", cloned.json()["state"])
+            repeated = self.client.post(url, payload).json()
+            self.assertEqual(repeated["session"], cloned.json()["session"])
+            self.assertEqual({key: value for key, value in repeated["state"].items() if key != "snapshot_at_ms"},
+                             {key: value for key, value in cloned.json()["state"].items() if key != "snapshot_at_ms"})
+            self.assertEqual(FinalReplay.objects.count(), 2)
+            self.assertEqual(DemoRide.objects.get(pk=source.pk).state["completed_fares"], {"101": 450})
+            refused = self.client.post(url, {**payload, "session": str(uuid4())})
+            self.assertEqual(refused.status_code, 409)
+
+    def test_snapshot_clock_crosses_midnight_with_empty_notices_and_unsorted_feed(self):
+        files = {
+            "zone_distances": DISTANCES,
+            "feed_snapshots": b"ts,order_ids,pickup_m\n2025-12-02 00:00:02,984123,551\n2025-12-01 23:59:58,,\n",
+            "smart_notifications": b"sent_ts,order_id,pickup_m,price\n",
+            "orders": (b"order_id,created_ts,from_zone,to_zone,passenger_price,recommended_price,trip_duration_s\n"
+                       b"984123,2025-12-02 00:00:00,20,29,500,,300\n"),
+        }
+        with patch("voice.demo_api.time.time", return_value=10000) as clock:
+            uploaded = self.client.post("/api/demo/replay/final/", {
+                name: SimpleUploadedFile(f"{name}.csv", data) for name, data in files.items()
+            })
+            self.assertEqual(uploaded.status_code, 201, uploaded.content)
+            self.assertEqual(uploaded.json()["state"]["visible"], [])
+            clock.return_value += 4
+            state = self.client.get(f"/api/demo/replay/{uploaded.json()['session']}/").json()["state"]
+            self.assertEqual(state["visible"], ["984123"])
+            self.assertEqual(state["notification_ids"], [])
+
+    def test_invalid_final_packages_create_no_session(self):
+        from .models import DemoRide, FinalReplay
+
+        with TemporaryDirectory() as folder:
+            write_replay_files(folder)
+            files = {file.stem: file.read_bytes() for file in Path(folder).glob("*.csv")}
+            variants = (
+                {name: data for name, data in files.items() if name != "orders"},
+                {name: data for name, data in files.items() if name != "zone_distances"},
+                {**files, "zone_distances": b"invalid\n"},
+                {**files, "zone_distances": b"zone_a,zone_b,distance_km\n1,1,0\n1,1,0\n"},
+                {**files, "zone_distances": b"zone_a,zone_b,distance_km\n1,1,NaN\n"},
+                {**files, "zone_distances": b"zone_a,zone_b,distance_km\n1,1,0\n2,2,0\n"},
+                {**files, "zone_distances": b"zone_a,zone_b,distance_km\n1,1,0\n"},
+                {**files, "feed_snapshots": b"ts,order_ids,pickup_m\n"},
+                {**files, "feed_snapshots": b"ts,order_ids,pickup_m\n2025-12-01,101,500\n"},
+                {**files, "feed_snapshots": b"ts,order_ids,pickup_m\n2025-12-01 07:00:00,987,500\n"},
+                {**files, "orders": files["orders"] + files["orders"].splitlines(keepends=True)[1]},
+            )
+            for package in variants:
+                with self.subTest(package=package.keys()):
+                    response = self.client.post("/api/demo/replay/final/", {
+                        name: SimpleUploadedFile(f"{name}.csv", data) for name, data in package.items()
+                    })
+                    self.assertEqual(response.status_code, 400, response.content)
+                    self.assertFalse(DemoRide.objects.exists())
+                    self.assertFalse(FinalReplay.objects.exists())
+
+    def test_pause_keeps_replaying_and_close_hides_manual_feed(self):
+        with TemporaryDirectory() as folder:
+            write_replay_files(folder)
+            with (patch.dict("os.environ", {"DRIVEE_REPLAY_DIR": folder}),
+                  patch("voice.demo_api.time.time", return_value=10000) as clock):
+                prepared = self.client.post("/api/demo/replay/", {
+                    "manual_feed": True, "defer_start": True,
+                }).json()
+                session = prepared["session"]
+                url = f"/api/demo/replay/{session}/"
+                state = self.client.patch(url).json()["state"]
+
+                def command(action):
+                    return self.client.post("/api/demo/command/", {
+                        "session": session, "revision": state["revision"],
+                        "request_id": str(uuid4()), "action": action,
+                    }, content_type="application/json").json()["state"]
+
+                state = command("shift_pause")
+                self.assertEqual(state["work_state"], "paused")
+                self.assertFalse(state["smart_enabled"])
+                clock.return_value = 10016
+                state = self.client.get(url).json()["state"]
+                self.assertIn("102", state["notification_ids"])
+                self.assertEqual(state["replay"]["started_at"], 10000)
+                self.assertEqual(self.client.post("/api/demo/recommendation/", {
+                    "session": session, "revision": state["revision"], "request_id": str(uuid4()),
+                }).status_code, 204)
+                state = command("smart_enable")
+                self.assertNotIn("work_state", state)
+                self.assertTrue(self.client.get(url).json()["state"]["smart_enabled"])
+                response = self.client.post("/api/voice/answer/", {
+                    "transcript": "Заверши смену",
+                    "demo": {"session": session, "revision": state["revision"], "request_id": str(uuid4())},
+                }, content_type="application/json")
+                self.assertEqual(response.json()["state"]["shift_ended_at_ms"], 10016000)
+                state = self.client.get(url).json()["state"]
+                self.assertTrue(state["replay_ended"])
+                self.assertEqual(state["visible"], [])
+
+    def test_natural_end_keeps_active_trip_and_records_its_completion(self):
+        with TemporaryDirectory() as folder:
+            write_replay_files(folder)
+            uploads = {file.stem: SimpleUploadedFile(file.name, file.read_bytes())
+                       for file in Path(folder).glob("*.csv")}
+            with patch("voice.demo_api.time.time", return_value=10000) as clock:
+                session = self.client.post("/api/demo/replay/final/", uploads).json()
+                state = session["state"]
+
+                def step(action, **fields):
+                    response = self.client.post("/api/demo/command/", {
+                        "session": session["session"], "revision": state["revision"],
+                        "request_id": str(uuid4()), "action": action, **fields,
+                    }, content_type="application/json")
+                    self.assertEqual(response.status_code, 200, response.content)
+                    return response.json()["state"]
+
+                state = step("accept", order="101")
+                state = step("earnings_step")
+                clock.return_value = 10003
+                state = step("arrive", order="101")
+                state = step("start", order="101")
+                self.assertEqual(state["stage"], "trip")
+
+                clock.return_value = 10600
+                url = f"/api/demo/replay/{session['session']}/"
+                state = self.client.get(url).json()["state"]
+                self.assertTrue(state["replay_ended"])
+                self.assertEqual(state["visible"], [])
+                self.assertEqual(state["order"], "101")
+                self.assertIn("101", state["orders"])
+                state = step("request_finish", order="101")
+                state = step("finish", order="101")
+                self.assertEqual(state["stage"], "completed")
+                self.assertEqual(self.client.get(url).json()["state"]["completed_fares"], {"101": 450})
+
     def test_smart_offer_during_trip_waits_for_current_passenger_rating(self):
         with TemporaryDirectory() as folder:
             write_replay_files(folder)
@@ -70,8 +589,13 @@ class ReplayTests(TestCase):
                 state = response.json()["state"]
                 self.assertEqual(state["earnings"]["offer"], {"order": "102", "price": 525})
                 self.assertEqual((state["stage"], state["order"]), ("trip", "101"))
+                step("earnings_step")
+                self.assertTrue(state["earnings"]["offer"]["confirmed"])
+                self.assertEqual((state["stage"], state["order"]), ("trip", "101"))
                 clock.return_value = 10045
                 step("finish", order="101")
+                step("earnings_step")
+                self.assertEqual((state["stage"], state["order"]), ("completed", "101"))
                 step("rate", order="101", value=5)
                 step("earnings_step")
                 self.assertEqual((state["stage"], state["order"]), ("pickup", "102"))
@@ -127,7 +651,7 @@ class ReplayTests(TestCase):
                     return response
 
                 self.assertEqual(ask()["order"], "101")
-                context["smart_enabled"] = driver("Начнём смену")["smart_enabled"]
+                context["smart_enabled"] = driver("Поменяй статус на свободен")["smart_enabled"]
                 notice = ask()
                 self.assertEqual((notice["order"], notice["bid"]), ("102", 600))
                 ask({"candidate": "102", "bid": 600})
@@ -272,6 +796,7 @@ class ReplayTests(TestCase):
                         self.assertEqual((advice["order"], advice["bid"], advice["deadline"]), ("101", 580, deadline))
                         self.assertEqual(advice["answer"], "Пассажир предлагает 580 рублей. Из зоны 20 в зону 29. Берём?")
                         feed = self.client.post(url, {**params, "smart_enabled": False}, content_type="application/json").json()
+                        self.assertEqual(feed.pop("order_version"), advice["order_version"])
                         self.assertEqual(feed, {"order": "101", "bid": 450, "price_phrase": "Пассажир предлагает 450 рублей.",
                                                 "answer": "Пассажир предлагает 450 рублей. Из зоны 20 в зону 29. Берём?"})
                         claim = self.client.post(url, {**params, "candidate": "101", "bid": 580, "candidate_deadline": deadline},
@@ -279,8 +804,12 @@ class ReplayTests(TestCase):
                         response = self.client.post("/api/voice/answer/", {"demo": {**context, "advice_claim": claim},
                                                     "transcript": "Да"}, content_type="application/json").json()
                     elif source in ("voice", "first"):
+                        heard = {}
+                        if source == "voice":
+                            heard = {"spoken_order": "101", "spoken_order_version": state["order_versions"]["101"]}
                         response = self.client.post("/api/voice/answer/", {
-                            "demo": {**context, "feed_order_ids": ["101"], "shown_notice": "101", "shown_notice_deadline": deadline},
+                            "demo": {**context, **heard, "feed_order_ids": ["101"],
+                                     "shown_notice": "101", "shown_notice_deadline": deadline},
                             "transcript": "Бери" if source == "voice" else "Возьми первый"}, content_type="application/json").json()
                     elif source == "automatic":
                         configured = self.client.post("/api/voice/answer/", {"demo": context,
@@ -330,7 +859,9 @@ class ReplayTests(TestCase):
     def test_final_upload_restores_city_only_and_filters_outside_notice(self):
         profile = uuid4()
         from .models import DemoDriverPreferences
-        DemoDriverPreferences.objects.create(pk=profile, conditions={"city_only": True})
+        from .session_access import browser_owner, preference_key
+        owner = browser_owner(self.client.put(f"/api/demo/feed/{uuid4()}/").wsgi_request)
+        DemoDriverPreferences.objects.create(pk=preference_key(owner, profile), conditions={"city_only": True})
         with TemporaryDirectory() as folder:
             write_replay_files(folder)
             uploads = {file.stem: SimpleUploadedFile(file.name, file.read_bytes().replace(b",21,28,", b",21,other,"))
@@ -344,6 +875,7 @@ class ReplayTests(TestCase):
 
     def test_final_rejects_misaligned_snapshot(self):
         response = self.client.post("/api/demo/replay/final/", {
+            "zone_distances": SimpleUploadedFile("zone_distances.csv", DISTANCES),
             "feed_snapshots": SimpleUploadedFile("feed_snapshots.csv",
                 b"ts,order_ids,pickup_m\n2025-12-01 07:00:00,101;102,500\n"),
             "smart_notifications": SimpleUploadedFile("smart_notifications.csv", b"sent_ts,order_id,pickup_m,price\n"),
@@ -470,11 +1002,16 @@ class ReplayTests(TestCase):
             self.assertEqual(response.json(), {**meta, "preview_start": meta["start"]})
             lookup.assert_called_once_with(1)
             with patch("voice.replay.archive_slice", return_value=({**meta, "end": meta["preview_end"]}, {}, [], [], [])):
-                opened = self.client.post("/api/demo/replay/", {"shift_id": 1})
+                opened = self.client.post("/api/demo/replay/", {"shift_id": 1, "defer_start": True})
                 self.assertEqual(opened.status_code, 201)
                 shift = opened.json()["state"]["replay"]
                 self.assertEqual((shift["shift_id"], shift["end"]), (1, meta["preview_end"]))
-                self.assertEqual(self.client.get(f'/api/demo/replay/{opened.json()["session"]}/').status_code, 200)
+                self.assertIsNone(shift["started_at"])
+                url = f'/api/demo/replay/{opened.json()["session"]}/'
+                self.assertEqual(self.client.patch(url).status_code, 200)
+                reloaded = self.client.get(url)
+                self.assertEqual(reloaded.status_code, 200)
+                self.assertEqual(reloaded.json()["state"]["visible"], [])
 
     def test_shift_lookup_reports_missing_unavailable_and_invalid_separately(self):
         from voice.replay import ArchiveUnavailable
@@ -670,6 +1207,32 @@ class ReplayVoiceCommandsTests(TestCase):
         self.assertEqual(self.turn("Мы приехали."), "Поездка завершена. Сколько звёзд поставить пассажиру?")
         self.assertEqual(self.state["stage"], "completed")
 
+    def test_corrected_or_negated_trip_command_does_not_change_active_trip(self):
+        self.client.defaults["REMOTE_ADDR"] = "192.0.2.45"
+        self.turn("Возьми первый", feed_order_ids=self.state["visible"])
+        self.turn()
+        self.turn("Я на месте")
+        self.turn("Поехали")
+        for phrase in ("Не завершай поездку", "Заверши… нет, пока не надо",
+                       "Не отменяй заказ", "Отмени заказ, нет, пассажир вышел"):
+            with self.subTest(phrase=phrase):
+                self.assertEqual(self.turn(phrase), "Поездку не меняю.")
+                self.assertEqual(self.state["stage"], "trip")
+                self.assertFalse(self.state.get("completed_fares"))
+        self.assertEqual(self.turn("Сколько осталось до завершения поездки?"),
+                         "Оставшееся время поездки сейчас недоступно.")
+        self.assertEqual(self.state["stage"], "trip")
+        self.turn("Закончи поездку")
+        self.assertEqual(self.state["trip_prompt"], "finish")
+        self.assertIn("Повторите команду", self.turn("Да", speech_overlap=True))
+        self.assertEqual(self.state["stage"], "trip")
+        self.assertFalse(self.state.get("completed_fares"))
+        self.turn("Заверши поездку")
+        fares = self.state["completed_fares"]
+        self.assertTrue(fares)
+        self.turn("Заверши поездку")
+        self.assertEqual(self.state["completed_fares"], fares)
+
     def test_positions_follow_displayed_ids_and_never_substitute_another_order(self):
         self.assertEqual(self.state["visible"], ["102", "101"])
         self.turn("Пропусти второй заказ")
@@ -792,11 +1355,11 @@ class ReplayVoiceCommandsTests(TestCase):
         self.assertEqual(self.state["earnings"]["offer"]["order"], "101")
 
     def test_route_without_coordinates_vs_empty_feed(self):
-        self.assertIn("координат", self.turn("Найди выгодный заказ по пути в Сайсары"))
+        self.assertIn("номера зон", self.turn("Найди выгодный заказ по пути в Сайсары"))
         self.assertEqual(self.turn("Найди выгодный заказ"), "525 рублей. 6 минут с подачей. Зона 21.")
         self.turn("Пропусти первый")
         self.turn("Пропусти первый")
-        self.assertEqual(self.turn("Найди выгодный заказ по пути в Сайсары"), "Подходящих заказов пока нет.")
+        self.assertEqual(self.turn("Найди выгодный заказ"), "Подходящих заказов пока нет.")
 
     def test_income_sums_agreed_fares_only_after_finishing(self):
         self.assertIn(" 0 ₽", self.turn("Сколько я заработал?"))
@@ -821,7 +1384,8 @@ class ReplayVoiceCommandsTests(TestCase):
 
     def test_existing_shift_uses_its_archive_total_including_zero(self):
         with patch("voice.replay.archive_shift", return_value={"earnings": 0}) as lookup, patch("voice.demo_api.reply_for_driver") as driver_history:
-            self.assertEqual(self.turn("Сколько я заработал?", driver_id=141), "За всю смену №70736 заработок составил 0 ₽.")
-            self.assertEqual(self.turn("Покажи мой заработок за выбранную смену"), "За всю смену №70736 заработок составил 0 ₽.")
+            self.assertEqual(self.turn("Сколько я заработал?"), "За завершённые поездки в демофрагменте — 0 ₽.")
+            lookup.assert_not_called()
+            self.assertEqual(self.turn("Покажи мой заработок за архивную смену"), "За архивную смену №70736 заработок составил 0 ₽.")
             lookup.assert_called_once_with(70736)
             driver_history.assert_not_called()
