@@ -129,9 +129,9 @@ def check_public_demo_scope():
             assert status == 200 and json.loads(body)["state"]["stage"] == expected_stage, transition
             state = json.loads(body)["state"]
 
-        for action, expected_prompt in (("request_finish", "finish"), ("dismiss_trip_prompt", None),
+        for prompt_action, expected_prompt in (("request_finish", "finish"), ("dismiss_trip_prompt", None),
                                         ("request_finish", "finish")):
-            status, _, body = command(session, action, state["revision"])
+            status, _, body = command(session, prompt_action, state["revision"])
             assert status == 200
             state = json.loads(body)["state"]
             assert state["stage"] == "trip" and state.get("trip_prompt") == expected_prompt
