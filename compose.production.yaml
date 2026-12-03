@@ -77,6 +77,12 @@ services:
       - ./infra/Caddyfile:/etc/caddy/Caddyfile:ro
       - ./infra/caddy-tls:/etc/caddy/tls:ro
       - type: bind
+        source: ${PUBLISHED_AUDIO_DIR:-./frontend/public/voice}
+        target: /srv/drivee-ready-audio
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
         source: ${ORIGIN_TLS_DIR:?Set ORIGIN_TLS_DIR}
         target: /etc/caddy/origin
         read_only: true

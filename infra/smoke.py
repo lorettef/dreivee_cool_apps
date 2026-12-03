@@ -1,5 +1,6 @@
 import asyncio
 import contextlib
+import hashlib
 import http.client
 from http.cookies import SimpleCookie
 from uuid import uuid4
@@ -157,6 +158,20 @@ def check_public_demo_scope():
         assert state["completed_fares"][order] == terms.get("value", price)
 
 
+def check_published_audio():
+    sample = b"ID3drivee-ci-ready-audio"
+    digest = hashlib.sha256(sample).hexdigest()
+    path = f"/media/ready/{digest}.mp3"
+    status, headers, body = request(API, path)
+    assert status == 200 and body == sample
+    assert headers["Content-Type"].split(";")[0] == "audio/mpeg"
+    status, headers, body = request(API, path, headers={"Range": "bytes=0-2"})
+    assert status == 206 and body == b"ID3"
+    assert headers["Content-Range"] == f"bytes 0-2/{len(sample)}"
+    status, _, _ = request(API, path, method="POST")
+    assert status == 404
+
+
 async def check_websocket():
     url = f"wss://{API}/ws/health/"
     async with connect(url, ssl=TLS_CONTEXT, origin=FRONTEND_ORIGIN, proxy=None) as socket:
@@ -207,6 +222,8 @@ async def check_guest_wake():
 if __name__ == "__main__":
     check_voice_environment()
     check_http()
+    if os.environ.get("SMOKE_READY_AUDIO"):
+        check_published_audio()
     check_public_demo_scope()
     asyncio.run(check_websocket())
     if os.environ.get("WAKE_JWT_SECRET"):

@@ -31,6 +31,19 @@ www.drive-assist.ru {
 
 api.drive-assist.ru {
 	import origin_tls
+	@ready_audio {
+		method GET HEAD
+		path_regexp ready_audio ^/media/ready/[0-9a-f]{64}[.]mp3$
+	}
+	handle @ready_audio {
+		root * /srv/drivee-ready-audio
+		uri strip_prefix /media/ready
+		header {
+			Cache-Control "public, max-age=86400, immutable"
+			X-Content-Type-Options nosniff
+		}
+		file_server
+	}
 	@backend path /api /api/* /ws /ws/*
 	handle @backend {
 		header >Cache-Control "no-store"

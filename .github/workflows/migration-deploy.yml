@@ -43,6 +43,11 @@ jobs:
           export BIND_ADDRESS=127.0.0.1
           export CADDY_TLS_MODE=origin-ca
           export ORIGIN_TLS_DIR="$RUNNER_TEMP/drivee-origin"
+          export PUBLISHED_AUDIO_DIR="$RUNNER_TEMP/published-audio"
+          mkdir -m 755 "$PUBLISHED_AUDIO_DIR"
+          sample=ID3drivee-ci-ready-audio
+          digest=$(printf '%s' "$sample" | sha256sum | cut -d ' ' -f1)
+          printf '%s' "$sample" > "$PUBLISHED_AUDIO_DIR/$digest.mp3"
           export VOICE_SECRETS_FILE="$RUNNER_TEMP/voice.env"
           export WAKE_SECRETS_FILE="$RUNNER_TEMP/wake.env"
           (umask 077; printf '%s\n' 'WAKE_JWT_SECRET=ci-wake-fixture-at-least-32-bytes' > "$WAKE_SECRETS_FILE")
@@ -84,7 +89,7 @@ jobs:
           "${compose[@]}" exec -T -e CADDY_TLS_MODE=automatic caddy \
             caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
           "${compose[@]}" exec -T backend python -m django check --deploy --fail-level WARNING
-          "${compose[@]}" exec -T -e SMOKE_CA_FILE=/tmp/smoke-ca.pem backend python - < infra/smoke.py
+          "${compose[@]}" exec -T -e SMOKE_CA_FILE=/tmp/smoke-ca.pem -e SMOKE_READY_AUDIO=1 backend python - < infra/smoke.py
           "${compose[@]}" exec -T frontend node -e '
             if (["GROQ_API_KEY", "FISH_AUDIO_API_KEY", "OPENAI_API_KEY", "OPENAI_MODEL", "WAKE_JWT_SECRET"].some(name => Object.hasOwn(process.env, name))) {
               throw new Error("Voice configuration must be isolated from frontend")
