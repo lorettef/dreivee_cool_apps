@@ -11,6 +11,7 @@ type Event = {
 
 export type LogEntry = {
   id: string;
+  manual?: boolean;
   driver?: Event;
   assistant?: Event;
   timing?: {
@@ -59,8 +60,8 @@ function saveDemoLog(key: string, log: DemoLog) {
   try { sessionStorage.setItem(key, JSON.stringify(log)); } catch { /* Storage may be disabled. */ }
 }
 
-export function createLogEntry(id: string, speechEnd?: number, details: LogDetails = { action: "info" }) {
-  const entry: LogEntry = { id };
+export function createLogEntry(id: string, speechEnd?: number, details: LogDetails = { action: "info" }, manual = false) {
+  const entry: LogEntry = manual ? { id, manual } : { id };
   const key = logKey();
   function save() {
     const log = readDemoLog(key) ?? { start: speechEnd ?? Date.now(), entries: [] };
@@ -98,9 +99,9 @@ const columns = ["ts", "speaker", "order_id", "action", "bid", "text", "real_ts"
 
 export function logRows(log: DemoLog) {
   const shiftStart = Date.parse(log.shiftStart ? log.shiftStart.replace(" ", "T") + "Z" : shiftDate.format(log.start) + "T18:00:00Z");
-  return log.entries.flatMap(({ id, driver, assistant }) =>
+  return log.entries.flatMap(({ id, driver, assistant, manual }) =>
     [driver, assistant].filter((event): event is Event => event !== undefined)
-      .map(event => ({ ...event, entryId: id })))
+      .map(event => ({ ...event, entryId: id, manual })))
     .sort((a, b) => a.real - b.real)
     .map(event => ({
       ...event,
@@ -119,8 +120,8 @@ export function logCsv(log: DemoLog) {
   return [columns.join(","), ...rows].join("\r\n") + "\r\n";
 }
 
-export function responseLatency({ driver, assistant }: LogEntry) {
-  if (driver && assistant && assistant.real >= driver.real) {
+export function responseLatency({ driver, assistant, manual }: LogEntry) {
+  if (!manual && driver && assistant && assistant.real >= driver.real) {
     return Math.trunc(assistant.real) - Math.trunc(driver.real);
   }
 }

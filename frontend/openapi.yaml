@@ -480,6 +480,7 @@ components:
       - request_finish
       - dismiss_trip_prompt
       - shift_pause
+      - shift_close
       - break_later
       type: string
       description: |-
@@ -516,6 +517,7 @@ components:
         * `request_finish` - request_finish
         * `dismiss_trip_prompt` - dismiss_trip_prompt
         * `shift_pause` - shift_pause
+        * `shift_close` - shift_close
         * `break_later` - break_later
     DemoCommandRequestRequest:
       type: object

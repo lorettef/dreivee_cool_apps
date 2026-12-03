@@ -45,6 +45,7 @@ export function VoiceRecorder({ apiOrigin, replaySession, settingsLinks, startFr
   apiOrigin: string; replaySession?: ReplaySession; settingsLinks?: ReactNode; startFree?: boolean;
 }) {
   const workspace = useRef<HTMLDivElement>(null);
+  const [shiftReport, setShiftReport] = useState("");
   useEffect(() => {
     const replay = replaySession?.state.replay;
     startDemoLog(replay && replaySession ? { ...replay, session: replaySession.session } : undefined);
@@ -171,10 +172,17 @@ export function VoiceRecorder({ apiOrigin, replaySession, settingsLinks, startFr
       setShiftChoice(null);
     }
   }
-  async function changeWorkStatus(action: "smart_enable" | "smart_disable" | "shift_pause" | "break_later") {
+  async function changeWorkStatus(action: "smart_enable" | "smart_disable" | "shift_pause" | "shift_close" | "break_later") {
     setStatusPending(true);
     try {
+      const requestedAt = Date.now();
       const result = await ride.command({ action });
+      if (action === "shift_close" && result?.state.work_state === "ended" && result.answer) {
+        const log = createLogEntry(crypto.randomUUID(), requestedAt, { action: "info" }, true);
+        log.command("Закончить смену");
+        log.spoken(result.answer, Date.now());
+        setShiftReport(result.answer);
+      }
       if (result?.smart_enabled !== undefined) {
         setSmartStatus(result.smart_enabled, result.state, result.answer);
       } else if (result?.answer) {
@@ -637,6 +645,10 @@ export function VoiceRecorder({ apiOrigin, replaySession, settingsLinks, startFr
 
   return (
     <div ref={workspace} className="demo-workspace">
+      {replaySession && ride.workState !== "ended" &&
+        <button type="button" className="docs-link" disabled={statusPending || ride.onRide || !!mode?.offer}
+          onClick={() => void changeWorkStatus("shift_close")}>Закончить смену</button>}
+      {shiftReport && <p role="status">{shiftReport}</p>}
       <svg width="0" height="0" className="absolute pointer-events-none" aria-hidden="true" focusable="false">
         <defs>
           <radialGradient id="drive-avatar-light" cx="36%" cy="30%" r="83%">

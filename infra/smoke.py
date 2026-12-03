@@ -148,6 +148,12 @@ def check_public_demo_scope():
         state = json.loads(body)["state"]
         assert state["stage"] == "offer" and state["order"] is None
         assert state["ratings"].get(order) == (5 if rating else None)
+        status, _, body = command(session, "shift_close", state["revision"])
+        assert status == 200
+        closed = json.loads(body)
+        assert closed["state"]["work_state"] == "ended"
+        assert "Смена завершена" in closed["answer"]
+        assert closed["state"]["completed_fares"][order] == terms.get("value", price)
         assert state["completed_fares"][order] == terms.get("value", price)
 
 

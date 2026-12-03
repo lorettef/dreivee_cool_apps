@@ -42,7 +42,7 @@ function TurnRow({ entry, events }: { entry: LogEntry; events: ReturnType<typeof
         <summary><ChevronDown size={14} aria-hidden="true" /> Время и этапы</summary>
       {events.length > 0 && <dl className={styles.times}>
         {events.map(event => <div key={event.speaker}>
-          <dt>{event.speaker === "driver" ? "Конец команды" : "Начало озвучки"}</dt>
+          <dt>{event.manual ? (event.speaker === "driver" ? "Ручная команда" : "Ответ") : (event.speaker === "driver" ? "Конец команды" : "Начало озвучки")}</dt>
           <dd><time dateTime={event.real_ts}>{time.format(event.real)}</time> <span>· {event.ts.slice(11)} в смене</span></dd>
         </div>)}
       </dl>}
@@ -96,7 +96,7 @@ export default function LogsPage() {
       </button>
     </header>
     <dl className={styles.metrics}>
-      <div><dt>Голосовые команды</dt><dd>{rows.filter(row => row.speaker === "driver").length}</dd></div>
+      <div><dt>Голосовые команды</dt><dd>{rows.filter(row => row.speaker === "driver" && !row.manual).length}</dd></div>
       <div><dt>Замеры задержки</dt><dd>{latencies.length}</dd></div>
       <div><dt>Медиана до начала ответа</dt><dd>{duration(median)}</dd></div>
       <div>
@@ -117,6 +117,6 @@ export default function LogsPage() {
           </tbody>
         </table>
       </div>
-    </section> : <p className={styles.empty}>Откройте демо в этой вкладке и произнесите голосовую команду. Реплики появятся здесь.</p>}
+    </section> : <p className={styles.empty}>Откройте демо в этой вкладке. Здесь появятся голосовые команды и итог завершённой смены.</p>}
   </main>;
 }

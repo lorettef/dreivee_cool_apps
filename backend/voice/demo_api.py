@@ -157,7 +157,7 @@ class DemoReply(serializers.Serializer):
 class DemoCommandRequest(DemoContext):
     action = serializers.ChoiceField(choices=[
         *ACTIONS, "restore", "send_passenger", "resume", "earnings_step", "earnings_stop",
-        "smart_enable", "smart_disable", "cancel_trip", "request_finish", "dismiss_trip_prompt", "shift_pause", "break_later",
+        "smart_enable", "smart_disable", "cancel_trip", "request_finish", "dismiss_trip_prompt", "shift_pause", "shift_close", "break_later",
     ])
     order = serializers.RegexField(r"^(?:market|theatre|[0-9]+)$", max_length=24, required=False)
     value = serializers.IntegerField(required=False)
@@ -432,10 +432,10 @@ def proactive_recommendation(request):
         return Response({"order": key, "bid": price, "answer": f"{reason}. Можно предложить {price} {rubles}. Предложить?"})
 
 
-def report_shift(state, now):
+def report_shift(state, now, *, include_archive=True):
     shift = state.get("replay", {})
     metadata = idle = None
-    if shift.get("shift_id") and not shift.get("final_session"):
+    if include_archive and shift.get("shift_id") and not shift.get("final_session"):
         try:
             with transaction.atomic():
                 metadata = replay.archive_shift(shift["shift_id"])
@@ -588,7 +588,7 @@ def commit_demo(ride, context, cmd, reply, speech, transcript=None):
                     state["work_state"] = "ended"
                     state["shift_ended_at"] = now
                     shift_summary.track(state, now)
-                    reply = "Смена завершена. " + report_shift(state, now)
+                    reply = "Смена завершена. " + report_shift(state, now, include_archive=not cmd.get("public_demo"))
         elif cmd and cmd["action"] == "shift_income" and ride.state.get("replay", {}).get("shift_id"):
             shift = ride.state["replay"]
             if "earnings" not in shift and not shift.get("final_session"):
@@ -718,7 +718,7 @@ def demo_command(request):
     if data["action"] not in (
         "bid", "accept", "earnings_step",
         "arrive", "start", "request_finish", "dismiss_trip_prompt", "finish",
-        "rate", "skip_rating",
+        "rate", "skip_rating", "shift_close",
     ):
         return Response({"detail": "Эта команда недоступна в публичном демо."}, status=403)
     with transaction.atomic():
@@ -728,6 +728,7 @@ def demo_command(request):
         if (data["action"] == "earnings_step" and not ride.state["earnings"].get("offer")
                 and ride.last_request != data["request_id"]):
             return Response({"detail": "Нет отклика для подтверждения."}, status=409)
+        command["public_demo"] = True
         return Response(run_demo(data, command))
 
 
