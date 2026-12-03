@@ -22,19 +22,20 @@ test("a late reply for the discarded bid cannot replace the corrected bid", asyn
   early.cancel();
   early.start(async () => "Предложи 500, нет, 550");
   first.resolve("Предложи 500");
-  assert.equal(await early.take(), "Предложи 500, нет, 550");
-  assert.equal(early.take(), undefined);
+  await Promise.resolve();
+  assert.equal(early.takeReady(() => true), "Предложи 500, нет, 550");
+  assert.equal(early.takeReady(() => true), undefined);
 });
 
-test("the final turn takes the existing early result exactly once", async () => {
+test("a pending early result does not block recognition of the full recording", async () => {
   const early = createEarlyTranscription();
   const pending = Promise.withResolvers();
   early.start(() => pending.promise);
   early.start(() => assert.fail("Duplicate recognition request"));
-  const final = early.take();
+  assert.equal(early.takeReady(() => true), undefined);
   pending.resolve("Найди выгодный заказ");
-  assert.equal(await final, "Найди выгодный заказ");
-  assert.equal(early.take(), undefined);
+  await Promise.resolve();
+  assert.equal(early.takeReady(() => true), undefined);
 });
 
 test("resumed speech discards the prefix even if the partial result already arrived", async () => {
@@ -47,13 +48,14 @@ test("resumed speech discards the prefix even if the partial result already arri
   await Promise.resolve();
   early.cancel();
   assert.ok(signal.aborted);
-  assert.equal(early.take(), undefined);
+  assert.equal(early.takeReady(() => true), undefined);
 });
 
 test("an undecodable prefix falls back to recognition of the full recording", async () => {
   const early = createEarlyTranscription();
   early.start(async () => { throw new Error("Invalid WebM prefix"); });
-  assert.equal(await early.take(), undefined);
+  await Promise.resolve();
+  assert.equal(early.takeReady(() => true), undefined);
 });
 
 test("the shorter silence applies only to a recognized lookup and resets when speech resumes", async () => {
@@ -64,11 +66,11 @@ test("the shorter silence applies only to a recognized lookup and resets when sp
   assert.equal(early.silenceMs(isLookup), 1000);
   pending.resolve({ fast_end: true });
   await Promise.resolve();
-  assert.equal(early.silenceMs(isLookup), 700);
+  assert.equal(early.silenceMs(isLookup), 500);
   early.cancel();
   assert.equal(early.silenceMs(isLookup), 1000);
   early.start(async () => ({ fast_end: false }));
   await Promise.resolve();
   assert.equal(early.silenceMs(isLookup), 1000);
-  await early.take();
+  assert.equal(early.takeReady(isLookup), undefined);
 });

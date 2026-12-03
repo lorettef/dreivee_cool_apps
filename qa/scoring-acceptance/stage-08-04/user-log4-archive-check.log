@@ -1,0 +1,5 @@
+{
+  "candidate_shifts": 1,
+  "bounded_archive_matches": [],
+  "note": "Timestamp and order ID are context only, not a proof of exact user input package."
+}

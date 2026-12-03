@@ -1,0 +1,1 @@
+The supplemental series started before the first baseline completed because its marker check did not wait for file creation. Stopped the supplementary process to limit overlap. The original measurements and any 429 are retained.

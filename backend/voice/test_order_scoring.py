@@ -21,6 +21,22 @@ def csv_order(key=1, fare=200, seconds=600, **extra):
 
 
 class OrderScoringTests(SimpleTestCase):
+    def test_counter_limit_rounds_down_without_going_below_passenger_price(self):
+        for fare, suggested, expected in ((610, 610, 700), (610, 675, 670), (615, 619, 615)):
+            with self.subTest(fare=fare, suggested=suggested):
+                self.assertEqual(order_scoring.counter_limit(fare, suggested), expected)
+
+    def test_explicit_bid_cannot_be_below_passenger_price(self):
+        state = initial_state()
+        command = {"action": "bid", "order": "market"}
+        reply = apply_command(state, {**command, "value": 499})
+        self.assertIn("Минимум 500 ₽", reply)
+        self.assertEqual(state["stage"], "offer")
+        self.assertIsNone(state["earnings"]["offer"])
+        apply_command(state, {**command, "value": 500})
+        self.assertEqual(state["stage"], "pickup")
+        self.assertEqual(state["price"], 500)
+
     def test_income_monotonicity_uses_passenger_fare(self):
         state = initial_state()
         for pickup in range(1, 7):

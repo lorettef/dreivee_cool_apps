@@ -1,0 +1,385 @@
+[
+  {
+    "number": 1,
+    "scheduled_s": 14,
+    "text": "Пропусти",
+    "attempts": 1,
+    "before": {
+      "stage": "offer",
+      "order": null,
+      "revision": 1,
+      "offer": null,
+      "city_only": false,
+      "visible": [
+        "908070000000000000000000",
+        "908070000000000000000001"
+      ],
+      "completed_fares": {},
+      "price": 0,
+      "ended": false
+    },
+    "submitted_at_ms": 15752,
+    "spoken_order": "908070000000000000000000",
+    "request_id": "ae165aeb-4dff-48db-ad6e-443d94f86d99",
+    "http": 200,
+    "after": {
+      "stage": "offer",
+      "order": null,
+      "revision": 2,
+      "offer": null,
+      "city_only": false,
+      "visible": [
+        "908070000000000000000000",
+        "908070000000000000000001"
+      ],
+      "completed_fares": {},
+      "price": 0,
+      "ended": false
+    },
+    "after_at_ms": 18376
+  },
+  {
+    "number": 2,
+    "scheduled_s": 78,
+    "text": "А далеко ехать?",
+    "attempts": 1,
+    "before": {
+      "stage": "offer",
+      "order": null,
+      "revision": 2,
+      "offer": null,
+      "city_only": false,
+      "visible": [
+        "908070000000000000000003",
+        "908070000000000000000004"
+      ],
+      "completed_fares": {},
+      "price": 0,
+      "ended": false
+    },
+    "submitted_at_ms": 79749,
+    "spoken_order": "908070000000000000000003",
+    "request_id": "c776963d-f7d7-4251-9565-af289502bc9a",
+    "http": 200,
+    "after": {
+      "stage": "offer",
+      "order": null,
+      "revision": 2,
+      "offer": null,
+      "city_only": false,
+      "visible": [
+        "908070000000000000000003",
+        "908070000000000000000004"
+      ],
+      "completed_fares": {},
+      "price": 0,
+      "ended": false
+    },
+    "after_at_ms": 82362
+  },
+  {
+    "number": 3,
+    "scheduled_s": 143,
+    "text": "Сколько заработал?",
+    "attempts": 1,
+    "before": {
+      "stage": "offer",
+      "order": null,
+      "revision": 2,
+      "offer": null,
+      "city_only": false,
+      "visible": [
+        "908070000000000000000006",
+        "908070000000000000000007"
+      ],
+      "completed_fares": {},
+      "price": 0,
+      "ended": false
+    },
+    "submitted_at_ms": 144731,
+    "spoken_order": "908070000000000000000006",
+    "request_id": "898683df-cb5f-48b7-ac8c-0961ad32e8cb",
+    "http": 200,
+    "after": {
+      "stage": "offer",
+      "order": null,
+      "revision": 3,
+      "offer": null,
+      "city_only": false,
+      "visible": [
+        "908070000000000000000006",
+        "908070000000000000000007"
+      ],
+      "completed_fares": {},
+      "price": 0,
+      "ended": false
+    },
+    "after_at_ms": 147359
+  },
+  {
+    "number": 4,
+    "scheduled_s": 206,
+    "text": "Назови первые два заказа",
+    "attempts": 1,
+    "before": {
+      "stage": "offer",
+      "order": null,
+      "revision": 3,
+      "offer": null,
+      "city_only": false,
+      "visible": [
+        "908070000000000000000009",
+        "908070000000000000000010"
+      ],
+      "completed_fares": {},
+      "price": 0,
+      "ended": false
+    },
+    "submitted_at_ms": 207748,
+    "spoken_order": "908070000000000000000009",
+    "request_id": "949c95ab-8170-4b22-ba6b-ebd123273851",
+    "http": 200,
+    "after": {
+      "stage": "offer",
+      "order": null,
+      "revision": 3,
+      "offer": null,
+      "city_only": false,
+      "visible": [
+        "908070000000000000000009",
+        "908070000000000000000010"
+      ],
+      "completed_fares": {},
+      "price": 0,
+      "ended": false
+    },
+    "after_at_ms": 210370
+  },
+  {
+    "number": 5,
+    "scheduled_s": 270,
+    "text": "В область не беру",
+    "attempts": 1,
+    "before": {
+      "stage": "offer",
+      "order": null,
+      "revision": 3,
+      "offer": null,
+      "city_only": false,
+      "visible": [
+        "908070000000000000000012",
+        "908070000000000000000013"
+      ],
+      "completed_fares": {},
+      "price": 0,
+      "ended": false
+    },
+    "submitted_at_ms": 271758,
+    "spoken_order": "908070000000000000000012",
+    "request_id": "0f1d4da2-80ef-4c7d-842d-e66ed41d5178",
+    "http": 200,
+    "after": {
+      "stage": "offer",
+      "order": null,
+      "revision": 4,
+      "offer": null,
+      "city_only": true,
+      "visible": [
+        "908070000000000000000012",
+        "908070000000000000000013"
+      ],
+      "completed_fares": {},
+      "price": 0,
+      "ended": false
+    },
+    "after_at_ms": 274399
+  },
+  {
+    "number": 6,
+    "scheduled_s": 335,
+    "text": "Предложи пятьсот пятьдесят рублей",
+    "attempts": 1,
+    "before": {
+      "stage": "offer",
+      "order": null,
+      "revision": 4,
+      "offer": null,
+      "city_only": true,
+      "visible": [
+        "908070000000000000000015",
+        "908070000000000000000016"
+      ],
+      "completed_fares": {},
+      "price": 0,
+      "ended": false
+    },
+    "submitted_at_ms": 336761,
+    "spoken_order": "908070000000000000000015",
+    "request_id": "54a647a6-e20f-4087-8b70-b0e07909891f",
+    "http": 200,
+    "after": {
+      "stage": "pickup",
+      "order": "908070000000000000000015",
+      "revision": 6,
+      "offer": null,
+      "city_only": true,
+      "visible": [
+        "908070000000000000000016"
+      ],
+      "completed_fares": {},
+      "price": 550,
+      "ended": false
+    },
+    "after_at_ms": 339374
+  },
+  {
+    "number": 7,
+    "scheduled_s": 385,
+    "text": "Я на месте",
+    "attempts": 1,
+    "before": {
+      "stage": "pickup",
+      "order": "908070000000000000000015",
+      "revision": 6,
+      "offer": null,
+      "city_only": true,
+      "visible": [],
+      "completed_fares": {},
+      "price": 550,
+      "ended": false
+    },
+    "submitted_at_ms": 386760,
+    "spoken_order": "908070000000000000000015",
+    "request_id": "44d95920-587f-467c-a4b4-8943eac343e0",
+    "http": 200,
+    "after": {
+      "stage": "waiting",
+      "order": "908070000000000000000015",
+      "revision": 7,
+      "offer": null,
+      "city_only": true,
+      "visible": [],
+      "completed_fares": {},
+      "price": 550,
+      "ended": false
+    },
+    "after_at_ms": 389379
+  },
+  {
+    "number": 8,
+    "scheduled_s": 445,
+    "text": "Начни поездку",
+    "attempts": 1,
+    "before": {
+      "stage": "waiting",
+      "order": "908070000000000000000015",
+      "revision": 7,
+      "offer": null,
+      "city_only": true,
+      "visible": [
+        "908070000000000000000018",
+        "908070000000000000000019"
+      ],
+      "completed_fares": {},
+      "price": 550,
+      "ended": false
+    },
+    "submitted_at_ms": 446749,
+    "spoken_order": "908070000000000000000015",
+    "request_id": "fc192f8d-787d-42e9-9ab4-053e45058cb6",
+    "http": 200,
+    "after": {
+      "stage": "trip",
+      "order": "908070000000000000000015",
+      "revision": 8,
+      "offer": null,
+      "city_only": true,
+      "visible": [
+        "908070000000000000000018",
+        "908070000000000000000019"
+      ],
+      "completed_fares": {},
+      "price": 550,
+      "ended": false
+    },
+    "after_at_ms": 449366
+  },
+  {
+    "number": 9,
+    "scheduled_s": 511,
+    "text": "Заверши поездку",
+    "attempts": 1,
+    "before": {
+      "stage": "trip",
+      "order": "908070000000000000000015",
+      "revision": 8,
+      "offer": null,
+      "city_only": true,
+      "visible": [
+        "908070000000000000000021",
+        "908070000000000000000022"
+      ],
+      "completed_fares": {},
+      "price": 550,
+      "ended": false
+    },
+    "submitted_at_ms": 512777,
+    "spoken_order": "908070000000000000000015",
+    "request_id": "47e65438-8e7f-407d-b749-c708d255d4ab",
+    "http": 200,
+    "after": {
+      "stage": "completed",
+      "order": "908070000000000000000015",
+      "revision": 9,
+      "offer": null,
+      "city_only": true,
+      "visible": [
+        "908070000000000000000021",
+        "908070000000000000000022"
+      ],
+      "completed_fares": {
+        "908070000000000000000015": 550
+      },
+      "price": 550,
+      "ended": false
+    },
+    "after_at_ms": 515412
+  },
+  {
+    "number": 10,
+    "scheduled_s": 555,
+    "text": "Пропусти оценку",
+    "attempts": 1,
+    "before": {
+      "stage": "completed",
+      "order": "908070000000000000000015",
+      "revision": 9,
+      "offer": null,
+      "city_only": true,
+      "visible": [],
+      "completed_fares": {
+        "908070000000000000000015": 550
+      },
+      "price": 550,
+      "ended": false
+    },
+    "submitted_at_ms": 556748,
+    "spoken_order": "908070000000000000000015",
+    "request_id": "3a8dde8a-2262-4e99-88cd-81dd9e59e801",
+    "http": 200,
+    "after": {
+      "stage": "offer",
+      "order": null,
+      "revision": 10,
+      "offer": null,
+      "city_only": true,
+      "visible": [],
+      "completed_fares": {
+        "908070000000000000000015": 550
+      },
+      "price": 0,
+      "ended": false
+    },
+    "after_at_ms": 559344
+  }
+]

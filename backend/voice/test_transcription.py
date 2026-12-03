@@ -2,6 +2,18 @@ from unittest.mock import patch
 
 import httpx
 from django.test import SimpleTestCase
+from time import perf_counter
+
+from .transcription import transcription_result
+
+
+class TranscriptTests(SimpleTestCase):
+    def test_subtitle_credit_is_silence_but_real_command_is_preserved(self):
+        for text, expected in (("Субтитры создавал DimaTorzok.", ""), ("Продолжение следует…", ""),
+                               ("Поменяй статус на свободен.", "Поменяй статус на свободен.")):
+            with self.subTest(text=text):
+                response = httpx.Response(200, json={"text": text})
+                self.assertEqual(transcription_result(response, perf_counter())["transcript"], expected)
 
 
 class VoiceWarmupTests(SimpleTestCase):

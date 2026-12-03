@@ -1,0 +1,518 @@
+{
+  "actions": [
+    {
+      "text": "Сколько ехать до пассажира",
+      "before": {
+        "revision": 1,
+        "snapshot_at_ms": 1796332027204.1294,
+        "stage": "offer",
+        "visible": [
+          "908070000000000000000000",
+          "908070000000000000000001"
+        ],
+        "order": null,
+        "price": 0,
+        "ratings": {},
+        "completed_fares": {},
+        "messages": [],
+        "draft": null,
+        "earnings": {
+          "city_only": false,
+          "work_area": null,
+          "home_direction": null,
+          "enabled": false,
+          "configuring": false,
+          "suggested_fare": null,
+          "min_fare": null,
+          "max_pickup": null,
+          "max_pickup_m": null,
+          "offer": null
+        },
+        "orders": {
+          "908070000000000000000000": {
+            "id": "908070000000000000000000",
+            "fare": 480,
+            "pickup": "Зона 1",
+            "meeting": "Подача в зоне 1",
+            "passenger": "Заказ №908070000000000000000000",
+            "destination": "Зона 2",
+            "pickup_area": 1,
+            "dropoff_area": 2,
+            "pickup_point": null,
+            "trip_minutes": 4,
+            "counter_limit": 552,
+            "dropoff_point": null,
+            "suggested_fare": 480,
+            "pickup_m": 490,
+            "pickup_minutes": 2,
+            "feed_occurrence": 0,
+            "created_offset": -1,
+            "on_way_zones": [
+              2,
+              3
+            ]
+          },
+          "908070000000000000000001": {
+            "id": "908070000000000000000001",
+            "fare": 75,
+            "pickup": "Зона 2",
+            "meeting": "Подача в зоне 2",
+            "passenger": "Заказ №908070000000000000000001",
+            "destination": "Зона 3",
+            "pickup_area": 2,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 11,
+            "counter_limit": 86,
+            "dropoff_point": null,
+            "suggested_fare": 75,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "feed_occurrence": 0,
+            "created_offset": -1,
+            "on_way_zones": [
+              3
+            ]
+          }
+        },
+        "order_versions": {
+          "908070000000000000000000": "37ef78a620a004077404adf7",
+          "908070000000000000000001": "fdafe047539efdeb949323e0"
+        },
+        "notification_ids": [],
+        "smart_order_ids": [],
+        "feed_ids": [
+          "908070000000000000000000",
+          "908070000000000000000001"
+        ],
+        "recorded_sources": {
+          "frame": {
+            "offset": 0,
+            "orders": [
+              {
+                "order_id": "908070000000000000000000",
+                "pickup_m": 490,
+                "price": 480
+              },
+              {
+                "order_id": "908070000000000000000001",
+                "pickup_m": 1250,
+                "price": 75
+              }
+            ]
+          },
+          "notifications": []
+        },
+        "replay": {
+          "shift_id": -1,
+          "start": "2026-12-06 23:56:00",
+          "end": "2026-12-07 00:06:00",
+          "started_at": 1796332022.9202716,
+          "competition": true
+        },
+        "replay_ended": false,
+        "break_due": false
+      },
+      "at": 1796332027183
+    },
+    {
+      "text": "Прими выгодный заказ",
+      "before": {
+        "revision": 1,
+        "snapshot_at_ms": 1796332030418.9985,
+        "stage": "offer",
+        "visible": [
+          "908070000000000000000000",
+          "908070000000000000000001"
+        ],
+        "order": null,
+        "price": 0,
+        "ratings": {},
+        "completed_fares": {},
+        "messages": [],
+        "draft": null,
+        "earnings": {
+          "city_only": false,
+          "work_area": null,
+          "home_direction": null,
+          "enabled": false,
+          "configuring": false,
+          "suggested_fare": null,
+          "min_fare": null,
+          "max_pickup": null,
+          "max_pickup_m": null,
+          "offer": null
+        },
+        "orders": {
+          "908070000000000000000000": {
+            "id": "908070000000000000000000",
+            "fare": 480,
+            "pickup": "Зона 1",
+            "meeting": "Подача в зоне 1",
+            "passenger": "Заказ №908070000000000000000000",
+            "destination": "Зона 2",
+            "pickup_area": 1,
+            "dropoff_area": 2,
+            "pickup_point": null,
+            "trip_minutes": 4,
+            "counter_limit": 552,
+            "dropoff_point": null,
+            "suggested_fare": 480,
+            "pickup_m": 490,
+            "pickup_minutes": 2,
+            "feed_occurrence": 0,
+            "created_offset": -1,
+            "on_way_zones": [
+              2,
+              3
+            ]
+          },
+          "908070000000000000000001": {
+            "id": "908070000000000000000001",
+            "fare": 75,
+            "pickup": "Зона 2",
+            "meeting": "Подача в зоне 2",
+            "passenger": "Заказ №908070000000000000000001",
+            "destination": "Зона 3",
+            "pickup_area": 2,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 11,
+            "counter_limit": 86,
+            "dropoff_point": null,
+            "suggested_fare": 75,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "feed_occurrence": 0,
+            "created_offset": -1,
+            "on_way_zones": [
+              3
+            ]
+          }
+        },
+        "order_versions": {
+          "908070000000000000000000": "37ef78a620a004077404adf7",
+          "908070000000000000000001": "fdafe047539efdeb949323e0"
+        },
+        "notification_ids": [],
+        "smart_order_ids": [],
+        "feed_ids": [
+          "908070000000000000000000",
+          "908070000000000000000001"
+        ],
+        "recorded_sources": {
+          "frame": {
+            "offset": 0,
+            "orders": [
+              {
+                "order_id": "908070000000000000000000",
+                "pickup_m": 490,
+                "price": 480
+              },
+              {
+                "order_id": "908070000000000000000001",
+                "pickup_m": 1250,
+                "price": 75
+              }
+            ]
+          },
+          "notifications": []
+        },
+        "replay": {
+          "shift_id": -1,
+          "start": "2026-12-06 23:56:00",
+          "end": "2026-12-07 00:06:00",
+          "started_at": 1796332022.9202716,
+          "competition": true
+        },
+        "replay_ended": false,
+        "break_due": false
+      },
+      "at": 1796332030465
+    }
+  ],
+  "http": [
+    {
+      "path": "/api/demo/replay/",
+      "method": "GET",
+      "status": 200,
+      "ms": 8.942
+    },
+    {
+      "path": "/api/demo/replay/final/",
+      "method": "POST",
+      "status": 201,
+      "ms": 50.648
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 20.523
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "PATCH",
+      "status": 200,
+      "ms": 29.917
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 16.084
+    },
+    {
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 200,
+      "ms": 21.616
+    },
+    {
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "ms": 20.671
+    },
+    {
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "ms": 20.464
+    },
+    {
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 200,
+      "ms": 20.737000000000002
+    },
+    {
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "ms": 19.982999999999997
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 17.387999999999998
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 19.908
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 17.003999999999998
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 16.924999999999997
+    },
+    {
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "ms": 4.954000000000001
+    },
+    {
+      "path": "/api/voice/answer/",
+      "method": "POST",
+      "status": 200,
+      "ms": 23.171
+    },
+    {
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "ms": 6.102
+    },
+    {
+      "path": "/api/voice/timing/",
+      "method": "POST",
+      "status": 204,
+      "ms": 10.016
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 37.996
+    },
+    {
+      "path": "/api/voice/warmup/",
+      "method": "POST",
+      "status": 204,
+      "ms": 2662.198
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 19.477999999999998
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 19.901999999999997
+    },
+    {
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "ms": 5.663
+    },
+    {
+      "path": "/api/voice/answer/",
+      "method": "POST",
+      "status": 200,
+      "ms": 18.852
+    },
+    {
+      "path": "/api/voice/timing/",
+      "method": "POST",
+      "status": 204,
+      "ms": 8.069999999999999
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 18.314
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 41.905
+    },
+    {
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "ms": 19.88
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 17.107
+    },
+    {
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "ms": 25.855999999999998
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 19.002
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 21.136
+    },
+    {
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "ms": 30.459
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 29.957
+    },
+    {
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "ms": 19.793
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 20.834
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 22.061
+    },
+    {
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "ms": 22.735
+    }
+  ],
+  "audio": [
+    {
+      "event": "playing",
+      "at": 1796332023040
+    },
+    {
+      "event": "pause",
+      "at": 1796332023119
+    },
+    {
+      "event": "ended",
+      "at": 1796332023120
+    },
+    {
+      "event": "playing",
+      "at": 1796332024528
+    },
+    {
+      "event": "pause",
+      "at": 1796332025789
+    },
+    {
+      "event": "ended",
+      "at": 1796332025789
+    },
+    {
+      "event": "playing",
+      "at": 1796332025816
+    },
+    {
+      "event": "pause",
+      "at": 1796332027089
+    },
+    {
+      "event": "ended",
+      "at": 1796332027089
+    },
+    {
+      "event": "playing",
+      "at": 1796332028941
+    },
+    {
+      "event": "pause",
+      "at": 1796332030212
+    },
+    {
+      "event": "ended",
+      "at": 1796332030212
+    }
+  ],
+  "errors": [],
+  "session": "156859b2-a95a-4fa8-8c07-ce557efed4ac",
+  "start": 1796332022.9202716,
+  "initialAdvice": "908070000000000000000000"
+}

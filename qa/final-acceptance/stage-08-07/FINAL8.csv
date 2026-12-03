@@ -1,0 +1,31 @@
+id,status,evidence
+FINAL8-01,PASS,candidate-freeze.txt; installed-source-hash.txt; migrations-plan.txt
+FINAL8-02,PASS,data8.tap; data8-browser.tap; fixture-freeze.json
+FINAL8-03,PASS,data8.tap 32 importer cases
+FINAL8-04,PASS,prefix.log directed distances; django.log session-local geography
+FINAL8-05,PASS,"prefix.log separate complete, prefix and appended outcome fixtures"
+FINAL8-06,PASS,archive-metadata.log; archive-decoding.log
+FINAL8-07,PASS,archive-validation.log 1155 notifications
+FINAL8-08,PASS,run/diagnostics.json server_start; snapshot offsets; end_ms; browser.tap
+FINAL8-09,PASS,run/evaluator.json; run/diagnostics.json; frontend.tap
+FINAL8-10,PASS,run/evaluator.json; score8-api.log; life8-api.log
+FINAL8-11,PASS,life8-api.log two competing requests and same receipt; voice.tap
+FINAL8-12,PASS,life8-api.log; lifecycle-browser.tap
+FINAL8-13,PASS,life8-api.log; browser-state.json single entry
+FINAL8-14,PASS,score8-api.log thresholds; scoring-perf.log
+FINAL8-15,PASS,score8-api.log; django.log independent metres/minutes and zones
+FINAL8-16,PASS,run/summary.json first six windows; score8-api.log
+FINAL8-17,PASS,run/summary.json; reconnect.tap; score8-api.log allowed material changes
+FINAL8-18,PASS,run/commands-audit.json bid uses heard order; voice.tap
+FINAL8-19,PASS,run/LEDOROOB_log.csv; run/run-manifest.json
+FINAL8-20,PASS,run/commands-audit.json and LEDOROOB_log.csv spoken amount
+FINAL8-21,PASS,between-segments.tap; tts-failure.json; REG-25 blocked separately
+FINAL8-22,PASS,offline-fault.tap; offline-fault/evidence.json; log8-quota.log
+FINAL8-23,PASS,ownership-budget-rag.log; reconnect.tap; lifecycle-browser.tap
+FINAL8-24,PASS,ownership-budget-rag.log 18 targeted cases including RAG
+FINAL8-25,PASS,rag-local.log; redis-pipeline.log; service-faults.log
+FINAL8-26,PASS,run/http.json and two-tabs.json; distinct throttled paths
+FINAL8-27,FAIL,run/commands-audit.json on one unaccelerated rehearsal
+FINAL8-28,PASS,run/evaluator.json; evaluator-tests.log; run/run-manifest.json
+FINAL8-29,PASS,http-limited.json; scoring-perf.log; redis-pipeline.log; containers-final.json
+FINAL8-30,PASS,exits.txt; django.log; frontend.tap; voice.tap; browser.tap; evaluator-tests.log

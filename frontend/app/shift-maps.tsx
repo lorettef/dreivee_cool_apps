@@ -99,7 +99,7 @@ type Depart = (district: YakutskDistrict) => void;
 
 function DistrictMap({ selected, select, target, focusRequest, labels, colors, title, badges, tip, demandPeriod, modePicker, mapControls, children, selectedEvent, onSelectEvent, onDepart }: {
   target: number; focusRequest?: number;
-  onDepart: Depart;
+  onDepart?: Depart;
   selectedEvent: DemoEvent | null; onSelectEvent: (event: DemoEvent | null) => void;
   children?: ReactNode;
   modePicker: ReactNode;
@@ -170,9 +170,9 @@ function DistrictMap({ selected, select, target, focusRequest, labels, colors, t
       </div>
       <div className={styles.tipActions} data-demand={demandPeriod !== undefined}>
         <button type="button" onClick={() => { select(target); centerDistrict(); }}><MapPin size={15} aria-hidden="true" />{demandPeriod === undefined ? "Показать район" : "На карте"}</button>
-        <button type="button" onClick={() => onDepart(destination)}>
+        {onDepart && <button type="button" onClick={() => onDepart(destination)}>
           <Navigation size={15} aria-hidden="true" />Поехать в {destination}
-        </button>
+        </button>}
       </div>
       </>}
     </MapSheet>
@@ -202,8 +202,9 @@ function demandMapData(period: 0 | 1, selected: number | null) {
 
 type PlanRequest = (weekday?: number, hour?: number) => void;
 
-export function ShiftPlanCard({ instruction, controls, onPlan }: {
+export function ShiftPlanCard({ instruction, controls, onPlan, onBackToDemand }: {
   instruction: NonNullable<DemoSnapshot["demand"]>; controls: ReactNode; onPlan: PlanRequest;
+  onBackToDemand?: () => void;
 }) {
   return <MapSheet className={styles.districtTip} aria-label="План выхода на линию">
     <div className={styles.phoneMapTools}>{controls}</div>
@@ -217,12 +218,14 @@ export function ShiftPlanCard({ instruction, controls, onPlan }: {
         value={(instruction.hour ?? -1) + 1} options={["Любой час", ...Array.from({ length: 24 }, (_, i) => `${i}:00`)]}
         onChange={v => onPlan(instruction.weekday, v ? v - 1 : undefined)} />
     </div>
+    {onBackToDemand && <button type="button" className="docs-link" onClick={onBackToDemand}>К карте спроса</button>}
   </MapSheet>;
 }
 
-export function DemandView({ mapControls, onDepart, instruction, onTarget, onPlan }: {
+export function DemandView({ mapControls, onDepart, instruction, onTarget, onPlan, onBackToArchive }: {
   onPlan: PlanRequest;
-  mapControls: ReactNode; onDepart: Depart; instruction: DemoSnapshot["demand"];
+  mapControls: ReactNode; onDepart?: Depart; instruction: DemoSnapshot["demand"];
+  onBackToArchive?: () => void;
   onTarget: (district: YakutskDistrict, period: 0 | 30, eventId: DemoEvent["id"] | null) => void;
 }) {
   const [mode, setMode] = useState<MapMode>("Сейчас");
@@ -267,7 +270,9 @@ export function DemandView({ mapControls, onDepart, instruction, onTarget, onPla
   useLayoutEffect(() => {
     onTarget(districts[target].name, mode === "Через 30 мин" ? 30 : 0, selectedEvent?.id ?? null);
   }, [target, mode, selectedEvent, onTarget]);
-  const modePicker = <div className={styles.options} aria-label="Режим карты" role="group">
+  const modePicker = <>{onBackToArchive && <button type="button" className="docs-link" onClick={onBackToArchive}>
+    Демокарта · к данным смены
+  </button>}<div className={styles.options} aria-label="Режим карты" role="group">
     {modes.map(label => <button type="button" key={label} aria-pressed={mode === label} onClick={() => {
       if (label === "Когда и где выгоднее") {
         setSelectedEvent(null);
@@ -277,7 +282,7 @@ export function DemandView({ mapControls, onDepart, instruction, onTarget, onPla
       if (label !== mode) { setChosen(null); setFocusRequest(undefined); }
       setMode(label);
     }}>{label}</button>)}
-  </div>;
+  </div></>;
   return <DistrictMap {...mapData} selected={target} target={target} focusRequest={focusRequest}
     select={index => { setChosen(index); setSelectedEvent(null); setFocusRequest(undefined); }} modePicker={modePicker}
     mapControls={mapControls} selectedEvent={selectedEvent} onSelectEvent={setSelectedEvent} onDepart={onDepart}>

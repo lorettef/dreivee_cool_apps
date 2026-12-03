@@ -1,0 +1,23 @@
+{
+  "origin": "synthetic_fixture",
+  "run_type": "synthetic",
+  "run_id": "25cc390f-bd9d-4512-b8be-b1f79bfa34cc",
+  "session_id": "25cc390f-bd9d-4512-b8be-b1f79bfa34cc",
+  "app_version": "de2cec3192fa93eee97ca281e11cc1dd35e236a6+demo-log.ts:b6e4db3675c4f97b26e175a3d5e3f94800ad632f",
+  "shift_start": "2026-12-06 09:00:00",
+  "shift_end": "2026-12-06 09:10:00",
+  "real_start": "2026-12-03T19:03:54.079816",
+  "providers": {
+    "stt": "fixture transcript",
+    "tts": "fixture MP3",
+    "llm": "disabled"
+  },
+  "log_sha256": "bd06410658e88037b9f9fdf8f2c55a094e6f6f45077f177164b4e5836c6cafe0",
+  "label_source": null,
+  "package_sha256": {
+    "feed_snapshots.csv": "fae764da476b5d559fcd9a7e6b910a3d3dc47eb5f01ae5f2a02fe0542440f479",
+    "orders.csv": "e1e0dd60944276c335e62bc53d6b9c66adf986a529dd50b3d19626d754920518",
+    "smart_notifications.csv": "96f4f1fed65d3ac87584728721ad398127d08a0a6e8003782bf82960b9af891a",
+    "zone_distances.csv": "db26ed82974e8a38cabba2dfa838995e2923cd46df57984f7c9bfedddd796f74"
+  }
+}

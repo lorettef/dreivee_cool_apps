@@ -118,3 +118,41 @@ test("the live journal updates for local and same-owner tab writes", t => {
     ["101", "info", undefined, "Подача две минуты. Берём?", start + 2000],
   ]);
 });
+
+test("competition CSV uses a half-open window across midnight and preserves CSV text and identifiers", () => {
+  const start = Date.parse("2026-12-04T08:00:00Z");
+  const order = "001234567890123456789012";
+  const logs = [
+    [-1, "До старта"], [0, 'Заказ, "рядом"\nПродолжение'],
+    [599999, "Последний"], [600000, "Граница"], [600001, "После конца"],
+  ];
+  const csv = logCsv({
+    competition: true, start, shiftStart: "2025-12-22 23:55:00", shiftEnd: "2025-12-23 00:05:00",
+    entries: logs.map(([offset, text]) => ({
+      id: String(offset),
+      assistant: { speaker: "assistant", action: "info", order_id: order, text, real: start + offset },
+    })),
+  });
+  assert.equal(csv, [
+    "ts,speaker,order_id,action,bid,text,real_ts",
+    `2025-12-22 23:55:00,assistant,${order},info,,"Заказ, ""рядом""\nПродолжение",2026-12-04 08:00:00.000`,
+    `2025-12-23 00:04:59,assistant,${order},info,,Последний,2026-12-04 08:09:59.999`,
+    "",
+  ].join("\r\n"));
+});
+
+test("competition CSV follows short and long replay bounds", () => {
+  const start = Date.parse("2026-12-04T08:00:00Z");
+  for (const [shiftEnd, duration] of [["2025-12-23 00:00:30", 45_000], ["2025-12-23 00:15:00", 915_000]]) {
+    const csv = logCsv({
+      competition: true, start, shiftStart: "2025-12-22 23:59:45", shiftEnd,
+      entries: [-1, 0, duration - 1, duration].map((offset, index) => ({
+        id: String(index),
+        assistant: { speaker: "assistant", action: "info", text: ["prestart", "first", "last", "end"][index], real: start + offset },
+      })),
+    });
+    assert.match(csv, /,first,/);
+    assert.match(csv, /,last,/);
+    assert.doesNotMatch(csv, /,(?:prestart|end),/);
+  }
+});

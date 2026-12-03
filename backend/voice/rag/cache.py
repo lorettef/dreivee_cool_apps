@@ -51,7 +51,10 @@ class RagCache:
             cache_key = self._key("cache", f"{kind}:{key}")
             if cache_key not in keys and len(keys) >= self.limits.max_keys:
                 return False
-            current = sum(int(self.client.memory_usage(item) or 0) for item in keys)
+            with self.client.pipeline(transaction=False) as pipeline:
+                for item in keys:
+                    pipeline.memory_usage(item)
+                current = sum(int(size or 0) for size in pipeline.execute())
             if current + len(encoded) > self.limits.budget_bytes:
                 return False
             return bool(self.client.set(cache_key, encoded, ex=ttl_seconds or self.limits.ttl_seconds))

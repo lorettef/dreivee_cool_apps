@@ -1,0 +1,80 @@
+TAP version 13
+# (node:13) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///repo/frontend/app/demo-log.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /repo/frontend/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: exports the required seven CSV columns and measures actual spoken replies
+ok 1 - exports the required seven CSV columns and measures actual spoken replies
+  ---
+  duration_ms: 12.71194
+  type: 'test'
+  ...
+# Subtest: speed score uses the case thresholds and the measured median
+ok 2 - speed score uses the case thresholds and the measured median
+  ---
+  duration_ms: 0.22443
+  type: 'test'
+  ...
+# Subtest: competition CSV expands multi-order speech, filters bids and stops at minute ten
+ok 3 - competition CSV expands multi-order speech, filters bids and stops at minute ten
+  ---
+  duration_ms: 0.415345
+  type: 'test'
+  ...
+# Subtest: the live journal updates for local and same-owner tab writes
+ok 4 - the live journal updates for local and same-owner tab writes
+  ---
+  duration_ms: 3.025807
+  type: 'test'
+  ...
+# Subtest: competition CSV uses a half-open window across midnight and preserves CSV text and identifiers
+not ok 5 - competition CSV uses a half-open window across midnight and preserves CSV text and identifiers
+  ---
+  duration_ms: 1.540591
+  type: 'test'
+  location: '/repo/frontend/tests/demo-log.test.mjs:122:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+      'ts,speaker,order_id,action,bid,text,real_ts\r\n' +
+    +   '2025-12-22 23:55:00,assistant,001234567890123456789012,info,,До старта,2026-12-04 07:59:59.999\r\n' +
+        '2025-12-22 23:55:00,assistant,001234567890123456789012,info,,"Заказ, ""рядом""\n' +
+        'Продолжение",2026-12-04 08:00:00.000\r\n' +
+        '2025-12-23 00:04:59,assistant,001234567890123456789012,info,,Последний,2026-12-04 08:09:59.999\r\n'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    ts,speaker,order_id,action,bid,text,real_ts
+    2025-12-22 23:55:00,assistant,001234567890123456789012,info,,"Заказ, ""рядом""
+    Продолжение",2026-12-04 08:00:00.000
+    2025-12-23 00:04:59,assistant,001234567890123456789012,info,,Последний,2026-12-04 08:09:59.999
+
+  actual: |-
+    ts,speaker,order_id,action,bid,text,real_ts
+    2025-12-22 23:55:00,assistant,001234567890123456789012,info,,До старта,2026-12-04 07:59:59.999
+    2025-12-22 23:55:00,assistant,001234567890123456789012,info,,"Заказ, ""рядом""
+    Продолжение",2026-12-04 08:00:00.000
+    2025-12-23 00:04:59,assistant,001234567890123456789012,info,,Последний,2026-12-04 08:09:59.999
+
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///repo/frontend/tests/demo-log.test.mjs:136:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 318.173744

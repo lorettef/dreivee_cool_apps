@@ -44,6 +44,7 @@ def write_replay_files(folder):
             "2025-12-01 07:00:22,,\n"
             "2025-12-01 07:00:23,101,500\n"
             "2025-12-01 07:01:00,103,600\n"
+            "2025-12-01 07:10:00,,\n"
         ),
         "smart_notifications.csv": (
             "sent_ts,order_id,pickup_m,price\n"
@@ -59,6 +60,30 @@ def write_replay_files(folder):
 class ReplayTests(TestCase):
     def setUp(self):
         self.client = FinalReplayClient(self.client)
+
+    def test_competition_import_accepts_events_after_fifteen_minutes(self):
+        for last_time, expected_end in (
+            ("07:09:59", "07:10:14"), ("07:10:00", "07:10:15"),
+            ("07:10:01", "07:10:16"), ("07:15:00", "07:15:15"),
+            ("07:20:00", "07:20:15"),
+        ):
+            for last_source in ("feed_snapshots", "smart_notifications"):
+                with self.subTest(last_time=last_time, last_source=last_source):
+                    files = {
+                        "zone_distances": "zone_a,zone_b,distance_km\n1,1,0\n",
+                        "feed_snapshots": "ts,order_ids,pickup_m\n2025-12-01 07:00:00,101,300\n",
+                        "smart_notifications": "sent_ts,order_id,pickup_m,price\n",
+                        "orders": ("order_id,created_ts,from_zone,to_zone,passenger_price,recommended_price,trip_duration_s\n"
+                                   "101,2025-12-01 06:59:59,1,1,500,,180\n"),
+                    }
+                    fields = "101,300" if last_source == "feed_snapshots" else "101,300,500"
+                    files[last_source] += f"2025-12-01 {last_time},{fields}\n"
+                    response = self.client.post("/api/demo/replay/final/", {
+                        name: SimpleUploadedFile(name + ".csv", value.encode()) for name, value in files.items()
+                    })
+                    self.assertEqual(response.status_code, 201, response.content)
+                    end = datetime.fromisoformat(response.json()["state"]["replay"]["end"])
+                    self.assertEqual(end.strftime("%H:%M:%S"), expected_end)
 
     def test_imported_geography_is_session_local(self):
         def distance_rows(detour):
@@ -145,7 +170,36 @@ class ReplayTests(TestCase):
                 self.assertEqual(states[1]["replay_ended"], offset == 600)
             self.assertTrue(states[1]["earnings"]["city_only"])
 
-    def test_competition_restart_is_forbidden_after_two_minutes(self):
+    def test_import_duration_follows_telemetry_and_preserves_last_notification(self):
+        with TemporaryDirectory() as folder, patch("voice.demo_api.time.time", return_value=10000) as clock:
+            write_replay_files(folder)
+            root = Path(folder)
+            for finish, end, seconds in (("07:01:45", "07:01:45", 105), ("07:12:30", "07:12:45", 765)):
+                with self.subTest(finish=finish):
+                    clock.return_value = 10000
+                    feed = root / "feed_snapshots.csv"
+                    feed.write_text("ts,order_ids,pickup_m\n2025-12-01 07:00:00,101,500\n"
+                                    f"2025-12-01 {finish},,\n", encoding="utf-8")
+                    notices = root / "smart_notifications.csv"
+                    notice = "2025-12-01 07:12:30,102,100,525\n" if seconds > 600 else ""
+                    notices.write_text("sent_ts,order_id,pickup_m,price\n" + notice, encoding="utf-8")
+                    response = self.client.post("/api/demo/replay/final/", {
+                        file.stem: SimpleUploadedFile(file.name, file.read_bytes())
+                        for file in root.glob("*.csv")
+                    })
+                    self.assertEqual(response.status_code, 201, response.content)
+                    state = response.json()
+                    self.assertEqual(state["state"]["replay"]["end"], f"2025-12-01 {end}")
+                    url = f"/api/demo/replay/{state['session']}/"
+                    clock.return_value = 10000 + seconds - 0.001
+                    snapshot = self.client.get(url).json()["state"]
+                    self.assertFalse(snapshot["replay_ended"])
+                    if notice:
+                        self.assertIn("102", snapshot["notification_ids"])
+                    clock.return_value = 10000 + seconds
+                    self.assertTrue(self.client.get(url).json()["state"]["replay_ended"])
+
+    def test_competition_can_restart_multiple_times_after_two_minutes(self):
         with TemporaryDirectory() as folder, patch("voice.demo_api.time.time", return_value=10000) as clock:
             write_replay_files(folder)
             run = self.client.post("/api/demo/replay/final/", {
@@ -153,10 +207,13 @@ class ReplayTests(TestCase):
                 for file in Path(folder).glob("*.csv")
             }).json()
             clock.return_value = 10120
-            response = self.client.post("/api/demo/replay/final/", {
-                "source_session": run["session"], "session": str(uuid4()),
-            })
-            self.assertEqual(response.status_code, 409)
+            for _ in range(2):
+                response = self.client.post("/api/demo/replay/final/", {
+                    "source_session": run["session"], "session": str(uuid4()),
+                })
+                self.assertEqual(response.status_code, 201, response.content)
+                run = response.json()
+                self.assertIsNone(run["state"]["replay"]["started_at"])
 
     def test_competition_preferences_survive_new_frames_and_explicit_cancellation(self):
         with TemporaryDirectory() as folder, patch("voice.demo_api.time.time", return_value=10000) as clock:
@@ -218,6 +275,7 @@ class ReplayTests(TestCase):
             self.assertIn("попроси рекомендацию", without_speech["answer"])
             heard = {"spoken_order": "101", "spoken_order_version": version}
             self.assertEqual(speak("А далеко ехать?", **heard)["log_details"]["order_id"], "101")
+            self.assertEqual(speak("А сколько до подачи?", **shown, **heard)["log_details"]["order_id"], "101")
             clock.return_value += 5
             stale = speak("Бери", **shown, **heard)
             self.assertIn("Условия заказа изменились", stale["answer"])
@@ -431,8 +489,11 @@ class ReplayTests(TestCase):
                              {key: value for key, value in cloned.json()["state"].items() if key != "snapshot_at_ms"})
             self.assertEqual(FinalReplay.objects.count(), 2)
             self.assertEqual(DemoRide.objects.get(pk=source.pk).state["completed_fares"], {"101": 450})
-            refused = self.client.post(url, {**payload, "session": str(uuid4())})
-            self.assertEqual(refused.status_code, 409)
+            second = self.client.post(url, {**payload, "session": str(uuid4())})
+            self.assertEqual(second.status_code, 201)
+            self.assertIsNone(second.json()["state"]["replay"]["started_at"])
+            self.assertEqual(second.json()["state"]["completed_fares"], {})
+            self.assertEqual(FinalReplay.objects.count(), 3)
 
     def test_snapshot_clock_crosses_midnight_with_empty_notices_and_unsorted_feed(self):
         files = {
@@ -461,7 +522,6 @@ class ReplayTests(TestCase):
             files = {file.stem: file.read_bytes() for file in Path(folder).glob("*.csv")}
             variants = (
                 {name: data for name, data in files.items() if name != "orders"},
-                {name: data for name, data in files.items() if name != "zone_distances"},
                 {**files, "zone_distances": b"invalid\n"},
                 {**files, "zone_distances": b"zone_a,zone_b,distance_km\n1,1,0\n1,1,0\n"},
                 {**files, "zone_distances": b"zone_a,zone_b,distance_km\n1,1,NaN\n"},
@@ -480,6 +540,30 @@ class ReplayTests(TestCase):
                     self.assertEqual(response.status_code, 400, response.content)
                     self.assertFalse(DemoRide.objects.exists())
                     self.assertFalse(FinalReplay.objects.exists())
+
+    def test_final_upload_uses_archive_distances_when_matrix_is_omitted(self):
+        from .models import FinalReplay
+
+        with TemporaryDirectory() as folder:
+            write_replay_files(folder)
+            files = {file.stem: file.read_bytes() for file in Path(folder).glob("*.csv")
+                     if file.stem != "zone_distances"}
+            zones = (20, 21, 22, 26, 28, 29)
+            matrix = {a: {b: abs(a - b) * 1000 for b in zones} for a in zones}
+
+            def upload():
+                return self.client.post("/api/demo/replay/final/", {
+                    name: SimpleUploadedFile(f"{name}.csv", data) for name, data in files.items()
+                })
+
+            with patch("voice.final_replay.zone_distances", return_value={1: {1: 0}}):
+                rejected = upload()
+                self.assertEqual(rejected.status_code, 400)
+                self.assertIn("20", str(rejected.json()))
+            with patch("voice.final_replay.zone_distances", return_value=matrix):
+                accepted = upload()
+                self.assertEqual(accepted.status_code, 201, accepted.content)
+                self.assertEqual(FinalReplay.objects.get().timeline[4]["20"]["29"], 9000)
 
     def test_pause_keeps_replaying_and_close_hides_manual_feed(self):
         with TemporaryDirectory() as folder:
@@ -621,9 +705,8 @@ class ReplayTests(TestCase):
 
                 advice = advise()
                 self.assertNotIn(advice["order"], advice["answer"])
-                self.assertEqual(advice["answer"], "Предлагаю 600 рублей. Из зоны 21 в зону 28. Отправить?")
-                self.assertEqual(advice["price_phrase"], "Предлагаю 600 рублей.")
-                self.assertRegex(advice["price_audio_url"], r"^/voice/[0-9a-f]{24}\.mp3$")
+                self.assertEqual(advice["answer"], "Пассажир предлагает 525 рублей. Из зоны 21 в зону 28. Предложить 600 рублей?")
+                self.assertEqual(advice["price_phrase"], "Пассажир предлагает 525 рублей.")
                 claim = advise(candidate=advice["order"], bid=advice["bid"])["claim"]
                 stale = confirm(str(uuid4()))
                 self.assertEqual(stale["answer"], "Этот заказ уже недоступен.")
@@ -950,6 +1033,21 @@ class ReplayTests(TestCase):
                 busy = self.client.post("/api/voice/answer/", {"demo": demo, "transcript": "Я занят"},
                                         content_type="application/json").json()
                 self.assertFalse(busy["smart_enabled"])
+
+                url = f"/api/demo/replay/{opened['session']}/"
+                for transcript, expected in (
+                    ("Можешь поменять статус на свободен?", True),
+                    ("Нет, статус поменения на занят.", False),
+                    ("Можешь поменять статус на свободе.", True),
+                    ("Поменяй мне статус на «Занят».", False),
+                ):
+                    with self.subTest(transcript=transcript):
+                        before = self.client.get(url).json()["state"]
+                        demo.update(revision=before["revision"], request_id=str(uuid4()))
+                        response = self.client.post("/api/voice/answer/", {"demo": demo, "transcript": transcript},
+                                                    content_type="application/json").json()
+                        self.assertEqual(response["smart_enabled"], expected)
+                        self.assertEqual(self.client.get(url).json()["state"]["smart_enabled"], expected)
 
     def test_daily_events_question_in_main_demo_and_csv_shift(self):
         from voice.demo_api import run_demo
@@ -1294,9 +1392,9 @@ class ReplayVoiceCommandsTests(TestCase):
         self.assertEqual(self.state["earnings"]["offer"]["order"], "102")
 
     def test_position_in_bid_clarification(self):
-        self.assertIn("номер", self.turn("Предложи 500", smart_enabled=False))
+        self.assertIn("номер", self.turn("Предложи 550", smart_enabled=False))
         self.turn("Вторую заявку", feed_order_ids=["101", "102"])
-        self.assertEqual(self.state["earnings"]["offer"], {"order": "102", "price": 500})
+        self.assertEqual(self.state["earnings"]["offer"], {"order": "102", "price": 550})
 
     def test_bare_position_selects_visible_order_and_bare_accept_uses_focus(self):
         self.assertIn("450 рублей", self.turn("Второй", feed_order_ids=["102", "101"]))
@@ -1304,20 +1402,20 @@ class ReplayVoiceCommandsTests(TestCase):
         self.turn("Бери", shown_notice="102", shown_notice_deadline=10015000)
         self.assertEqual(self.state["earnings"]["offer"], {"order": "101", "price": 450})
 
-    def test_retry_of_spoken_400_keeps_original_bid_after_confirmation(self):
+    def test_retry_of_spoken_450_keeps_original_bid_after_confirmation(self):
         self.turn("Первый", feed_order_ids=["101", "102"])
         context = {"session": self.session, "revision": self.state["revision"], "request_id": str(uuid4())}
-        payload = {"demo": context, "transcript": "Ставь четыреста"}
+        payload = {"demo": context, "transcript": "Ставь четыреста пятьдесят"}
         endpoint = "/api/voice/answer/"
         bid = self.client.post(endpoint, payload, content_type="application/json").json()
-        self.assertEqual(bid["state"]["earnings"]["offer"], {"order": "101", "price": 400})
+        self.assertEqual(bid["state"]["earnings"]["offer"], {"order": "101", "price": 450})
         self.state = bid["state"]
         self.turn()
         repeated = self.client.post(endpoint, payload, content_type="application/json").json()
         self.assertEqual(repeated["answer"], bid["answer"])
         self.assertEqual(repeated["log_details"], bid["log_details"])
         self.assertEqual((repeated["state"]["stage"], repeated["state"]["order"], repeated["state"]["price"]),
-                         ("pickup", "101", 400))
+                         ("pickup", "101", 450))
         self.assertIsNone(repeated["state"]["earnings"]["offer"])
 
     def test_voice_uses_the_open_smart_order_and_rejects_a_bid_above_its_limit(self):

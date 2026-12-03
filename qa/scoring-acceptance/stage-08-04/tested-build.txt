@@ -1,0 +1,8 @@
+Base commit
+d2149d6f46dd9df18e6399323055daca97cd5ac6
+Runtime changes by path and Git blob
+backend/voice/demo_api.py 06510ecd80dd3fe7bcc117a199d358d7517cf870
+frontend/app/voice-recorder.tsx 658471797db1e6a9ca007fa46843a97bd4796c56
+Backend and frontend container image IDs
+/driveassist-shift-qa-backend-1 sha256:f042ef45fdebc116cbe884cc3713100e8f81a268378d41eff54790dffe1be01b
+/driveassist-shift-qa-frontend-1 sha256:70c05520974c1d3be083c6b705080a7e452805e2666d73e3726f6d0964d35606

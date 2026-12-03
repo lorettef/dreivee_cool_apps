@@ -1,0 +1,21 @@
+HEAD
+de2cec3192fa93eee97ca281e11cc1dd35e236a6
+origin/master
+3dbea61dd8116f94716bdc7d33a853177e3eebe6
+HEAD..origin/master
+3dbea61 fix(ci): apply the existing production voice budget
+444d54a ci: add manual production voice budget workflow
+b3d7c13 merge: integrate Driveassist into master
+56c3ac9 fix(voice): restore Groq and OpenAI defaults
+HEAD...origin/master
+1	4
+Incoming paths
+M	.github/workflows/production.yml
+A	.github/workflows/voice-budget.yml
+M	backend/voice/llm_service.py
+M	backend/voice/tests.py
+M	compose.production.yaml
+M	compose.yaml
+M	docs/api-integration.md
+M	docs/production-deploy.md
+M	docs/project-context.md

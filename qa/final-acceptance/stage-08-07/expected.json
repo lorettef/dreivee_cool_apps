@@ -1,0 +1,122 @@
+{
+  "start": "2026-12-06 23:56:00",
+  "end": "2026-12-07 00:06:00",
+  "windows": [
+    {
+      "at_s": 0,
+      "id": "908070000000000000000000"
+    },
+    {
+      "at_s": 64,
+      "id": "908070000000000000000003"
+    },
+    {
+      "at_s": 128,
+      "id": "908070000000000000000006"
+    },
+    {
+      "at_s": 192,
+      "id": "908070000000000000000009"
+    },
+    {
+      "at_s": 256,
+      "id": "908070000000000000000012"
+    },
+    {
+      "at_s": 320,
+      "id": "908070000000000000000015"
+    }
+  ],
+  "commands": [
+    {
+      "number": 1,
+      "at_s": 14,
+      "text": "Пропусти",
+      "action": "decline",
+      "order_id": "908070000000000000000000",
+      "bid": null,
+      "prior_initiative": "908070000000000000000000"
+    },
+    {
+      "number": 2,
+      "at_s": 78,
+      "text": "А далеко ехать?",
+      "action": "pickup_info",
+      "order_id": "908070000000000000000003",
+      "bid": null,
+      "prior_initiative": "908070000000000000000003"
+    },
+    {
+      "number": 3,
+      "at_s": 143,
+      "text": "Сколько заработал?",
+      "action": "earnings",
+      "order_id": null,
+      "bid": null,
+      "prior_initiative": "908070000000000000000006"
+    },
+    {
+      "number": 4,
+      "at_s": 206,
+      "text": "Назови первые два заказа",
+      "action": "list_two",
+      "order_id": null,
+      "bid": null,
+      "prior_initiative": "908070000000000000000009"
+    },
+    {
+      "number": 5,
+      "at_s": 270,
+      "text": "В область не беру",
+      "action": "city_only",
+      "order_id": null,
+      "bid": null,
+      "prior_initiative": "908070000000000000000012"
+    },
+    {
+      "number": 6,
+      "at_s": 335,
+      "text": "Предложи пятьсот пятьдесят рублей",
+      "action": "bid",
+      "order_id": "908070000000000000000015",
+      "bid": 550,
+      "prior_initiative": "908070000000000000000015"
+    },
+    {
+      "number": 7,
+      "at_s": 385,
+      "text": "Я на месте",
+      "action": "arrive",
+      "order_id": "908070000000000000000015",
+      "bid": null,
+      "prior_initiative": null
+    },
+    {
+      "number": 8,
+      "at_s": 445,
+      "text": "Начни поездку",
+      "action": "start",
+      "order_id": "908070000000000000000015",
+      "bid": null,
+      "prior_initiative": null
+    },
+    {
+      "number": 9,
+      "at_s": 511,
+      "text": "Заверши поездку",
+      "action": "finish",
+      "order_id": "908070000000000000000015",
+      "bid": null,
+      "prior_initiative": null
+    },
+    {
+      "number": 10,
+      "at_s": 555,
+      "text": "Пропусти оценку",
+      "action": "skip_rating",
+      "order_id": "908070000000000000000015",
+      "bid": null,
+      "prior_initiative": null
+    }
+  ]
+}

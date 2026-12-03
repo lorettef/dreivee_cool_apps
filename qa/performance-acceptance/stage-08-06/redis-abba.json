@@ -1,0 +1,583 @@
+{
+  "actual_cache_keys": 0,
+  "conditions": {
+    "1": {
+      "conditions": {
+        "baseline": {
+          "n": 20,
+          "p50_ms": 0.569839,
+          "p95_ms": 1.547859,
+          "p99_ms": 5.618249,
+          "max_ms": 5.618249,
+          "median_round_trips": 6.0
+        },
+        "candidate": {
+          "n": 20,
+          "p50_ms": 0.3426535,
+          "p95_ms": 0.64876,
+          "p99_ms": 0.921947,
+          "max_ms": 0.921947,
+          "median_round_trips": 4.0
+        }
+      },
+      "raw": {
+        "baseline": [
+          {
+            "ms": 5.618249,
+            "transport_sends": 5
+          },
+          {
+            "ms": 0.614894,
+            "transport_sends": 6
+          },
+          {
+            "ms": 0.636854,
+            "transport_sends": 6
+          },
+          {
+            "ms": 0.555071,
+            "transport_sends": 6
+          },
+          {
+            "ms": 0.611609,
+            "transport_sends": 6
+          },
+          {
+            "ms": 0.623957,
+            "transport_sends": 6
+          },
+          {
+            "ms": 0.862844,
+            "transport_sends": 6
+          },
+          {
+            "ms": 0.442606,
+            "transport_sends": 6
+          },
+          {
+            "ms": 0.415144,
+            "transport_sends": 6
+          },
+          {
+            "ms": 0.406458,
+            "transport_sends": 6
+          },
+          {
+            "ms": 0.404657,
+            "transport_sends": 6
+          },
+          {
+            "ms": 0.504352,
+            "transport_sends": 6
+          },
+          {
+            "ms": 0.435906,
+            "transport_sends": 6
+          },
+          {
+            "ms": 0.474335,
+            "transport_sends": 6
+          },
+          {
+            "ms": 1.547859,
+            "transport_sends": 6
+          },
+          {
+            "ms": 0.472282,
+            "transport_sends": 6
+          },
+          {
+            "ms": 0.584607,
+            "transport_sends": 6
+          },
+          {
+            "ms": 0.476663,
+            "transport_sends": 6
+          },
+          {
+            "ms": 0.639993,
+            "transport_sends": 6
+          },
+          {
+            "ms": 0.691045,
+            "transport_sends": 6
+          }
+        ],
+        "candidate": [
+          {
+            "ms": 0.921947,
+            "transport_sends": 4
+          },
+          {
+            "ms": 0.38418,
+            "transport_sends": 4
+          },
+          {
+            "ms": 0.586607,
+            "transport_sends": 4
+          },
+          {
+            "ms": 0.588949,
+            "transport_sends": 4
+          },
+          {
+            "ms": 0.340955,
+            "transport_sends": 4
+          },
+          {
+            "ms": 0.344352,
+            "transport_sends": 4
+          },
+          {
+            "ms": 0.380609,
+            "transport_sends": 4
+          },
+          {
+            "ms": 0.297679,
+            "transport_sends": 4
+          },
+          {
+            "ms": 0.287219,
+            "transport_sends": 4
+          },
+          {
+            "ms": 0.315536,
+            "transport_sends": 4
+          },
+          {
+            "ms": 0.334798,
+            "transport_sends": 4
+          },
+          {
+            "ms": 0.315524,
+            "transport_sends": 4
+          },
+          {
+            "ms": 0.332106,
+            "transport_sends": 4
+          },
+          {
+            "ms": 0.297835,
+            "transport_sends": 4
+          },
+          {
+            "ms": 0.64876,
+            "transport_sends": 4
+          },
+          {
+            "ms": 0.360638,
+            "transport_sends": 4
+          },
+          {
+            "ms": 0.325274,
+            "transport_sends": 4
+          },
+          {
+            "ms": 0.332124,
+            "transport_sends": 4
+          },
+          {
+            "ms": 0.459792,
+            "transport_sends": 4
+          },
+          {
+            "ms": 0.40005,
+            "transport_sends": 4
+          }
+        ]
+      },
+      "ttl": 40,
+      "resident_bytes": 440
+    },
+    "50": {
+      "conditions": {
+        "baseline": {
+          "n": 20,
+          "p50_ms": 6.5993935,
+          "p95_ms": 13.538048,
+          "p99_ms": 16.816186,
+          "max_ms": 16.816186,
+          "median_round_trips": 60.0
+        },
+        "candidate": {
+          "n": 20,
+          "p50_ms": 1.2331310000000002,
+          "p95_ms": 2.835901,
+          "p99_ms": 2.975795,
+          "max_ms": 2.975795,
+          "median_round_trips": 9.0
+        }
+      },
+      "raw": {
+        "baseline": [
+          {
+            "ms": 4.653018,
+            "transport_sends": 59
+          },
+          {
+            "ms": 8.867238,
+            "transport_sends": 60
+          },
+          {
+            "ms": 8.502217,
+            "transport_sends": 60
+          },
+          {
+            "ms": 13.538048,
+            "transport_sends": 60
+          },
+          {
+            "ms": 16.816186,
+            "transport_sends": 60
+          },
+          {
+            "ms": 11.148146,
+            "transport_sends": 60
+          },
+          {
+            "ms": 11.724143,
+            "transport_sends": 60
+          },
+          {
+            "ms": 7.385354,
+            "transport_sends": 60
+          },
+          {
+            "ms": 5.668358,
+            "transport_sends": 60
+          },
+          {
+            "ms": 5.813433,
+            "transport_sends": 60
+          },
+          {
+            "ms": 4.286012,
+            "transport_sends": 60
+          },
+          {
+            "ms": 5.029544,
+            "transport_sends": 60
+          },
+          {
+            "ms": 5.485233,
+            "transport_sends": 60
+          },
+          {
+            "ms": 5.355761,
+            "transport_sends": 60
+          },
+          {
+            "ms": 5.285513,
+            "transport_sends": 60
+          },
+          {
+            "ms": 8.754385,
+            "transport_sends": 60
+          },
+          {
+            "ms": 10.308338,
+            "transport_sends": 60
+          },
+          {
+            "ms": 7.734224,
+            "transport_sends": 60
+          },
+          {
+            "ms": 5.103247,
+            "transport_sends": 60
+          },
+          {
+            "ms": 5.059293,
+            "transport_sends": 60
+          }
+        ],
+        "candidate": [
+          {
+            "ms": 1.233537,
+            "transport_sends": 9
+          },
+          {
+            "ms": 1.232725,
+            "transport_sends": 9
+          },
+          {
+            "ms": 2.764386,
+            "transport_sends": 9
+          },
+          {
+            "ms": 2.835901,
+            "transport_sends": 9
+          },
+          {
+            "ms": 1.359312,
+            "transport_sends": 9
+          },
+          {
+            "ms": 1.494748,
+            "transport_sends": 9
+          },
+          {
+            "ms": 2.975795,
+            "transport_sends": 9
+          },
+          {
+            "ms": 1.689689,
+            "transport_sends": 9
+          },
+          {
+            "ms": 0.880228,
+            "transport_sends": 9
+          },
+          {
+            "ms": 1.162274,
+            "transport_sends": 9
+          },
+          {
+            "ms": 0.954603,
+            "transport_sends": 9
+          },
+          {
+            "ms": 0.891548,
+            "transport_sends": 9
+          },
+          {
+            "ms": 0.758626,
+            "transport_sends": 9
+          },
+          {
+            "ms": 0.892187,
+            "transport_sends": 9
+          },
+          {
+            "ms": 1.280512,
+            "transport_sends": 9
+          },
+          {
+            "ms": 1.744596,
+            "transport_sends": 9
+          },
+          {
+            "ms": 1.258348,
+            "transport_sends": 9
+          },
+          {
+            "ms": 1.067463,
+            "transport_sends": 9
+          },
+          {
+            "ms": 0.696347,
+            "transport_sends": 9
+          },
+          {
+            "ms": 0.653759,
+            "transport_sends": 9
+          }
+        ]
+      },
+      "ttl": 40,
+      "resident_bytes": 22000
+    },
+    "200": {
+      "conditions": {
+        "baseline": {
+          "n": 20,
+          "p50_ms": 19.2439065,
+          "p95_ms": 21.881359,
+          "p99_ms": 22.280068,
+          "max_ms": 22.280068,
+          "median_round_trips": 224.0
+        },
+        "candidate": {
+          "n": 20,
+          "p50_ms": 2.2459515000000003,
+          "p95_ms": 3.487071,
+          "p99_ms": 3.545168,
+          "max_ms": 3.545168,
+          "median_round_trips": 23.0
+        }
+      },
+      "raw": {
+        "baseline": [
+          {
+            "ms": 18.948806,
+            "transport_sends": 223
+          },
+          {
+            "ms": 20.645743,
+            "transport_sends": 224
+          },
+          {
+            "ms": 20.067482,
+            "transport_sends": 224
+          },
+          {
+            "ms": 22.280068,
+            "transport_sends": 224
+          },
+          {
+            "ms": 18.954187,
+            "transport_sends": 224
+          },
+          {
+            "ms": 19.106293,
+            "transport_sends": 224
+          },
+          {
+            "ms": 18.825259,
+            "transport_sends": 224
+          },
+          {
+            "ms": 18.296267,
+            "transport_sends": 224
+          },
+          {
+            "ms": 20.122592,
+            "transport_sends": 224
+          },
+          {
+            "ms": 20.49073,
+            "transport_sends": 224
+          },
+          {
+            "ms": 17.882818,
+            "transport_sends": 224
+          },
+          {
+            "ms": 17.332589,
+            "transport_sends": 224
+          },
+          {
+            "ms": 21.58446,
+            "transport_sends": 224
+          },
+          {
+            "ms": 20.165475,
+            "transport_sends": 224
+          },
+          {
+            "ms": 18.081201,
+            "transport_sends": 224
+          },
+          {
+            "ms": 20.612307,
+            "transport_sends": 224
+          },
+          {
+            "ms": 19.358939,
+            "transport_sends": 224
+          },
+          {
+            "ms": 19.128874,
+            "transport_sends": 224
+          },
+          {
+            "ms": 21.881359,
+            "transport_sends": 224
+          },
+          {
+            "ms": 18.483806,
+            "transport_sends": 224
+          }
+        ],
+        "candidate": [
+          {
+            "ms": 2.10945,
+            "transport_sends": 23
+          },
+          {
+            "ms": 2.253966,
+            "transport_sends": 23
+          },
+          {
+            "ms": 3.545168,
+            "transport_sends": 23
+          },
+          {
+            "ms": 3.354974,
+            "transport_sends": 23
+          },
+          {
+            "ms": 2.163781,
+            "transport_sends": 23
+          },
+          {
+            "ms": 2.007046,
+            "transport_sends": 23
+          },
+          {
+            "ms": 2.565723,
+            "transport_sends": 23
+          },
+          {
+            "ms": 2.192424,
+            "transport_sends": 23
+          },
+          {
+            "ms": 2.634846,
+            "transport_sends": 23
+          },
+          {
+            "ms": 1.908332,
+            "transport_sends": 23
+          },
+          {
+            "ms": 2.170215,
+            "transport_sends": 23
+          },
+          {
+            "ms": 2.756716,
+            "transport_sends": 23
+          },
+          {
+            "ms": 1.983582,
+            "transport_sends": 23
+          },
+          {
+            "ms": 3.487071,
+            "transport_sends": 23
+          },
+          {
+            "ms": 2.100656,
+            "transport_sends": 23
+          },
+          {
+            "ms": 2.237937,
+            "transport_sends": 23
+          },
+          {
+            "ms": 2.568064,
+            "transport_sends": 23
+          },
+          {
+            "ms": 1.789743,
+            "transport_sends": 23
+          },
+          {
+            "ms": 2.288799,
+            "transport_sends": 23
+          },
+          {
+            "ms": 2.386147,
+            "transport_sends": 23
+          }
+        ]
+      },
+      "ttl": 40,
+      "resident_bytes": 88000
+    }
+  },
+  "candidate_source": "def set_json(self, kind: str, key: str, value: Any, *, ttl_seconds: int | None = None) -> bool:\n    if self.client is None:\n        return False\n    encoded = json.dumps(value, ensure_ascii=False, separators=(\",\", \":\")).encode()\n    if len(encoded) > self.limits.max_value_bytes:\n        return False\n    token = self.acquire(\"cache-budget\")\n    if token is None:\n        return False\n    try:\n        # Isolated prefix only. A conservative count/budget check avoids touching unrelated keys.\n        keys = [item.decode() if isinstance(item, bytes) else item\n                for item in self.client.scan_iter(match=f\"{PREFIX}cache:*\")]\n        cache_key = self._key(\"cache\", f\"{kind}:{key}\")\n        if cache_key not in keys and len(keys) >= self.limits.max_keys:\n            return False\n        with self.client.pipeline(transaction=False) as pipeline:\n            for item in keys:\n                pipeline.memory_usage(item)\n            current = sum(int(size or 0) for size in pipeline.execute())\n        if current + len(encoded) > self.limits.budget_bytes:\n            return False\n        return bool(self.client.set(cache_key, encoded, ex=ttl_seconds or self.limits.ttl_seconds))\n    except Exception:\n        return False\n    finally:\n        self.release(\"cache-budget\", token)\n",
+  "budget_bytes": 4194304,
+  "memory_before": 1115272,
+  "memory_after": 1229168,
+  "redis_stats_delta": {
+    "total_commands_processed": 7271,
+    "keyspace_hits": 126,
+    "keyspace_misses": 1,
+    "expired_keys": 0
+  },
+  "unavailable_fallback": true,
+  "wall_s": 0.695424343997729,
+  "cpu_s": 0.45995853,
+  "rss_peak_kib": 85468
+}

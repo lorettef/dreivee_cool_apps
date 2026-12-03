@@ -1,0 +1,27 @@
+TAP version 13
+# Subtest: actual 600-second contest with numbered mock commands
+not ok 1 - actual 600-second contest with numbered mock commands
+  ---
+  duration_ms: 124671.3247
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.stage-08-01\\qa\\log-acceptance\\stage-08-05\\wall-log.e2e.cjs:188:1'
+  failureType: 'testCodeFailure'
+  error: 'Please use browser.newContext()'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    _BrowserContext.newPage (C:\Users\admin\AppData\Local\Temp\driveassist-shift-playwright\node_modules\playwright-core\lib\coreBundle.js:64528:17)
+    C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-08-01\qa\log-acceptance\stage-08-05\wall-log.e2e.cjs:145:40
+    async Promise.all (index 2)
+    async run (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-08-01\qa\log-acceptance\stage-08-05\wall-log.e2e.cjs:161:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 188011.622

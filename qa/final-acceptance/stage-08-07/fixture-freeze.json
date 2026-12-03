@@ -1,0 +1,22 @@
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "2294A8CFD904202A4320E27DA1A6105AD69B1E33FFB6767E33C2C347FC7F06C3",
+    "Path": "C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.stage-08-01\\qa\\final-acceptance\\stage-08-07\\fixture\\feed_snapshots.csv"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "825BE4CDCA0FDB87F06B7D4294945329BAF828D2CCB04CCCEAE77C8A40236CA7",
+    "Path": "C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.stage-08-01\\qa\\final-acceptance\\stage-08-07\\fixture\\orders.csv"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "FD2CCFDD2CB0D19658D7C2A6E8F91050D355E45EEC04857CAE68B680BC034448",
+    "Path": "C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.stage-08-01\\qa\\final-acceptance\\stage-08-07\\fixture\\smart_notifications.csv"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "0FD868F96283D0498999318479D1D58B35DEF850440290D2F8817951D4991907",
+    "Path": "C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.stage-08-01\\qa\\final-acceptance\\stage-08-07\\fixture\\zone_distances.csv"
+  }
+]

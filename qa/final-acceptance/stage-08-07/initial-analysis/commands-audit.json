@@ -1,0 +1,678 @@
+[
+  {
+    "number": 1,
+    "at_s": 14,
+    "text": "Пропусти",
+    "action": "decline",
+    "order_id": "908070000000000000000000",
+    "bid": null,
+    "prior_initiative": "908070000000000000000000",
+    "observation": {
+      "number": 1,
+      "scheduled_s": 14,
+      "text": "Пропусти",
+      "attempts": 1,
+      "before": {
+        "stage": "offer",
+        "order": null,
+        "revision": 1,
+        "offer": null,
+        "city_only": false,
+        "visible": [
+          "908070000000000000000000",
+          "908070000000000000000001"
+        ],
+        "completed_fares": {},
+        "price": 0,
+        "ended": false
+      },
+      "submitted_at_ms": 15752,
+      "spoken_order": "908070000000000000000000",
+      "request_id": "ae165aeb-4dff-48db-ad6e-443d94f86d99",
+      "http": 200,
+      "after": {
+        "stage": "offer",
+        "order": null,
+        "revision": 2,
+        "offer": null,
+        "city_only": false,
+        "visible": [
+          "908070000000000000000000",
+          "908070000000000000000001"
+        ],
+        "completed_fares": {},
+        "price": 0,
+        "ended": false
+      },
+      "after_at_ms": 18376
+    },
+    "driver_real_ts": "2026-12-03 20:26:27.720",
+    "assistant_real_ts": "2026-12-03 20:26:28.830",
+    "actual_bid": null,
+    "observed_order_ids": [
+      "908070000000000000000000"
+    ],
+    "actual_action": "skip_advice",
+    "responses": [
+      {
+        "ts": "2026-12-06 23:56:15",
+        "speaker": "assistant",
+        "order_id": "908070000000000000000000",
+        "action": "info",
+        "bid": "",
+        "text": "Пропустила рекомендацию.",
+        "real_ts": "2026-12-03 20:26:28.830"
+      }
+    ],
+    "status": "FAIL"
+  },
+  {
+    "number": 2,
+    "at_s": 78,
+    "text": "А далеко ехать?",
+    "action": "pickup_info",
+    "order_id": "908070000000000000000003",
+    "bid": null,
+    "prior_initiative": "908070000000000000000003",
+    "observation": {
+      "number": 2,
+      "scheduled_s": 78,
+      "text": "А далеко ехать?",
+      "attempts": 1,
+      "before": {
+        "stage": "offer",
+        "order": null,
+        "revision": 2,
+        "offer": null,
+        "city_only": false,
+        "visible": [
+          "908070000000000000000003",
+          "908070000000000000000004"
+        ],
+        "completed_fares": {},
+        "price": 0,
+        "ended": false
+      },
+      "submitted_at_ms": 79749,
+      "spoken_order": "908070000000000000000003",
+      "request_id": "c776963d-f7d7-4251-9565-af289502bc9a",
+      "http": 200,
+      "after": {
+        "stage": "offer",
+        "order": null,
+        "revision": 2,
+        "offer": null,
+        "city_only": false,
+        "visible": [
+          "908070000000000000000003",
+          "908070000000000000000004"
+        ],
+        "completed_fares": {},
+        "price": 0,
+        "ended": false
+      },
+      "after_at_ms": 82362
+    },
+    "driver_real_ts": "2026-12-03 20:27:31.719",
+    "assistant_real_ts": "2026-12-03 20:27:32.776",
+    "actual_bid": null,
+    "observed_order_ids": [
+      "908070000000000000000003"
+    ],
+    "actual_action": "pickup_info",
+    "responses": [
+      {
+        "ts": "2026-12-06 23:57:19",
+        "speaker": "assistant",
+        "order_id": "908070000000000000000003",
+        "action": "info",
+        "bid": "",
+        "text": "Подача займёт около 2 мин.",
+        "real_ts": "2026-12-03 20:27:32.776"
+      }
+    ],
+    "status": "PASS"
+  },
+  {
+    "number": 3,
+    "at_s": 143,
+    "text": "Сколько заработал?",
+    "action": "earnings",
+    "order_id": null,
+    "bid": null,
+    "prior_initiative": "908070000000000000000006",
+    "observation": {
+      "number": 3,
+      "scheduled_s": 143,
+      "text": "Сколько заработал?",
+      "attempts": 1,
+      "before": {
+        "stage": "offer",
+        "order": null,
+        "revision": 2,
+        "offer": null,
+        "city_only": false,
+        "visible": [
+          "908070000000000000000006",
+          "908070000000000000000007"
+        ],
+        "completed_fares": {},
+        "price": 0,
+        "ended": false
+      },
+      "submitted_at_ms": 144731,
+      "spoken_order": "908070000000000000000006",
+      "request_id": "898683df-cb5f-48b7-ac8c-0961ad32e8cb",
+      "http": 200,
+      "after": {
+        "stage": "offer",
+        "order": null,
+        "revision": 3,
+        "offer": null,
+        "city_only": false,
+        "visible": [
+          "908070000000000000000006",
+          "908070000000000000000007"
+        ],
+        "completed_fares": {},
+        "price": 0,
+        "ended": false
+      },
+      "after_at_ms": 147359
+    },
+    "driver_real_ts": "2026-12-03 20:28:36.717",
+    "assistant_real_ts": "2026-12-03 20:28:37.789",
+    "actual_bid": null,
+    "observed_order_ids": [],
+    "actual_action": "no_expected_change",
+    "responses": [
+      {
+        "ts": "2026-12-06 23:58:24",
+        "speaker": "assistant",
+        "order_id": "",
+        "action": "info",
+        "bid": "",
+        "text": "За завершённые поездки в демофрагменте — 0 ₽.",
+        "real_ts": "2026-12-03 20:28:37.789"
+      }
+    ],
+    "status": "FAIL"
+  },
+  {
+    "number": 4,
+    "at_s": 206,
+    "text": "Назови первые два заказа",
+    "action": "list_two",
+    "order_id": null,
+    "bid": null,
+    "prior_initiative": "908070000000000000000009",
+    "observation": {
+      "number": 4,
+      "scheduled_s": 206,
+      "text": "Назови первые два заказа",
+      "attempts": 1,
+      "before": {
+        "stage": "offer",
+        "order": null,
+        "revision": 3,
+        "offer": null,
+        "city_only": false,
+        "visible": [
+          "908070000000000000000009",
+          "908070000000000000000010"
+        ],
+        "completed_fares": {},
+        "price": 0,
+        "ended": false
+      },
+      "submitted_at_ms": 207748,
+      "spoken_order": "908070000000000000000009",
+      "request_id": "949c95ab-8170-4b22-ba6b-ebd123273851",
+      "http": 200,
+      "after": {
+        "stage": "offer",
+        "order": null,
+        "revision": 3,
+        "offer": null,
+        "city_only": false,
+        "visible": [
+          "908070000000000000000009",
+          "908070000000000000000010"
+        ],
+        "completed_fares": {},
+        "price": 0,
+        "ended": false
+      },
+      "after_at_ms": 210370
+    },
+    "driver_real_ts": "2026-12-03 20:29:39.729",
+    "assistant_real_ts": "2026-12-03 20:29:40.804",
+    "actual_bid": null,
+    "observed_order_ids": [
+      "908070000000000000000009",
+      "908070000000000000000010"
+    ],
+    "actual_action": "list_two",
+    "responses": [
+      {
+        "ts": "2026-12-06 23:59:27",
+        "speaker": "assistant",
+        "order_id": "908070000000000000000009",
+        "action": "info",
+        "bid": "",
+        "text": "заказ 908070000000000000000009: 537 рублей; заказ 908070000000000000000010: 78 рублей",
+        "real_ts": "2026-12-03 20:29:40.804"
+      },
+      {
+        "ts": "2026-12-06 23:59:27",
+        "speaker": "assistant",
+        "order_id": "908070000000000000000010",
+        "action": "info",
+        "bid": "",
+        "text": "заказ 908070000000000000000009: 537 рублей; заказ 908070000000000000000010: 78 рублей",
+        "real_ts": "2026-12-03 20:29:40.804"
+      }
+    ],
+    "status": "PASS"
+  },
+  {
+    "number": 5,
+    "at_s": 270,
+    "text": "В область не беру",
+    "action": "city_only",
+    "order_id": null,
+    "bid": null,
+    "prior_initiative": "908070000000000000000012",
+    "observation": {
+      "number": 5,
+      "scheduled_s": 270,
+      "text": "В область не беру",
+      "attempts": 1,
+      "before": {
+        "stage": "offer",
+        "order": null,
+        "revision": 3,
+        "offer": null,
+        "city_only": false,
+        "visible": [
+          "908070000000000000000012",
+          "908070000000000000000013"
+        ],
+        "completed_fares": {},
+        "price": 0,
+        "ended": false
+      },
+      "submitted_at_ms": 271758,
+      "spoken_order": "908070000000000000000012",
+      "request_id": "0f1d4da2-80ef-4c7d-842d-e66ed41d5178",
+      "http": 200,
+      "after": {
+        "stage": "offer",
+        "order": null,
+        "revision": 4,
+        "offer": null,
+        "city_only": true,
+        "visible": [
+          "908070000000000000000012",
+          "908070000000000000000013"
+        ],
+        "completed_fares": {},
+        "price": 0,
+        "ended": false
+      },
+      "after_at_ms": 274399
+    },
+    "driver_real_ts": "2026-12-03 20:30:43.781",
+    "assistant_real_ts": "2026-12-03 20:30:44.862",
+    "actual_bid": null,
+    "observed_order_ids": [],
+    "actual_action": "city_only",
+    "responses": [
+      {
+        "ts": "2026-12-07 00:00:31",
+        "speaker": "assistant",
+        "order_id": "",
+        "action": "info",
+        "bid": "",
+        "text": "Только поездки с высадкой в городе.",
+        "real_ts": "2026-12-03 20:30:44.862"
+      }
+    ],
+    "status": "PASS"
+  },
+  {
+    "number": 6,
+    "at_s": 335,
+    "text": "Предложи пятьсот пятьдесят рублей",
+    "action": "bid",
+    "order_id": "908070000000000000000015",
+    "bid": 550,
+    "prior_initiative": "908070000000000000000015",
+    "observation": {
+      "number": 6,
+      "scheduled_s": 335,
+      "text": "Предложи пятьсот пятьдесят рублей",
+      "attempts": 1,
+      "before": {
+        "stage": "offer",
+        "order": null,
+        "revision": 4,
+        "offer": null,
+        "city_only": true,
+        "visible": [
+          "908070000000000000000015",
+          "908070000000000000000016"
+        ],
+        "completed_fares": {},
+        "price": 0,
+        "ended": false
+      },
+      "submitted_at_ms": 336761,
+      "spoken_order": "908070000000000000000015",
+      "request_id": "54a647a6-e20f-4087-8b70-b0e07909891f",
+      "http": 200,
+      "after": {
+        "stage": "pickup",
+        "order": "908070000000000000000015",
+        "revision": 6,
+        "offer": null,
+        "city_only": true,
+        "visible": [
+          "908070000000000000000016"
+        ],
+        "completed_fares": {},
+        "price": 550,
+        "ended": false
+      },
+      "after_at_ms": 339374
+    },
+    "driver_real_ts": "2026-12-03 20:31:48.796",
+    "assistant_real_ts": "2026-12-03 20:31:49.884",
+    "actual_bid": "550",
+    "observed_order_ids": [
+      "908070000000000000000015"
+    ],
+    "actual_action": "bid",
+    "responses": [
+      {
+        "ts": "2026-12-07 00:01:36",
+        "speaker": "assistant",
+        "order_id": "908070000000000000000015",
+        "action": "info",
+        "bid": "",
+        "text": "Отклик отправлен. Ждём ответа пассажира.",
+        "real_ts": "2026-12-03 20:31:49.884"
+      }
+    ],
+    "status": "PASS"
+  },
+  {
+    "number": 7,
+    "at_s": 385,
+    "text": "Я на месте",
+    "action": "arrive",
+    "order_id": "908070000000000000000015",
+    "bid": null,
+    "prior_initiative": null,
+    "observation": {
+      "number": 7,
+      "scheduled_s": 385,
+      "text": "Я на месте",
+      "attempts": 1,
+      "before": {
+        "stage": "pickup",
+        "order": "908070000000000000000015",
+        "revision": 6,
+        "offer": null,
+        "city_only": true,
+        "visible": [],
+        "completed_fares": {},
+        "price": 550,
+        "ended": false
+      },
+      "submitted_at_ms": 386760,
+      "spoken_order": "908070000000000000000015",
+      "request_id": "44d95920-587f-467c-a4b4-8943eac343e0",
+      "http": 200,
+      "after": {
+        "stage": "waiting",
+        "order": "908070000000000000000015",
+        "revision": 7,
+        "offer": null,
+        "city_only": true,
+        "visible": [],
+        "completed_fares": {},
+        "price": 550,
+        "ended": false
+      },
+      "after_at_ms": 389379
+    },
+    "driver_real_ts": "2026-12-03 20:32:38.735",
+    "assistant_real_ts": "2026-12-03 20:32:39.899",
+    "actual_bid": null,
+    "observed_order_ids": [
+      "908070000000000000000015"
+    ],
+    "actual_action": "arrive",
+    "responses": [
+      {
+        "ts": "2026-12-07 00:02:26",
+        "speaker": "assistant",
+        "order_id": "908070000000000000000015",
+        "action": "info",
+        "bid": "",
+        "text": "Прибытие отмечено. Ожидаем пассажира.",
+        "real_ts": "2026-12-03 20:32:39.899"
+      }
+    ],
+    "status": "PASS"
+  },
+  {
+    "number": 8,
+    "at_s": 445,
+    "text": "Начни поездку",
+    "action": "start",
+    "order_id": "908070000000000000000015",
+    "bid": null,
+    "prior_initiative": null,
+    "observation": {
+      "number": 8,
+      "scheduled_s": 445,
+      "text": "Начни поездку",
+      "attempts": 1,
+      "before": {
+        "stage": "waiting",
+        "order": "908070000000000000000015",
+        "revision": 7,
+        "offer": null,
+        "city_only": true,
+        "visible": [
+          "908070000000000000000018",
+          "908070000000000000000019"
+        ],
+        "completed_fares": {},
+        "price": 550,
+        "ended": false
+      },
+      "submitted_at_ms": 446749,
+      "spoken_order": "908070000000000000000015",
+      "request_id": "fc192f8d-787d-42e9-9ab4-053e45058cb6",
+      "http": 200,
+      "after": {
+        "stage": "trip",
+        "order": "908070000000000000000015",
+        "revision": 8,
+        "offer": null,
+        "city_only": true,
+        "visible": [
+          "908070000000000000000018",
+          "908070000000000000000019"
+        ],
+        "completed_fares": {},
+        "price": 550,
+        "ended": false
+      },
+      "after_at_ms": 449366
+    },
+    "driver_real_ts": "2026-12-03 20:33:38.737",
+    "assistant_real_ts": "2026-12-03 20:33:39.843",
+    "actual_bid": null,
+    "observed_order_ids": [
+      "908070000000000000000015"
+    ],
+    "actual_action": "start",
+    "responses": [
+      {
+        "ts": "2026-12-07 00:03:26",
+        "speaker": "assistant",
+        "order_id": "908070000000000000000015",
+        "action": "info",
+        "bid": "",
+        "text": "Поездка началась.",
+        "real_ts": "2026-12-03 20:33:39.843"
+      },
+      {
+        "ts": "2026-12-07 00:03:28",
+        "speaker": "assistant",
+        "order_id": "908070000000000000000015",
+        "action": "info",
+        "bid": "",
+        "text": "Едем: Зона 3.",
+        "real_ts": "2026-12-03 20:33:41.279"
+      }
+    ],
+    "status": "PASS"
+  },
+  {
+    "number": 9,
+    "at_s": 511,
+    "text": "Заверши поездку",
+    "action": "finish",
+    "order_id": "908070000000000000000015",
+    "bid": null,
+    "prior_initiative": null,
+    "observation": {
+      "number": 9,
+      "scheduled_s": 511,
+      "text": "Заверши поездку",
+      "attempts": 1,
+      "before": {
+        "stage": "trip",
+        "order": "908070000000000000000015",
+        "revision": 8,
+        "offer": null,
+        "city_only": true,
+        "visible": [
+          "908070000000000000000021",
+          "908070000000000000000022"
+        ],
+        "completed_fares": {},
+        "price": 550,
+        "ended": false
+      },
+      "submitted_at_ms": 512777,
+      "spoken_order": "908070000000000000000015",
+      "request_id": "47e65438-8e7f-407d-b749-c708d255d4ab",
+      "http": 200,
+      "after": {
+        "stage": "completed",
+        "order": "908070000000000000000015",
+        "revision": 9,
+        "offer": null,
+        "city_only": true,
+        "visible": [
+          "908070000000000000000021",
+          "908070000000000000000022"
+        ],
+        "completed_fares": {
+          "908070000000000000000015": 550
+        },
+        "price": 550,
+        "ended": false
+      },
+      "after_at_ms": 515412
+    },
+    "driver_real_ts": "2026-12-03 20:34:44.781",
+    "assistant_real_ts": "2026-12-03 20:34:45.937",
+    "actual_bid": null,
+    "observed_order_ids": [
+      "908070000000000000000015"
+    ],
+    "actual_action": "finish",
+    "responses": [
+      {
+        "ts": "2026-12-07 00:04:32",
+        "speaker": "assistant",
+        "order_id": "908070000000000000000015",
+        "action": "info",
+        "bid": "",
+        "text": "Поездка завершена. Сколько звёзд поставить пассажиру?",
+        "real_ts": "2026-12-03 20:34:45.937"
+      }
+    ],
+    "status": "PASS"
+  },
+  {
+    "number": 10,
+    "at_s": 555,
+    "text": "Пропусти оценку",
+    "action": "skip_rating",
+    "order_id": "908070000000000000000015",
+    "bid": null,
+    "prior_initiative": null,
+    "observation": {
+      "number": 10,
+      "scheduled_s": 555,
+      "text": "Пропусти оценку",
+      "attempts": 1,
+      "before": {
+        "stage": "completed",
+        "order": "908070000000000000000015",
+        "revision": 9,
+        "offer": null,
+        "city_only": true,
+        "visible": [],
+        "completed_fares": {
+          "908070000000000000000015": 550
+        },
+        "price": 550,
+        "ended": false
+      },
+      "submitted_at_ms": 556748,
+      "spoken_order": "908070000000000000000015",
+      "request_id": "3a8dde8a-2262-4e99-88cd-81dd9e59e801",
+      "http": 200,
+      "after": {
+        "stage": "offer",
+        "order": null,
+        "revision": 10,
+        "offer": null,
+        "city_only": true,
+        "visible": [],
+        "completed_fares": {
+          "908070000000000000000015": 550
+        },
+        "price": 0,
+        "ended": false
+      },
+      "after_at_ms": 559344
+    },
+    "driver_real_ts": "2026-12-03 20:35:28.675",
+    "assistant_real_ts": "2026-12-03 20:35:29.790",
+    "actual_bid": null,
+    "observed_order_ids": [],
+    "actual_action": "skip_rating",
+    "responses": [
+      {
+        "ts": "2026-12-07 00:05:16",
+        "speaker": "assistant",
+        "order_id": "",
+        "action": "info",
+        "bid": "",
+        "text": "Оценка пропущена.",
+        "real_ts": "2026-12-03 20:35:29.790"
+      }
+    ],
+    "status": "PASS"
+  }
+]

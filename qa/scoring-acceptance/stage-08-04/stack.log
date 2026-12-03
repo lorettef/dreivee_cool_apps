@@ -1,0 +1,451 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.51kB 0.0s done
+#1 DONE 0.0s
+
+#2 [frontend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 707B 0.0s done
+#2 DONE 0.0s
+
+#3 [backend internal] load build definition from Dockerfile
+#3 transferring dockerfile: 2.15kB 0.0s done
+#3 DONE 0.0s
+
+#4 [backend context shift_data] load .dockerignore
+#4 transferring shift_data: 2B done
+#4 DONE 0.0s
+
+#5 [backend context drivee_reader] load .dockerignore
+#5 transferring drivee_reader: 70B done
+#5 DONE 0.0s
+
+#6 [backend internal] load metadata for docker.io/library/python:3.12-slim
+#6 ...
+
+#7 [frontend internal] load metadata for docker.io/library/node:22-bookworm-slim
+#7 DONE 0.3s
+
+#8 [frontend internal] load .dockerignore
+#8 transferring context: 68B done
+#8 DONE 0.0s
+
+#9 [frontend development 1/4] FROM docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+#9 resolve docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb 0.0s done
+#9 DONE 0.0s
+
+#10 [frontend internal] load build context
+#10 transferring context: 66.61kB 0.0s done
+#10 DONE 0.1s
+
+#6 [backend internal] load metadata for docker.io/library/python:3.12-slim
+#6 ...
+
+#11 [frontend development 2/4] WORKDIR /app
+#11 CACHED
+
+#12 [frontend development 3/4] COPY package.json package-lock.json ./
+#12 CACHED
+
+#13 [frontend development 4/4] RUN npm ci --no-audit --no-fund
+#13 CACHED
+
+#14 [frontend build 1/2] COPY . .
+#14 DONE 2.0s
+
+#6 [backend internal] load metadata for docker.io/library/python:3.12-slim
+#6 DONE 4.6s
+
+#6 [backend internal] load metadata for docker.io/library/python:3.12-slim
+#6 DONE 4.6s
+
+#15 [backend internal] load .dockerignore
+#15 transferring context: 2B done
+#15 DONE 0.0s
+
+#16 [backend local 2/3] ADD --checksum=sha256:961d5ff98a17f4aa6de69864d0aa71fa5bac682301d2b5d17a3f24c5c99a46d4 https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip /tmp/vosk-model.zip
+#16 DONE 0.0s
+
+#17 [backend base  5/12] ADD --checksum=sha256:98daf9bcf1c8abf3db374fec4c27a5eda7c58705bb3f180d057b085a72a88bb5 --chmod=0444 https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_en_voxceleb_16k.onnx /opt/voice-models/campplus.onnx
+#17 DONE 0.0s
+
+#18 [backend base  7/12] ADD --checksum=sha256:24615ee884c897d9d2ba09bb4d30da6bb1b15e685065962db5b02e76e4996488 https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-segmentation-models/sherpa-onnx-pyannote-segmentation-3-0.tar.bz2 /tmp/segmentation.tar.bz2
+#18 DONE 0.0s
+
+#19 [backend base  6/12] ADD --checksum=sha256:9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6 --chmod=0444 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx /opt/voice-models/silero_vad.onnx
+#19 DONE 0.0s
+
+#20 [backend base  1/12] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#20 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#20 DONE 0.0s
+
+#21 [backend context shift_data] load from client
+#21 transferring shift_data: 161B done
+#21 DONE 0.0s
+
+#22 [backend context drivee_reader] load from client
+#22 transferring drivee_reader: 47B done
+#22 DONE 0.0s
+
+#23 [backend internal] load build context
+#23 transferring context: 76.65kB 0.0s done
+#23 DONE 0.1s
+
+#24 [frontend build 2/2] RUN npm run build
+#24 0.439
+#24 0.439 > prebuild
+#24 0.439 > npm run api:generate
+#24 0.439
+#24 0.551
+#24 0.551 > api:generate
+#24 0.551 > kubb generate
+#24 0.551
+#24 ...
+
+#16 [backend local 2/3] ADD --checksum=sha256:961d5ff98a17f4aa6de69864d0aa71fa5bac682301d2b5d17a3f24c5c99a46d4 https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip /tmp/vosk-model.zip
+#16 CACHED
+
+#25 [backend base  2/12] WORKDIR /app
+#25 CACHED
+
+#26 [backend base  4/12] RUN pip install --no-cache-dir -r requirements.txt
+#26 CACHED
+
+#27 [backend base  5/12] ADD --checksum=sha256:98daf9bcf1c8abf3db374fec4c27a5eda7c58705bb3f180d057b085a72a88bb5 --chmod=0444 https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_en_voxceleb_16k.onnx /opt/voice-models/campplus.onnx
+#27 CACHED
+
+#28 [backend base  6/12] ADD --checksum=sha256:9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6 --chmod=0444 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx /opt/voice-models/silero_vad.onnx
+#28 CACHED
+
+#29 [backend base  8/12] RUN python -m tarfile -e /tmp/segmentation.tar.bz2 /tmp/segmentation     && cp /tmp/segmentation/sherpa-onnx-pyannote-segmentation-3-0/model.onnx /opt/voice-models/     && cp /tmp/segmentation/sherpa-onnx-pyannote-segmentation-3-0/LICENSE /opt/voice-models/pyannote-LICENSE     && rm -r /tmp/segmentation /tmp/segmentation.tar.bz2     && chmod 0555 /opt/voice-models && useradd --create-home app && install -d -o app -g app /srv/uploads
+#29 CACHED
+
+#30 [backend base  7/12] ADD --checksum=sha256:24615ee884c897d9d2ba09bb4d30da6bb1b15e685065962db5b02e76e4996488 https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-segmentation-models/sherpa-onnx-pyannote-segmentation-3-0.tar.bz2 /tmp/segmentation.tar.bz2
+#30 CACHED
+
+#31 [backend base  3/12] COPY requirements.txt .
+#31 CACHED
+
+#32 [backend base  9/12] COPY config ./config
+#32 CACHED
+
+#33 [backend base 10/12] COPY voice ./voice
+#33 DONE 0.0s
+
+#34 [backend base 11/12] COPY --from=shift_data *.json /frontend/app/shift/data/
+#34 DONE 0.0s
+
+#35 [backend base 12/12] COPY --from=drivee_reader feed_snapshots_reader.py /app/drivee_reader/feed_snapshots_reader.py
+#35 DONE 0.0s
+
+#36 [backend local 1/3] RUN pip install --no-cache-dir vosk==0.3.45
+#36 3.442 Collecting vosk==0.3.45
+#36 5.255   Downloading vosk-0.3.45-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.whl.metadata (1.8 kB)
+#36 ...
+
+#24 [frontend build 2/2] RUN npm run build
+#24 5.088 Configuration started
+#24 5.088 ℹ Config loaded kubb.config.ts
+#24 5.088 ✓ Config loaded successfully kubb.config.ts
+#24 5.090 Configuration completed
+#24 5.090 Kubb CLI 🧩
+#24 5.093 Generation started
+#24 5.093 ℹ Setup generation ./openapi.yaml
+#24 5.126 ℹ Build generation ./openapi.yaml
+#24 5.130 Generating plugin-oas
+#24 5.395 plugin-oas completed in 265ms
+#24 5.395 Generating plugin-ts
+#24 5.661 plugin-ts completed in 266ms
+#24 5.661 Generating plugin-client
+#24 5.783 plugin-client completed in 122ms
+#24 5.783 Generating plugin-react-query
+#24 5.916 plugin-react-query completed in 133ms
+#24 5.920 Writing 117 files
+#24 5.930 Writing src/shared/api/generated/index.ts
+#24 5.935 Writing src/shared/api/generated/types/index.ts
+#24 5.940 Writing src/shared/api/generated/hooks/index.ts
+#24 5.943 Writing src/shared/api/generated/.kubb/config.ts
+#24 5.947 Writing src/shared/api/generated/clients/index.ts
+#24 5.955 Writing src/shared/api/generated/types/NullEnum.ts
+#24 5.958 Writing src/shared/api/generated/types/HealthOk.ts
+#24 5.961 Writing src/shared/api/generated/types/RoleEnum.ts
+#24 5.965 Writing src/shared/api/generated/types/DemoDraft.ts
+#24 5.968 Writing src/shared/api/generated/types/StageEnum.ts
+#24 5.970 Writing src/shared/api/generated/types/DemoReply.ts
+#24 5.972 Writing src/shared/api/generated/types/GetHealth.ts
+#24 5.974 Writing src/shared/api/generated/types/ZoneAdvice.ts
+#24 5.977 Writing src/shared/api/generated/types/VoiceError.ts
+#24 5.979 Writing src/shared/api/generated/types/DemoMessage.ts
+#24 5.981 Writing src/shared/api/generated/types/ReplayShift.ts
+#24 5.984 Writing src/shared/api/generated/clients/getHealth.ts
+#24 5.987 Writing src/shared/api/generated/schemas/healthOk.json
+#24 5.988 Writing src/shared/api/generated/schemas/nullEnum.json
+#24 5.990 Writing src/shared/api/generated/schemas/roleEnum.json
+#24 5.992 Writing src/shared/api/generated/types/DecisionEnum.ts
+#24 5.995 Writing src/shared/api/generated/types/EarningsMode.ts
+#24 5.999 Writing src/shared/api/generated/types/DemoSnapshot.ts
+#24 6.004 Writing src/shared/api/generated/hooks/useGetHealth.ts
+#24 6.005 Writing src/shared/api/generated/schemas/demoDraft.json
+#24 6.007 Writing src/shared/api/generated/schemas/demoReply.json
+#24 6.008 Writing src/shared/api/generated/schemas/stageEnum.json
+#24 6.010 Writing src/shared/api/generated/types/CompletedTrip.ts
+#24 6.012 Writing src/shared/api/generated/types/RecipientEnum.ts
+#24 6.014 Writing src/shared/api/generated/types/WorkStateEnum.ts
+#24 6.016 Writing src/shared/api/generated/types/SpeakerResult.ts
+#24 6.018 Writing src/shared/api/generated/schemas/voiceError.json
+#24 6.019 Writing src/shared/api/generated/schemas/zoneAdvice.json
+#24 6.022 Writing src/shared/api/generated/types/DemoLogDetails.ts
+#24 6.024 Writing src/shared/api/generated/types/TripPromptEnum.ts
+#24 6.026 Writing src/shared/api/generated/types/SubmittedOffer.ts
+#24 6.027 Writing src/shared/api/generated/schemas/demoMessage.json
+#24 6.029 Writing src/shared/api/generated/schemas/replayShift.json
+#24 6.032 Writing src/shared/api/generated/types/DemandEventEnum.ts
+#24 6.034 Writing src/shared/api/generated/types/DemandSelection.ts
+#24 6.036 Writing src/shared/api/generated/types/VoiceTranscript.ts
+#24 6.038 Writing src/shared/api/generated/types/SynthesizeVoice.ts
+#24 6.040 Writing src/shared/api/generated/types/TranscribeVoice.ts
+#24 6.042 Writing src/shared/api/generated/schemas/decisionEnum.json
+#24 6.044 Writing src/shared/api/generated/schemas/demoSnapshot.json
+#24 6.046 Writing src/shared/api/generated/schemas/earningsMode.json
+#24 6.048 Writing src/shared/api/generated/types/DemandPeriodEnum.ts
+#24 6.051 Writing src/shared/api/generated/types/FinalReplayReply.ts
+#24 6.053 Writing src/shared/api/generated/types/ApplyDemoCommand.ts
+#24 6.055 Writing src/shared/api/generated/types/CheckDriverVoice.ts
+#24 6.056 Writing src/shared/api/generated/schemas/completedTrip.json
+#24 6.058 Writing src/shared/api/generated/schemas/recipientEnum.json
+#24 6.060 Writing src/shared/api/generated/schemas/speakerResult.json
+#24 6.062 Writing src/shared/api/generated/schemas/workStateEnum.json
+#24 6.064 Writing src/shared/api/generated/types/HealthUnavailable.ts
+#24 6.067 Writing src/shared/api/generated/types/AskVoiceAssistant.ts
+#24 6.069 Writing src/shared/api/generated/clients/synthesizeVoice.ts
+#24 6.071 Writing src/shared/api/generated/clients/transcribeVoice.ts
+#24 6.073 Writing src/shared/api/generated/schemas/demoLogDetails.json
+#24 6.075 Writing src/shared/api/generated/schemas/submittedOffer.json
+#24 6.077 Writing src/shared/api/generated/schemas/tripPromptEnum.json
+#24 6.079 Writing src/shared/api/generated/types/DemandDistrictEnum.ts
+#24 6.082 Writing src/shared/api/generated/types/DemoContextRequest.ts
+#24 6.084 Writing src/shared/api/generated/types/HealthOkStatusEnum.ts
+#24 6.086 Writing src/shared/api/generated/types/VoiceUploadRequest.ts
+#24 6.088 Writing src/shared/api/generated/types/PrepareFinalReplay.ts
+#24 6.090 Writing src/shared/api/generated/clients/applyDemoCommand.ts
+#24 6.093 Writing src/shared/api/generated/clients/checkDriverVoice.ts
+#24 6.095 Writing src/shared/api/generated/hooks/useSynthesizeVoice.ts
+#24 6.097 Writing src/shared/api/generated/hooks/useTranscribeVoice.ts
+#24 6.100 Writing src/shared/api/generated/schemas/demandEventEnum.json
+#24 6.102 Writing src/shared/api/generated/schemas/demandSelection.json
+#24 6.104 Writing src/shared/api/generated/schemas/voiceTranscript.json
+#24 6.106 Writing src/shared/api/generated/types/VoiceAnswerResponse.ts
+#24 6.111 Writing src/shared/api/generated/clients/askVoiceAssistant.ts
+#24 6.113 Writing src/shared/api/generated/hooks/useApplyDemoCommand.ts
+#24 6.116 Writing src/shared/api/generated/hooks/useCheckDriverVoice.ts
+#24 6.118 Writing src/shared/api/generated/schemas/demandPeriodEnum.json
+#24 6.120 Writing src/shared/api/generated/schemas/finalReplayReply.json
+#24 6.123 Writing src/shared/api/generated/types/StreamVoiceAssistant.ts
+#24 6.125 Writing src/shared/api/generated/clients/prepareFinalReplay.ts
+#24 6.127 Writing src/shared/api/generated/hooks/useGetHealthSuspense.ts
+#24 6.129 Writing src/shared/api/generated/hooks/useAskVoiceAssistant.ts
+#24 6.131 Writing src/shared/api/generated/schemas/healthUnavailable.json
+#24 6.133 Writing src/shared/api/generated/types/HistoryMessageRequest.ts
+#24 6.135 Writing src/shared/api/generated/types/SpeakerRequestRequest.ts
+#24 6.138 Writing src/shared/api/generated/types/AnswerVoiceTranscript.ts
+#24 6.140 Writing src/shared/api/generated/hooks/usePrepareFinalReplay.ts
+#24 6.141 Writing src/shared/api/generated/schemas/demandDistrictEnum.json
+#24 6.143 Writing src/shared/api/generated/schemas/demoContextRequest.json
+#24 6.145 Writing src/shared/api/generated/schemas/healthOkStatusEnum.json
+#24 6.147 Writing src/shared/api/generated/schemas/voiceUploadRequest.json
+#24 6.149 Writing src/shared/api/generated/types/VoiceAssistantResponse.ts
+#24 6.153 Writing src/shared/api/generated/clients/streamVoiceAssistant.ts
+#24 6.155 Writing src/shared/api/generated/schemas/voiceAnswerResponse.json
+#24 6.157 Writing src/shared/api/generated/clients/answerVoiceTranscript.ts
+#24 6.160 Writing src/shared/api/generated/hooks/useStreamVoiceAssistant.ts
+#24 6.162 Writing src/shared/api/generated/types/DemoLogDetailsActionEnum.ts
+#24 6.164 Writing src/shared/api/generated/hooks/useAnswerVoiceTranscript.ts
+#24 6.167 Writing src/shared/api/generated/schemas/historyMessageRequest.json
+#24 6.169 Writing src/shared/api/generated/schemas/speakerRequestRequest.json
+#24 6.172 Writing src/shared/api/generated/types/DemandSelectionActionEnum.ts
+#24 6.174 Writing src/shared/api/generated/types/DemoCommandRequestRequest.ts
+#24 6.177 Writing src/shared/api/generated/types/VoiceAnswerRequestRequest.ts
+#24 6.180 Writing src/shared/api/generated/schemas/voiceAssistantResponse.json
+#24 6.182 Writing src/shared/api/generated/types/HealthUnavailableStatusEnum.ts
+#24 6.184 Writing src/shared/api/generated/schemas/demoLogDetailsActionEnum.json
+#24 6.187 Writing src/shared/api/generated/types/DemoCommandRequestActionEnum.ts
+#24 6.189 Writing src/shared/api/generated/types/VoiceSynthesisRequestRequest.ts
+#24 6.191 Writing src/shared/api/generated/schemas/demandSelectionActionEnum.json
+#24 6.192 Writing src/shared/api/generated/schemas/demoCommandRequestRequest.json
+#24 6.194 Writing src/shared/api/generated/schemas/voiceAnswerRequestRequest.json
+#24 6.195 Writing src/shared/api/generated/schemas/healthUnavailableStatusEnum.json
+#24 6.198 Writing src/shared/api/generated/schemas/demoCommandRequestActionEnum.json
+#24 6.200 Writing src/shared/api/generated/schemas/voiceSynthesisRequestRequest.json
+#24 6.202 Writing src/shared/api/generated/types/VoiceAssistantResponseStatusEnum.ts
+#24 6.204 Writing src/shared/api/generated/schemas/voiceAssistantResponseStatusEnum.json
+#24 6.205 Files written successfully
+#24 6.205 ℹ Load summary
+#24 6.206 ✓ Generation successfully ./openapi.yaml
+#24 6.206 Generation completed
+#24 6.207 ───────────────────────────
+#24 6.207 Plugins:          4 successful, 4 total
+#24 6.207 Generated:        117 files in 1.11s
+#24 6.207 Output:           /app/src/shared/api/generated
+#24 6.207 ───────────────────────────
+#24 8.452
+#24 8.452 > build
+#24 8.452 > next build --webpack
+#24 8.452
+#24 9.111 ▲ Next.js 16.4.6 (webpack)
+#24 9.133 ✓ Running next.config.mjs took 21ms
+#24 9.277
+#24 9.311   Creating an optimized production build ...
+#24 ...
+
+#36 [backend local 1/3] RUN pip install --no-cache-dir vosk==0.3.45
+#36 6.129 Collecting cffi>=1.0 (from vosk==0.3.45)
+#36 6.346   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+#36 6.352 Requirement already satisfied: requests in /usr/local/lib/python3.12/site-packages (from vosk==0.3.45) (2.34.2)
+#36 6.615 Collecting tqdm (from vosk==0.3.45)
+#36 6.828   Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+#36 7.366 Collecting srt (from vosk==0.3.45)
+#36 7.580   Downloading srt-3.5.3.tar.gz (28 kB)
+#36 7.657   Installing build dependencies: started
+#36 16.85   Installing build dependencies: finished with status 'done'
+#36 16.86   Getting requirements to build wheel: started
+#36 17.83   Getting requirements to build wheel: finished with status 'done'
+#36 17.84   Preparing metadata (pyproject.toml): started
+#36 18.55   Preparing metadata (pyproject.toml): finished with status 'done'
+#36 18.55 Requirement already satisfied: websockets in /usr/local/lib/python3.12/site-packages (from vosk==0.3.45) (17.4)
+#36 18.77 Collecting pycparser (from cffi>=1.0->vosk==0.3.45)
+#36 18.43   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#36 18.45 Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.12/site-packages (from requests->vosk==0.3.45) (3.5.3)
+#36 18.45 Requirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.12/site-packages (from requests->vosk==0.3.45) (3.20)
+#36 18.45 Requirement already satisfied: urllib3<3,>=1.26 in /usr/local/lib/python3.12/site-packages (from requests->vosk==0.3.45) (2.8.0)
+#36 18.45 Requirement already satisfied: certifi>=2023.5.7 in /usr/local/lib/python3.12/site-packages (from requests->vosk==0.3.45) (2026.11.20)
+#36 18.67 Downloading vosk-0.3.45-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (7.2 MB)
+#36 20.25    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.2/7.2 MB 6.4 MB/s eta 0:00:00
+#36 20.47 Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+#36 20.83 Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+#36 21.05 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#36 21.07 Building wheels for collected packages: srt
+#36 21.08   Building wheel for srt (pyproject.toml): started
+#36 21.80   Building wheel for srt (pyproject.toml): finished with status 'done'
+#36 21.80   Created wheel for srt: filename=srt-3.5.3-py3-none-any.whl size=22513 sha256=fdf12065f77c2a5b7b563289f9bde1f73f0d8637cb25a1ebbee8f54d02cf821d
+#36 21.80   Stored in directory: /tmp/pip-ephem-wheel-cache-rypue_6m/wheels/7e/75/5b/e1d5c3756631e4bda806f6cc9640153b39484bb6f7b0b8def3
+#36 21.81 Successfully built srt
+#36 21.86 Installing collected packages: tqdm, srt, pycparser, cffi, vosk
+#36 22.21 Successfully installed cffi-2.1.1 pycparser-3.12 srt-3.5.3 tqdm-4.70.1 vosk-0.3.45
+#36 22.21 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#36 24.12
+#36 24.12 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#36 24.12 [notice] To update, run: pip install --upgrade pip
+#36 DONE 24.5s
+
+#24 [frontend build 2/2] RUN npm run build
+#24 ...
+
+#37 [backend local 2/3] ADD --checksum=sha256:961d5ff98a17f4aa6de69864d0aa71fa5bac682301d2b5d17a3f24c5c99a46d4 https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip /tmp/vosk-model.zip
+#37 DONE 0.1s
+
+#38 [backend local 3/3] RUN python -m zipfile -e /tmp/vosk-model.zip /opt/voice-models && rm /tmp/vosk-model.zip
+#38 DONE 1.2s
+
+#24 [frontend build 2/2] RUN npm run build
+#24 ...
+
+#39 [backend] exporting to image
+#39 exporting layers
+#39 exporting layers 5.1s done
+#39 exporting manifest sha256:637a172aa66117311072bac5a48ef8d95e9031cb9e07dc7bfb2508d8905962b9 0.0s done
+#39 exporting config sha256:f938f672a03c3e053afc73074f81f42af0bd30a998085b213024e4da6d300afd 0.0s done
+#39 exporting attestation manifest sha256:3899cd87ef065607d42b89fa937c0cc90bb61d808a3988f0e07e94931bf92f1b 0.0s done
+#39 exporting manifest list sha256:a3520aeb222ebd082d492789282e18835259e92863c053df318c2232f25bbacd 0.0s done
+#39 naming to docker.io/library/driveassist-shift-qa-backend:latest done
+#39 unpacking to docker.io/library/driveassist-shift-qa-backend:latest
+#39 unpacking to docker.io/library/driveassist-shift-qa-backend:latest 4.3s done
+#39 DONE 9.7s
+
+#24 [frontend build 2/2] RUN npm run build
+#24 ...
+
+#40 [backend] resolving provenance for metadata file
+#40 DONE 0.1s
+
+#24 [frontend build 2/2] RUN npm run build
+#24 38.68 ✓ Compiled successfully in 27.7s
+#24 38.68   Running TypeScript ...
+#24 47.58   Finished TypeScript in 8.9s ...
+#24 47.59   Collecting page data using 8 workers ...
+#24 49.36   Generating static pages using 8 workers (0/7) ...
+#24 50.01   Generating static pages using 8 workers (1/7)
+#24 49.61   Generating static pages using 8 workers (3/7)
+#24 49.61   Generating static pages using 8 workers (5/7)
+#24 49.61 ✓ Generating static pages using 8 workers (7/7) in 1339ms
+#24 50.45   Finalizing page optimization ...
+#24 50.45   Collecting build traces ...
+#24 69.95
+#24 69.95 Route (app)
+#24 69.95 ┌ ○ /
+#24 69.95 ├ ○ /_not-found
+#24 69.95 ├ ○ /architecture
+#24 69.95 ├ ○ /icon.svg
+#24 69.95 ├ ○ /logs
+#24 69.95 └ ƒ /replay
+#24 69.95
+#24 69.95
+#24 69.95 ○  (Static)   prerendered as static content
+#24 69.95 ƒ  (Dynamic)  server-rendered on demand
+#24 69.95
+#24 DONE 70.1s
+
+#11 [frontend development 2/4] WORKDIR /app
+#11 CACHED
+
+#41 [frontend stage-2 3/5] COPY --from=build --chown=node:node /app/.next/standalone ./
+#41 DONE 0.8s
+
+#42 [frontend stage-2 4/5] COPY --from=build --chown=node:node /app/.next/static ./.next/static
+#42 DONE 0.1s
+
+#43 [frontend stage-2 5/5] COPY --from=build --chown=node:node /app/public ./public
+#43 DONE 0.2s
+
+#44 [frontend] exporting to image
+#44 exporting layers
+#44 exporting layers 3.3s done
+#44 exporting manifest sha256:11d937756e626023a5c850df5fce15515b539915b75f763de163f1ee0203e192 0.0s done
+#44 exporting config sha256:9f19ef4b5dd4cc658050721dce98d70189fafdc109ed5e60d977f3c8e93ad008 0.0s done
+#44 exporting attestation manifest sha256:f8c4c319f661f4799a1f295a7986d52e6891a419f6f92e213965888328056847 0.0s done
+#44 exporting manifest list sha256:70c05520974c1d3be083c6b705080a7e452805e2666d73e3726f6d0964d35606 0.0s done
+#44 naming to docker.io/library/driveassist-shift-qa-frontend:latest done
+#44 unpacking to docker.io/library/driveassist-shift-qa-frontend:latest
+#44 unpacking to docker.io/library/driveassist-shift-qa-frontend:latest 1.1s done
+#44 DONE 4.5s
+
+#45 [frontend] resolving provenance for metadata file
+#45 DONE 0.0s
+ driveassist-shift-qa-frontend  Built
+ driveassist-shift-qa-backend  Built
+ Container driveassist-shift-qa-postgres-1  Running
+ Container driveassist-shift-qa-redis-1  Running
+ Container driveassist-shift-qa-frontend-1  Recreate
+ Container driveassist-shift-qa-backend-1  Recreate
+ Container driveassist-shift-qa-frontend-1  Recreated
+ Container driveassist-shift-qa-backend-1  Recreated
+ Container driveassist-shift-qa-caddy-1  Running
+ Container driveassist-shift-qa-frontend-1  Starting
+ Container driveassist-shift-qa-postgres-1  Waiting
+ Container driveassist-shift-qa-redis-1  Waiting
+ Container driveassist-shift-qa-redis-1  Healthy
+ Container driveassist-shift-qa-postgres-1  Healthy
+ Container driveassist-shift-qa-backend-1  Starting
+ Container driveassist-shift-qa-frontend-1  Started
+ Container driveassist-shift-qa-backend-1  Started
+ Container driveassist-shift-qa-backend-1  Waiting
+ Container driveassist-shift-qa-frontend-1  Waiting
+ Container driveassist-shift-qa-frontend-1  Healthy
+ Container driveassist-shift-qa-backend-1  Healthy
+ Container driveassist-shift-qa-backend-1  Waiting
+ Container driveassist-shift-qa-postgres-1  Waiting
+ Container driveassist-shift-qa-redis-1  Waiting
+ Container driveassist-shift-qa-caddy-1  Waiting
+ Container driveassist-shift-qa-frontend-1  Waiting
+ Container driveassist-shift-qa-postgres-1  Healthy
+ Container driveassist-shift-qa-frontend-1  Healthy
+ Container driveassist-shift-qa-redis-1  Healthy
+ Container driveassist-shift-qa-caddy-1  Healthy
+ Container driveassist-shift-qa-backend-1  Healthy

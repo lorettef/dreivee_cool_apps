@@ -1,0 +1,42 @@
+[
+  {
+    "journal": 4,
+    "order_id": "428372",
+    "shift_ts": "2025-12-01 17:30:13",
+    "previous_command_explicitly_requests_recommendation": false,
+    "pickup_m_from_matching_feed": null,
+    "passenger_fare": null
+  },
+  {
+    "journal": 5,
+    "order_id": "1900000001",
+    "shift_ts": "2025-12-22 10:00:20",
+    "previous_command_explicitly_requests_recommendation": true,
+    "pickup_m_from_matching_feed": "300",
+    "passenger_fare": "450"
+  },
+  {
+    "journal": 5,
+    "order_id": "1900000003",
+    "shift_ts": "2025-12-22 10:01:22",
+    "previous_command_explicitly_requests_recommendation": false,
+    "pickup_m_from_matching_feed": "400",
+    "passenger_fare": "475"
+  },
+  {
+    "journal": 5,
+    "order_id": "1900000005",
+    "shift_ts": "2025-12-22 10:02:18",
+    "previous_command_explicitly_requests_recommendation": false,
+    "pickup_m_from_matching_feed": "500",
+    "passenger_fare": "500"
+  },
+  {
+    "journal": 5,
+    "order_id": "1900000005",
+    "shift_ts": "2025-12-22 10:02:35",
+    "previous_command_explicitly_requests_recommendation": false,
+    "pickup_m_from_matching_feed": "500",
+    "passenger_fare": "500"
+  }
+]

@@ -1,0 +1,31 @@
+id,status,evidence
+PERF8-01,PASS,http-baseline.json and separate warmup plus exact inputs and scheduling note
+PERF8-02,PASS,http-baseline.json prepare 100 observations per condition
+PERF8-03,PASS,http-baseline.json and server-baseline.log
+PERF8-04,PASS,http-baseline.json validates accepted order in 100 observations per condition
+PERF8-05,PASS,http-baseline.json validates rejected stale bid in 100 observations per condition
+PERF8-06,PASS,lifecycle.log and lifecycle-final.log next offer and confirmation
+PERF8-07,PASS,lifecycle.log and lifecycle-final.log completion and earnings idempotence
+PERF8-08,PASS,http-baseline.json and http-other-conditions.json
+PERF8-09,PASS,server-baseline.log eight observed PostgreSQL transactionid waits
+PERF8-10,PASS,server-baseline.log and server-final.log transaction durations
+PERF8-11,PASS,server-baseline.log and scoring.log query counts
+PERF8-12,PASS,server-baseline.log EXPLAIN ANALYZE primary key index
+PERF8-13,PASS,http-baseline.json; scoring.log; score8.tap unchanged polling and reservation
+PERF8-14,PASS,score8.tap two tabs share one claim and reconnect after unheard advice
+PERF8-15,PASS,http-other-conditions.json condition G and ownership-budget-rag.log
+PERF8-16,PASS,throttle.json 120 HTTP 200 then one HTTP 429 with Retry-After
+PERF8-17,PASS,redis-verified-abba.json same-prefix ABBA budget TTL and failure fallback
+PERF8-18,PASS,rag-local.log cache-aside and Fast Path bypass with deterministic embeddings
+PERF8-19,PASS,archive-metadata.log and archive-final.log six windows and 1155 notifications
+PERF8-20,PASS,archive-decoding.log SQLite covering index and row-group lookup
+PERF8-21,PASS,archive-decoding.log 36 PyArrow read-and-decode batches
+PERF8-22,PASS,archive-profile-initial.log shows four retained windows under 4 MiB
+PERF8-23,PASS,scoring.log features filter ranking 20–1000
+PERF8-24,PASS,log8-quota.log verifies fallback update and recovery without duplicate rows
+PERF8-25,PASS,browser-performance.json 10–5000 synthetic rows and exact CSV download
+PERF8-26,PASS,endurance.json; archive-profile-initial.log; redis-verified-abba.json separate process RSS
+PERF8-27,PASS,endurance.json; archive-profile-initial.log; redis-verified-abba.json separate CPU
+PERF8-28,PASS,endurance.json 600 sequential requests with RSS and descriptor samples
+PERF8-29,PASS,redis-verified-abba.json validated installed candidate against baseline ABBA
+PERF8-30,PASS,final-exits.txt confirms all separated suites; known LOG8 partial audio remains BLOCKED

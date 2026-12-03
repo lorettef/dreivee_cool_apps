@@ -1,0 +1,25 @@
+Git parents
+85ae2557f40536adbcc7169103dc397ac643d296
+22eb3b25f0615b5d5579c6a2bf5d359f0d6ebf11
+Local image IDs and health
+/driveassist-shift-qa-backend-1 sha256:d97778382f08cbcd58ab8c6dc8d3a4f12d8f6c37eed9d539cfdf8bd30754ff42 healthy
+/driveassist-shift-qa-frontend-1 sha256:cffb08e56dbb253ec5273a9b4bdc526a9c2e8ed4ffd5efb549360569337b8b02 healthy
+/driveassist-shift-qa-postgres-1 sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73 healthy
+/driveassist-shift-qa-redis-1 sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe healthy
+Local runtime
+Python 3.12.16
+v22.23.5
+Provider presence checks
+{'GROQ_API_KEY': False, 'OPENAI_API_KEY': False, 'DEEPSEEK_API_KEY': False, 'FISH_AUDIO_API_KEY': False}
+live_egress=0
+Installed files
+7efdeea0081c4de809af68d802d8092d22aed6c4c16ac40148041503317667ff  /app/voice/demo_api.py
+b35830d403ea035009ef4787674dae5ff481e4d0ff4e231e96fe9ee344b0f040  /app/voice/demo_intent.py
+84ea77817368151ef0ac3c11a193c00e872854d3b7bf8baa95b995a4cf75f6af  /app/voice/final_replay.py
+f9a9be7969418cc5a3bff35aa4ad4848bae58fcbb155c43d2fd1bbcc63f8de5f  /app/voice/rag/cache.py
+Worktree files
+7EFDEEA0081C4DE809AF68D802D8092D22AED6C4C16AC40148041503317667FF demo_api.py
+B35830D403EA035009EF4787674DAE5FF481E4D0FF4E231E96FE9EE344B0F040 demo_intent.py
+84EA77817368151EF0AC3C11A193C00E872854D3B7BF8BAA95B995A4CF75F6AF final_replay.py
+F9A9BE7969418CC5A3BFF35AA4AD4848BAE58FCBB155C43D2FD1BBCC63F8DE5F cache.py
+9826010826487C7B69FE342E5424B065C093ACC805362B1D0FE23BF6541F3869 voice-recorder.tsx

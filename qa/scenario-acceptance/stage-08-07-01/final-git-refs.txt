@@ -1,0 +1,59 @@
+Branch
+codex/driveassist-final
+HEAD
+247f67f07859fb2e193a5f85d6342238b05d33ae
+origin/master
+85ae2557f40536adbcc7169103dc397ac643d296
+HEAD...origin/master
+4	9
+Incoming
+85ae255 Merge pull request #37 from NocarDvanSiegfried/codex/voice-status-mobile-demo
+2a7eb7a Improve driver voice commands, shift replay and the mobile demo
+1643a37 feat(ops): allow unmetered production voice requests
+b759ba9 Merge pull request #36 from NocarDvanSiegfried/codex/driver-voice-shift-controls
+4af4dea fix: make driver voice commands update shift state
+3dbea61 fix(ci): apply the existing production voice budget
+444d54a ci: add manual production voice budget workflow
+b3d7c13 merge: integrate Driveassist into master
+56c3ac9 fix(voice): restore Groq and OpenAI defaults
+Incoming paths
+M	.github/workflows/production.yml
+A	.github/workflows/voice-budget.yml
+M	backend/voice/ai_budget.py
+M	backend/voice/demo_api.py
+M	backend/voice/demo_intent.py
+M	backend/voice/driver_tools.py
+M	backend/voice/earnings.py
+M	backend/voice/llm_service.py
+M	backend/voice/rag/service.py
+M	backend/voice/shift_summary.py
+M	backend/voice/test_ai_budget.py
+M	backend/voice/test_earnings.py
+M	backend/voice/test_harness.py
+M	backend/voice/test_replay.py
+M	backend/voice/test_shift_summary.py
+M	backend/voice/test_transcription.py
+M	backend/voice/tests.py
+M	backend/voice/transcription.py
+M	backend/voice/views.py
+M	compose.production.yaml
+M	compose.yaml
+M	docs/api-integration.md
+M	docs/production-deploy.md
+M	docs/project-context.md
+M	frontend/app/demo-log.ts
+M	frontend/app/demo-order.tsx
+M	frontend/app/early-transcription.ts
+M	frontend/app/globals.css
+M	frontend/app/logs/page.tsx
+M	frontend/app/replay/replay-demo.tsx
+M	frontend/app/scenarios/scenarios.module.css
+M	frontend/app/shift-maps.tsx
+M	frontend/app/use-voice-input.ts
+M	frontend/app/voice-recorder.tsx
+M	frontend/app/voice-timing.ts
+M	frontend/tests/early-transcription.test.mjs
+M	qa/release-integration/stage-06-02-01/ai-budget-operator.md
+A	reports/test-shift/feed_snapshots.csv
+A	reports/test-shift/orders.csv
+A	reports/test-shift/smart_notifications.csv

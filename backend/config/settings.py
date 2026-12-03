@@ -9,6 +9,7 @@ def env_list(name):
 
 SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 DEBUG = False
+VOICE_RATE_LIMITS_ENABLED = os.getenv("DRIVEE_DISABLE_VOICE_RATE_LIMITS") != "1"
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS")
 ROOT_URLCONF = "config.urls"
 ASGI_APPLICATION = "config.asgi.application"

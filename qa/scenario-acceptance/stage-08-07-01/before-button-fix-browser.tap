@@ -1,0 +1,66 @@
+TAP version 13
+# Subtest: final CSV keeps independent sources and resolves a submitted bid once
+ok 1 - final CSV keeps independent sources and resolves a submitted bid once
+  ---
+  duration_ms: 20637.2304
+  type: 'test'
+  ...
+# Subtest: a delayed browser acceptance cannot apply to updated terms
+ok 2 - a delayed browser acceptance cannot apply to updated terms
+  ---
+  duration_ms: 7966.9101
+  type: 'test'
+  ...
+# Preparation to ready control: 241 ms
+# Subtest: final fragment prepares, resumes, exports and restarts in the browser
+ok 3 - final fragment prepares, resumes, exports and restarts in the browser
+  ---
+  duration_ms: 9057.3288
+  type: 'test'
+  ...
+# Subtest: main demo retries initial feed creation with the same session
+ok 4 - main demo retries initial feed creation with the same session
+  ---
+  duration_ms: 2578.0606
+  type: 'test'
+  ...
+# Subtest: switching between historical previews restores each session
+ok 5 - switching between historical previews restores each session
+  ---
+  duration_ms: 2171.3697
+  type: 'test'
+  ...
+# Subtest: replay clock survives skew, delayed polling and reload
+ok 6 - replay clock survives skew, delayed polling and reload
+  ---
+  duration_ms: 3549.6138
+  type: 'test'
+  ...
+# Browser validation to playing: 1 ms. Journal timestamp delta: 0 ms. MediaSource MP3: true
+# Subtest: local audio starts the reply once and two tabs export the same journal
+ok 7 - local audio starts the reply once and two tabs export the same journal
+  ---
+  duration_ms: 4285.6321
+  type: 'test'
+  ...
+# Subtest: mocked wake word activates the conversation microphone
+ok 8 - mocked wake word activates the conversation microphone
+  ---
+  duration_ms: 6843.8762
+  type: 'test'
+  ...
+# Subtest: synthetic microphone, mock STT, real Fast Path and native audio
+ok 9 - synthetic microphone, mock STT, real Fast Path and native audio
+  ---
+  duration_ms: 29166.8489
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 88467.368

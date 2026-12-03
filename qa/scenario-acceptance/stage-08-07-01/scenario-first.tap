@@ -1,0 +1,26 @@
+TAP version 13
+# Subtest: trip, rating, gratitude, explicit silence and resume in the uploaded shift
+not ok 1 - trip, rating, gratitude, explicit silence and resume in the uploaded shift
+  ---
+  duration_ms: 20017.9099
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.stage-08-01\\qa\\scenario-acceptance\\stage-08-07-01\\scenario.e2e.cjs:11:1'
+  failureType: 'testCodeFailure'
+  error: 'Expected state not reached: {"revision":1,"snapshot_at_ms":1796332040505.6714,"stage":"offer","visible":["908070000000000000000000","908070000000000000000001"],"order":null,"price":0,"ratings":{},"completed_fares":{},"messages":[],"draft":null,"earnings":{"city_only":false,"work_area":null,"home_direction":null,"enabled":false,"configuring":false,"suggested_fare":null,"min_fare":null,"max_pickup":null,"max_pickup_m":null,"offer":null},"orders":{"908070000000000000000000":{"id":"908070000000000000000000","fare":480,"pickup":"Зона 1","meeting":"Подача в зоне 1","passenger":"Заказ №908070000000000000000000","destination":"Зона 2","pickup_area":1,"dropoff_area":2,"pickup_point":null,"trip_minutes":4,"counter_limit":552,"dropoff_point":null,"suggested_fare":480,"pickup_m":490,"pickup_minutes":2,"feed_occurrence":0,"created_offset":-1,"on_way_zones":[2,3]},"908070000000000000000001":{"id":"908070000000000000000001","fare":75,"pickup":"Зона 2","meeting":"Подача в зоне 2","passenger":"Заказ №908070000000000000000001","destination":"Зона 3","pickup_area":2,"dropoff_area":3,"pickup_point":null,"trip_minutes":11,"counter_limit":86,"dropoff_point":null,"suggested_fare":75,"pickup_m":1250,"pickup_minutes":4,"feed_occurrence":0,"created_offset":-1,"on_way_zones":[3]}},"order_versions":{"908070000000000000000000":"37ef78a620a004077404adf7","908070000000000000000001":"fdafe047539efdeb949323e0"},"notification_ids":[],"smart_order_ids":[],"feed_ids":["908070000000000000000000","908070000000000000000001"],"recorded_sources":{"frame":{"offset":0,"orders":[{"order_id":"908070000000000000000000","pickup_m":490,"price":480},{"order_id":"908070000000000000000001","pickup_m":1250,"price":75}]},"notifications":[]},"replay":{"shift_id":-1,"start":"2026-12-06 23:56:00","end":"2026-12-07 00:06:00","started_at":1796332022.9202716,"competition":true},"replay_ended":false,"break_due":false}'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    until (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-08-01\qa\scenario-acceptance\stage-08-07-01\scenario.e2e.cjs:78:13)
+    async transition (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-08-01\qa\scenario-acceptance\stage-08-07-01\scenario.e2e.cjs:99:32)
+    async TestContext.<anonymous> (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-08-01\qa\scenario-acceptance\stage-08-07-01\scenario.e2e.cjs:107:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22558.5098

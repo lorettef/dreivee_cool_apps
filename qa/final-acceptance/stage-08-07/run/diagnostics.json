@@ -1,0 +1,8619 @@
+{
+  "kind": "commands",
+  "advice": [
+    {
+      "at_ms": 1576,
+      "epoch_ms": 1796329574560.139,
+      "status": 200,
+      "stage": "proposal",
+      "order": "908070000000000000000000",
+      "source": "feed",
+      "version": "37ef78a620a004077404adf7",
+      "bid": 480
+    },
+    {
+      "at_ms": 1663,
+      "epoch_ms": 1796329574647.139,
+      "status": 204,
+      "stage": "audio_started",
+      "source": "feed",
+      "claim": "3fab343c-442f-4b7d-9df7-dc9461948d43"
+    },
+    {
+      "at_ms": 1630,
+      "epoch_ms": 1796329574614.139,
+      "status": 200,
+      "stage": "claim",
+      "order": "908070000000000000000000",
+      "source": "feed",
+      "version": "37ef78a620a004077404adf7",
+      "bid": 480
+    },
+    {
+      "at_ms": 5731,
+      "epoch_ms": 1796329578715.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 7221,
+      "epoch_ms": 1796329580205.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 8741,
+      "epoch_ms": 1796329581725.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 10228,
+      "epoch_ms": 1796329583212.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 11728,
+      "epoch_ms": 1796329584712.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 13230,
+      "epoch_ms": 1796329586214.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 18679,
+      "epoch_ms": 1796329591663.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 20170,
+      "epoch_ms": 1796329593154.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 21666,
+      "epoch_ms": 1796329594650.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 23171,
+      "epoch_ms": 1796329596155.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 24667,
+      "epoch_ms": 1796329597651.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 26167,
+      "epoch_ms": 1796329599151.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 27679,
+      "epoch_ms": 1796329600663.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 29166,
+      "epoch_ms": 1796329602150.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 30679,
+      "epoch_ms": 1796329603663.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 32169,
+      "epoch_ms": 1796329605153.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 33671,
+      "epoch_ms": 1796329606655.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 35169,
+      "epoch_ms": 1796329608153.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 36677,
+      "epoch_ms": 1796329609661.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 38170,
+      "epoch_ms": 1796329611154.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 39669,
+      "epoch_ms": 1796329612653.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 41166,
+      "epoch_ms": 1796329614150.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 42674,
+      "epoch_ms": 1796329615658.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 44176,
+      "epoch_ms": 1796329617160.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 45676,
+      "epoch_ms": 1796329618660.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 47165,
+      "epoch_ms": 1796329620149.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 48678,
+      "epoch_ms": 1796329621662.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 50168,
+      "epoch_ms": 1796329623152.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 51667,
+      "epoch_ms": 1796329624651.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 53167,
+      "epoch_ms": 1796329626151.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 65915,
+      "epoch_ms": 1796329638899.139,
+      "status": 200,
+      "stage": "proposal",
+      "order": "908070000000000000000003",
+      "source": "feed",
+      "version": "b53c15bddc7d8de5ffe7a90a",
+      "bid": 499
+    },
+    {
+      "at_ms": 65991,
+      "epoch_ms": 1796329638975.139,
+      "status": 204,
+      "stage": "audio_started",
+      "source": "feed",
+      "claim": "51aac1c1-2d5e-4c41-a8d3-babcd71ed378"
+    },
+    {
+      "at_ms": 65954,
+      "epoch_ms": 1796329638938.139,
+      "status": 200,
+      "stage": "claim",
+      "order": "908070000000000000000003",
+      "source": "feed",
+      "version": "b53c15bddc7d8de5ffe7a90a",
+      "bid": 499
+    },
+    {
+      "at_ms": 70079,
+      "epoch_ms": 1796329643063.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 71575,
+      "epoch_ms": 1796329644559.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 73068,
+      "epoch_ms": 1796329646052.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 74567,
+      "epoch_ms": 1796329647551.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 76066,
+      "epoch_ms": 1796329649050.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 77568,
+      "epoch_ms": 1796329650552.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 82622,
+      "epoch_ms": 1796329655606.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 84109,
+      "epoch_ms": 1796329657093.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 85615,
+      "epoch_ms": 1796329658599.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 87129,
+      "epoch_ms": 1796329660113.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 88611,
+      "epoch_ms": 1796329661595.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 90114,
+      "epoch_ms": 1796329663098.139,
+      "status": 200,
+      "stage": "proposal",
+      "order": "908070000000000000000003",
+      "source": "feed",
+      "version": "2108741a0054db3a511c50be",
+      "bid": 499
+    },
+    {
+      "at_ms": 90204,
+      "epoch_ms": 1796329663188.139,
+      "status": 204,
+      "stage": "audio_started",
+      "source": "feed",
+      "claim": "0710ebe8-f8bc-486f-9750-6e1d7054c0c2"
+    },
+    {
+      "at_ms": 90159,
+      "epoch_ms": 1796329663143.139,
+      "status": 200,
+      "stage": "claim",
+      "order": "908070000000000000000003",
+      "source": "feed",
+      "version": "2108741a0054db3a511c50be",
+      "bid": 499
+    },
+    {
+      "at_ms": 94310,
+      "epoch_ms": 1796329667294.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 95817,
+      "epoch_ms": 1796329668801.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 97319,
+      "epoch_ms": 1796329670303.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 98808,
+      "epoch_ms": 1796329671792.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 100311,
+      "epoch_ms": 1796329673295.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 101808,
+      "epoch_ms": 1796329674792.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 103309,
+      "epoch_ms": 1796329676293.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 110548,
+      "epoch_ms": 1796329683532.139,
+      "status": 200,
+      "stage": "proposal",
+      "order": "908070000000000000000003",
+      "source": "feed",
+      "version": "4b0be3d145b5b86b1ddcd403",
+      "bid": 499
+    },
+    {
+      "at_ms": 110613,
+      "epoch_ms": 1796329683597.139,
+      "status": 204,
+      "stage": "audio_started",
+      "source": "feed",
+      "claim": "5e44dd3b-0b2c-433a-b5fe-72539c5c4b6a"
+    },
+    {
+      "at_ms": 110583,
+      "epoch_ms": 1796329683567.139,
+      "status": 200,
+      "stage": "claim",
+      "order": "908070000000000000000003",
+      "source": "feed",
+      "version": "4b0be3d145b5b86b1ddcd403",
+      "bid": 499
+    },
+    {
+      "at_ms": 114700,
+      "epoch_ms": 1796329687684.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 116205,
+      "epoch_ms": 1796329689189.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 130301,
+      "epoch_ms": 1796329703285.139,
+      "status": 200,
+      "stage": "proposal",
+      "order": "908070000000000000000006",
+      "source": "notice",
+      "version": "185466fe3fe646250e741ac9",
+      "bid": 590
+    },
+    {
+      "at_ms": 130382,
+      "epoch_ms": 1796329703366.139,
+      "status": 204,
+      "stage": "audio_started",
+      "source": "feed",
+      "claim": "3e16207a-8224-4955-ad9e-480055cf4110"
+    },
+    {
+      "at_ms": 130340,
+      "epoch_ms": 1796329703324.139,
+      "status": 200,
+      "stage": "claim",
+      "order": "908070000000000000000006",
+      "source": "notice",
+      "version": "185466fe3fe646250e741ac9",
+      "bid": 590
+    },
+    {
+      "at_ms": 134472,
+      "epoch_ms": 1796329707456.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 135975,
+      "epoch_ms": 1796329708959.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 137465,
+      "epoch_ms": 1796329710449.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 138965,
+      "epoch_ms": 1796329711949.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 140465,
+      "epoch_ms": 1796329713449.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 141982,
+      "epoch_ms": 1796329714966.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 147625,
+      "epoch_ms": 1796329720609.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 149123,
+      "epoch_ms": 1796329722107.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 150621,
+      "epoch_ms": 1796329723605.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 152121,
+      "epoch_ms": 1796329725105.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 153629,
+      "epoch_ms": 1796329726613.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 155125,
+      "epoch_ms": 1796329728109.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 156629,
+      "epoch_ms": 1796329729613.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 158137,
+      "epoch_ms": 1796329731121.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 159626,
+      "epoch_ms": 1796329732610.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 161127,
+      "epoch_ms": 1796329734111.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 162633,
+      "epoch_ms": 1796329735617.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 164121,
+      "epoch_ms": 1796329737105.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 165622,
+      "epoch_ms": 1796329738606.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 167121,
+      "epoch_ms": 1796329740105.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 168620,
+      "epoch_ms": 1796329741604.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 170121,
+      "epoch_ms": 1796329743105.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 171630,
+      "epoch_ms": 1796329744614.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 173127,
+      "epoch_ms": 1796329746111.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 174623,
+      "epoch_ms": 1796329747607.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 176128,
+      "epoch_ms": 1796329749112.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 177642,
+      "epoch_ms": 1796329750626.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 179138,
+      "epoch_ms": 1796329752122.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 180626,
+      "epoch_ms": 1796329753610.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 193707,
+      "epoch_ms": 1796329766691.139,
+      "status": 200,
+      "stage": "proposal",
+      "order": "908070000000000000000009",
+      "source": "feed",
+      "version": "513ffe1334fbba3722e69cf0",
+      "bid": 537
+    },
+    {
+      "at_ms": 193790,
+      "epoch_ms": 1796329766774.139,
+      "status": 204,
+      "stage": "audio_started",
+      "source": "feed",
+      "claim": "155f47e9-b243-46cd-9bca-92dce96d680b"
+    },
+    {
+      "at_ms": 193748,
+      "epoch_ms": 1796329766732.139,
+      "status": 200,
+      "stage": "claim",
+      "order": "908070000000000000000009",
+      "source": "feed",
+      "version": "513ffe1334fbba3722e69cf0",
+      "bid": 537
+    },
+    {
+      "at_ms": 197862,
+      "epoch_ms": 1796329770846.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 199362,
+      "epoch_ms": 1796329772346.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 200863,
+      "epoch_ms": 1796329773847.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 202362,
+      "epoch_ms": 1796329775346.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 203859,
+      "epoch_ms": 1796329776843.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 205362,
+      "epoch_ms": 1796329778346.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 210623,
+      "epoch_ms": 1796329783607.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 212116,
+      "epoch_ms": 1796329785100.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 213623,
+      "epoch_ms": 1796329786607.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 215122,
+      "epoch_ms": 1796329788106.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 216621,
+      "epoch_ms": 1796329789605.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 218124,
+      "epoch_ms": 1796329791108.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 219623,
+      "epoch_ms": 1796329792607.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 221121,
+      "epoch_ms": 1796329794105.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 222622,
+      "epoch_ms": 1796329795606.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 224123,
+      "epoch_ms": 1796329797107.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 225618,
+      "epoch_ms": 1796329798602.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 227121,
+      "epoch_ms": 1796329800105.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 228620,
+      "epoch_ms": 1796329801604.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 230116,
+      "epoch_ms": 1796329803100.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 231622,
+      "epoch_ms": 1796329804606.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 233119,
+      "epoch_ms": 1796329806103.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 234619,
+      "epoch_ms": 1796329807603.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 236126,
+      "epoch_ms": 1796329809110.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 237621,
+      "epoch_ms": 1796329810605.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 239124,
+      "epoch_ms": 1796329812108.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 240620,
+      "epoch_ms": 1796329813604.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 242117,
+      "epoch_ms": 1796329815101.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 243627,
+      "epoch_ms": 1796329816611.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 245120,
+      "epoch_ms": 1796329818104.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 258155,
+      "epoch_ms": 1796329831139.139,
+      "status": 200,
+      "stage": "proposal",
+      "order": "908070000000000000000012",
+      "source": "feed",
+      "version": "cc938bbffdb4ba1debd7de3e",
+      "bid": 556
+    },
+    {
+      "at_ms": 258235,
+      "epoch_ms": 1796329831219.139,
+      "status": 204,
+      "stage": "audio_started",
+      "source": "feed",
+      "claim": "f0713f91-b1e1-4d76-a9c3-a7fb71406781"
+    },
+    {
+      "at_ms": 258198,
+      "epoch_ms": 1796329831182.139,
+      "status": 200,
+      "stage": "claim",
+      "order": "908070000000000000000012",
+      "source": "feed",
+      "version": "cc938bbffdb4ba1debd7de3e",
+      "bid": 556
+    },
+    {
+      "at_ms": 262321,
+      "epoch_ms": 1796329835305.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 263828,
+      "epoch_ms": 1796329836812.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 265317,
+      "epoch_ms": 1796329838301.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 266839,
+      "epoch_ms": 1796329839823.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 268324,
+      "epoch_ms": 1796329841308.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 269832,
+      "epoch_ms": 1796329842816.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 274657,
+      "epoch_ms": 1796329847641.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 276156,
+      "epoch_ms": 1796329849140.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 277659,
+      "epoch_ms": 1796329850643.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 279157,
+      "epoch_ms": 1796329852141.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 280658,
+      "epoch_ms": 1796329853642.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 282160,
+      "epoch_ms": 1796329855144.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 283657,
+      "epoch_ms": 1796329856641.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 285172,
+      "epoch_ms": 1796329858156.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 286673,
+      "epoch_ms": 1796329859657.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 288159,
+      "epoch_ms": 1796329861143.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 289655,
+      "epoch_ms": 1796329862639.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 291161,
+      "epoch_ms": 1796329864145.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 292655,
+      "epoch_ms": 1796329865639.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 294157,
+      "epoch_ms": 1796329867141.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 295658,
+      "epoch_ms": 1796329868642.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 297175,
+      "epoch_ms": 1796329870159.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 298664,
+      "epoch_ms": 1796329871648.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 300161,
+      "epoch_ms": 1796329873145.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 301664,
+      "epoch_ms": 1796329874648.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 303162,
+      "epoch_ms": 1796329876146.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 304655,
+      "epoch_ms": 1796329877639.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 306155,
+      "epoch_ms": 1796329879139.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 307663,
+      "epoch_ms": 1796329880647.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 309160,
+      "epoch_ms": 1796329882144.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 322462,
+      "epoch_ms": 1796329895446.139,
+      "status": 200,
+      "stage": "proposal",
+      "order": "908070000000000000000015",
+      "source": "feed",
+      "version": "5902313efe70df08866c16c7",
+      "bid": 560
+    },
+    {
+      "at_ms": 322553,
+      "epoch_ms": 1796329895537.139,
+      "status": 204,
+      "stage": "audio_started",
+      "source": "feed",
+      "claim": "809c543d-71f5-4317-bb00-02e966d10da3"
+    },
+    {
+      "at_ms": 322512,
+      "epoch_ms": 1796329895496.139,
+      "status": 200,
+      "stage": "claim",
+      "order": "908070000000000000000015",
+      "source": "feed",
+      "version": "5902313efe70df08866c16c7",
+      "bid": 560
+    },
+    {
+      "at_ms": 326624,
+      "epoch_ms": 1796329899608.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 328130,
+      "epoch_ms": 1796329901114.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 329619,
+      "epoch_ms": 1796329902603.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 331128,
+      "epoch_ms": 1796329904112.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 332618,
+      "epoch_ms": 1796329905602.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 334119,
+      "epoch_ms": 1796329907103.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 575052,
+      "epoch_ms": 1796330148036.139,
+      "status": 200,
+      "stage": "proposal",
+      "order": "908070000000000000000024",
+      "source": "feed",
+      "version": "f42205c492f83d7215fbaed4",
+      "bid": 632
+    },
+    {
+      "at_ms": 575134,
+      "epoch_ms": 1796330148118.139,
+      "status": 204,
+      "stage": "audio_started",
+      "source": "feed",
+      "claim": "92d1702f-1d95-4a74-a9ef-b7275e16f594"
+    },
+    {
+      "at_ms": 575095,
+      "epoch_ms": 1796330148079.139,
+      "status": 200,
+      "stage": "claim",
+      "order": "908070000000000000000024",
+      "source": "feed",
+      "version": "f42205c492f83d7215fbaed4",
+      "bid": 632
+    },
+    {
+      "at_ms": 579206,
+      "epoch_ms": 1796330152190.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 580710,
+      "epoch_ms": 1796330153694.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 582210,
+      "epoch_ms": 1796330155194.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 583711,
+      "epoch_ms": 1796330156695.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 585213,
+      "epoch_ms": 1796330158197.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 586717,
+      "epoch_ms": 1796330159701.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 588206,
+      "epoch_ms": 1796330161190.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 589708,
+      "epoch_ms": 1796330162692.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 591212,
+      "epoch_ms": 1796330164196.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 592716,
+      "epoch_ms": 1796330165700.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 594219,
+      "epoch_ms": 1796330167203.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 595720,
+      "epoch_ms": 1796330168704.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 597215,
+      "epoch_ms": 1796330170199.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 598707,
+      "epoch_ms": 1796330171691.139,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    }
+  ],
+  "snapshots": [
+    {
+      "scheduled_s": 1,
+      "at_ms": 1047,
+      "stage": "offer",
+      "mode": {
+        "city_only": false,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "908070000000000000000000",
+          "version": "37ef78a620a004077404adf7",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 480,
+            "pickup_m": 490,
+            "pickup_minutes": 2,
+            "potential_hourly": 4800
+          },
+          "notice": null
+        },
+        {
+          "id": "908070000000000000000001",
+          "version": "fdafe047539efdeb949323e0",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 75,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "potential_hourly": 300
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 30,
+      "at_ms": 30027,
+      "stage": "offer",
+      "mode": {
+        "city_only": false,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "908070000000000000000000",
+          "version": "37ef78a620a004077404adf7",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 480,
+            "pickup_m": 490,
+            "pickup_minutes": 2,
+            "potential_hourly": 4800
+          },
+          "notice": null
+        },
+        {
+          "id": "908070000000000000000001",
+          "version": "fdafe047539efdeb949323e0",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 75,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "potential_hourly": 300
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 65,
+      "at_ms": 65034,
+      "stage": "offer",
+      "mode": {
+        "city_only": false,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "908070000000000000000003",
+          "version": "b53c15bddc7d8de5ffe7a90a",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 499,
+            "pickup_m": 490,
+            "pickup_minutes": 2,
+            "potential_hourly": 4990
+          },
+          "notice": null
+        },
+        {
+          "id": "908070000000000000000004",
+          "version": "a9b5d81795b327bc0efde451",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 76,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "potential_hourly": 304
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 95,
+      "at_ms": 95034,
+      "stage": "offer",
+      "mode": {
+        "city_only": false,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "908070000000000000000003",
+          "version": "2108741a0054db3a511c50be",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 499,
+            "pickup_m": 120,
+            "pickup_minutes": 1,
+            "potential_hourly": 5988
+          },
+          "notice": null
+        },
+        {
+          "id": "908070000000000000000004",
+          "version": "a9b5d81795b327bc0efde451",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 76,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "potential_hourly": 304
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 129,
+      "at_ms": 129037,
+      "stage": "offer",
+      "mode": {
+        "city_only": false,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "908070000000000000000006",
+          "version": "185466fe3fe646250e741ac9",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 518,
+            "pickup_m": 490,
+            "pickup_minutes": 2,
+            "potential_hourly": 5180
+          },
+          "notice": {
+            "fare": 590,
+            "pickup_m": 160,
+            "pickup_minutes": 1,
+            "potential_hourly": 7080
+          },
+          "notice_deadline": 1796329716984
+        },
+        {
+          "id": "908070000000000000000007",
+          "version": "b715758b861d802d0d421178",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 77,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "potential_hourly": 308
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 160,
+      "at_ms": 160036,
+      "stage": "offer",
+      "mode": {
+        "city_only": false,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "908070000000000000000006",
+          "version": "63e9f3f6628927c985026824",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 518,
+            "pickup_m": 490,
+            "pickup_minutes": 2,
+            "potential_hourly": 5180
+          },
+          "notice": null
+        },
+        {
+          "id": "908070000000000000000007",
+          "version": "b715758b861d802d0d421178",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 77,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "potential_hourly": 308
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 193,
+      "at_ms": 193029,
+      "stage": "offer",
+      "mode": {
+        "city_only": false,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "908070000000000000000009",
+          "version": "513ffe1334fbba3722e69cf0",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 537,
+            "pickup_m": 490,
+            "pickup_minutes": 2,
+            "potential_hourly": 5370
+          },
+          "notice": null
+        },
+        {
+          "id": "908070000000000000000010",
+          "version": "52979956b5a34441dd133ed9",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 78,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "potential_hourly": 312
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 240,
+      "at_ms": 240034,
+      "stage": "offer",
+      "mode": {
+        "city_only": false,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "908070000000000000000009",
+          "version": "513ffe1334fbba3722e69cf0",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 537,
+            "pickup_m": 490,
+            "pickup_minutes": 2,
+            "potential_hourly": 5370
+          },
+          "notice": null
+        },
+        {
+          "id": "908070000000000000000010",
+          "version": "52979956b5a34441dd133ed9",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 78,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "potential_hourly": 312
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 257,
+      "at_ms": 257038,
+      "stage": "offer",
+      "mode": {
+        "city_only": false,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "908070000000000000000012",
+          "version": "cc938bbffdb4ba1debd7de3e",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 556,
+            "pickup_m": 490,
+            "pickup_minutes": 2,
+            "potential_hourly": 5560
+          },
+          "notice": null
+        },
+        {
+          "id": "908070000000000000000013",
+          "version": "5fc59b5a6ff16e285262547b",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 79,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "potential_hourly": 316
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 286,
+      "at_ms": 286030,
+      "stage": "offer",
+      "mode": {
+        "city_only": true,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "908070000000000000000012",
+          "version": "cc938bbffdb4ba1debd7de3e",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 556,
+            "pickup_m": 490,
+            "pickup_minutes": 2,
+            "potential_hourly": 5560
+          },
+          "notice": null
+        },
+        {
+          "id": "908070000000000000000013",
+          "version": "5fc59b5a6ff16e285262547b",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 79,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "potential_hourly": 316
+          },
+          "notice": null
+        },
+        {
+          "id": "908070000000000000000014",
+          "version": "a934783a0c798b2ad0a19f57",
+          "trip_minutes": 17,
+          "feed": {
+            "fare": 80,
+            "pickup_m": 1900,
+            "pickup_minutes": 6,
+            "potential_hourly": 208.69565217391303
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 321,
+      "at_ms": 321030,
+      "stage": "offer",
+      "mode": {
+        "city_only": true,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "908070000000000000000015",
+          "version": "5902313efe70df08866c16c7",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 500,
+            "pickup_m": 490,
+            "pickup_minutes": 2,
+            "potential_hourly": 5000
+          },
+          "notice": null
+        },
+        {
+          "id": "908070000000000000000016",
+          "version": "2116659d1b0a717bc6cef19d",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 80,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "potential_hourly": 320
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 353,
+      "at_ms": 353036,
+      "stage": "pickup",
+      "mode": {
+        "city_only": true,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "908070000000000000000016",
+          "version": "2116659d1b0a717bc6cef19d",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 80,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "potential_hourly": 320
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 418,
+      "at_ms": 418031,
+      "stage": "waiting",
+      "mode": {
+        "city_only": true,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "908070000000000000000018",
+          "version": "785b1f155cf03e2a7094fee8",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 594,
+            "pickup_m": 490,
+            "pickup_minutes": 2,
+            "potential_hourly": 5940
+          },
+          "notice": {
+            "fare": 590,
+            "pickup_m": 160,
+            "pickup_minutes": 1,
+            "potential_hourly": 7080
+          },
+          "notice_deadline": 1796330005984
+        },
+        {
+          "id": "908070000000000000000019",
+          "version": "486f37fd4a4ca61c80b0f553",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 81,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "potential_hourly": 324
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 481,
+      "at_ms": 481024,
+      "stage": "trip",
+      "mode": {
+        "city_only": true,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "908070000000000000000021",
+          "version": "9743e9a3982035a99540f1df",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 613,
+            "pickup_m": 490,
+            "pickup_minutes": 2,
+            "potential_hourly": 6130
+          },
+          "notice": null
+        },
+        {
+          "id": "908070000000000000000022",
+          "version": "5fccae7bc24f9882b966b024",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 82,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "potential_hourly": 328
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 544,
+      "at_ms": 544026,
+      "stage": "completed",
+      "mode": {
+        "city_only": true,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [],
+      "ended": false
+    },
+    {
+      "scheduled_s": 574,
+      "at_ms": 574031,
+      "stage": "offer",
+      "mode": {
+        "city_only": true,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "908070000000000000000024",
+          "version": "f42205c492f83d7215fbaed4",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 632,
+            "pickup_m": 490,
+            "pickup_minutes": 2,
+            "potential_hourly": 6320
+          },
+          "notice": null
+        },
+        {
+          "id": "908070000000000000000025",
+          "version": "119de54553fb2dc689190937",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 83,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "potential_hourly": 332
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 599,
+      "at_ms": 599028,
+      "stage": "offer",
+      "mode": {
+        "city_only": true,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [],
+      "ended": false
+    }
+  ],
+  "commands": [
+    {
+      "number": 1,
+      "scheduled_s": 14,
+      "text": "Пропусти",
+      "attempts": 1,
+      "before": {
+        "stage": "offer",
+        "order": null,
+        "revision": 1,
+        "offer": null,
+        "city_only": false,
+        "visible": [
+          "908070000000000000000000",
+          "908070000000000000000001"
+        ],
+        "completed_fares": {},
+        "price": 0,
+        "ended": false
+      },
+      "submitted_at_ms": 15752,
+      "spoken_order": "908070000000000000000000",
+      "request_id": "ae165aeb-4dff-48db-ad6e-443d94f86d99",
+      "http": 200,
+      "after": {
+        "stage": "offer",
+        "order": null,
+        "revision": 2,
+        "offer": null,
+        "city_only": false,
+        "visible": [
+          "908070000000000000000000",
+          "908070000000000000000001"
+        ],
+        "completed_fares": {},
+        "price": 0,
+        "ended": false
+      },
+      "after_at_ms": 18376
+    },
+    {
+      "number": 2,
+      "scheduled_s": 78,
+      "text": "А далеко ехать?",
+      "attempts": 1,
+      "before": {
+        "stage": "offer",
+        "order": null,
+        "revision": 2,
+        "offer": null,
+        "city_only": false,
+        "visible": [
+          "908070000000000000000003",
+          "908070000000000000000004"
+        ],
+        "completed_fares": {},
+        "price": 0,
+        "ended": false
+      },
+      "submitted_at_ms": 79749,
+      "spoken_order": "908070000000000000000003",
+      "request_id": "c776963d-f7d7-4251-9565-af289502bc9a",
+      "http": 200,
+      "after": {
+        "stage": "offer",
+        "order": null,
+        "revision": 2,
+        "offer": null,
+        "city_only": false,
+        "visible": [
+          "908070000000000000000003",
+          "908070000000000000000004"
+        ],
+        "completed_fares": {},
+        "price": 0,
+        "ended": false
+      },
+      "after_at_ms": 82362
+    },
+    {
+      "number": 3,
+      "scheduled_s": 143,
+      "text": "Сколько заработал?",
+      "attempts": 1,
+      "before": {
+        "stage": "offer",
+        "order": null,
+        "revision": 2,
+        "offer": null,
+        "city_only": false,
+        "visible": [
+          "908070000000000000000006",
+          "908070000000000000000007"
+        ],
+        "completed_fares": {},
+        "price": 0,
+        "ended": false
+      },
+      "submitted_at_ms": 144731,
+      "spoken_order": "908070000000000000000006",
+      "request_id": "898683df-cb5f-48b7-ac8c-0961ad32e8cb",
+      "http": 200,
+      "after": {
+        "stage": "offer",
+        "order": null,
+        "revision": 3,
+        "offer": null,
+        "city_only": false,
+        "visible": [
+          "908070000000000000000006",
+          "908070000000000000000007"
+        ],
+        "completed_fares": {},
+        "price": 0,
+        "ended": false
+      },
+      "after_at_ms": 147359
+    },
+    {
+      "number": 4,
+      "scheduled_s": 206,
+      "text": "Назови первые два заказа",
+      "attempts": 1,
+      "before": {
+        "stage": "offer",
+        "order": null,
+        "revision": 3,
+        "offer": null,
+        "city_only": false,
+        "visible": [
+          "908070000000000000000009",
+          "908070000000000000000010"
+        ],
+        "completed_fares": {},
+        "price": 0,
+        "ended": false
+      },
+      "submitted_at_ms": 207748,
+      "spoken_order": "908070000000000000000009",
+      "request_id": "949c95ab-8170-4b22-ba6b-ebd123273851",
+      "http": 200,
+      "after": {
+        "stage": "offer",
+        "order": null,
+        "revision": 3,
+        "offer": null,
+        "city_only": false,
+        "visible": [
+          "908070000000000000000009",
+          "908070000000000000000010"
+        ],
+        "completed_fares": {},
+        "price": 0,
+        "ended": false
+      },
+      "after_at_ms": 210370
+    },
+    {
+      "number": 5,
+      "scheduled_s": 270,
+      "text": "В область не беру",
+      "attempts": 1,
+      "before": {
+        "stage": "offer",
+        "order": null,
+        "revision": 3,
+        "offer": null,
+        "city_only": false,
+        "visible": [
+          "908070000000000000000012",
+          "908070000000000000000013"
+        ],
+        "completed_fares": {},
+        "price": 0,
+        "ended": false
+      },
+      "submitted_at_ms": 271758,
+      "spoken_order": "908070000000000000000012",
+      "request_id": "0f1d4da2-80ef-4c7d-842d-e66ed41d5178",
+      "http": 200,
+      "after": {
+        "stage": "offer",
+        "order": null,
+        "revision": 4,
+        "offer": null,
+        "city_only": true,
+        "visible": [
+          "908070000000000000000012",
+          "908070000000000000000013"
+        ],
+        "completed_fares": {},
+        "price": 0,
+        "ended": false
+      },
+      "after_at_ms": 274399
+    },
+    {
+      "number": 6,
+      "scheduled_s": 335,
+      "text": "Предложи пятьсот пятьдесят рублей",
+      "attempts": 1,
+      "before": {
+        "stage": "offer",
+        "order": null,
+        "revision": 4,
+        "offer": null,
+        "city_only": true,
+        "visible": [
+          "908070000000000000000015",
+          "908070000000000000000016"
+        ],
+        "completed_fares": {},
+        "price": 0,
+        "ended": false
+      },
+      "submitted_at_ms": 336761,
+      "spoken_order": "908070000000000000000015",
+      "request_id": "54a647a6-e20f-4087-8b70-b0e07909891f",
+      "http": 200,
+      "after": {
+        "stage": "pickup",
+        "order": "908070000000000000000015",
+        "revision": 6,
+        "offer": null,
+        "city_only": true,
+        "visible": [
+          "908070000000000000000016"
+        ],
+        "completed_fares": {},
+        "price": 550,
+        "ended": false
+      },
+      "after_at_ms": 339374
+    },
+    {
+      "number": 7,
+      "scheduled_s": 385,
+      "text": "Я на месте",
+      "attempts": 1,
+      "before": {
+        "stage": "pickup",
+        "order": "908070000000000000000015",
+        "revision": 6,
+        "offer": null,
+        "city_only": true,
+        "visible": [],
+        "completed_fares": {},
+        "price": 550,
+        "ended": false
+      },
+      "submitted_at_ms": 386760,
+      "spoken_order": "908070000000000000000015",
+      "request_id": "44d95920-587f-467c-a4b4-8943eac343e0",
+      "http": 200,
+      "after": {
+        "stage": "waiting",
+        "order": "908070000000000000000015",
+        "revision": 7,
+        "offer": null,
+        "city_only": true,
+        "visible": [],
+        "completed_fares": {},
+        "price": 550,
+        "ended": false
+      },
+      "after_at_ms": 389379
+    },
+    {
+      "number": 8,
+      "scheduled_s": 445,
+      "text": "Начни поездку",
+      "attempts": 1,
+      "before": {
+        "stage": "waiting",
+        "order": "908070000000000000000015",
+        "revision": 7,
+        "offer": null,
+        "city_only": true,
+        "visible": [
+          "908070000000000000000018",
+          "908070000000000000000019"
+        ],
+        "completed_fares": {},
+        "price": 550,
+        "ended": false
+      },
+      "submitted_at_ms": 446749,
+      "spoken_order": "908070000000000000000015",
+      "request_id": "fc192f8d-787d-42e9-9ab4-053e45058cb6",
+      "http": 200,
+      "after": {
+        "stage": "trip",
+        "order": "908070000000000000000015",
+        "revision": 8,
+        "offer": null,
+        "city_only": true,
+        "visible": [
+          "908070000000000000000018",
+          "908070000000000000000019"
+        ],
+        "completed_fares": {},
+        "price": 550,
+        "ended": false
+      },
+      "after_at_ms": 449366
+    },
+    {
+      "number": 9,
+      "scheduled_s": 511,
+      "text": "Заверши поездку",
+      "attempts": 1,
+      "before": {
+        "stage": "trip",
+        "order": "908070000000000000000015",
+        "revision": 8,
+        "offer": null,
+        "city_only": true,
+        "visible": [
+          "908070000000000000000021",
+          "908070000000000000000022"
+        ],
+        "completed_fares": {},
+        "price": 550,
+        "ended": false
+      },
+      "submitted_at_ms": 512777,
+      "spoken_order": "908070000000000000000015",
+      "request_id": "47e65438-8e7f-407d-b749-c708d255d4ab",
+      "http": 200,
+      "after": {
+        "stage": "completed",
+        "order": "908070000000000000000015",
+        "revision": 9,
+        "offer": null,
+        "city_only": true,
+        "visible": [
+          "908070000000000000000021",
+          "908070000000000000000022"
+        ],
+        "completed_fares": {
+          "908070000000000000000015": 550
+        },
+        "price": 550,
+        "ended": false
+      },
+      "after_at_ms": 515412
+    },
+    {
+      "number": 10,
+      "scheduled_s": 555,
+      "text": "Пропусти оценку",
+      "attempts": 1,
+      "before": {
+        "stage": "completed",
+        "order": "908070000000000000000015",
+        "revision": 9,
+        "offer": null,
+        "city_only": true,
+        "visible": [],
+        "completed_fares": {
+          "908070000000000000000015": 550
+        },
+        "price": 550,
+        "ended": false
+      },
+      "submitted_at_ms": 556748,
+      "spoken_order": "908070000000000000000015",
+      "request_id": "3a8dde8a-2262-4e99-88cd-81dd9e59e801",
+      "http": 200,
+      "after": {
+        "stage": "offer",
+        "order": null,
+        "revision": 10,
+        "offer": null,
+        "city_only": true,
+        "visible": [],
+        "completed_fares": {
+          "908070000000000000000015": 550
+        },
+        "price": 0,
+        "ended": false
+      },
+      "after_at_ms": 559344
+    }
+  ],
+  "audio": [
+    {
+      "epoch_ms": 1796329573036,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796329574614,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796329575902,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796329588831,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796329638937,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796329640227,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796329652780,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796329663141,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796329664455,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796329683566,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796329684881,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796329703323,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796329704609,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796329717775,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796329766729,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796329768024,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796329780790,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796329831181,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796329832473,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796329844815,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796329895495,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796329896774,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796329909822,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796329913867,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796329915394,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796329959869,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796330019812,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796330021248,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796330085891,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796330129805,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796330131573,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796330148074,
+      "paused": false
+    },
+    {
+      "epoch_ms": 1796330149367,
+      "paused": false
+    }
+  ],
+  "requests": [
+    {
+      "at_ms": 548,
+      "path": "/api/demo/replay/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 656,
+      "path": "/api/demo/replay/final/",
+      "method": "POST",
+      "status": 201,
+      "retry_after": null
+    },
+    {
+      "at_ms": 730,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 993,
+      "path": "/api/demo/replay/{session}/",
+      "method": "PATCH",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 1068,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 1576,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 1594,
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 1595,
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 1630,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null,
+      "kind": "claim"
+    },
+    {
+      "at_ms": 1663,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null,
+      "kind": "audio_started"
+    },
+    {
+      "at_ms": 2100,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 3134,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 4166,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 4218,
+      "path": "/api/voice/warmup/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 5207,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 5731,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 6252,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 7221,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 7285,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 8331,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 8741,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 9367,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 10228,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 10414,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 11449,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 11728,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 12483,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 13230,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 13529,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 14566,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 14989,
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 15616,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 15775,
+      "path": "/api/voice/answer/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 15822,
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 15881,
+      "path": "/api/voice/timing/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 16652,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 17688,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 18679,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 18731,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 19767,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 20170,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 20806,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 21666,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 21851,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 22889,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 23171,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 23930,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 24667,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 24977,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 26007,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 26167,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 27051,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 27679,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 28086,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 29126,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 29166,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 30164,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 30678,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 31195,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 32169,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 32222,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 33250,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 33671,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 34286,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 35169,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 35321,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 36348,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 36677,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 37385,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 38170,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 38424,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 39453,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 39669,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 40492,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 41166,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 41524,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 42552,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 42673,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 43594,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 44176,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 44625,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 45670,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 45676,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 46708,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 47165,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 47749,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 48678,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 48791,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 49831,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 50168,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 50867,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 51667,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 51908,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 52958,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 53167,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 53982,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 55019,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 56052,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 57084,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 58138,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 59164,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 60205,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 61250,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 62289,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 63331,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 64366,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 65408,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 65915,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 65926,
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 65927,
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 65954,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null,
+      "kind": "claim"
+    },
+    {
+      "at_ms": 65991,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null,
+      "kind": "audio_started"
+    },
+    {
+      "at_ms": 66448,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 67484,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 68536,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 69563,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 70079,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 70594,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 71575,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 71630,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 72669,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 73068,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 73712,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 74567,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 74743,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 75782,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 76066,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 76819,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 77567,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 77848,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 78885,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 78950,
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 79767,
+      "path": "/api/voice/answer/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 79784,
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 79814,
+      "path": "/api/voice/timing/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 79927,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 80974,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 82010,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 82622,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 83050,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 84084,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 84109,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 85125,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 85615,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 86169,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 87129,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 87212,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 88253,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 88611,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 89282,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 90114,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 90126,
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 90127,
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 90159,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null,
+      "kind": "claim"
+    },
+    {
+      "at_ms": 90204,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null,
+      "kind": "audio_started"
+    },
+    {
+      "at_ms": 90313,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 91347,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 92397,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 93435,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 94310,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 94463,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 95514,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 95817,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 96549,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 97319,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 97597,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 98629,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 98807,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 99667,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 100311,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 100705,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 101729,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 101808,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 102783,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 103309,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 103810,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 104853,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 105892,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 106932,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 107970,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 109008,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 110043,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 110548,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 110556,
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 110556,
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 110583,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null,
+      "kind": "claim"
+    },
+    {
+      "at_ms": 110613,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null,
+      "kind": "audio_started"
+    },
+    {
+      "at_ms": 111085,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 112123,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 113157,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 114184,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 114700,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 115222,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 116205,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 116255,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 117283,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 118334,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 119365,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 120414,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 121445,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 122484,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 123525,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 124567,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 125606,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 126650,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 127718,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 128749,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 129793,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 130301,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 130310,
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 130311,
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 130340,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null,
+      "kind": "claim"
+    },
+    {
+      "at_ms": 130382,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null,
+      "kind": "audio_started"
+    },
+    {
+      "at_ms": 130848,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 131904,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 132949,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 133983,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 134472,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 135031,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 135974,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 136065,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 137105,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 137465,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 138145,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 138965,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 139187,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 140226,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 140465,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 141262,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 141982,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 142292,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 143325,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 143945,
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 144368,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 144758,
+      "path": "/api/voice/answer/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 144775,
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 144809,
+      "path": "/api/voice/timing/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 145396,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 146424,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 147468,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 147625,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 148497,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 149123,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 149543,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 150578,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 150621,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 151621,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 152121,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 152665,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 153628,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 153705,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 154741,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 155125,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 155791,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 156629,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 156813,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 157845,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 158137,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 158878,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 159626,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 159924,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 160970,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 161127,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 162008,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 162633,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 163042,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 164079,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 164121,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 165140,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 165622,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 166187,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 167121,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 167226,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 168263,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 168620,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 169303,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 170121,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 170341,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 171378,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 171630,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 172422,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 173127,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 173460,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 174507,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 174623,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 175547,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 176128,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 176593,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 177638,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 177642,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 178680,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 179138,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 179720,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 180626,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 180762,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 181797,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 182842,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 183876,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 184922,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 185958,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 187002,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 188051,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 189073,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 190096,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 191138,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 192164,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 193201,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 193707,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 193719,
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 193720,
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 193748,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null,
+      "kind": "claim"
+    },
+    {
+      "at_ms": 193790,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null,
+      "kind": "audio_started"
+    },
+    {
+      "at_ms": 194258,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 195303,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 196338,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 197377,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 197862,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 198417,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 199362,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 199457,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 200503,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 200863,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 201545,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 202362,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 202579,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 203619,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 203859,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 204660,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 205362,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 205696,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 206723,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 206962,
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 207773,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 207780,
+      "path": "/api/voice/answer/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 207792,
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 207834,
+      "path": "/api/voice/timing/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 208816,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 209856,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 210623,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 210909,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 211952,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 212115,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 212976,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 213623,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 214017,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 215057,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 215122,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 216101,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 216621,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 217134,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 218124,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 218167,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 219194,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 219623,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 220228,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 221121,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 221281,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 222314,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 222622,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 223362,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 224123,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 224395,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 225444,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 225618,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 226475,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 227121,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 227524,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 228568,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 228620,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 229596,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 230116,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 230636,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 231622,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 231675,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 232720,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 233119,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 233756,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 234619,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 234802,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 235837,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 236126,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 236882,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 237621,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 237919,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 238955,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 239124,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 239995,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 240620,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 241028,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 242061,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 242117,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 243094,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 243627,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 244136,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 245120,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 245174,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 246213,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 247269,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 248294,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 249348,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 250376,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 251415,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 252466,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 253493,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 254534,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 255583,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 256623,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 257651,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 258155,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 258169,
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 258170,
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 258198,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null,
+      "kind": "claim"
+    },
+    {
+      "at_ms": 258235,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null,
+      "kind": "audio_started"
+    },
+    {
+      "at_ms": 258678,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 259726,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 260759,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 261801,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 262321,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 262835,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 263828,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 263874,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 264931,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 265317,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 265959,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 266839,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 266998,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 268041,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 268324,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 269075,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 269832,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 270113,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 270987,
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 271139,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 271799,
+      "path": "/api/voice/answer/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 271813,
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 271851,
+      "path": "/api/voice/timing/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 272174,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 273208,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 274237,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 274657,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 275275,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 276156,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 276308,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 277338,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 277659,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 278375,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 279157,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 279431,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 280458,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 280658,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 281494,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 282160,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 282522,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 283555,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 283657,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 284584,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 285172,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 285622,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 286669,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 286673,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 287696,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 288159,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 288740,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 289655,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 289777,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 290824,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 291161,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 291867,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 292655,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 292902,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 293937,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 294157,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 294982,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 295658,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 296023,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 297062,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 297175,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 298099,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 298664,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 299148,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 300161,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 300180,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 301234,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 301664,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 302256,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 303162,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 303301,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 304335,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 304655,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 305365,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 306155,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 306406,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 307441,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 307663,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 308482,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 309160,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 309517,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 310555,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 311595,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 312634,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 313668,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 314700,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 315733,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 316762,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 317795,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 318839,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 319877,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 320919,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 321963,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 322462,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 322476,
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 322477,
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 322512,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null,
+      "kind": "claim"
+    },
+    {
+      "at_ms": 322553,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null,
+      "kind": "audio_started"
+    },
+    {
+      "at_ms": 323000,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 324037,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 325090,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 326121,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 326624,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 327155,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 328130,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 328197,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 329246,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 329619,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 330275,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 331128,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 331314,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 332339,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 332618,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 333379,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 334119,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 334419,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 335461,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 335968,
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 336503,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 336786,
+      "path": "/api/voice/answer/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 336861,
+      "path": "/api/voice/timing/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 337539,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 338569,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 339240,
+      "path": "/api/demo/command/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 339605,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 340662,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 340861,
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 341706,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 342749,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 343790,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 344827,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 345873,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 346919,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 347952,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 348985,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 350031,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 351074,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 352112,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 353148,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 354186,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 355238,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 356276,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 357316,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 358360,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 359402,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 360429,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 361469,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 362518,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 363550,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 364589,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 365630,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 366667,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 367704,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 368738,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 369767,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 370804,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 371837,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 372867,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 373915,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 374952,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 375993,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 377031,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 378065,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 379110,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 380148,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 381188,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 382230,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 383265,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 384303,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 385346,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 385950,
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 386388,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 386784,
+      "path": "/api/voice/answer/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 386915,
+      "path": "/api/voice/timing/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 387430,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 388463,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 389496,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 390528,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 391569,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 392607,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 393658,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 394692,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 395731,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 396775,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 397819,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 398862,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 399893,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 400933,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 401967,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 403011,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 404051,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 405093,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 406135,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 407174,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 408207,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 409250,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 410287,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 411332,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 412368,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 413408,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 414453,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 415485,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 416539,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 417566,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 418609,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 419649,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 420694,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 421730,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 422769,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 423814,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 424862,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 425899,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 426935,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 427967,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 429015,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 430046,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 431089,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 432127,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 433170,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 434210,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 435246,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 436294,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 437328,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 438365,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 439408,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 440457,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 441490,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 442530,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 443569,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 444607,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 445649,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 445959,
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 446698,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 446772,
+      "path": "/api/voice/answer/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 446790,
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 446857,
+      "path": "/api/voice/timing/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 447742,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 448792,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 449824,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 450856,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 451897,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 452948,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 453977,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 455018,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 456060,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 457098,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 458139,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 459190,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 460216,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 461263,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 462301,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 463434,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 464481,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 465516,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 466557,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 467596,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 468648,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 469679,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 470722,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 471769,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 472828,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 473863,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 474908,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 475947,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 476977,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 478022,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 479068,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 480094,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 481136,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 482174,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 483218,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 484255,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 485291,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 486323,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 487358,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 488397,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 489438,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 490477,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 491511,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 492548,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 493574,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 494617,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 495655,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 496693,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 497738,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 498777,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 499821,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 500853,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 501895,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 502940,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 503977,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 505012,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 506039,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 507073,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 508110,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 509154,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 510198,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 511242,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 511970,
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 512281,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 512804,
+      "path": "/api/voice/answer/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 512929,
+      "path": "/api/voice/timing/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 513322,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 514359,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 515424,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 516455,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 517524,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 518562,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 519587,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 520611,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 521651,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 522694,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 523731,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 524768,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 525797,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 526831,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 527873,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 528907,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 529942,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 530973,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 532008,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 533037,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 534083,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 535111,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 536168,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 537195,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 538228,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 539257,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 540290,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 541342,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 542375,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 543411,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 544437,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 545472,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 546511,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 547551,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 548593,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 549635,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 550680,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 551706,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 552746,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 553780,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 554822,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 555854,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 555928,
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 556770,
+      "path": "/api/voice/answer/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 556842,
+      "path": "/api/voice/timing/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 556891,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 557942,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 558567,
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 558978,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 560019,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 561061,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 562099,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 563141,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 564187,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 565222,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 566257,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 567285,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 568319,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 569360,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 570410,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 571442,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 572476,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 573504,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 574538,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 575052,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 575062,
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 575062,
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 575095,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 200,
+      "retry_after": null,
+      "kind": "claim"
+    },
+    {
+      "at_ms": 575134,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null,
+      "kind": "audio_started"
+    },
+    {
+      "at_ms": 575576,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 576623,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 577661,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 578706,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 579206,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 579748,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 580710,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 580783,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 581819,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 582210,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 582859,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 583711,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 583902,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 584940,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 585213,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 585976,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 586717,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 587009,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 588041,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 588206,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 589078,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 589708,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 590119,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 591166,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 591212,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 592202,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 592716,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 593241,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 594219,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 594278,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 595331,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 595720,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 596357,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 597215,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 597399,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 598436,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    },
+    {
+      "at_ms": 598707,
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "retry_after": null
+    },
+    {
+      "at_ms": 599474,
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "retry_after": null
+    }
+  ],
+  "errors": [],
+  "session": "c2e29ac9-f2cd-4a92-923a-f7021fa6417f",
+  "server_start": 1796329572.984139,
+  "server_replay_ended": true,
+  "end_ms": 600049.73046875,
+  "final_preferences": {
+    "city_only": true,
+    "min_fare": null,
+    "max_pickup_m": null
+  },
+  "journal_timing": [
+    {
+      "id": "44d95920-587f-467c-a4b4-8943eac343e0",
+      "driver_ms": 1796329958735.085,
+      "audio_ms": [
+        1796329959899.385
+      ],
+      "timing": {
+        "request_id": "44d95920-587f-467c-a4b4-8943eac343e0",
+        "outcome": "playing",
+        "end_source": "vad",
+        "speech_end_at": "2026-12-03T20:32:38.735Z",
+        "capture_ms": 221,
+        "stt_ms": 7,
+        "provider_stt_ms": 0,
+        "answer_ms": 850,
+        "audio_start_ms": 87,
+        "audio_source": "clip",
+        "elapsed_ms": 1164
+      }
+    },
+    {
+      "id": "ae165aeb-4dff-48db-ad6e-443d94f86d99",
+      "driver_ms": 1796329587720.8672,
+      "audio_ms": [
+        1796329588830.0671
+      ],
+      "timing": {
+        "request_id": "ae165aeb-4dff-48db-ad6e-443d94f86d99",
+        "outcome": "playing",
+        "end_source": "vad",
+        "speech_end_at": "2026-12-03T20:26:27.720Z",
+        "capture_ms": 207,
+        "stt_ms": 24,
+        "provider_stt_ms": 0,
+        "answer_ms": 816,
+        "audio_start_ms": 63,
+        "audio_source": "tts",
+        "elapsed_ms": 1109
+      }
+    },
+    {
+      "id": "b264cecf-b2fc-46d6-8cd6-50001f596c49",
+      "audio_ms": [
+        1796329574639.732,
+        1796329575928.032
+      ]
+    },
+    {
+      "id": "52411849-1e0c-4b9b-9bb9-66f3067b969e",
+      "audio_ms": [
+        1796330131581.5
+      ]
+    },
+    {
+      "id": "898683df-cb5f-48b7-ac8c-0961ad32e8cb",
+      "driver_ms": 1796329716717.371,
+      "audio_ms": [
+        1796329717789.471
+      ],
+      "timing": {
+        "request_id": "898683df-cb5f-48b7-ac8c-0961ad32e8cb",
+        "outcome": "playing",
+        "end_source": "vad",
+        "speech_end_at": "2026-12-03T20:28:36.717Z",
+        "capture_ms": 204,
+        "stt_ms": 12,
+        "provider_stt_ms": 0,
+        "answer_ms": 828,
+        "audio_start_ms": 28,
+        "audio_source": "tts",
+        "elapsed_ms": 1072
+      }
+    },
+    {
+      "id": "54a647a6-e20f-4087-8b70-b0e07909891f",
+      "driver_ms": 1796329908796.2864,
+      "audio_ms": [
+        1796329909884.4863
+      ],
+      "timing": {
+        "request_id": "54a647a6-e20f-4087-8b70-b0e07909891f",
+        "outcome": "playing",
+        "end_source": "vad",
+        "speech_end_at": "2026-12-03T20:31:48.796Z",
+        "capture_ms": 203,
+        "stt_ms": 12,
+        "provider_stt_ms": 0,
+        "answer_ms": 828,
+        "audio_start_ms": 45,
+        "audio_source": "clip",
+        "elapsed_ms": 1088
+      }
+    },
+    {
+      "id": "fc192f8d-787d-42e9-9ab4-053e45058cb6",
+      "driver_ms": 1796330018737.457,
+      "audio_ms": [
+        1796330019843.357,
+        1796330021279.457
+      ],
+      "timing": {
+        "request_id": "fc192f8d-787d-42e9-9ab4-053e45058cb6",
+        "outcome": "playing",
+        "end_source": "vad",
+        "speech_end_at": "2026-12-03T20:33:38.737Z",
+        "capture_ms": 220,
+        "stt_ms": 14,
+        "provider_stt_ms": 0,
+        "answer_ms": 822,
+        "audio_start_ms": 50,
+        "audio_source": "clip",
+        "elapsed_ms": 1106
+      }
+    },
+    {
+      "id": "47e65438-8e7f-407d-b749-c708d255d4ab",
+      "driver_ms": 1796330084781.4253,
+      "audio_ms": [
+        1796330085937.6255
+      ],
+      "timing": {
+        "request_id": "47e65438-8e7f-407d-b749-c708d255d4ab",
+        "outcome": "playing",
+        "end_source": "vad",
+        "speech_end_at": "2026-12-03T20:34:44.781Z",
+        "capture_ms": 205,
+        "stt_ms": 13,
+        "provider_stt_ms": 0,
+        "answer_ms": 845,
+        "audio_start_ms": 93,
+        "audio_source": "clip",
+        "elapsed_ms": 1156
+      }
+    },
+    {
+      "id": "e1c1d891-1f45-4252-9044-6fe5d95d7a06",
+      "audio_ms": [
+        1796329913893.1587,
+        1796329915420.5588
+      ]
+    },
+    {
+      "id": "36081f67-ca50-470a-9b3a-35938fb43699",
+      "audio_ms": [
+        1796329766709.992,
+        1796329768004.7917
+      ]
+    },
+    {
+      "id": "c776963d-f7d7-4251-9565-af289502bc9a",
+      "driver_ms": 1796329651719.6262,
+      "audio_ms": [
+        1796329652776.2263
+      ],
+      "timing": {
+        "request_id": "c776963d-f7d7-4251-9565-af289502bc9a",
+        "outcome": "playing",
+        "end_source": "vad",
+        "speech_end_at": "2026-12-03T20:27:31.719Z",
+        "capture_ms": 202,
+        "stt_ms": 8,
+        "provider_stt_ms": 0,
+        "answer_ms": 819,
+        "audio_start_ms": 28,
+        "audio_source": "tts",
+        "elapsed_ms": 1057
+      }
+    },
+    {
+      "id": "4941fa89-5e2c-4a45-b886-25b8f3af2f61",
+      "audio_ms": [
+        1796329703321.9373,
+        1796329704608.537
+      ]
+    },
+    {
+      "id": "101157ec-717a-45dc-b572-e3854d2f28e3",
+      "audio_ms": [
+        1796329663176.342,
+        1796329664491.342
+      ]
+    },
+    {
+      "id": "9e57c6a6-a557-4b60-82bb-2b081cff696e",
+      "audio_ms": [
+        1796330148080.5857,
+        1796330149373.7856
+      ]
+    },
+    {
+      "id": "949c95ab-8170-4b22-ba6b-ebd123273851",
+      "driver_ms": 1796329779729.8257,
+      "audio_ms": [
+        1796329780804.2256
+      ],
+      "timing": {
+        "request_id": "949c95ab-8170-4b22-ba6b-ebd123273851",
+        "outcome": "playing",
+        "end_source": "vad",
+        "speech_end_at": "2026-12-03T20:29:39.729Z",
+        "capture_ms": 222,
+        "stt_ms": 7,
+        "provider_stt_ms": 0,
+        "answer_ms": 822,
+        "audio_start_ms": 24,
+        "audio_source": "tts",
+        "elapsed_ms": 1074
+      }
+    },
+    {
+      "id": "3a8dde8a-2262-4e99-88cd-81dd9e59e801",
+      "driver_ms": 1796330128675.4724,
+      "audio_ms": [
+        1796330129790.8726
+      ],
+      "timing": {
+        "request_id": "3a8dde8a-2262-4e99-88cd-81dd9e59e801",
+        "outcome": "playing",
+        "end_source": "vad",
+        "speech_end_at": "2026-12-03T20:35:28.675Z",
+        "capture_ms": 202,
+        "stt_ms": 19,
+        "provider_stt_ms": 0,
+        "answer_ms": 848,
+        "audio_start_ms": 46,
+        "audio_source": "clip",
+        "elapsed_ms": 1115
+      }
+    },
+    {
+      "id": "7260d870-3316-49ae-b8ee-c87473c8fd48",
+      "audio_ms": [
+        1796329638944.2207,
+        1796329640234.0208
+      ]
+    },
+    {
+      "id": "0f1d4da2-80ef-4c7d-842d-e66ed41d5178",
+      "driver_ms": 1796329843781.1157,
+      "audio_ms": [
+        1796329844862.9155
+      ],
+      "timing": {
+        "request_id": "0f1d4da2-80ef-4c7d-842d-e66ed41d5178",
+        "outcome": "playing",
+        "end_source": "vad",
+        "speech_end_at": "2026-12-03T20:30:43.781Z",
+        "capture_ms": 223,
+        "stt_ms": 12,
+        "provider_stt_ms": 0,
+        "answer_ms": 816,
+        "audio_start_ms": 30,
+        "audio_source": "tts",
+        "elapsed_ms": 1082
+      }
+    },
+    {
+      "id": "ef9e047c-5c86-466b-961c-0d5117ff4405",
+      "audio_ms": [
+        1796329683578.33,
+        1796329684893.23
+      ]
+    },
+    {
+      "id": "3a06bbaf-b371-4c63-9d2e-7a5688ecbac3",
+      "audio_ms": [
+        1796329895601.1516,
+        1796329896880.0515
+      ]
+    },
+    {
+      "id": "74606a1e-d38d-423e-877a-d17c909b6f38",
+      "audio_ms": [
+        1796329831179.9995,
+        1796329832472.4995
+      ]
+    }
+  ],
+  "download_name": "LEDOROOB_log.csv",
+  "final_export_ms": 634.6358000000473
+}

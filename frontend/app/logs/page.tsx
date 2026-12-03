@@ -23,7 +23,10 @@ function TurnRow({ entry, events }: { entry: LogEntry; events: ReturnType<typeof
   const orderId = assistant?.order_id ?? driver?.order_id;
   const bid = assistant?.bid ?? driver?.bid;
   const stages = [
-    ["До отправки записи", timing?.capture_ms],
+    [timing?.early_stt ? "До отправки на раннее распознавание" : "До отправки записи", timing?.capture_ms],
+    ["От конца речи до остановки записи", timing?.silence_ms],
+    ["Получение последних данных записи", timing?.recorder_ms],
+    ["Подготовка отправленного файла", timing?.file_prepare_ms],
     ["Распознавание", timing?.stt_ms],
     ["Из них Groq", timing?.provider_stt_ms],
     ["Подготовка ответа", timing?.answer_ms],

@@ -9,6 +9,7 @@ from time import monotonic
 from uuid import UUID
 
 from asgiref.sync import sync_to_async
+from django.conf import settings
 from django.db import transaction
 from django.http import StreamingHttpResponse
 from drf_spectacular.types import OpenApiTypes
@@ -38,7 +39,9 @@ AUDIO_EXTENSIONS = {".flac", ".m4a", ".mp3", ".mp4", ".mpeg", ".mpga", ".ogg", "
 
 class VoiceTranscriptionThrottle(AnonRateThrottle):
     scope = "voice_transcription"
-    rate = "10/min"
+
+    def get_rate(self):
+        return "10/min" if settings.VOICE_RATE_LIMITS_ENABLED else None
 
     def throttle_failure(self):
         logging.getLogger("voice.timing").warning(
@@ -72,7 +75,7 @@ class VoiceAnswerThrottle(VoiceTranscriptionThrottle):
     scope = "voice_answer"
 
     def allow_request(self, request, view):
-        if isinstance(request.data, dict) and "demo" in request.data:
+        if self.rate is not None and isinstance(request.data, dict) and "demo" in request.data:
             self.scope = "demo_answer"
             self.num_requests, self.duration = self.parse_rate("60/min")
         return super().allow_request(request, view)
@@ -90,6 +93,10 @@ class VoiceTiming(serializers.Serializer):
     end_source = serializers.ChoiceField(choices=["vad", "manual"])
     outcome = serializers.ChoiceField(choices=["playing", "stt_error", "answer_error", "audio_error", "audio_blocked", "cancelled"])
     capture_ms = serializers.IntegerField(min_value=0)
+    silence_ms = serializers.IntegerField(min_value=0, required=False)
+    recorder_ms = serializers.IntegerField(min_value=0, required=False)
+    file_prepare_ms = serializers.IntegerField(min_value=0, required=False)
+    early_stt = serializers.BooleanField(required=False)
     stt_ms = serializers.IntegerField(min_value=0, required=False)
     provider_stt_ms = serializers.IntegerField(min_value=0, required=False)
     answer_ms = serializers.IntegerField(min_value=0, required=False)
@@ -117,7 +124,7 @@ def voice_timing(request):
 
 class VoiceTranscript(serializers.Serializer):
     model = serializers.CharField()
-    transcript = serializers.CharField()
+    transcript = serializers.CharField(allow_blank=True)
     stt_latency_ms = serializers.FloatField()
     fast_end = serializers.BooleanField(required=False)
     speech_overlap = serializers.BooleanField(required=False)
@@ -289,6 +296,8 @@ def voice_assistant(request):
 
 
 def assistant_answer(transcript):
+    if not transcript:
+        return {"answer": "", "status": "ok"}
     try:
         reply = generate_answer(transcript)
     except AssistantUnavailable:
@@ -394,6 +403,9 @@ async def stream_demo_events(events):
 
 async def assistant_events(result):
     yield sse_event("transcript", result)
+    if not result["transcript"]:
+        yield sse_event("answer", {"answer": "", "status": "ok"})
+        return
     try:
         reply = await generate_answer_async(result["transcript"])
     except AssistantUnavailable:

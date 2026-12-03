@@ -22,7 +22,8 @@ async function status(data, expected, duplicate) {
 }
 const cases = [
   ["DATA8-01 valid package", 201, pack],
-  ["DATA8-02 missing file", 400, Object.fromEntries(Object.entries(pack).slice(0, 3))],
+  ["DATA8-02 optional matrix fallback", 201, Object.fromEntries(Object.entries(pack).slice(0, 3))],
+  ["DATA8-02 missing required orders", 400, Object.fromEntries(Object.entries(pack).filter(([name]) => name !== "orders"))],
   ["DATA8-02 duplicate multipart file", 400, pack, "orders"],
   ["DATA8-03 missing column", 400, mutate("orders", s => s.replace("trip_duration_s", "invalid"))],
   ["DATA8-03 extra columns allowed", 201, mutate("orders", s => s.trimEnd().split("\n").map((row, i) => row + (i ? ",ignored" : ",extra")).join("\n"))],

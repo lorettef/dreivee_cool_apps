@@ -1,0 +1,60 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 656B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 707B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:22-bookworm-slim
+#3 DONE 0.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 68B done
+#4 DONE 0.0s
+
+#5 [development 1/4] FROM docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+#5 resolve docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 17.14kB 0.0s done
+#6 DONE 0.0s
+
+#7 [development 2/4] WORKDIR /app
+#7 CACHED
+
+#8 [build 1/2] COPY . .
+#8 CACHED
+
+#9 [development 4/4] RUN npm ci --no-audit --no-fund
+#9 CACHED
+
+#10 [build 2/2] RUN npm run build
+#10 CACHED
+
+#11 [development 3/4] COPY package.json package-lock.json ./
+#11 CACHED
+
+#12 [stage-2 4/5] COPY --from=build --chown=node:node /app/.next/static ./.next/static
+#12 CACHED
+
+#13 [stage-2 3/5] COPY --from=build --chown=node:node /app/.next/standalone ./
+#13 CACHED
+
+#14 [stage-2 5/5] COPY --from=build --chown=node:node /app/public ./public
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers 0.0s done
+#15 exporting manifest sha256:581624c8a6749b297987b0857843fa0385d875e38a2797c83c7f0ad82b92ec2a done
+#15 exporting config sha256:a68c32c7d9f46aeae14411944a4dcfd97cae54c4b290c91be7911a9474c9f182 done
+#15 exporting attestation manifest sha256:5f1408ca0d9a7fe143e51a3c64f6e886102a09f793e29a5dabaef41c9b9e4c6e 0.0s done
+#15 exporting manifest list sha256:9c3c93bf984604b3b765c9a965e33c034fd64bf99758fc0818ec64a34c07a388 0.0s done
+#15 naming to docker.io/library/driveassist-shift-qa-frontend:latest done
+#15 unpacking to docker.io/library/driveassist-shift-qa-frontend:latest 0.0s done
+#15 DONE 0.1s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ driveassist-shift-qa-frontend  Built

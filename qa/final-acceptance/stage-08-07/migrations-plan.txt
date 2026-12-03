@@ -1,0 +1,10 @@
+[X]  contenttypes.0001_initial
+[X]  contenttypes.0002_remove_content_type_name
+[X]  sessions.0001_initial
+[X]  voice.0001_demo_ride
+[X]  voice.0002_event
+[X]  voice.0003_rag_storage
+[X]  voice.0004_final_replay
+[X]  voice.0005_demo_driver_preferences
+[X]  voice.0006_demoride_owner
+[X]  voice.0007_airequestbudget

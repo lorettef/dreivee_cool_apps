@@ -1,9 +1,10 @@
 import { createLogEntry } from "./demo-log";
+import type { CaptureTiming } from "./use-voice-input";
 
 type Outcome = "playing" | "stt_error" | "answer_error" | "audio_error" | "audio_blocked" | "cancelled";
 
 export function startVoiceTiming(apiOrigin: string, speechEnd: number, endSource: "vad" | "manual",
-  upload = performance.now(), epochOffset = performance.timeOrigin) {
+  upload = performance.now(), epochOffset = performance.timeOrigin, capture?: CaptureTiming) {
   const requestId = crypto.randomUUID();
   const log = createLogEntry(requestId, endSource === "vad" ? epochOffset + speechEnd : undefined, undefined, epochOffset);
   let transcript: number | undefined;
@@ -28,6 +29,7 @@ export function startVoiceTiming(apiOrigin: string, speechEnd: number, endSource
         speech_end_at: endSource === "vad" ? new Date(epochOffset + speechEnd).toISOString() : null,
         manual_send_at: endSource === "manual" ? new Date(epochOffset + speechEnd).toISOString() : undefined,
         capture_ms: Math.round(upload - speechEnd),
+        ...capture,
         stt_ms: transcript === undefined ? undefined : Math.round(transcript - upload),
         provider_stt_ms: provider,
         answer_ms: answer === undefined || transcript === undefined ? undefined : Math.round(answer - transcript),

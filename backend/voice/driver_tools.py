@@ -14,6 +14,11 @@ class DriverTool:
 
 
 TOOL_GROUPS = {
+    "availability": (
+        DriverTool("smart_enable", "Установить статус «Свободен» по просьбе водителя. Сохраняет настройки автооткликов."),
+        DriverTool("smart_disable", "Установить статус «Занят» по просьбе водителя. Сохраняет настройки автооткликов."),
+        DriverTool("read_status", "Прочитать текущий статус «Занят» или «Свободен» без переключения."),
+    ),
     "conversation": (
         DriverTool("break_advice",
                    "Предложить водителю безопасно остановиться и сделать перерыв. "
@@ -66,7 +71,7 @@ TOOLS_BY_NAME = {f"{group}_{tool.action.removeprefix(group + '_')}": tool
                  for group, tools in TOOL_GROUPS.items() for tool in tools}
 # Voice-only controls are dispatched by the voice interpreter.
 ACTIONS = tuple(tool.action for group, tools in TOOL_GROUPS.items()
-                if group not in ("earnings", "conversation") for tool in tools)
+                if group not in ("earnings", "conversation", "availability") for tool in tools)
 
 PARAMETERS = {
     "evidence": {"type": "string", "description": "Дословная цитата из текущей реплики о собственной усталости, сонливости или желании отдохнуть сейчас."},

@@ -1,0 +1,47 @@
+{
+  "local_disable_voice_limits": "1",
+  "production_disable_voice_limits": "0",
+  "stt": "groq",
+  "llm": "openai",
+  "backend_build_target": "production",
+  "internal_data_network": true,
+  "backend_mounts": [
+    {
+      "target": "/srv/uploads",
+      "type": "volume",
+      "read_only": null
+    },
+    {
+      "target": "/srv/drivee-data/processed/feed_snapshots",
+      "type": "bind",
+      "read_only": true
+    },
+    {
+      "target": "/srv/drivee-data/experiments/out/read_speed",
+      "type": "bind",
+      "read_only": true
+    }
+  ],
+  "postgres_mounts": [
+    {
+      "target": "/var/lib/postgresql/data",
+      "type": "volume",
+      "read_only": null
+    }
+  ],
+  "redis_mounts": [
+    {
+      "target": "/data",
+      "type": "volume",
+      "read_only": null
+    }
+  ],
+  "backend_health": [
+    "CMD",
+    "python",
+    "-c",
+    "from http.client import HTTPConnection; connection = HTTPConnection('127.0.0.1', 8000, timeout=4); connection.request('GET', '/api/health/', headers={'Host': 'api.drive-assist.ru', 'X-Forwarded-Proto': 'https'}); raise SystemExit(connection.getresponse().status != 200)"
+  ],
+  "qa_health": 200,
+  "qa_replay": 200
+}

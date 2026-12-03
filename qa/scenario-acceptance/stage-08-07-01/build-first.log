@@ -1,0 +1,248 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 656B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 707B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:22-bookworm-slim
+#3 DONE 0.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 68B done
+#4 DONE 0.0s
+
+#5 [development 1/4] FROM docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+#5 resolve docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 67.06kB 0.1s done
+#6 DONE 0.1s
+
+#7 [development 2/4] WORKDIR /app
+#7 CACHED
+
+#8 [development 3/4] COPY package.json package-lock.json ./
+#8 CACHED
+
+#9 [development 4/4] RUN npm ci --no-audit --no-fund
+#9 CACHED
+
+#10 [build 1/2] COPY . .
+#10 DONE 0.4s
+
+#11 [build 2/2] RUN npm run build
+#11 0.550
+#11 0.550 > prebuild
+#11 0.550 > npm run api:generate
+#11 0.550
+#11 0.671
+#11 0.671 > api:generate
+#11 0.671 > kubb generate
+#11 0.671
+#11 4.569 Configuration started
+#11 4.569 ℹ Config loaded kubb.config.ts
+#11 4.569 ✓ Config loaded successfully kubb.config.ts
+#11 4.569 Configuration completed
+#11 4.569 Kubb CLI 🧩
+#11 4.571 Generation started
+#11 4.572 ℹ Setup generation ./openapi.yaml
+#11 4.579 ℹ Build generation ./openapi.yaml
+#11 4.580 Generating plugin-oas
+#11 4.729 plugin-oas completed in 149ms
+#11 4.729 Generating plugin-ts
+#11 4.863 plugin-ts completed in 133ms
+#11 4.863 Generating plugin-client
+#11 4.926 plugin-client completed in 63ms
+#11 4.926 Generating plugin-react-query
+#11 5.003 plugin-react-query completed in 77ms
+#11 5.006 Writing 117 files
+#11 5.016 Writing src/shared/api/generated/index.ts
+#11 5.021 Writing src/shared/api/generated/types/index.ts
+#11 5.024 Writing src/shared/api/generated/hooks/index.ts
+#11 5.026 Writing src/shared/api/generated/.kubb/config.ts
+#11 5.029 Writing src/shared/api/generated/clients/index.ts
+#11 5.030 Writing src/shared/api/generated/types/NullEnum.ts
+#11 5.032 Writing src/shared/api/generated/types/HealthOk.ts
+#11 5.034 Writing src/shared/api/generated/types/RoleEnum.ts
+#11 5.036 Writing src/shared/api/generated/types/DemoDraft.ts
+#11 5.038 Writing src/shared/api/generated/types/StageEnum.ts
+#11 5.039 Writing src/shared/api/generated/types/DemoReply.ts
+#11 5.041 Writing src/shared/api/generated/types/GetHealth.ts
+#11 5.042 Writing src/shared/api/generated/types/ZoneAdvice.ts
+#11 5.043 Writing src/shared/api/generated/types/VoiceError.ts
+#11 5.045 Writing src/shared/api/generated/types/DemoMessage.ts
+#11 5.046 Writing src/shared/api/generated/types/ReplayShift.ts
+#11 5.048 Writing src/shared/api/generated/clients/getHealth.ts
+#11 5.050 Writing src/shared/api/generated/schemas/healthOk.json
+#11 5.051 Writing src/shared/api/generated/schemas/nullEnum.json
+#11 5.053 Writing src/shared/api/generated/schemas/roleEnum.json
+#11 5.054 Writing src/shared/api/generated/types/DecisionEnum.ts
+#11 5.056 Writing src/shared/api/generated/types/EarningsMode.ts
+#11 5.058 Writing src/shared/api/generated/types/DemoSnapshot.ts
+#11 5.060 Writing src/shared/api/generated/hooks/useGetHealth.ts
+#11 5.062 Writing src/shared/api/generated/schemas/demoDraft.json
+#11 5.063 Writing src/shared/api/generated/schemas/demoReply.json
+#11 5.064 Writing src/shared/api/generated/schemas/stageEnum.json
+#11 5.066 Writing src/shared/api/generated/types/CompletedTrip.ts
+#11 5.068 Writing src/shared/api/generated/types/RecipientEnum.ts
+#11 5.069 Writing src/shared/api/generated/types/WorkStateEnum.ts
+#11 5.071 Writing src/shared/api/generated/types/SpeakerResult.ts
+#11 5.072 Writing src/shared/api/generated/schemas/voiceError.json
+#11 5.073 Writing src/shared/api/generated/schemas/zoneAdvice.json
+#11 5.078 Writing src/shared/api/generated/types/DemoLogDetails.ts
+#11 5.085 Writing src/shared/api/generated/types/TripPromptEnum.ts
+#11 5.087 Writing src/shared/api/generated/types/SubmittedOffer.ts
+#11 5.088 Writing src/shared/api/generated/schemas/demoMessage.json
+#11 5.091 Writing src/shared/api/generated/schemas/replayShift.json
+#11 5.094 Writing src/shared/api/generated/types/DemandEventEnum.ts
+#11 5.096 Writing src/shared/api/generated/types/DemandSelection.ts
+#11 5.098 Writing src/shared/api/generated/types/VoiceTranscript.ts
+#11 5.099 Writing src/shared/api/generated/types/SynthesizeVoice.ts
+#11 5.101 Writing src/shared/api/generated/types/TranscribeVoice.ts
+#11 5.102 Writing src/shared/api/generated/schemas/decisionEnum.json
+#11 5.104 Writing src/shared/api/generated/schemas/demoSnapshot.json
+#11 5.105 Writing src/shared/api/generated/schemas/earningsMode.json
+#11 5.107 Writing src/shared/api/generated/types/DemandPeriodEnum.ts
+#11 5.109 Writing src/shared/api/generated/types/FinalReplayReply.ts
+#11 5.111 Writing src/shared/api/generated/types/ApplyDemoCommand.ts
+#11 5.113 Writing src/shared/api/generated/types/CheckDriverVoice.ts
+#11 5.114 Writing src/shared/api/generated/schemas/completedTrip.json
+#11 5.116 Writing src/shared/api/generated/schemas/recipientEnum.json
+#11 5.118 Writing src/shared/api/generated/schemas/speakerResult.json
+#11 5.119 Writing src/shared/api/generated/schemas/workStateEnum.json
+#11 5.121 Writing src/shared/api/generated/types/HealthUnavailable.ts
+#11 5.123 Writing src/shared/api/generated/types/AskVoiceAssistant.ts
+#11 5.124 Writing src/shared/api/generated/clients/synthesizeVoice.ts
+#11 5.126 Writing src/shared/api/generated/clients/transcribeVoice.ts
+#11 5.127 Writing src/shared/api/generated/schemas/demoLogDetails.json
+#11 5.129 Writing src/shared/api/generated/schemas/submittedOffer.json
+#11 5.131 Writing src/shared/api/generated/schemas/tripPromptEnum.json
+#11 5.132 Writing src/shared/api/generated/types/DemandDistrictEnum.ts
+#11 5.134 Writing src/shared/api/generated/types/DemoContextRequest.ts
+#11 5.136 Writing src/shared/api/generated/types/HealthOkStatusEnum.ts
+#11 5.137 Writing src/shared/api/generated/types/VoiceUploadRequest.ts
+#11 5.139 Writing src/shared/api/generated/types/PrepareFinalReplay.ts
+#11 5.140 Writing src/shared/api/generated/clients/applyDemoCommand.ts
+#11 5.142 Writing src/shared/api/generated/clients/checkDriverVoice.ts
+#11 5.144 Writing src/shared/api/generated/hooks/useSynthesizeVoice.ts
+#11 5.146 Writing src/shared/api/generated/hooks/useTranscribeVoice.ts
+#11 5.148 Writing src/shared/api/generated/schemas/demandEventEnum.json
+#11 5.150 Writing src/shared/api/generated/schemas/demandSelection.json
+#11 5.151 Writing src/shared/api/generated/schemas/voiceTranscript.json
+#11 5.153 Writing src/shared/api/generated/types/VoiceAnswerResponse.ts
+#11 5.155 Writing src/shared/api/generated/clients/askVoiceAssistant.ts
+#11 5.157 Writing src/shared/api/generated/hooks/useApplyDemoCommand.ts
+#11 5.159 Writing src/shared/api/generated/hooks/useCheckDriverVoice.ts
+#11 5.161 Writing src/shared/api/generated/schemas/demandPeriodEnum.json
+#11 5.162 Writing src/shared/api/generated/schemas/finalReplayReply.json
+#11 5.164 Writing src/shared/api/generated/types/StreamVoiceAssistant.ts
+#11 5.166 Writing src/shared/api/generated/clients/prepareFinalReplay.ts
+#11 5.167 Writing src/shared/api/generated/hooks/useGetHealthSuspense.ts
+#11 5.169 Writing src/shared/api/generated/hooks/useAskVoiceAssistant.ts
+#11 5.171 Writing src/shared/api/generated/schemas/healthUnavailable.json
+#11 5.173 Writing src/shared/api/generated/types/HistoryMessageRequest.ts
+#11 5.174 Writing src/shared/api/generated/types/SpeakerRequestRequest.ts
+#11 5.176 Writing src/shared/api/generated/types/AnswerVoiceTranscript.ts
+#11 5.178 Writing src/shared/api/generated/hooks/usePrepareFinalReplay.ts
+#11 5.179 Writing src/shared/api/generated/schemas/demandDistrictEnum.json
+#11 5.181 Writing src/shared/api/generated/schemas/demoContextRequest.json
+#11 5.182 Writing src/shared/api/generated/schemas/healthOkStatusEnum.json
+#11 5.184 Writing src/shared/api/generated/schemas/voiceUploadRequest.json
+#11 5.186 Writing src/shared/api/generated/types/VoiceAssistantResponse.ts
+#11 5.188 Writing src/shared/api/generated/clients/streamVoiceAssistant.ts
+#11 5.190 Writing src/shared/api/generated/schemas/voiceAnswerResponse.json
+#11 5.192 Writing src/shared/api/generated/clients/answerVoiceTranscript.ts
+#11 5.194 Writing src/shared/api/generated/hooks/useStreamVoiceAssistant.ts
+#11 5.195 Writing src/shared/api/generated/types/DemoLogDetailsActionEnum.ts
+#11 5.197 Writing src/shared/api/generated/hooks/useAnswerVoiceTranscript.ts
+#11 5.198 Writing src/shared/api/generated/schemas/historyMessageRequest.json
+#11 5.200 Writing src/shared/api/generated/schemas/speakerRequestRequest.json
+#11 5.202 Writing src/shared/api/generated/types/DemandSelectionActionEnum.ts
+#11 5.204 Writing src/shared/api/generated/types/DemoCommandRequestRequest.ts
+#11 5.206 Writing src/shared/api/generated/types/VoiceAnswerRequestRequest.ts
+#11 5.207 Writing src/shared/api/generated/schemas/voiceAssistantResponse.json
+#11 5.209 Writing src/shared/api/generated/types/HealthUnavailableStatusEnum.ts
+#11 5.210 Writing src/shared/api/generated/schemas/demoLogDetailsActionEnum.json
+#11 5.212 Writing src/shared/api/generated/types/DemoCommandRequestActionEnum.ts
+#11 5.214 Writing src/shared/api/generated/types/VoiceSynthesisRequestRequest.ts
+#11 5.215 Writing src/shared/api/generated/schemas/demandSelectionActionEnum.json
+#11 5.217 Writing src/shared/api/generated/schemas/demoCommandRequestRequest.json
+#11 5.218 Writing src/shared/api/generated/schemas/voiceAnswerRequestRequest.json
+#11 5.220 Writing src/shared/api/generated/schemas/healthUnavailableStatusEnum.json
+#11 5.221 Writing src/shared/api/generated/schemas/demoCommandRequestActionEnum.json
+#11 5.223 Writing src/shared/api/generated/schemas/voiceSynthesisRequestRequest.json
+#11 5.225 Writing src/shared/api/generated/types/VoiceAssistantResponseStatusEnum.ts
+#11 5.227 Writing src/shared/api/generated/schemas/voiceAssistantResponseStatusEnum.json
+#11 5.228 Files written successfully
+#11 5.228 ℹ Load summary
+#11 5.228 ✓ Generation successfully ./openapi.yaml
+#11 5.228 Generation completed
+#11 5.229 ───────────────────────────
+#11 5.229 Plugins:          4 successful, 4 total
+#11 5.229 Generated:        117 files in 658ms
+#11 5.229 Output:           /app/src/shared/api/generated
+#11 5.229 ───────────────────────────
+#11 7.346
+#11 7.346 > build
+#11 7.346 > next build --webpack
+#11 7.346
+#11 7.914 ▲ Next.js 16.4.6 (webpack)
+#11 7.932 ✓ Running next.config.mjs took 16ms
+#11 8.112
+#11 8.142   Creating an optimized production build ...
+#11 26.91 ✓ Compiled successfully in 16.6s
+#11 26.92   Running TypeScript ...
+#11 33.71   Finished TypeScript in 6.9s ...
+#11 33.72   Collecting page data using 8 workers ...
+#11 35.56   Generating static pages using 8 workers (0/7) ...
+#11 36.79   Generating static pages using 8 workers (1/7)
+#11 37.03   Generating static pages using 8 workers (3/7)
+#11 37.03   Generating static pages using 8 workers (5/7)
+#11 37.03 ✓ Generating static pages using 8 workers (7/7) in 1474ms
+#11 37.50   Finalizing page optimization ...
+#11 37.50   Collecting build traces ...
+#11 61.27
+#11 61.27 Route (app)
+#11 61.27 ┌ ○ /
+#11 61.27 ├ ○ /_not-found
+#11 61.27 ├ ○ /architecture
+#11 61.27 ├ ○ /icon.svg
+#11 61.27 ├ ○ /logs
+#11 61.27 └ ƒ /replay
+#11 61.27
+#11 61.27
+#11 61.27 ○  (Static)   prerendered as static content
+#11 61.27 ƒ  (Dynamic)  server-rendered on demand
+#11 61.27
+#11 DONE 61.4s
+
+#7 [development 2/4] WORKDIR /app
+#7 CACHED
+
+#12 [stage-2 3/5] COPY --from=build --chown=node:node /app/.next/standalone ./
+#12 DONE 0.6s
+
+#13 [stage-2 4/5] COPY --from=build --chown=node:node /app/.next/static ./.next/static
+#13 DONE 0.1s
+
+#14 [stage-2 5/5] COPY --from=build --chown=node:node /app/public ./public
+#14 DONE 0.1s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 3.0s done
+#15 exporting manifest sha256:8b4a7f01a43fa7f84e8003d4a42ce458b7f26599ea5f589259b9867b49eae6fa 0.0s done
+#15 exporting config sha256:5eb5b8d39444473438c311be6333f8fddda2f748e0b879fb93ad90c77ccd0db1 done
+#15 exporting attestation manifest sha256:a9f594ec3b3835baecae3cb53cb354d9670d17e29a49813da78c8121e5599fba 0.0s done
+#15 exporting manifest list sha256:9836f914f9f566e05c9074533c3ed336d0a7c4966bf57a229899f711c2a8854a 0.0s done
+#15 naming to docker.io/library/driveassist-shift-qa-frontend:latest done
+#15 unpacking to docker.io/library/driveassist-shift-qa-frontend:latest
+#15 unpacking to docker.io/library/driveassist-shift-qa-frontend:latest 1.1s done
+#15 DONE 4.2s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ driveassist-shift-qa-frontend  Built

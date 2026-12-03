@@ -1,0 +1,14 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+429 !== 201
+
+    at trial (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-08-01\qa\scoring-acceptance\stage-08-04\http-contention.cjs:25:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-08-01\qa\scoring-acceptance\stage-08-04\http-contention.cjs:57:5 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 429,
+  expected: 201,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

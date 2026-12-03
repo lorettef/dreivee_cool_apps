@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<stdin>", line 117, in <module>
+  File "<stdin>", line 92, in new_session
+  File "<stdin>", line 87, in capture
+AssertionError: ('prepare', 400)

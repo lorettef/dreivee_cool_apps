@@ -1,0 +1,48 @@
+Branch
+codex/master-merge
+HEAD
+85ae2557f40536adbcc7169103dc397ac643d296
+MERGE_HEAD
+22eb3b25f0615b5d5579c6a2bf5d359f0d6ebf11
+origin/codex/driveassist-final
+22eb3b25f0615b5d5579c6a2bf5d359f0d6ebf11
+origin/master
+709b6079f077562fe37c01f1efb769bb9dcc6b11
+HEAD...origin/master
+0	5
+MERGE_HEAD...origin/master
+5	14
+New master commits
+709b607 Enforce passenger fare as the minimum bid
+188d2c6 feat(voice): disable request throttling in local demo
+9624809 fix(shift): remove duration caps and require opt-in for auto-replies
+e8d5fa1 Merge pull request #38 from NocarDvanSiegfried/codex/final-shift-upload-start
+29fb3cd Simplify final shift upload, start and restart
+New master paths
+M	backend/config/settings.py
+M	backend/voice/demo_api.py
+M	backend/voice/demo_intent.py
+M	backend/voice/demo_ride.py
+M	backend/voice/final_replay.py
+M	backend/voice/order_scoring.py
+M	backend/voice/test_earnings.py
+M	backend/voice/test_order_scoring.py
+M	backend/voice/test_replay.py
+M	backend/voice/tests.py
+M	backend/voice/views.py
+M	compose.yaml
+M	docs/api-integration.md
+M	docs/drivee-case.md
+M	docs/project-context.md
+M	frontend/app/demo-order.tsx
+M	frontend/app/replay/replay-demo.tsx
+M	frontend/app/replay/shift-upload.tsx
+M	frontend/app/voice-recorder.tsx
+M	frontend/tests/voice-session.test.cjs
+M	qa/scoring/README.md
+M	qa/scoring/evaluator.py
+M	qa/scoring/test_evaluator.py
+M	qa/scoring/timeline.py
+M	reports/test-shift/feed_snapshots.csv
+M	reports/test-shift/orders.csv
+M	reports/test-shift/smart_notifications.csv

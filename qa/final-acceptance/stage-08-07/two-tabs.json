@@ -1,0 +1,1461 @@
+{
+  "session": "3dac3466-95fc-4da1-84d7-4c44f5a9c974",
+  "rows": [
+    {
+      "tab": 1,
+      "ms": 410,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 1014,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 1541,
+      "status": 200,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 1561,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 1571,
+      "status": 200,
+      "method": "POST",
+      "path": "/api/voice/synthesize/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 1571,
+      "status": 200,
+      "method": "POST",
+      "path": "/api/voice/synthesize/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 1610,
+      "status": 200,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 1666,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": true,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 2047,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 2066,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 2588,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 3083,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 3551,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 3620,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 4123,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 4202,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/voice/warmup/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 4653,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 5056,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 5167,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 5688,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 6204,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 6564,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 6732,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 7236,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 7768,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 8070,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 8276,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 8802,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 9312,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 9566,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 9835,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 10353,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 10884,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 11066,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 11386,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 11919,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 12416,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 12555,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 12958,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 13445,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 13992,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 14058,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 14475,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 15016,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 15500,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 15569,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 16045,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 16539,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 17064,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 17077,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 17570,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 18110,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 18564,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 18614,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 19145,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 19647,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 20065,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 20188,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 20677,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 21237,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 21551,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 21712,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 22265,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 22759,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 23072,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 23295,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 23798,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 24331,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 24556,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 24843,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 25358,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 25872,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 26064,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 26391,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 26911,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 27428,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 27564,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 27949,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 28462,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 28976,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 29059,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 29488,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 30010,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 30514,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 30556,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 31052,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 31545,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 32053,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 32084,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 32586,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 33118,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 33562,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 33622,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 34147,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 34655,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 35055,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 35180,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 35695,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 36206,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 36557,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 36730,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 37229,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 37769,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 38057,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 38259,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 38807,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 39294,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 39560,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 39866,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 40336,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 40904,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 41057,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 41367,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 41940,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 42401,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 42573,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 42987,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 43435,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 44018,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 44050,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 44474,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 45058,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 45646,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 45652,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 46091,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 46695,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 47066,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 47124,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 47739,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 48166,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 48565,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 48769,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 49198,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 49798,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 50074,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 50236,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 50833,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 51266,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 51564,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 51871,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 52313,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 52896,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 53059,
+      "status": 204,
+      "method": "POST",
+      "path": "/api/demo/recommendation/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 53358,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 53918,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 54393,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 54958,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 55437,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 56011,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 56463,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 57031,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 57509,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 58055,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 58547,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 59083,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 59589,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 60107,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 60621,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 61132,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 1,
+      "ms": 61646,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    },
+    {
+      "tab": 0,
+      "ms": 62161,
+      "status": 200,
+      "method": "GET",
+      "path": "/api/demo/replay/{session}/",
+      "acknowledgement": false,
+      "retry_after": null
+    }
+  ],
+  "throttled": [],
+  "tabs": {
+    "0": 66,
+    "1": 95
+  },
+  "rolling_peak": 157,
+  "same_start": true
+}

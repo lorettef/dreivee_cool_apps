@@ -1,0 +1,35 @@
+{
+  "all": {
+    "count": 825,
+    "rolling_60s_peak": 102
+  },
+  "demo_throttle": {
+    "count": 3,
+    "rolling_60s_peak": 2
+  },
+  "snapshot": {
+    "count": 578,
+    "rolling_60s_peak": 59
+  },
+  "voice": {
+    "count": 57,
+    "rolling_60s_peak": 10
+  },
+  "proposal": {
+    "count": 168,
+    "rolling_60s_peak": 31
+  },
+  "freshness": {
+    "count": 9,
+    "rolling_60s_peak": 3
+  },
+  "audio_started": {
+    "count": 9,
+    "rolling_60s_peak": 3
+  },
+  "command": {
+    "count": 1,
+    "rolling_60s_peak": 1
+  },
+  "429": []
+}

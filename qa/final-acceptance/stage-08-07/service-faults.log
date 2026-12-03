@@ -1,0 +1,10 @@
+{
+  "postgres_refused": 500,
+  "postgres_recovered": 201,
+  "archive_reader_refused": 503,
+  "no_session_created_on_failure": true,
+  "redis_unreachable_read_miss": true,
+  "redis_unreachable_write_skipped": true,
+  "started_after_recovery": true,
+  "wall_s": 0.6510318610016839
+}

@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: separates archival relocation state from browser speech delivery
+ok 1 - separates archival relocation state from browser speech delivery
+  ---
+  duration_ms: 9317.9425
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9769.3324

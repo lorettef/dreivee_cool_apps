@@ -1,0 +1,16 @@
+voice_route request_id=9562018a-5ebc-47d9-82aa-1934a96c80c7 path=break_advice
+voice_route request_id=7f8efd1d-29bc-42bd-8a66-e569202c226b path=break_later
+voice_route request_id=3c2a44ed-7084-441b-9208-32c77596f566 path=break_advice
+voice_route request_id=f6a302b7-f1f3-4b30-a438-aaff4d23cb30 path=shift_pause
+[
+  {
+    "phrase": "Напомни через 30 минут",
+    "answer": "Напомню через полчаса между заказами.",
+    "revision": 2
+  },
+  {
+    "phrase": "Поставь смену на паузу",
+    "answer": "Смена на паузе. Ваши условия сохранены.",
+    "revision": 2
+  }
+]

@@ -10,12 +10,20 @@ from pathlib import Path
 HISTORICAL = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?")
 ORDER_ID = re.compile(r"[0-9]{1,24}")
 UPLOAD_BUDGET = 10 * 1024 * 1024
+ORDER_LIFETIME_SECONDS = 15
 
 
 def stamp(raw):
     if not HISTORICAL.fullmatch(raw):
         raise ValueError(f"invalid historical timestamp {raw!r}")
     return datetime.fromisoformat(raw)
+
+
+def window_duration(start, end):
+    duration = end - start
+    if duration <= timedelta(0):
+        raise ValueError("invalid evaluation window: shift end must follow shift start")
+    return duration
 
 
 def rows(path, fields, *, exact=False):
@@ -56,7 +64,7 @@ def merge(intervals):
 
 
 class Timeline:
-    def __init__(self, frames, notices, created, start, end, lifetime=15):
+    def __init__(self, frames, notices, created, start, end, lifetime=ORDER_LIFETIME_SECONDS):
         self.start, self.end = start, end
         self.created = created
         self.feed, self.notices = defaultdict(list), defaultdict(list)
@@ -149,7 +157,13 @@ def read_package(folder, manifest):
         raise ValueError("orders.csv lacks referenced orders")
     first = min(time for time, _ in frames + notices)
     start = stamp(manifest["shift_start"]) if manifest.get("shift_start") else first
-    end = stamp(manifest["shift_end"]) if manifest.get("shift_end") else start + timedelta(seconds=600)
-    if not start < end <= start + timedelta(seconds=600):
-        raise ValueError("invalid evaluation window")
+    lifetime = timedelta(seconds=ORDER_LIFETIME_SECONDS)
+    effective_frames = dict(frames)
+    frame_time = max(effective_frames)
+    frame_orders = effective_frames[frame_time]
+    inferred_end = max(start + timedelta(seconds=1), frame_time + lifetime if frame_orders else frame_time)
+    if notices:
+        inferred_end = max(inferred_end, max(time for time, _ in notices) + lifetime)
+    end = stamp(manifest["shift_end"]) if manifest.get("shift_end") else inferred_end
+    window_duration(start, end)
     return frames, notices, created, start, end

@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: final CSV keeps independent sources and resolves a submitted bid once
+ok 1 - final CSV keeps independent sources and resolves a submitted bid once
+  ---
+  duration_ms: 19987.7315
+  type: 'test'
+  ...
+# Subtest: a delayed browser acceptance cannot apply to updated terms
+ok 2 - a delayed browser acceptance cannot apply to updated terms
+  ---
+  duration_ms: 7342.5887
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 27675.9997

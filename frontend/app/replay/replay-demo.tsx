@@ -107,7 +107,6 @@ export default function ReplayDemo({ apiOrigin, shift, finalSession, fullArchive
   const finalRequest = useRef<string | null>(null);
   const isFinal = finalSession !== undefined;
   const prepared = replay?.state.replay?.started_at === null;
-  const key = fullArchive ? `${replaySessionKey}-full-${shift}` : shift === "70736" ? replaySessionKey : `${replaySessionKey}-${shift}`;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -139,23 +138,9 @@ export default function ReplayDemo({ apiOrigin, shift, finalSession, fullArchive
           return;
         }
         if (!/^[1-9]\d*$/.test(shift)) throw new Error("Смена не найдена.");
-        let session = crypto.randomUUID().toString();
-        try {
-          session = sessionStorage.getItem(key) || session;
-          sessionStorage.setItem(key, session);
-        } catch { /* Session can still run without browser storage. */ }
-        const openSession = (id: string) => fetch(withPreferenceProfile(url), {
-          method: "POST", credentials: "include", headers: { "Content-Type": "application/json" },
-          signal: controller.signal, body: JSON.stringify({ shift_id: shift, session: id, manual_feed: false, defer_start: true, full_archive: fullArchive }),
-        });
-        let response = await openSession(session);
-        if (response.status === 409) {
-          session = crypto.randomUUID();
-          response = await openSession(session);
-          if (response.ok) {
-            try { sessionStorage.setItem(key, session); } catch { /* Browser storage is optional. */ }
-          }
-        }
+        const response = await fetch(withPreferenceProfile(url), { method: "POST", credentials: "include",
+          headers: { "Content-Type": "application/json" }, signal: controller.signal,
+          body: JSON.stringify({ shift_id: shift, session: crypto.randomUUID(), manual_feed: false, full_archive: fullArchive }) });
         if (!response.ok) throw new Error(response.status === 404 ? "Смена не найдена." : "Не удалось открыть смену.");
         const result: ReplaySession = await response.json();
         if (!controller.signal.aborted) {
@@ -171,7 +156,7 @@ export default function ReplayDemo({ apiOrigin, shift, finalSession, fullArchive
     }
     void open();
     return () => controller.abort();
-  }, [apiOrigin, shift, finalSession, key, attempt, clock]);
+  }, [apiOrigin, shift, finalSession, fullArchive, attempt, clock]);
 
   function restart() {
     if (pending.current) return;
@@ -181,7 +166,6 @@ export default function ReplayDemo({ apiOrigin, shift, finalSession, fullArchive
       void startFinal(files);
       return;
     }
-    try { sessionStorage.removeItem(key); } catch { /* Storage may be disabled. */ }
     setLoading(true);
     setClock(createReplayClock());
     setEndedAt(undefined);
@@ -236,8 +220,12 @@ export default function ReplayDemo({ apiOrigin, shift, finalSession, fullArchive
 
   const journalHref = replay ? `/logs/?session=${encodeURIComponent(replay.session)}` : undefined;
   const shiftLabel = isFinal ? "Финальная смена" : `Смена №${shift}`;
-  const restartButton = (className: string) => <button className={className} type="button" aria-label="Начать заново"
-    disabled={loading || uploading} onClick={restart}><RotateCcw size={16} aria-hidden="true" /><span>Начать заново</span></button>;
+  const shiftButton = (className: string, session: string) => <button className={className} type="button"
+    aria-label={prepared ? "Начать смену" : "Начать заново"}
+    disabled={loading || uploading} onClick={prepared ? () => void begin(session) : restart}>
+    {!prepared && <RotateCcw size={16} aria-hidden="true" />}
+    <span>{prepared ? "Начать смену" : "Начать заново"}</span>
+  </button>;
 
   if (shift === undefined && !isFinal) return <main className={styles.picker}>
     <Link className={styles.back} href="/#demo"><ArrowLeft size={17} /> К демо</Link>
@@ -274,15 +262,13 @@ export default function ReplayDemo({ apiOrigin, shift, finalSession, fullArchive
       <div className={`case-shift ${styles.mobileOnly}`}>{replay && <ShiftClock state={replay.state} endedAt={endedAt} clock={clock} />}<h1>{shiftLabel}</h1></div>
       {replay && <div className={`case-actions ${styles.mobileOnly}`}>
         {journalHref && !prepared && <Link className="docs-link case-mobile-logs" href={journalHref} aria-label="Открыть журнал этой смены"><List size={16} aria-hidden="true" /></Link>}
-        {restartButton("docs-link case-restart")}
+        {shiftButton(prepared ? "docs-link" : "docs-link case-restart", replay.session)}
       </div>}
     </header>
     <main className="case-replay">
       {uploadError && <p role="alert">{uploadError}</p>}
       {error && <div role="alert">{error} {!replay && <button type="button" className="docs-link" onClick={() => setAttempt(value => value + 1)}>Повторить</button>}</div>}
       {loading && <p role="status">Загрузка…</p>}
-      {prepared && replay && <button type="button" className="case-start" disabled={uploading}
-        onClick={() => void begin(replay.session)}>Запустить смену</button>}
       {replay && <VoiceRecorder key={replay.session} apiOrigin={apiOrigin} replaySession={replay} startFree={isFinal}
         onShiftEnd={setEndedAt} replayClock={clock}
         shiftPanel={<aside className={styles.sidebar}><section className={styles.livePanel}>
@@ -291,7 +277,7 @@ export default function ReplayDemo({ apiOrigin, shift, finalSession, fullArchive
           <p>Включите помощницу в телефоне и попробуйте одну из команд.</p>
           <ul>{[isFinal ? "Какой заказ лучше?" : "Начнём смену", "Откликайся сама от 600 рублей", "Сколько я заработал?"].map(phrase =>
             <li key={phrase}>«{phrase}»</li>)}</ul>
-          {restartButton(styles.restart)}
+          {shiftButton(styles.restart, replay.session)}
         </section><ShiftJournal session={replay.session} /></aside>} />}
     </main>
   </div>;

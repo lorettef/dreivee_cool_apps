@@ -1,0 +1,22 @@
+{
+  "FINAL8.csv": {
+    "PASS": 29,
+    "FAIL": 1
+  },
+  "DEF.csv": {
+    "PASS": 7,
+    "BLOCKED": 1
+  },
+  "REG.csv": {
+    "PASS": 27,
+    "BLOCKED": 3
+  },
+  "QUOTA.csv": {
+    "PASS": 18
+  },
+  "product-cases.csv": {
+    "PASS": 35,
+    "BLOCKED": 3,
+    "FAIL": 2
+  }
+}

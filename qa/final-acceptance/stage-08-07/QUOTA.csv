@@ -1,0 +1,19 @@
+id,criterion,previous_status,status,evidence
+QUOTA-01,test_provider_clients_admit_stt_llm_tts_embeddings_and_warmup,PASS,PASS,ownership-budget-rag.log mock HTTP transport and PostgreSQL test DB
+QUOTA-02,test_provider_clients_admit_stt_llm_tts_embeddings_and_warmup,PASS,PASS,ownership-budget-rag.log mock HTTP transport and PostgreSQL test DB
+QUOTA-03,test_provider_clients_admit_stt_llm_tts_embeddings_and_warmup,PASS,PASS,ownership-budget-rag.log mock HTTP transport and PostgreSQL test DB
+QUOTA-04,test_provider_clients_admit_stt_llm_tts_embeddings_and_warmup,PASS,PASS,ownership-budget-rag.log mock HTTP transport and PostgreSQL test DB
+QUOTA-05,test_provider_clients_admit_stt_llm_tts_embeddings_and_warmup,PASS,PASS,ownership-budget-rag.log mock HTTP transport and PostgreSQL test DB
+QUOTA-06,test_attempts_remain_charged_after_provider_error_stream_interrupt_and_retry,PASS,PASS,ownership-budget-rag.log mock HTTP transport and PostgreSQL test DB
+QUOTA-07,test_workers_and_sessions_share_a_limit_but_independent_runs_do_not,PASS,PASS,ownership-budget-rag.log mock HTTP transport and PostgreSQL test DB
+QUOTA-08,test_zero_budget_blocks_egress_but_cached_speech_remains_available,PASS,PASS,ownership-budget-rag.log mock HTTP transport and PostgreSQL test DB
+QUOTA-09,Закрытие mock HTTP-потока после начала запроса сохраняет списание,PASS,PASS,ownership-budget-rag.log mock HTTP transport and PostgreSQL test DB
+QUOTA-10,HTTP 500 и сетевой таймаут расходуют попытку,PASS,PASS,ownership-budget-rag.log mock HTTP transport and PostgreSQL test DB
+QUOTA-11,Закрытие потока HTTP не возвращает лимит. Отдельная браузерная проверка приведена в конкурсных E2E,PASS,PASS,ownership-budget-rag.log mock HTTP transport and PostgreSQL test DB
+QUOTA-12,Транспорт учитывает фактические попытки при одном идентификаторе. Повтор одного ручного recording ID блокируется перед STT,PASS,PASS,ownership-budget-rag.log mock HTTP transport and PostgreSQL test DB
+QUOTA-13,test_denials_leave_budget_intact; test_operator_arm_is_owned_and_consumed_once_before_stt,PASS,PASS,ownership-budget-rag.log mock HTTP transport and PostgreSQL test DB
+QUOTA-14,Django Fast Path без LLM; кешированный ответ воспроизводится при нулевом бюджете,PASS,PASS,ownership-budget-rag.log mock HTTP transport and PostgreSQL test DB
+QUOTA-15,Альтернативные voice endpoints запрещены в ручном QA. Транспорт не отправляет запрос за пределы разрешённого адресата,PASS,PASS,ownership-budget-rag.log mock HTTP transport and PostgreSQL test DB
+QUOTA-16,Mock сбоя PostgreSQL отклоняет запрос до транспорта,PASS,PASS,ownership-budget-rag.log mock HTTP transport and PostgreSQL test DB
+QUOTA-17,Независимые UUID бюджетов изолированы,PASS,PASS,ownership-budget-rag.log mock HTTP transport and PostgreSQL test DB
+QUOTA-18,Несколько запросов/worker используют один бюджет PostgreSQL,PASS,PASS,ownership-budget-rag.log mock HTTP transport and PostgreSQL test DB

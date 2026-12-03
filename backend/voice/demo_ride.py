@@ -220,6 +220,8 @@ def apply_command(state, cmd, *, on_district_route=False, enroute_order=None, ne
         if action == "bid" and (type(value) is not int or not 1 <= value <= 100000):
             return "Назови ставку от 1 до 100000 рублей."
         item = orders[target]
+        if action == "bid" and value < item["fare"]:
+            return f'Ставка ниже цены пассажира. Минимум {item["fare"]} ₽.'
         if action == "bid" and "replay" in state and value > item["counter_limit"]:
             return f'Ставка выше лимита. Максимум {item["counter_limit"]} рублей.'
         price = value if action == "bid" else item["fare"]

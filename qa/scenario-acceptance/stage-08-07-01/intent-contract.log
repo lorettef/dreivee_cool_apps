@@ -1,0 +1,115 @@
+[
+  {
+    "phrase": "Я на месте",
+    "stage": "pickup",
+    "order": "market",
+    "pending_offer": null,
+    "intent": {
+      "action": "arrive"
+    },
+    "contract_check": true
+  },
+  {
+    "phrase": "Мы на месте",
+    "stage": "trip",
+    "order": "market",
+    "pending_offer": null,
+    "intent": {
+      "action": "finish"
+    },
+    "contract_check": true
+  },
+  {
+    "phrase": "Мы приехали",
+    "stage": "trip",
+    "order": "market",
+    "pending_offer": null,
+    "intent": {
+      "action": "finish_direct"
+    },
+    "contract_check": true
+  },
+  {
+    "phrase": "Заверши поездку",
+    "stage": "trip",
+    "order": "market",
+    "pending_offer": null,
+    "intent": {
+      "action": "finish_direct"
+    },
+    "contract_check": true
+  },
+  {
+    "phrase": "Да",
+    "stage": "trip",
+    "order": "market",
+    "pending_offer": null,
+    "intent": {
+      "action": "confirm_finish"
+    },
+    "contract_check": true
+  },
+  {
+    "phrase": "Нет",
+    "stage": "trip",
+    "order": "market",
+    "pending_offer": null,
+    "intent": {
+      "action": "dismiss_trip_prompt"
+    },
+    "contract_check": true
+  },
+  {
+    "phrase": "Пять звёзд",
+    "stage": "completed",
+    "order": "market",
+    "pending_offer": null,
+    "intent": {
+      "action": "rate",
+      "value": 5
+    },
+    "contract_check": true
+  },
+  {
+    "phrase": "Пропусти оценку",
+    "stage": "completed",
+    "order": "market",
+    "pending_offer": null,
+    "intent": {
+      "action": "skip_rating"
+    },
+    "contract_check": true
+  },
+  {
+    "phrase": "Пропусти",
+    "stage": "offer",
+    "order": null,
+    "pending_offer": null,
+    "intent": {
+      "action": "proactive_skip"
+    },
+    "contract_check": true
+  },
+  {
+    "phrase": "Отклони этот заказ",
+    "stage": "offer",
+    "order": null,
+    "pending_offer": null,
+    "intent": {
+      "action": "decline",
+      "order": null
+    },
+    "contract_check": true
+  },
+  {
+    "phrase": "Пропусти следующий заказ",
+    "stage": "trip",
+    "order": "market",
+    "pending_offer": {
+      "order": "theatre",
+      "price": 540
+    },
+    "intent": null,
+    "contract_check": true
+  }
+]

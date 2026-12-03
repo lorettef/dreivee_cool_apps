@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: voice advice waits until the driver ends the conversation and opts in
+ok 1 - voice advice waits until the driver ends the conversation and opts in
+  ---
+  duration_ms: 8489.0196
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10228.8373

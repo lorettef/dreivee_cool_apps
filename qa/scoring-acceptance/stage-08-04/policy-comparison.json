@@ -1,0 +1,328 @@
+{
+  "cohorts": {
+    "control": {
+      "events": 760,
+      "strata": {
+        "evening": 231,
+        "sparse": 53,
+        "with_notice": 85,
+        "short_pickup_present": 570,
+        "no_short_trip": 534,
+        "no_long_pickup": 308,
+        "long_trip_present": 736,
+        "dense": 707,
+        "no_notice": 675,
+        "no_short_pickup": 190,
+        "short_trip_present": 226,
+        "long_pickup_present": 452,
+        "no_long_trip": 24,
+        "morning": 429,
+        "day": 59,
+        "night": 41
+      },
+      "windows": 12,
+      "policies": {
+        "A": {
+          "selected": 746,
+          "unique_orders": 253,
+          "agrees_with_A": 760,
+          "p50_actual_formula_unrounded": 1484.7199543334423,
+          "p50_fare": 300.0,
+          "p50_pickup_m": 983.0,
+          "p50_trip_s": 556.5,
+          "passes_personal_limits": 57,
+          "rank_p50_ms": 0.018743000000000003
+        },
+        "B": {
+          "selected": 759,
+          "unique_orders": 202,
+          "agrees_with_A": 176,
+          "p50_actual_formula_unrounded": 1060.8715439754237,
+          "p50_fare": 490,
+          "p50_pickup_m": 1706,
+          "p50_trip_s": 1252,
+          "passes_personal_limits": 148,
+          "rank_p50_ms": 0.002751
+        },
+        "C": {
+          "selected": 759,
+          "unique_orders": 232,
+          "agrees_with_A": 244,
+          "p50_actual_formula_unrounded": 1130.1224582143159,
+          "p50_fare": 250,
+          "p50_pickup_m": 516,
+          "p50_trip_s": 612,
+          "passes_personal_limits": 50,
+          "rank_p50_ms": 0.001785
+        },
+        "D": {
+          "selected": 746,
+          "unique_orders": 246,
+          "agrees_with_A": 635,
+          "p50_actual_formula_unrounded": 1484.972825666197,
+          "p50_fare": 250.0,
+          "p50_pickup_m": 1000.0,
+          "p50_trip_s": 506.0,
+          "passes_personal_limits": 41,
+          "rank_p50_ms": 0.007765
+        },
+        "E": {
+          "selected": 221,
+          "unique_orders": 48,
+          "agrees_with_A": 71,
+          "p50_actual_formula_unrounded": 1239.0845448365515,
+          "p50_fare": 460,
+          "p50_pickup_m": 833,
+          "p50_trip_s": 1364,
+          "passes_personal_limits": 221,
+          "rank_p50_ms": 0.00858
+        }
+      }
+    },
+    "1": {
+      "events": 562,
+      "strata": {
+        "morning": 68,
+        "dense": 435,
+        "no_notice": 499,
+        "short_pickup_present": 284,
+        "no_short_trip": 443,
+        "no_long_pickup": 153,
+        "long_trip_present": 475,
+        "with_notice": 63,
+        "evening": 172,
+        "sparse": 127,
+        "no_long_trip": 87,
+        "short_trip_present": 119,
+        "long_pickup_present": 409,
+        "no_short_pickup": 278,
+        "day": 121,
+        "night": 201
+      },
+      "windows": 8,
+      "policies": {
+        "A": {
+          "selected": 502,
+          "unique_orders": 167,
+          "agrees_with_A": 562,
+          "p50_actual_formula_unrounded": 1265.9489750385806,
+          "p50_fare": 360.0,
+          "p50_pickup_m": 1331.0,
+          "p50_trip_s": 716.0,
+          "passes_personal_limits": 77,
+          "rank_p50_ms": 0.014801
+        },
+        "B": {
+          "selected": 560,
+          "unique_orders": 164,
+          "agrees_with_A": 208,
+          "p50_actual_formula_unrounded": 982.291029126993,
+          "p50_fare": 490.0,
+          "p50_pickup_m": 3668.0,
+          "p50_trip_s": 1206.0,
+          "passes_personal_limits": 111,
+          "rank_p50_ms": 0.002216
+        },
+        "C": {
+          "selected": 560,
+          "unique_orders": 150,
+          "agrees_with_A": 245,
+          "p50_actual_formula_unrounded": 1085.2207919178752,
+          "p50_fare": 295.0,
+          "p50_pickup_m": 959.5,
+          "p50_trip_s": 707.0,
+          "passes_personal_limits": 99,
+          "rank_p50_ms": 0.001569
+        },
+        "D": {
+          "selected": 502,
+          "unique_orders": 159,
+          "agrees_with_A": 521,
+          "p50_actual_formula_unrounded": 1294.3034130936476,
+          "p50_fare": 350.0,
+          "p50_pickup_m": 1293.0,
+          "p50_trip_s": 682.0,
+          "passes_personal_limits": 73,
+          "rank_p50_ms": 0.006289
+        },
+        "E": {
+          "selected": 149,
+          "unique_orders": 35,
+          "agrees_with_A": 137,
+          "p50_actual_formula_unrounded": 1352.0809052971915,
+          "p50_fare": 490,
+          "p50_pickup_m": 519,
+          "p50_trip_s": 1145,
+          "passes_personal_limits": 149,
+          "rank_p50_ms": 0.006959
+        }
+      }
+    },
+    "2": {
+      "events": 600,
+      "strata": {
+        "day": 239,
+        "sparse": 32,
+        "no_notice": 535,
+        "no_short_pickup": 226,
+        "no_short_trip": 412,
+        "no_long_pickup": 107,
+        "long_trip_present": 543,
+        "short_trip_present": 188,
+        "night": 199,
+        "short_pickup_present": 374,
+        "no_long_trip": 57,
+        "long_pickup_present": 493,
+        "dense": 568,
+        "morning": 64,
+        "with_notice": 65,
+        "evening": 98
+      },
+      "windows": 8,
+      "policies": {
+        "A": {
+          "selected": 599,
+          "unique_orders": 221,
+          "agrees_with_A": 600,
+          "p50_actual_formula_unrounded": 1377.6204304069372,
+          "p50_fare": 290,
+          "p50_pickup_m": 1296,
+          "p50_trip_s": 456,
+          "passes_personal_limits": 56,
+          "rank_p50_ms": 0.022325
+        },
+        "B": {
+          "selected": 600,
+          "unique_orders": 202,
+          "agrees_with_A": 159,
+          "p50_actual_formula_unrounded": 935.7272902897219,
+          "p50_fare": 500.0,
+          "p50_pickup_m": 2734.0,
+          "p50_trip_s": 1270.5,
+          "passes_personal_limits": 104,
+          "rank_p50_ms": 0.0034885000000000003
+        },
+        "C": {
+          "selected": 600,
+          "unique_orders": 205,
+          "agrees_with_A": 232,
+          "p50_actual_formula_unrounded": 1113.5523773755156,
+          "p50_fare": 200.0,
+          "p50_pickup_m": 822.0,
+          "p50_trip_s": 545.0,
+          "passes_personal_limits": 41,
+          "rank_p50_ms": 0.002254
+        },
+        "D": {
+          "selected": 599,
+          "unique_orders": 214,
+          "agrees_with_A": 551,
+          "p50_actual_formula_unrounded": 1379.4055714729536,
+          "p50_fare": 260,
+          "p50_pickup_m": 1211,
+          "p50_trip_s": 453,
+          "passes_personal_limits": 55,
+          "rank_p50_ms": 0.009859
+        },
+        "E": {
+          "selected": 151,
+          "unique_orders": 34,
+          "agrees_with_A": 57,
+          "p50_actual_formula_unrounded": 1137.3448816415178,
+          "p50_fare": 490,
+          "p50_pickup_m": 987,
+          "p50_trip_s": 1422,
+          "passes_personal_limits": 151,
+          "rank_p50_ms": 0.013209
+        }
+      }
+    },
+    "3": {
+      "events": 314,
+      "strata": {
+        "morning": 28,
+        "dense": 277,
+        "no_notice": 263,
+        "short_pickup_present": 172,
+        "no_short_trip": 274,
+        "no_long_pickup": 17,
+        "no_long_trip": 24,
+        "long_pickup_present": 297,
+        "long_trip_present": 290,
+        "with_notice": 51,
+        "short_trip_present": 40,
+        "evening": 125,
+        "no_short_pickup": 142,
+        "sparse": 37,
+        "night": 161
+      },
+      "windows": 8,
+      "policies": {
+        "A": {
+          "selected": 309,
+          "unique_orders": 110,
+          "agrees_with_A": 314,
+          "p50_actual_formula_unrounded": 1207.2448726007572,
+          "p50_fare": 390,
+          "p50_pickup_m": 1363,
+          "p50_trip_s": 769,
+          "passes_personal_limits": 37,
+          "rank_p50_ms": 0.020549
+        },
+        "B": {
+          "selected": 310,
+          "unique_orders": 83,
+          "agrees_with_A": 125,
+          "p50_actual_formula_unrounded": 912.4398709127443,
+          "p50_fare": 560.0,
+          "p50_pickup_m": 2930.0,
+          "p50_trip_s": 1553.0,
+          "passes_personal_limits": 31,
+          "rank_p50_ms": 0.0036969999999999998
+        },
+        "C": {
+          "selected": 310,
+          "unique_orders": 89,
+          "agrees_with_A": 126,
+          "p50_actual_formula_unrounded": 1057.4390585598208,
+          "p50_fare": 280.0,
+          "p50_pickup_m": 821.0,
+          "p50_trip_s": 712.0,
+          "passes_personal_limits": 30,
+          "rank_p50_ms": 0.0022395
+        },
+        "D": {
+          "selected": 309,
+          "unique_orders": 110,
+          "agrees_with_A": 279,
+          "p50_actual_formula_unrounded": 1207.2448726007572,
+          "p50_fare": 390,
+          "p50_pickup_m": 1372,
+          "p50_trip_s": 794,
+          "passes_personal_limits": 36,
+          "rank_p50_ms": 0.008835
+        },
+        "E": {
+          "selected": 44,
+          "unique_orders": 14,
+          "agrees_with_A": 42,
+          "p50_actual_formula_unrounded": 1454.8387245436404,
+          "p50_fare": 615.0,
+          "p50_pickup_m": 596.0,
+          "p50_trip_s": 1463.0,
+          "passes_personal_limits": 44,
+          "rank_p50_ms": 0.012535999999999999
+        }
+      }
+    }
+  },
+  "E_known_synthetic_constraints": {
+    "min_fare": 450,
+    "max_pickup": 5,
+    "max_pickup_m": 1300,
+    "city_only": true
+  },
+  "cpu_s": 3.526956717,
+  "peak_rss_kib": 175732,
+  "independent_labels": false
+}

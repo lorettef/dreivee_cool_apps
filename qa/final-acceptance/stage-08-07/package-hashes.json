@@ -1,0 +1,86 @@
+[
+  {
+    "package": "qa/dataset-acceptance/stage-08-02/fixture/final_shift",
+    "file": "feed_snapshots.csv",
+    "sha256": "cd04a70b79fcf2ced287630cb44c70c0a74e909c8c51eb0ab71328d87e0e4ef3",
+    "bytes": 2823
+  },
+  {
+    "package": "qa/dataset-acceptance/stage-08-02/fixture/final_shift",
+    "file": "orders.csv",
+    "sha256": "3261f31239b7a2212c4d81f071fc2ad0a10be8e409f4577ffdcf3a7eb778d127",
+    "bytes": 2318
+  },
+  {
+    "package": "qa/dataset-acceptance/stage-08-02/fixture/final_shift",
+    "file": "smart_notifications.csv",
+    "sha256": "c15f282d1168ddf9eaca4dfe06209b46090cf6c252e7b7ef8fe58c020b5aeeee",
+    "bytes": 562
+  },
+  {
+    "package": "qa/dataset-acceptance/stage-08-02/fixture/final_shift",
+    "file": "zone_distances.csv",
+    "sha256": "db26ed82974e8a38cabba2dfa838995e2923cd46df57984f7c9bfedddd796f74",
+    "bytes": 34578
+  },
+  {
+    "package": "qa/lifecycle-acceptance/stage-08-03/fixture",
+    "file": "feed_snapshots.csv",
+    "sha256": "365188af901995a4647a20740aa9e6994f220730c4f56c990c6ac368371ffe9d",
+    "bytes": 314
+  },
+  {
+    "package": "qa/lifecycle-acceptance/stage-08-03/fixture",
+    "file": "orders.csv",
+    "sha256": "3c14007e474b4a7c8c2bf4a863217ab919b98e50a9b1f2fff98b1cf09ab6bd19",
+    "bytes": 272
+  },
+  {
+    "package": "qa/lifecycle-acceptance/stage-08-03/fixture",
+    "file": "smart_notifications.csv",
+    "sha256": "bd1325b3c4e285aed524f9d7e9b97ed1e500b5daf8d5ec7da965aedabb69b49c",
+    "bytes": 139
+  },
+  {
+    "package": "qa/scoring-acceptance/stage-08-04/fixture",
+    "file": "feed_snapshots.csv",
+    "sha256": "fae764da476b5d559fcd9a7e6b910a3d3dc47eb5f01ae5f2a02fe0542440f479",
+    "bytes": 866
+  },
+  {
+    "package": "qa/scoring-acceptance/stage-08-04/fixture",
+    "file": "orders.csv",
+    "sha256": "e1e0dd60944276c335e62bc53d6b9c66adf986a529dd50b3d19626d754920518",
+    "bytes": 913
+  },
+  {
+    "package": "qa/scoring-acceptance/stage-08-04/fixture",
+    "file": "smart_notifications.csv",
+    "sha256": "96f4f1fed65d3ac87584728721ad398127d08a0a6e8003782bf82960b9af891a",
+    "bytes": 112
+  },
+  {
+    "package": "qa/final-acceptance/stage-08-07/fixture",
+    "file": "feed_snapshots.csv",
+    "sha256": "2294a8cfd904202a4320e27da1a6105ad69b1e33ffb6767e33c2c347fc7f06c3",
+    "bytes": 1357
+  },
+  {
+    "package": "qa/final-acceptance/stage-08-07/fixture",
+    "file": "orders.csv",
+    "sha256": "825be4cdca0fdb87f06b7d4294945329baf828d2ccb04ccceae77c8a40236ca7",
+    "bytes": 1183
+  },
+  {
+    "package": "qa/final-acceptance/stage-08-07/fixture",
+    "file": "smart_notifications.csv",
+    "sha256": "fd2ccfdd2cb0d19658d7c2a6e8f91050d355e45eec04857cae68b680bc034448",
+    "bytes": 138
+  },
+  {
+    "package": "qa/final-acceptance/stage-08-07/fixture",
+    "file": "zone_distances.csv",
+    "sha256": "0fd868f96283d0498999318479d1d58b35def850440290d2f8817951d4991907",
+    "bytes": 98
+  }
+]

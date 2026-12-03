@@ -11,7 +11,9 @@ def notification_order(item):
 
 def counter_limit(fare, suggested_fare):
     ceiling = fare * 115 // 100
-    return min(suggested_fare, ceiling) if suggested_fare > fare else ceiling
+    if suggested_fare > fare:
+        ceiling = min(suggested_fare, ceiling)
+    return max(fare, ceiling // 10 * 10)
 
 
 def matches_pickup(mode, order):

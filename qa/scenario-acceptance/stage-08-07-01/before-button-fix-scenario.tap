@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: trip, rating, gratitude, explicit silence and resume in the uploaded shift
+ok 1 - trip, rating, gratitude, explicit silence and resume in the uploaded shift
+  ---
+  duration_ms: 84217.021
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 84620.1809

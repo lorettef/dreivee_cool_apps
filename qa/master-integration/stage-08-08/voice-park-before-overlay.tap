@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: after a park dropoff the driver can take the suggested route by button
+not ok 1 - after a park dropoff the driver can take the suggested route by button
+  ---
+  duration_ms: 11134.0059
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.master-merge\\frontend\\tests\\voice-session.test.cjs:1297:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    locator.click: Timeout 6000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('button', { name: 'Настройки', exact: true })[22m
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    optInToVoiceAdvice (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.master-merge\frontend\tests\voice-session.test.cjs:1214:70)
+    async checkParkRelocation (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.master-merge\frontend\tests\voice-session.test.cjs:1241:3)
+  ...
+# Subtest: after a park dropoff the assistant understands Поехали туда
+not ok 2 - after a park dropoff the assistant understands Поехали туда
+  ---
+  duration_ms: 10825.0829
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.master-merge\\frontend\\tests\\voice-session.test.cjs:1298:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    locator.click: Timeout 6000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('button', { name: 'Настройки', exact: true })[22m
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    optInToVoiceAdvice (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.master-merge\frontend\tests\voice-session.test.cjs:1214:70)
+    async checkParkRelocation (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.master-merge\frontend\tests\voice-session.test.cjs:1241:3)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22868.1706

@@ -1,0 +1,2592 @@
+{
+  "kind": "silent",
+  "advice": [
+    {
+      "at_ms": 1679,
+      "epoch_ms": 1796321931488.3418,
+      "status": 200,
+      "stage": "proposal",
+      "order": "190840000000",
+      "source": "feed",
+      "version": "020697137fb972080f046493",
+      "bid": 500
+    },
+    {
+      "at_ms": 1844,
+      "epoch_ms": 1796321931653.3418,
+      "status": 204,
+      "stage": "audio_started",
+      "source": "feed",
+      "claim": "5fbb27cf-4c93-4b2b-ad47-0a282d7180c9"
+    },
+    {
+      "at_ms": 1770,
+      "epoch_ms": 1796321931579.3418,
+      "status": 200,
+      "stage": "claim",
+      "order": "190840000000",
+      "source": "feed",
+      "version": "020697137fb972080f046493",
+      "bid": 500
+    },
+    {
+      "at_ms": 5862,
+      "epoch_ms": 1796321935671.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 7360,
+      "epoch_ms": 1796321937169.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 8933,
+      "epoch_ms": 1796321938742.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 10381,
+      "epoch_ms": 1796321940190.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 11874,
+      "epoch_ms": 1796321941683.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 13427,
+      "epoch_ms": 1796321943236.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 14875,
+      "epoch_ms": 1796321944684.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 16374,
+      "epoch_ms": 1796321946183.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 18066,
+      "epoch_ms": 1796321947875.3418,
+      "status": 200,
+      "stage": "proposal",
+      "order": "190840000000",
+      "source": "feed",
+      "version": "7fa2de2a250d3b4a8b09667d",
+      "bid": 500
+    },
+    {
+      "at_ms": 18494,
+      "epoch_ms": 1796321948303.3418,
+      "status": 204,
+      "stage": "audio_started",
+      "source": "feed",
+      "claim": "13c6f694-a505-4d5e-be64-b33ea2fa8a58"
+    },
+    {
+      "at_ms": 18287,
+      "epoch_ms": 1796321948096.3418,
+      "status": 200,
+      "stage": "claim",
+      "order": "190840000000",
+      "source": "feed",
+      "version": "7fa2de2a250d3b4a8b09667d",
+      "bid": 500
+    },
+    {
+      "at_ms": 22545,
+      "epoch_ms": 1796321952354.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 24025,
+      "epoch_ms": 1796321953834.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 25486,
+      "epoch_ms": 1796321955295.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 27011,
+      "epoch_ms": 1796321956820.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 28513,
+      "epoch_ms": 1796321958322.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 29970,
+      "epoch_ms": 1796321959779.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 31474,
+      "epoch_ms": 1796321961283.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 32976,
+      "epoch_ms": 1796321962785.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 34473,
+      "epoch_ms": 1796321964282.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 35971,
+      "epoch_ms": 1796321965780.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 37467,
+      "epoch_ms": 1796321967276.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 38976,
+      "epoch_ms": 1796321968785.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 40492,
+      "epoch_ms": 1796321970301.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 41968,
+      "epoch_ms": 1796321971777.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 43468,
+      "epoch_ms": 1796321973277.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 45002,
+      "epoch_ms": 1796321974811.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 46485,
+      "epoch_ms": 1796321976294.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 67291,
+      "epoch_ms": 1796321997100.3418,
+      "status": 200,
+      "stage": "proposal",
+      "order": "190840000002",
+      "source": "feed",
+      "version": "576e51fea92f3da868ec08b1",
+      "bid": 525
+    },
+    {
+      "at_ms": 67448,
+      "epoch_ms": 1796321997257.3418,
+      "status": 204,
+      "stage": "audio_started",
+      "source": "feed",
+      "claim": "18905f01-7bb7-4f4a-84fd-9c42ca1c1669"
+    },
+    {
+      "at_ms": 67376,
+      "epoch_ms": 1796321997185.3418,
+      "status": 200,
+      "stage": "claim",
+      "order": "190840000002",
+      "source": "feed",
+      "version": "576e51fea92f3da868ec08b1",
+      "bid": 525
+    },
+    {
+      "at_ms": 71723,
+      "epoch_ms": 1796322001532.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 73233,
+      "epoch_ms": 1796322003042.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 74720,
+      "epoch_ms": 1796322004529.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 76223,
+      "epoch_ms": 1796322006032.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 77741,
+      "epoch_ms": 1796322007550.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 79258,
+      "epoch_ms": 1796322009067.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 80770,
+      "epoch_ms": 1796322010579.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 82232,
+      "epoch_ms": 1796322012041.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 83774,
+      "epoch_ms": 1796322013583.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 85237,
+      "epoch_ms": 1796322015046.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 86720,
+      "epoch_ms": 1796322016529.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 88219,
+      "epoch_ms": 1796322018028.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 89743,
+      "epoch_ms": 1796322019552.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 91237,
+      "epoch_ms": 1796322021046.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 92746,
+      "epoch_ms": 1796322022555.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 94240,
+      "epoch_ms": 1796322024049.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 95725,
+      "epoch_ms": 1796322025534.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 97220,
+      "epoch_ms": 1796322027029.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 98773,
+      "epoch_ms": 1796322028582.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 100235,
+      "epoch_ms": 1796322030044.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 101741,
+      "epoch_ms": 1796322031550.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 103221,
+      "epoch_ms": 1796322033030.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 104740,
+      "epoch_ms": 1796322034549.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 106235,
+      "epoch_ms": 1796322036044.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 107720,
+      "epoch_ms": 1796322037529.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 109225,
+      "epoch_ms": 1796322039034.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 110743,
+      "epoch_ms": 1796322040552.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 131704,
+      "epoch_ms": 1796322061513.3418,
+      "status": 200,
+      "stage": "proposal",
+      "order": "190840000004",
+      "source": "feed",
+      "version": "0f9a7dec83f71e402cfb53cb",
+      "bid": 550
+    },
+    {
+      "at_ms": 131819,
+      "epoch_ms": 1796322061628.3418,
+      "status": 204,
+      "stage": "audio_started",
+      "source": "feed",
+      "claim": "771082ff-80ea-40e3-b5f3-7a08da399ef4"
+    },
+    {
+      "at_ms": 131767,
+      "epoch_ms": 1796322061576.3418,
+      "status": 200,
+      "stage": "claim",
+      "order": "190840000004",
+      "source": "feed",
+      "version": "0f9a7dec83f71e402cfb53cb",
+      "bid": 550
+    },
+    {
+      "at_ms": 135864,
+      "epoch_ms": 1796322065673.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 137371,
+      "epoch_ms": 1796322067180.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 138907,
+      "epoch_ms": 1796322068716.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 140366,
+      "epoch_ms": 1796322070175.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 141879,
+      "epoch_ms": 1796322071688.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 143371,
+      "epoch_ms": 1796322073180.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 144889,
+      "epoch_ms": 1796322074698.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 146367,
+      "epoch_ms": 1796322076176.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 147865,
+      "epoch_ms": 1796322077674.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 149358,
+      "epoch_ms": 1796322079167.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 151009,
+      "epoch_ms": 1796322080818.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 152370,
+      "epoch_ms": 1796322082179.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 153927,
+      "epoch_ms": 1796322083736.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 155407,
+      "epoch_ms": 1796322085216.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 156873,
+      "epoch_ms": 1796322086682.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 158385,
+      "epoch_ms": 1796322088194.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 159873,
+      "epoch_ms": 1796322089682.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 161372,
+      "epoch_ms": 1796322091181.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 162934,
+      "epoch_ms": 1796322092743.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 164371,
+      "epoch_ms": 1796322094180.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 165857,
+      "epoch_ms": 1796322095666.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 167374,
+      "epoch_ms": 1796322097183.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 168873,
+      "epoch_ms": 1796322098682.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 170370,
+      "epoch_ms": 1796322100179.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 171867,
+      "epoch_ms": 1796322101676.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 173371,
+      "epoch_ms": 1796322103180.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 174872,
+      "epoch_ms": 1796322104681.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 176373,
+      "epoch_ms": 1796322106182.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 196955,
+      "epoch_ms": 1796322126764.3418,
+      "status": 200,
+      "stage": "proposal",
+      "order": "190840000006",
+      "source": "feed",
+      "version": "0ba052b75f205eb2da4ccc4d",
+      "bid": 575
+    },
+    {
+      "at_ms": 197217,
+      "epoch_ms": 1796322127026.3418,
+      "status": 204,
+      "stage": "audio_started",
+      "source": "feed",
+      "claim": "b8482a67-69d8-40b8-b9fd-f68a343fa7b1"
+    },
+    {
+      "at_ms": 197111,
+      "epoch_ms": 1796322126920.3418,
+      "status": 200,
+      "stage": "claim",
+      "order": "190840000006",
+      "source": "feed",
+      "version": "0ba052b75f205eb2da4ccc4d",
+      "bid": 575
+    },
+    {
+      "at_ms": 201289,
+      "epoch_ms": 1796322131098.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 202770,
+      "epoch_ms": 1796322132579.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 204287,
+      "epoch_ms": 1796322134096.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 205776,
+      "epoch_ms": 1796322135585.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 207266,
+      "epoch_ms": 1796322137075.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 208771,
+      "epoch_ms": 1796322138580.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 210269,
+      "epoch_ms": 1796322140078.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 211770,
+      "epoch_ms": 1796322141579.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 213295,
+      "epoch_ms": 1796322143104.3418,
+      "status": 200,
+      "stage": "proposal",
+      "order": "190840000006",
+      "source": "feed",
+      "version": "646bf4cc5d9962141258385c",
+      "bid": 575
+    },
+    {
+      "at_ms": 213721,
+      "epoch_ms": 1796322143530.3418,
+      "status": 204,
+      "stage": "audio_started",
+      "source": "feed",
+      "claim": "e5fe349c-946d-49a6-9f34-fdf35ef4b10e"
+    },
+    {
+      "at_ms": 213570,
+      "epoch_ms": 1796322143379.3418,
+      "status": 200,
+      "stage": "claim",
+      "order": "190840000006",
+      "source": "feed",
+      "version": "646bf4cc5d9962141258385c",
+      "bid": 575
+    },
+    {
+      "at_ms": 217767,
+      "epoch_ms": 1796322147576.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 219249,
+      "epoch_ms": 1796322149058.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 220772,
+      "epoch_ms": 1796322150581.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 222227,
+      "epoch_ms": 1796322152036.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 223721,
+      "epoch_ms": 1796322153530.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 225250,
+      "epoch_ms": 1796322155059.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 226722,
+      "epoch_ms": 1796322156531.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 228234,
+      "epoch_ms": 1796322158043.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 229736,
+      "epoch_ms": 1796322159545.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 231233,
+      "epoch_ms": 1796322161042.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 232733,
+      "epoch_ms": 1796322162542.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 234218,
+      "epoch_ms": 1796322164027.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 235730,
+      "epoch_ms": 1796322165539.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 237234,
+      "epoch_ms": 1796322167043.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 238790,
+      "epoch_ms": 1796322168599.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 240231,
+      "epoch_ms": 1796322170040.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 241729,
+      "epoch_ms": 1796322171538.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 261863,
+      "epoch_ms": 1796322191672.3418,
+      "status": 200,
+      "stage": "proposal",
+      "order": "190840000008",
+      "source": "feed",
+      "version": "856cec9a065c269fd18f9406",
+      "bid": 600
+    },
+    {
+      "at_ms": 261986,
+      "epoch_ms": 1796322191795.3418,
+      "status": 204,
+      "stage": "audio_started",
+      "source": "feed",
+      "claim": "429feeb1-4e27-4ad0-892c-76915ea09c5e"
+    },
+    {
+      "at_ms": 261922,
+      "epoch_ms": 1796322191731.3418,
+      "status": 200,
+      "stage": "claim",
+      "order": "190840000008",
+      "source": "feed",
+      "version": "856cec9a065c269fd18f9406",
+      "bid": 600
+    },
+    {
+      "at_ms": 266067,
+      "epoch_ms": 1796322195876.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 267563,
+      "epoch_ms": 1796322197372.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 269154,
+      "epoch_ms": 1796322198963.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 270567,
+      "epoch_ms": 1796322200376.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 272096,
+      "epoch_ms": 1796322201905.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 273568,
+      "epoch_ms": 1796322203377.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 275079,
+      "epoch_ms": 1796322204888.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 276566,
+      "epoch_ms": 1796322206375.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 278068,
+      "epoch_ms": 1796322207877.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 279586,
+      "epoch_ms": 1796322209395.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 281069,
+      "epoch_ms": 1796322210878.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 282567,
+      "epoch_ms": 1796322212376.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 284053,
+      "epoch_ms": 1796322213862.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 285670,
+      "epoch_ms": 1796322215479.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 287097,
+      "epoch_ms": 1796322216906.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 288563,
+      "epoch_ms": 1796322218372.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 290067,
+      "epoch_ms": 1796322219876.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 291594,
+      "epoch_ms": 1796322221403.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 293086,
+      "epoch_ms": 1796322222895.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 294562,
+      "epoch_ms": 1796322224371.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 296070,
+      "epoch_ms": 1796322225879.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 297564,
+      "epoch_ms": 1796322227373.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 299082,
+      "epoch_ms": 1796322228891.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 300586,
+      "epoch_ms": 1796322230395.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 302065,
+      "epoch_ms": 1796322231874.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 303562,
+      "epoch_ms": 1796322233371.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 305057,
+      "epoch_ms": 1796322234866.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 306587,
+      "epoch_ms": 1796322236396.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 327015,
+      "epoch_ms": 1796322256824.3418,
+      "status": 200,
+      "stage": "proposal",
+      "order": "190840000010",
+      "source": "feed",
+      "version": "6e71742d623016090f79ea8f",
+      "bid": 625
+    },
+    {
+      "at_ms": 327216,
+      "epoch_ms": 1796322257025.3418,
+      "status": 204,
+      "stage": "audio_started",
+      "source": "feed",
+      "claim": "b2528d18-c8be-4599-9850-25cb00c60286"
+    },
+    {
+      "at_ms": 327151,
+      "epoch_ms": 1796322256960.3418,
+      "status": 200,
+      "stage": "claim",
+      "order": "190840000010",
+      "source": "feed",
+      "version": "6e71742d623016090f79ea8f",
+      "bid": 625
+    },
+    {
+      "at_ms": 331216,
+      "epoch_ms": 1796322261025.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 332729,
+      "epoch_ms": 1796322262538.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 334226,
+      "epoch_ms": 1796322264035.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 335732,
+      "epoch_ms": 1796322265541.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 337233,
+      "epoch_ms": 1796322267042.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 338733,
+      "epoch_ms": 1796322268542.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 340229,
+      "epoch_ms": 1796322270038.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 341747,
+      "epoch_ms": 1796322271556.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 343229,
+      "epoch_ms": 1796322273038.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 344723,
+      "epoch_ms": 1796322274532.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 346228,
+      "epoch_ms": 1796322276037.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 347730,
+      "epoch_ms": 1796322277539.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 349214,
+      "epoch_ms": 1796322279023.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 350734,
+      "epoch_ms": 1796322280543.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 352232,
+      "epoch_ms": 1796322282041.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 353723,
+      "epoch_ms": 1796322283532.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 355235,
+      "epoch_ms": 1796322285044.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 356730,
+      "epoch_ms": 1796322286539.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 358232,
+      "epoch_ms": 1796322288041.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 359730,
+      "epoch_ms": 1796322289539.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 361225,
+      "epoch_ms": 1796322291034.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 362727,
+      "epoch_ms": 1796322292536.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 364220,
+      "epoch_ms": 1796322294029.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 365747,
+      "epoch_ms": 1796322295556.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 367217,
+      "epoch_ms": 1796322297026.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 368728,
+      "epoch_ms": 1796322298537.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 370244,
+      "epoch_ms": 1796322300053.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 432123,
+      "epoch_ms": 1796322361932.3418,
+      "status": 200,
+      "stage": "proposal",
+      "order": "190840000012",
+      "source": "feed",
+      "version": "f5f1ad5adddf798c56d0b357",
+      "bid": 650
+    },
+    {
+      "at_ms": 432198,
+      "epoch_ms": 1796322362007.3418,
+      "status": 204,
+      "stage": "audio_started",
+      "source": "feed",
+      "claim": "5b821202-a4f1-4a9c-8a16-e367afae12e9"
+    },
+    {
+      "at_ms": 432159,
+      "epoch_ms": 1796322361968.3418,
+      "status": 200,
+      "stage": "claim",
+      "order": "190840000012",
+      "source": "feed",
+      "version": "f5f1ad5adddf798c56d0b357",
+      "bid": 650
+    },
+    {
+      "at_ms": 436276,
+      "epoch_ms": 1796322366085.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 437771,
+      "epoch_ms": 1796322367580.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 439265,
+      "epoch_ms": 1796322369074.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 440770,
+      "epoch_ms": 1796322370579.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 442266,
+      "epoch_ms": 1796322372075.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 443770,
+      "epoch_ms": 1796322373579.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 445278,
+      "epoch_ms": 1796322375087.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 446782,
+      "epoch_ms": 1796322376591.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 448277,
+      "epoch_ms": 1796322378086.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 449795,
+      "epoch_ms": 1796322379604.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 451276,
+      "epoch_ms": 1796322381085.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 452769,
+      "epoch_ms": 1796322382578.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 454299,
+      "epoch_ms": 1796322384108.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 455779,
+      "epoch_ms": 1796322385588.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 457280,
+      "epoch_ms": 1796322387089.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 458777,
+      "epoch_ms": 1796322388586.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 460297,
+      "epoch_ms": 1796322390106.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 461766,
+      "epoch_ms": 1796322391575.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 463275,
+      "epoch_ms": 1796322393084.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 464781,
+      "epoch_ms": 1796322394590.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 466285,
+      "epoch_ms": 1796322396094.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 467823,
+      "epoch_ms": 1796322397632.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 469295,
+      "epoch_ms": 1796322399104.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 470796,
+      "epoch_ms": 1796322400605.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 472267,
+      "epoch_ms": 1796322402076.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 473784,
+      "epoch_ms": 1796322403593.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 475264,
+      "epoch_ms": 1796322405073.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 502108,
+      "epoch_ms": 1796322431917.3418,
+      "status": 200,
+      "stage": "proposal",
+      "order": "190840000014",
+      "source": "feed",
+      "version": "98f3fb43e774c1bc9d831039",
+      "bid": 675
+    },
+    {
+      "at_ms": 502271,
+      "epoch_ms": 1796322432080.3418,
+      "status": 204,
+      "stage": "audio_started",
+      "source": "feed",
+      "claim": "2f887ca9-a78a-4318-9d1b-f621bc1c5e61"
+    },
+    {
+      "at_ms": 502207,
+      "epoch_ms": 1796322432016.3418,
+      "status": 200,
+      "stage": "claim",
+      "order": "190840000014",
+      "source": "feed",
+      "version": "98f3fb43e774c1bc9d831039",
+      "bid": 675
+    },
+    {
+      "at_ms": 506366,
+      "epoch_ms": 1796322436175.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 507889,
+      "epoch_ms": 1796322437698.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 509458,
+      "epoch_ms": 1796322439267.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 510872,
+      "epoch_ms": 1796322440681.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 512390,
+      "epoch_ms": 1796322442199.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 514199,
+      "epoch_ms": 1796322444008.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 515367,
+      "epoch_ms": 1796322445176.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 516868,
+      "epoch_ms": 1796322446677.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 518364,
+      "epoch_ms": 1796322448173.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 519866,
+      "epoch_ms": 1796322449675.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 521369,
+      "epoch_ms": 1796322451178.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 522873,
+      "epoch_ms": 1796322452682.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 524370,
+      "epoch_ms": 1796322454179.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 525866,
+      "epoch_ms": 1796322455675.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 527356,
+      "epoch_ms": 1796322457165.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 528864,
+      "epoch_ms": 1796322458673.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 530362,
+      "epoch_ms": 1796322460171.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 531856,
+      "epoch_ms": 1796322461665.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 533366,
+      "epoch_ms": 1796322463175.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 534862,
+      "epoch_ms": 1796322464671.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 536365,
+      "epoch_ms": 1796322466174.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 537861,
+      "epoch_ms": 1796322467670.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 539352,
+      "epoch_ms": 1796322469161.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 540865,
+      "epoch_ms": 1796322470674.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 542354,
+      "epoch_ms": 1796322472163.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 543871,
+      "epoch_ms": 1796322473680.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 545366,
+      "epoch_ms": 1796322475175.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 567066,
+      "epoch_ms": 1796322496875.3418,
+      "status": 200,
+      "stage": "proposal",
+      "order": "190840000016",
+      "source": "feed",
+      "version": "493142c9485accf6b1aced63",
+      "bid": 700
+    },
+    {
+      "at_ms": 567156,
+      "epoch_ms": 1796322496965.3418,
+      "status": 204,
+      "stage": "audio_started",
+      "source": "feed",
+      "claim": "539662f2-f632-4bf8-a36c-bc1f0a4058bd"
+    },
+    {
+      "at_ms": 567113,
+      "epoch_ms": 1796322496922.3418,
+      "status": 200,
+      "stage": "claim",
+      "order": "190840000016",
+      "source": "feed",
+      "version": "493142c9485accf6b1aced63",
+      "bid": 700
+    },
+    {
+      "at_ms": 571226,
+      "epoch_ms": 1796322501035.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 572730,
+      "epoch_ms": 1796322502539.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 574230,
+      "epoch_ms": 1796322504039.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 575728,
+      "epoch_ms": 1796322505537.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 577226,
+      "epoch_ms": 1796322507035.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 578732,
+      "epoch_ms": 1796322508541.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 580237,
+      "epoch_ms": 1796322510046.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 581738,
+      "epoch_ms": 1796322511547.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 583241,
+      "epoch_ms": 1796322513050.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 584739,
+      "epoch_ms": 1796322514548.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 586229,
+      "epoch_ms": 1796322516038.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 587739,
+      "epoch_ms": 1796322517548.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 589234,
+      "epoch_ms": 1796322519043.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 590724,
+      "epoch_ms": 1796322520533.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 592225,
+      "epoch_ms": 1796322522034.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 593744,
+      "epoch_ms": 1796322523553.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 595238,
+      "epoch_ms": 1796322525047.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 596727,
+      "epoch_ms": 1796322526536.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 598225,
+      "epoch_ms": 1796322528034.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    },
+    {
+      "at_ms": 599751,
+      "epoch_ms": 1796322529560.3418,
+      "status": 204,
+      "stage": "proposal",
+      "source": "feed"
+    }
+  ],
+  "snapshots": [
+    {
+      "scheduled_s": 1,
+      "at_ms": 1091,
+      "stage": "offer",
+      "mode": {
+        "city_only": false,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "190840000000",
+          "version": "020697137fb972080f046493",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 500,
+            "pickup_m": 450,
+            "pickup_minutes": 2,
+            "potential_hourly": 5000
+          },
+          "notice": null
+        },
+        {
+          "id": "190840000001",
+          "version": "f2b9c9f98919417e75ee2510",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 32,
+            "pickup_m": 800,
+            "pickup_minutes": 3,
+            "potential_hourly": 137.14285714285714
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 19,
+      "at_ms": 19168,
+      "stage": "offer",
+      "mode": {
+        "city_only": false,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "190840000000",
+          "version": "7fa2de2a250d3b4a8b09667d",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 500,
+            "pickup_m": 170,
+            "pickup_minutes": 1,
+            "potential_hourly": 6000
+          },
+          "notice": null
+        },
+        {
+          "id": "190840000001",
+          "version": "f2b9c9f98919417e75ee2510",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 32,
+            "pickup_m": 800,
+            "pickup_minutes": 3,
+            "potential_hourly": 137.14285714285714
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 66,
+      "at_ms": 66041,
+      "stage": "offer",
+      "mode": {
+        "city_only": false,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "190840000002",
+          "version": "576e51fea92f3da868ec08b1",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 525,
+            "pickup_m": 450,
+            "pickup_minutes": 2,
+            "potential_hourly": 5250
+          },
+          "notice": null
+        },
+        {
+          "id": "190840000003",
+          "version": "d666a29797352695dfaf482b",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 32,
+            "pickup_m": 800,
+            "pickup_minutes": 3,
+            "potential_hourly": 137.14285714285714
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 131,
+      "at_ms": 131059,
+      "stage": "offer",
+      "mode": {
+        "city_only": false,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "190840000004",
+          "version": "0f9a7dec83f71e402cfb53cb",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 550,
+            "pickup_m": 450,
+            "pickup_minutes": 2,
+            "potential_hourly": 5500
+          },
+          "notice": null
+        },
+        {
+          "id": "190840000005",
+          "version": "a8129eab82538669be089fca",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 390,
+            "pickup_m": 800,
+            "pickup_minutes": 3,
+            "potential_hourly": 1671.4285714285713
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 153,
+      "at_ms": 153054,
+      "stage": "offer",
+      "mode": {
+        "city_only": false,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "190840000005",
+          "version": "aa953c604f9d24c0f465d1c0",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 390,
+            "pickup_m": 800,
+            "pickup_minutes": 3,
+            "potential_hourly": 1671.4285714285713
+          },
+          "notice": {
+            "fare": 460,
+            "pickup_m": 90,
+            "pickup_minutes": 1,
+            "potential_hourly": 2300
+          },
+          "notice_deadline": 1796322096809
+        },
+        {
+          "id": "190840000004",
+          "version": "0f9a7dec83f71e402cfb53cb",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 550,
+            "pickup_m": 450,
+            "pickup_minutes": 2,
+            "potential_hourly": 5500
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 167,
+      "at_ms": 167091,
+      "stage": "offer",
+      "mode": {
+        "city_only": false,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "190840000004",
+          "version": "0f9a7dec83f71e402cfb53cb",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 550,
+            "pickup_m": 450,
+            "pickup_minutes": 2,
+            "potential_hourly": 5500
+          },
+          "notice": null
+        },
+        {
+          "id": "190840000005",
+          "version": "a8129eab82538669be089fca",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 390,
+            "pickup_m": 800,
+            "pickup_minutes": 3,
+            "potential_hourly": 1671.4285714285713
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 196,
+      "at_ms": 196030,
+      "stage": "offer",
+      "mode": {
+        "city_only": false,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "190840000006",
+          "version": "0ba052b75f205eb2da4ccc4d",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 575,
+            "pickup_m": 450,
+            "pickup_minutes": 2,
+            "potential_hourly": 5750
+          },
+          "notice": null
+        },
+        {
+          "id": "190840000007",
+          "version": "50fdfb5ceb18d6bb6f9d80af",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 32,
+            "pickup_m": 800,
+            "pickup_minutes": 3,
+            "potential_hourly": 137.14285714285714
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 214,
+      "at_ms": 214076,
+      "stage": "offer",
+      "mode": {
+        "city_only": false,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "190840000006",
+          "version": "646bf4cc5d9962141258385c",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 575,
+            "pickup_m": 170,
+            "pickup_minutes": 1,
+            "potential_hourly": 6900
+          },
+          "notice": null
+        },
+        {
+          "id": "190840000007",
+          "version": "50fdfb5ceb18d6bb6f9d80af",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 32,
+            "pickup_m": 800,
+            "pickup_minutes": 3,
+            "potential_hourly": 137.14285714285714
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 261,
+      "at_ms": 261061,
+      "stage": "offer",
+      "mode": {
+        "city_only": false,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "190840000008",
+          "version": "856cec9a065c269fd18f9406",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 600,
+            "pickup_m": 450,
+            "pickup_minutes": 2,
+            "potential_hourly": 6000
+          },
+          "notice": null
+        },
+        {
+          "id": "190840000009",
+          "version": "9a71366ffc3049a28350bcdb",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 32,
+            "pickup_m": 800,
+            "pickup_minutes": 3,
+            "potential_hourly": 137.14285714285714
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 271,
+      "at_ms": 271278,
+      "stage": "offer",
+      "mode": {
+        "city_only": false,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "190840000009",
+          "version": "470cb837505bbeb70b5271ca",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 32,
+            "pickup_m": 800,
+            "pickup_minutes": 3,
+            "potential_hourly": 137.14285714285714
+          },
+          "notice": {
+            "fare": 900,
+            "pickup_m": 50,
+            "pickup_minutes": 1,
+            "potential_hourly": 4500
+          },
+          "notice_deadline": 1796322214809
+        },
+        {
+          "id": "190840000008",
+          "version": "856cec9a065c269fd18f9406",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 600,
+            "pickup_m": 450,
+            "pickup_minutes": 2,
+            "potential_hourly": 6000
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 285,
+      "at_ms": 285074,
+      "stage": "offer",
+      "mode": {
+        "city_only": false,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "190840000008",
+          "version": "856cec9a065c269fd18f9406",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 600,
+            "pickup_m": 450,
+            "pickup_minutes": 2,
+            "potential_hourly": 6000
+          },
+          "notice": null
+        },
+        {
+          "id": "190840000009",
+          "version": "9a71366ffc3049a28350bcdb",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 32,
+            "pickup_m": 800,
+            "pickup_minutes": 3,
+            "potential_hourly": 137.14285714285714
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 326,
+      "at_ms": 326050,
+      "stage": "offer",
+      "mode": {
+        "city_only": false,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "190840000010",
+          "version": "6e71742d623016090f79ea8f",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 625,
+            "pickup_m": 450,
+            "pickup_minutes": 2,
+            "potential_hourly": 6250
+          },
+          "notice": null
+        },
+        {
+          "id": "190840000011",
+          "version": "5b4f3230310e1d09cd68c21f",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 32,
+            "pickup_m": 800,
+            "pickup_minutes": 3,
+            "potential_hourly": 137.14285714285714
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 431,
+      "at_ms": 431049,
+      "stage": "offer",
+      "mode": {
+        "city_only": false,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "190840000012",
+          "version": "f5f1ad5adddf798c56d0b357",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 650,
+            "pickup_m": 450,
+            "pickup_minutes": 2,
+            "potential_hourly": 6500
+          },
+          "notice": null
+        },
+        {
+          "id": "190840000013",
+          "version": "e3e81c075b79c5ca8efe7064",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 390,
+            "pickup_m": 800,
+            "pickup_minutes": 3,
+            "potential_hourly": 1671.4285714285713
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 501,
+      "at_ms": 501240,
+      "stage": "offer",
+      "mode": {
+        "city_only": false,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "190840000014",
+          "version": "98f3fb43e774c1bc9d831039",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 675,
+            "pickup_m": 450,
+            "pickup_minutes": 2,
+            "potential_hourly": 6750
+          },
+          "notice": null
+        },
+        {
+          "id": "190840000015",
+          "version": "12cb2ef830cf0487906d39a8",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 32,
+            "pickup_m": 800,
+            "pickup_minutes": 3,
+            "potential_hourly": 137.14285714285714
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 566,
+      "at_ms": 566039,
+      "stage": "offer",
+      "mode": {
+        "city_only": false,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [
+        {
+          "id": "190840000016",
+          "version": "493142c9485accf6b1aced63",
+          "trip_minutes": 4,
+          "feed": {
+            "fare": 700,
+            "pickup_m": 450,
+            "pickup_minutes": 2,
+            "potential_hourly": 7000
+          },
+          "notice": null
+        },
+        {
+          "id": "190840000017",
+          "version": "4f79c91df861199833450078",
+          "trip_minutes": 11,
+          "feed": {
+            "fare": 32,
+            "pickup_m": 800,
+            "pickup_minutes": 3,
+            "potential_hourly": 137.14285714285714
+          },
+          "notice": null
+        }
+      ],
+      "ended": false
+    },
+    {
+      "scheduled_s": 599,
+      "at_ms": 599035,
+      "stage": "offer",
+      "mode": {
+        "city_only": false,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "min_fare": null,
+        "enabled": false,
+        "configuring": false
+      },
+      "candidates": [],
+      "ended": false
+    }
+  ],
+  "commands": [],
+  "audio": [],
+  "errors": [],
+  "session": "6b5d8176-e73c-4b01-a7a7-d41e8b231a90",
+  "server_start": 1796321929.809342,
+  "end_ms": 600187.6755371094,
+  "final_preferences": {
+    "city_only": false,
+    "min_fare": null,
+    "max_pickup_m": null
+  },
+  "download_name": "LEDOROOB_log.csv"
+}

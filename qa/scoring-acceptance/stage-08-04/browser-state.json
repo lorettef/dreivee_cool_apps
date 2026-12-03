@@ -1,0 +1,18 @@
+{
+  "session": "01cddeff-e653-4cc9-915b-5554c424e7db",
+  "initial_start": 1796322542.6681888,
+  "restarted_start": 1796322542.6681888,
+  "before_cutoff": {
+    "stage": "pickup",
+    "order": "908030000000000000000002",
+    "revision": 11,
+    "completed_fares": {
+      "908030000000000000000001": 470
+    },
+    "started_at": 1796322542.6681888
+  },
+  "cutoff": true,
+  "balances": {
+    "908030000000000000000001": 470
+  }
+}

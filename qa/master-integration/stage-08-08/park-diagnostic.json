@@ -1,0 +1,832 @@
+{
+  "speech": [
+    "Выше спрос в районе «Центр». Дорога — 10 минут. Скажи «Поехали туда».",
+    "Пассажир предлагает 500 рублей.",
+    "От ТЦ «Туймаада» до площади Ленина. Предложить 550 рублей?"
+  ],
+  "commands": [],
+  "rated": {
+    "revision": 7,
+    "snapshot_at_ms": 1796335734396.6782,
+    "stage": "offer",
+    "stage_started_at_ms": 1796335734397,
+    "visible": [
+      "market",
+      "theatre",
+      "104",
+      "105",
+      "106",
+      "107",
+      "108",
+      "109",
+      "110",
+      "112",
+      "113",
+      "114",
+      "115",
+      "116",
+      "117",
+      "118",
+      "119",
+      "120",
+      "121"
+    ],
+    "order": null,
+    "price": 0,
+    "ratings": {},
+    "completed_fares": {
+      "111": 510
+    },
+    "completed_trips": {
+      "111": {
+        "pickup": "Якутский цирк",
+        "destination": "Парк «Россия — Моя история»",
+        "completed_at": 1796335734246
+      }
+    },
+    "messages": [],
+    "draft": null,
+    "earnings": {
+      "city_only": false,
+      "work_area": null,
+      "home_direction": null,
+      "enabled": false,
+      "configuring": false,
+      "suggested_fare": null,
+      "min_fare": null,
+      "max_pickup": null,
+      "max_pickup_m": null,
+      "offer": null
+    },
+    "orders": {
+      "104": {
+        "pickup": "Площадь Победы",
+        "destination": "Старый город, «Кружало»",
+        "meeting": "У Триумфальной арки",
+        "pickup_area": "Губинский",
+        "dropoff_area": "Центр",
+        "pickup_m": 1000,
+        "pickup_point": [
+          129.75556,
+          62.03944
+        ],
+        "dropoff_point": [
+          129.74022,
+          62.02477
+        ],
+        "passenger": "Марина",
+        "pickup_minutes": 5,
+        "trip_minutes": 10,
+        "fare": 410,
+        "counter_limit": 460,
+        "id": "104",
+        "suggested_fare": 460,
+        "created_offset": 0
+      },
+      "105": {
+        "pickup": "Крестьянский рынок",
+        "destination": "Якутский цирк",
+        "meeting": "У входа с улицы Лермонтова",
+        "pickup_area": "Октябрьский",
+        "dropoff_area": "Октябрьский",
+        "pickup_m": 1300,
+        "pickup_point": [
+          129.71924,
+          62.03744
+        ],
+        "dropoff_point": [
+          129.72435,
+          62.03245
+        ],
+        "passenger": "Алексей",
+        "pickup_minutes": 6,
+        "trip_minutes": 16,
+        "fare": 580,
+        "counter_limit": 640,
+        "id": "105",
+        "suggested_fare": 640,
+        "created_offset": 0
+      },
+      "106": {
+        "pickup": "Площадь Орджоникидзе",
+        "destination": "Музей имени Ярославского",
+        "meeting": "У площади со стороны улицы Орджоникидзе",
+        "pickup_area": "Центр",
+        "dropoff_area": "Центр",
+        "pickup_m": 100,
+        "pickup_point": [
+          129.7428,
+          62.0337
+        ],
+        "dropoff_point": [
+          129.747,
+          62.0305
+        ],
+        "passenger": "Саша",
+        "pickup_minutes": 3,
+        "trip_minutes": 11,
+        "fare": 390,
+        "counter_limit": 440,
+        "id": "106",
+        "suggested_fare": 440,
+        "created_offset": 0
+      },
+      "107": {
+        "pickup": "Саха театр",
+        "destination": "Набережная Романа Дмитриева",
+        "meeting": "У главного входа в Саха театр",
+        "pickup_area": "Центр",
+        "dropoff_area": "Губинский",
+        "pickup_m": 100,
+        "pickup_point": [
+          129.74194,
+          62.03333
+        ],
+        "dropoff_point": [
+          129.7734,
+          62.03755
+        ],
+        "passenger": "Виктор",
+        "pickup_minutes": 4,
+        "trip_minutes": 15,
+        "fare": 540,
+        "counter_limit": 590,
+        "id": "107",
+        "suggested_fare": 590,
+        "created_offset": 0
+      },
+      "108": {
+        "pickup": "Музей хомуса",
+        "destination": "Национальный художественный музей",
+        "meeting": "У музея на улице Кирова",
+        "pickup_area": "Октябрьский",
+        "dropoff_area": "Центр",
+        "pickup_m": 1300,
+        "pickup_point": [
+          129.71782,
+          62.03322
+        ],
+        "dropoff_point": [
+          129.73215,
+          62.02583
+        ],
+        "passenger": "Елена",
+        "pickup_minutes": 8,
+        "trip_minutes": 12,
+        "fare": 420,
+        "counter_limit": 470,
+        "id": "108",
+        "suggested_fare": 470,
+        "created_offset": 0
+      },
+      "109": {
+        "pickup": "Старый город, «Кружало»",
+        "destination": "Аэропорт Якутск, терминал",
+        "meeting": "У торговых рядов «Кружало»",
+        "pickup_area": "Центр",
+        "dropoff_area": "Аэропорт",
+        "pickup_m": 950,
+        "pickup_point": [
+          129.74022,
+          62.02477
+        ],
+        "dropoff_point": [
+          129.75006,
+          62.08561
+        ],
+        "passenger": "Дмитрий",
+        "pickup_minutes": 9,
+        "trip_minutes": 25,
+        "fare": 640,
+        "counter_limit": 710,
+        "id": "109",
+        "suggested_fare": 710,
+        "created_offset": 0
+      },
+      "110": {
+        "pickup": "Национальный художественный музей",
+        "destination": "Спорткомплекс «Триумф»",
+        "meeting": "У музея со стороны улицы Кирова",
+        "pickup_area": "Центр",
+        "dropoff_area": "Сайсары",
+        "pickup_m": 1000,
+        "pickup_point": [
+          129.73215,
+          62.02583
+        ],
+        "dropoff_point": [
+          129.69872,
+          62.01879
+        ],
+        "passenger": "Ольга",
+        "pickup_minutes": 9,
+        "trip_minutes": 12,
+        "fare": 450,
+        "counter_limit": 500,
+        "id": "110",
+        "suggested_fare": 500,
+        "created_offset": 0
+      },
+      "111": {
+        "id": "111",
+        "fare": 510,
+        "pickup": "Якутский цирк",
+        "meeting": "У входа со стороны улицы Пояркова",
+        "pickup_m": 950,
+        "passenger": "Павел",
+        "destination": "Парк «Россия — Моя история»",
+        "pickup_area": "Октябрьский",
+        "dropoff_area": "Автодорожный",
+        "pickup_point": [
+          129.72435,
+          62.03245
+        ],
+        "trip_minutes": 17,
+        "counter_limit": 570,
+        "dropoff_point": [
+          129.70025,
+          62.00658
+        ],
+        "created_offset": 0,
+        "pickup_minutes": 10,
+        "suggested_fare": 570
+      },
+      "112": {
+        "pickup": "Музей имени Ярославского",
+        "destination": "Музей мамонта СВФУ",
+        "meeting": "У музея на проспекте Ленина, 5/2",
+        "pickup_area": "Центр",
+        "dropoff_area": "Сайсары",
+        "pickup_m": 400,
+        "pickup_point": [
+          129.747,
+          62.0305
+        ],
+        "dropoff_point": [
+          129.70503,
+          62.01704
+        ],
+        "passenger": "Наталья",
+        "pickup_minutes": 8,
+        "trip_minutes": 11,
+        "fare": 430,
+        "counter_limit": 480,
+        "id": "112",
+        "suggested_fare": 480,
+        "created_offset": 0
+      },
+      "113": {
+        "pickup": "Комсомольская площадь",
+        "destination": "Площадь Победы",
+        "meeting": "У памятника на Комсомольской площади",
+        "pickup_area": "Октябрьский",
+        "dropoff_area": "Губинский",
+        "pickup_m": 1400,
+        "pickup_point": [
+          129.71615,
+          62.0359
+        ],
+        "dropoff_point": [
+          129.75556,
+          62.03944
+        ],
+        "passenger": "Сергей",
+        "pickup_minutes": 11,
+        "trip_minutes": 19,
+        "fare": 520,
+        "counter_limit": 580,
+        "id": "113",
+        "suggested_fare": 580,
+        "created_offset": 0
+      },
+      "114": {
+        "pickup": "Парк «Россия — Моя история»",
+        "destination": "Крестьянский рынок",
+        "meeting": "У входа с улицы Ксенофонта Уткина",
+        "pickup_area": "Автодорожный",
+        "dropoff_area": "Октябрьский",
+        "pickup_m": 3700,
+        "pickup_point": [
+          129.70025,
+          62.00658
+        ],
+        "dropoff_point": [
+          129.71924,
+          62.03744
+        ],
+        "passenger": "Ирина",
+        "pickup_minutes": 7,
+        "trip_minutes": 12,
+        "fare": 410,
+        "counter_limit": 460,
+        "id": "114",
+        "suggested_fare": 460,
+        "created_offset": 0
+      },
+      "115": {
+        "pickup": "Музей мамонта СВФУ",
+        "destination": "Музей хомуса",
+        "meeting": "У входа в здание музея СВФУ",
+        "pickup_area": "Сайсары",
+        "dropoff_area": "Октябрьский",
+        "pickup_m": 2650,
+        "pickup_point": [
+          129.70503,
+          62.01704
+        ],
+        "dropoff_point": [
+          129.71782,
+          62.03322
+        ],
+        "passenger": "Максим",
+        "pickup_minutes": 10,
+        "trip_minutes": 18,
+        "fare": 500,
+        "counter_limit": 560,
+        "id": "115",
+        "suggested_fare": 560,
+        "created_offset": 0
+      },
+      "116": {
+        "pickup": "Спорткомплекс «Триумф»",
+        "destination": "Старый город, «Кружало»",
+        "meeting": "У спорткомплекса с улицы Ойунского",
+        "pickup_area": "Сайсары",
+        "dropoff_area": "Центр",
+        "pickup_m": 2800,
+        "pickup_point": [
+          129.69872,
+          62.01879
+        ],
+        "dropoff_point": [
+          129.74022,
+          62.02477
+        ],
+        "passenger": "Татьяна",
+        "pickup_minutes": 10,
+        "trip_minutes": 13,
+        "fare": 460,
+        "counter_limit": 510,
+        "id": "116",
+        "suggested_fare": 510,
+        "created_offset": 0
+      },
+      "117": {
+        "pickup": "Набережная Романа Дмитриева",
+        "destination": "Национальный художественный музей",
+        "meeting": "У начала прогулочной зоны набережной",
+        "pickup_area": "Губинский",
+        "dropoff_area": "Центр",
+        "pickup_m": 1700,
+        "pickup_point": [
+          129.7734,
+          62.03755
+        ],
+        "dropoff_point": [
+          129.73215,
+          62.02583
+        ],
+        "passenger": "Артём",
+        "pickup_minutes": 12,
+        "trip_minutes": 20,
+        "fare": 530,
+        "counter_limit": 590,
+        "id": "117",
+        "suggested_fare": 590,
+        "created_offset": 0
+      },
+      "118": {
+        "pickup": "Музей истории Якутска",
+        "destination": "Музей имени Ярославского",
+        "meeting": "У музея на улице Аммосова",
+        "pickup_area": "Центр",
+        "dropoff_area": "Центр",
+        "pickup_m": 950,
+        "pickup_point": [
+          129.73852,
+          62.02498
+        ],
+        "dropoff_point": [
+          129.747,
+          62.0305
+        ],
+        "passenger": "Юлия",
+        "pickup_minutes": 8,
+        "trip_minutes": 12,
+        "fare": 440,
+        "counter_limit": 490,
+        "id": "118",
+        "suggested_fare": 490,
+        "created_offset": 0
+      },
+      "119": {
+        "pickup": "Дом-музей Аммосова",
+        "destination": "Комсомольская площадь",
+        "meeting": "У входа в дом-музей",
+        "pickup_area": "Центр",
+        "dropoff_area": "Октябрьский",
+        "pickup_m": 950,
+        "pickup_point": [
+          129.73813,
+          62.0251
+        ],
+        "dropoff_point": [
+          129.71615,
+          62.0359
+        ],
+        "passenger": "Роман",
+        "pickup_minutes": 9,
+        "trip_minutes": 17,
+        "fare": 480,
+        "counter_limit": 540,
+        "id": "119",
+        "suggested_fare": 540,
+        "created_offset": 0
+      },
+      "120": {
+        "pickup": "Стадион «Юность»",
+        "destination": "Парк «Россия — Моя история»",
+        "meeting": "У входа на стадион",
+        "pickup_area": "Сайсары",
+        "dropoff_area": "Автодорожный",
+        "pickup_m": 2600,
+        "pickup_point": [
+          129.70064,
+          62.02025
+        ],
+        "dropoff_point": [
+          129.70025,
+          62.00658
+        ],
+        "passenger": "Дарья",
+        "pickup_minutes": 8,
+        "trip_minutes": 11,
+        "fare": 415,
+        "counter_limit": 465,
+        "id": "120",
+        "suggested_fare": 465,
+        "created_offset": 0
+      },
+      "121": {
+        "pickup": "Аэропорт Якутск, терминал",
+        "destination": "Площадь Победы",
+        "meeting": "Со стороны зоны прилёта",
+        "pickup_area": "Аэропорт",
+        "dropoff_area": "Губинский",
+        "pickup_m": 5850,
+        "pickup_point": [
+          129.75006,
+          62.08561
+        ],
+        "dropoff_point": [
+          129.75556,
+          62.03944
+        ],
+        "passenger": "Никита",
+        "pickup_minutes": 11,
+        "trip_minutes": 23,
+        "fare": 655,
+        "counter_limit": 720,
+        "id": "121",
+        "suggested_fare": 720,
+        "created_offset": 0
+      },
+      "market": {
+        "passenger": "Анна",
+        "pickup": "ТЦ «Туймаада»",
+        "destination": "Площадь Ленина",
+        "pickup_area": "Центр",
+        "dropoff_area": "Центр",
+        "pickup_point": [
+          129.728788,
+          62.029408
+        ],
+        "dropoff_point": [
+          129.731495,
+          62.027614
+        ],
+        "fare": 500,
+        "counter_limit": 550,
+        "pickup_m": 1200,
+        "pickup_minutes": 4,
+        "trip_minutes": 9,
+        "meeting": "У главного входа в ТЦ «Туймаада»",
+        "id": "market",
+        "suggested_fare": 550,
+        "notification_expires_at_ms": 1796335745303,
+        "notification_terms": {
+          "fare": 500,
+          "pickup_m": 1200,
+          "pickup_minutes": 4,
+          "suggested_fare": 550,
+          "counter_limit": 550
+        },
+        "created_offset": 0
+      },
+      "theatre": {
+        "passenger": "Иван",
+        "pickup": "Театр оперы и балета",
+        "destination": "Автовокзал",
+        "pickup_area": "Октябрьский",
+        "dropoff_area": "Октябрьский",
+        "pickup_point": [
+          129.719122,
+          62.023015
+        ],
+        "dropoff_point": [
+          129.716624,
+          62.029094
+        ],
+        "fare": 620,
+        "counter_limit": 650,
+        "pickup_m": 2400,
+        "pickup_minutes": 6,
+        "trip_minutes": 14,
+        "meeting": "У главного входа в театр",
+        "id": "theatre",
+        "suggested_fare": 650,
+        "created_offset": 0
+      }
+    },
+    "notification_ids": [
+      "market"
+    ],
+    "smart_order_ids": [
+      "market"
+    ],
+    "feed_ids": [
+      "market",
+      "theatre",
+      "104",
+      "105",
+      "106",
+      "107",
+      "108",
+      "109",
+      "110",
+      "112",
+      "113",
+      "114",
+      "115",
+      "116",
+      "117",
+      "118",
+      "119",
+      "120",
+      "121"
+    ],
+    "replay": {
+      "shift_id": 0,
+      "start": "2026-12-03 16:08:50",
+      "end": "2026-12-04 16:08:50",
+      "started_at": 1796335730.302713
+    },
+    "replay_ended": false,
+    "break_due": false
+  },
+  "browser": {
+    "ready": true,
+    "rects": 1,
+    "hidden": false,
+    "ride": {
+      "relocation": {
+        "district": "Центр",
+        "title": "Лучше в район «Центр»",
+        "detail": "Дорога — 10 мин, ожидание — около 2 мин. Если остаться, ждать примерно 13 мин.",
+        "speech": "Выше спрос в районе «Центр». Дорога — 10 минут. Скажи «Поехали туда»."
+      },
+      "breakDue": false,
+      "replayEnded": false,
+      "stage": "offer"
+    },
+    "flags": [
+      [
+        3,
+        false
+      ],
+      [
+        5,
+        false
+      ],
+      [
+        6,
+        false
+      ],
+      [
+        9,
+        false
+      ],
+      [
+        11,
+        false
+      ],
+      [
+        12,
+        false
+      ],
+      [
+        13,
+        true
+      ],
+      [
+        14,
+        false
+      ],
+      [
+        15,
+        false
+      ],
+      [
+        16,
+        true
+      ],
+      [
+        18,
+        false
+      ],
+      [
+        19,
+        false
+      ],
+      [
+        20,
+        false
+      ],
+      [
+        27,
+        false
+      ],
+      [
+        30,
+        true
+      ],
+      [
+        31,
+        false
+      ],
+      [
+        36,
+        false
+      ],
+      [
+        55,
+        false
+      ],
+      [
+        88,
+        true
+      ],
+      [
+        89,
+        false
+      ],
+      [
+        103,
+        false
+      ],
+      [
+        104,
+        false
+      ],
+      [
+        111,
+        false
+      ],
+      [
+        112,
+        false
+      ],
+      [
+        114,
+        true
+      ],
+      [
+        121,
+        false
+      ],
+      [
+        141,
+        false
+      ],
+      [
+        142,
+        false
+      ]
+    ],
+    "alternateFlags": [
+      [
+        3,
+        false
+      ],
+      [
+        5,
+        false
+      ],
+      [
+        6,
+        false
+      ],
+      [
+        9,
+        false
+      ],
+      [
+        11,
+        false
+      ],
+      [
+        12,
+        false
+      ],
+      [
+        13,
+        true
+      ],
+      [
+        14,
+        false
+      ],
+      [
+        15,
+        false
+      ],
+      [
+        16,
+        true
+      ],
+      [
+        18,
+        false
+      ],
+      [
+        19,
+        false
+      ],
+      [
+        20,
+        false
+      ],
+      [
+        27,
+        false
+      ],
+      [
+        30,
+        true
+      ],
+      [
+        31,
+        false
+      ],
+      [
+        36,
+        false
+      ],
+      [
+        55,
+        false
+      ],
+      [
+        88,
+        true
+      ],
+      [
+        89,
+        false
+      ],
+      [
+        103,
+        false
+      ],
+      [
+        104,
+        false
+      ],
+      [
+        111,
+        false
+      ],
+      [
+        112,
+        false
+      ],
+      [
+        114,
+        true
+      ],
+      [
+        121,
+        false
+      ],
+      [
+        141,
+        false
+      ],
+      [
+        142,
+        false
+      ]
+    ],
+    "openDialogs": []
+  }
+}

@@ -5,13 +5,39 @@ from types import SimpleNamespace
 from contextlib import nullcontext
 from uuid import uuid4
 
+from django.core.cache.backends.locmem import LocMemCache
 from django.test import SimpleTestCase, TestCase
 
 from .demo_api import run_demo
 from .demo_intent import first_phrase, stream_reply
 from .llm_service import parse_reply
 from .models import DemoRide
-from .views import assistant_answer
+from .views import VoiceTranscriptionThrottle, assistant_answer
+
+
+@patch.dict(os.environ, {"DRIVEE_QA_MANUAL_VOICE": "0"})
+class VoiceRateLimitTests(SimpleTestCase):
+    def test_voice_routes_only_throttle_when_enabled(self):
+        routes = (
+            ("transcribe", {}, "multipart/form-data", 10),
+            ("driver", {}, "multipart/form-data", 10),
+            ("synthesize", {}, "application/json", 10),
+            ("answer", {}, "application/json", 10),
+            ("answer", {"demo": {}}, "application/json", 60),
+        )
+        for enabled in (False, True):
+            with self.settings(VOICE_RATE_LIMITS_ENABLED=enabled):
+                for route, body, content_type, limit in routes:
+                    case = (enabled, route, limit)
+                    with self.subTest(case=case), patch.object(
+                        VoiceTranscriptionThrottle, "cache", LocMemCache(str(case), {})
+                    ):
+                        url = f"/api/voice/{route}/"
+                        kwargs = {"content_type": content_type} if content_type == "application/json" else {}
+                        for _ in range(limit):
+                            self.assertEqual(self.client.post(url, body, **kwargs).status_code, 400)
+                        response = self.client.post(url, body, **kwargs)
+                        self.assertEqual(response.status_code, 429 if enabled else 400)
 
 
 @patch.dict(os.environ, {"OPENAI_API_KEY": "test-key", "OPENAI_MODEL": "gpt-6-luna", "LLM_PROVIDER": "openai"})

@@ -1,0 +1,43 @@
+{
+  "files": 21,
+  "rows": 15794372,
+  "groups": 1937,
+  "compression": [
+    "ZSTD"
+  ],
+  "read_only": [
+    true,
+    true
+  ],
+  "shifts": {
+    "61871": {
+      "rows": 2125,
+      "row_groups_read": 70
+    },
+    "19921": {
+      "rows": 8500,
+      "row_groups_read": 54
+    },
+    "63357": {
+      "rows": 7586,
+      "row_groups_read": 51
+    },
+    "32807": {
+      "rows": 57,
+      "row_groups_read": 2
+    },
+    "379": {
+      "rows": 75,
+      "row_groups_read": 4
+    },
+    "56230": {
+      "rows": 1997,
+      "row_groups_read": 46
+    }
+  },
+  "fd_before": 0,
+  "fd_after": 0,
+  "max_open_parquet": 1,
+  "cpu_s": 0.3899510349999997,
+  "rss_kib": 147064
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "file": "log (4).csv",
+    "sha256": "edacd35b35e1089a147ee48405d1b9065aa1b7221c63fb0f80d992c95275fa9f",
+    "rows": 11,
+    "invalid_ts": 0,
+    "invalid_real_ts": 11,
+    "driver_rows_with_bid": 2,
+    "driver_rows_with_bid_without_number": 2
+  },
+  {
+    "file": "log (5).csv",
+    "sha256": "43926f7ee62558ff715502eb46f490a8cd8dced5fdf5e9959add170b852243b5",
+    "rows": 8,
+    "invalid_ts": 0,
+    "invalid_real_ts": 8,
+    "driver_rows_with_bid": 4,
+    "driver_rows_with_bid_without_number": 4
+  }
+]

@@ -61,11 +61,75 @@ NUMBERS = {"одну": 1, "один": 1, "две": 2, "два": 2, "три": 3, 
            "шестьсот пятьдесят": 650}
 
 REQUEST_PREFIX = re.compile(r"^(?:(?:ну|короче|драйви|давай|можешь|можно|пожалуйста) )+")
+STATUS_VALUE = r"(?:занят|занята|свободен|свободна|свободе)"
+STATUS_VERB = (r"(?:поменяй|поменять|поменяю|поменяем|поменяемый|измени|изменить|смени|сменить"
+               r"|переключи|переключить|переведи|перевести|выстави|установи|установить|поставь|поставить)")
+STATUS_OBJECT = r"(?:(?:мой )?статус(?: водителя)?|режим)"
 STATUS_CHANGE = re.compile(
-    r"(?:^| )(?:поменяй|поменяю|поменяем|поменяемый|измени|сменить|смени|переключи|установи|поставь)"
-    r" (?:мне )?(?:(?:мой )?статус (?:на )?|(?:этот )?что я |на )"
-    r"(занят|занята|свободен|свободна)(?: пожалуйста)?$"
+    rf"{STATUS_VERB} (?:пожалуйста )?(?:(?:мне|меня) )?(?:(?:в |на )?{STATUS_OBJECT} (?:на )?|(?:этот )?что я |на )?"
+    rf"({STATUS_VALUE})(?: пожалуйста)?"
 )
+STATUS_REPHRASED = re.compile(
+    rf"(?:статус (?:поменения|{STATUS_VERB}) на ({STATUS_VALUE})"
+    rf"|я (?:сейчас )?({STATUS_VALUE}) (?:можешь )?{STATUS_VERB} статус)"
+)
+STATUS_QUERY = re.compile(
+    r"(?:(?:скажи|покажи|проверь) )?(?:какой (?:у меня |мой )?(?:сейчас )?статус(?: у меня| сейчас)?"
+    r"|я (?:сейчас )?(?:занят или свободен|свободен или занят))"
+)
+STATUS_CHOICE = "Какой статус поставить — «Занят» или «Свободен»?"
+STOP_AUTO_REQUEST = re.compile(
+    r"^(?:мне не (?:нужно|надо) чтобы ты (?:сама )?откликалась|не откликайся(?: сама)?|выключи автоотклики)"
+    r"(?= |$)"
+)
+
+
+def availability_intent(text, phrase, awaiting_choice):
+    request = REQUEST_PREFIX.sub("", phrase.removeprefix("а ").removeprefix("нет "))
+    if awaiting_choice:
+        if request in {"да", "давай"}:
+            return {"action": "clarify_status"}
+        if request in {"нет", "отмена", "оставь как есть"}:
+            return {"action": "read_status"}
+        request = request.removeprefix("на ")
+    if STATUS_QUERY.fullmatch(request) or ("?" in text and re.fullmatch(rf"(?:я (?:сейчас )?)?{STATUS_VALUE}", request)):
+        return {"action": "read_status"}
+    if re.fullmatch(rf"как (?:мне )?{STATUS_VERB} {STATUS_OBJECT}(?: на {STATUS_VALUE})?", request):
+        return {"action": "explain_status"}
+    if re.fullmatch(rf"{STATUS_VERB} (?:мне )?{STATUS_OBJECT}(?: пожалуйста)?", request):
+        return {"action": "clarify_status"}
+    if re.fullmatch(rf"не (?:меняй|переключай|ставь|устанавливай|надо менять) (?:мне )?{STATUS_OBJECT}(?: на {STATUS_VALUE})?", request):
+        return {"action": "read_status"}
+    # A correction after an explicit rejection is a new instruction.
+    request = request.removeprefix("и не надо давай ")
+    correction = re.fullmatch(rf"(?:то )?что сейчас указано что я {STATUS_VALUE} (.+)", request)
+    if correction:
+        request = correction[1]
+    stop_auto = STOP_AUTO_REQUEST.match(request)
+    if stop_auto:
+        request = request[stop_auto.end():].strip().removeprefix("а ").removeprefix("и ")
+        if not request:
+            return {"action": "earnings_stop"}
+    request = re.sub(r"^(?:мне нужно|я хочу) чтобы ты (?:поменяла|изменила|переключила) ", "поменяй ", request)
+    # STT can place two repetitions in one turn, with or without punctuation.
+    words = request.split()
+    half = len(words) // 2
+    if half and words[:half] == words[half:]:
+        request = " ".join(words[:half])
+    # Observed transcription of «смени статус на ...».
+    request = re.sub(r"^в ней статус на ", "смени статус на ", request)
+    match = STATUS_CHANGE.fullmatch(request) or STATUS_REPHRASED.fullmatch(request)
+    if not match and "?" not in text:
+        match = re.fullmatch(rf"(?:я (?:сейчас |уже )?|статус )?({STATUS_VALUE})", request)
+    if match:
+        value = next(value for value in match.groups() if value)
+        command = {"action": "smart_disable" if value in {"занят", "занята"} else "smart_enable"}
+        if stop_auto:
+            command["stop_auto_replies"] = True
+        return command
+    return None
+
+
 FEED_POSITION = re.compile(
     r"(?:(прими|принять|беру|бери|возьми|откликнись|отклони|пропусти) )?(?:на )?"
     r"(?:заказ |заявку )?(первый|первую|второй|вторую)(?: заказ| заявку)?"
@@ -156,8 +220,10 @@ def spoken_bid_amount(text, *, awaiting_bid=False):
 
 
 def can_confirm_early(text):
-    # A closed list of lookups. The normal command endpoint still validates the final transcript and revision.
+    # Match complete phrases. The normal endpoint still validates the trip state and revision.
     phrase = normalize(text)
+    if phrase in PHRASES["arrive"]:
+        return True
     if RECOMMEND.fullmatch(phrase) or phrase in PHRASES["recommend"]:
         return True
     if asks_shift_summary(text):
@@ -201,10 +267,12 @@ def local_intent(text, state):
                 return {"action": "cancel_trip", "order": state["order"], "text": reason[1]}
             if request in {"да", "подтверждаю", "причина отмены"}:
                 return {"action": "request_cancel"}
+    if re.fullmatch(r"(?:нет |а )?(?:можешь )?не отклика(?:йся|ться)(?: сама)?", request):
+        return {"action": "earnings_stop"}
+    availability = availability_intent(text, phrase, state.get("awaiting_status_choice"))
+    if availability:
+        return availability
     if "?" not in text:
-        status_change = STATUS_CHANGE.search(request)
-        if status_change and not request[:status_change.start()].endswith("не"):
-            return {"action": "smart_disable" if status_change[1] in {"занят", "занята"} else "smart_enable"}
         if re.fullmatch(r"(?:(?:начнем|начни|начать|начинаем|открой|открыть|запустим|запусти|запустить) "
                         r"(?:новую )?смену|выйди на линию|выходим на линию)", request):
             return {"action": "shift_start"}
@@ -229,16 +297,17 @@ def local_intent(text, state):
             return {"action": "shift_close"}
         if request in {"обнови ленту", "обнови ленту заказов", "обнови заказы", "обновить ленту"}:
             return {"action": "feed_refresh"}
-        if request in {"занят", "я занят", "поставь занят", "статус занят", "выключи смарт уведомления", "отключи уведомления о новых заказах"}:
+        if request in {"выключи смарт уведомления", "отключи уведомления о новых заказах"}:
             return {"action": "smart_disable"}
-        if request in {"свободен", "я свободен", "поставь свободен", "статус свободен", "включи смарт уведомления", "включи уведомления о новых заказах"}:
+        if request in {"включи смарт уведомления", "включи уведомления о новых заказах"}:
             return {"action": "smart_enable"}
     map_command = demand.local_intent(phrase, state)
     if map_command:
         return map_command
     if RECOMMEND.match(phrase):
         return {"action": "recommend"}
-    if "?" not in text or earnings.START.match(phrase) or earnings.STOP.fullmatch(phrase) or earnings.STATUS.fullmatch(phrase):
+    if ("?" not in text or earnings.START.match(phrase) or earnings.STOP.fullmatch(phrase)
+            or earnings.STATUS.fullmatch(phrase) or earnings.CLEAR_MIN_FARE.fullmatch(phrase)):
         mode_command = earnings.earnings_intent(request if request.startswith("откликайся сама") else phrase, state)
         if mode_command:
             return mode_command
@@ -278,6 +347,8 @@ def local_intent(text, state):
                 return {**state["pending"], "order": reply_order[1]}
         if CLOSE_DIALOG.fullmatch(request):
             return {"action": "conversation_end"}
+        if stage == "trip" and request == "мы на месте" and "?" not in text:
+            return {"action": "finish"}
         if request in ARRIVAL:
             if stage == "pickup" and "?" not in text:
                 return {"action": "arrive"}
@@ -496,8 +567,13 @@ def prepare_recommendation(text, state, *, use_model, request_id, streaming=Fals
 def interpret(text, state, history, streaming, request_id):
     phrase = normalize(text)
     request = REQUEST_PREFIX.sub("", phrase)
+    if request in {"спасибо", "большое спасибо", "спасибо тебе", "благодарю"}:
+        return None, {"text": "Пожалуйста.", "tts_text": "Пожалуйста."}
     if request == "сколько осталось до завершения поездки":
         reply = "Оставшееся время поездки сейчас недоступно."
+        return None, {"text": reply, "tts_text": reply}
+    if "?" in text and state["stage"] in {"pickup", "waiting", "trip"} and request in {"отменить поездку", "отменить заказ"}:
+        reply = "Для отмены скажи «Отмени поездку» и назови причину."
         return None, {"text": reply, "tts_text": reply}
     if TRIP_ACTION.match(request) and (
         request.startswith("не ") or TRIP_CORRECTION.search(request)
@@ -591,6 +667,10 @@ def interpret(text, state, history, streaming, request_id):
         if streaming:
             yield "working", {}
         cmd, reply = yield from harness.run_turn(request, messages, context, observations, schemas, orders=orders)
+        if (cmd and cmd["action"] in {"earnings_configure", "earnings_clarify", "earnings_stop"}
+                and re.search(r"\bстатус\w*\b", phrase)
+                and not re.search(r"\b(?:авто\s*)?откли[кчц]|\bрежим заработка\b", phrase)):
+            return {"action": "clarify_status"}, None
         if cmd and cmd["action"] == "break_advice":
             evidence = normalize(cmd.get("evidence") or "")
             if not FATIGUE_EVIDENCE.search(evidence) or f" {evidence} " not in f" {phrase} ":
@@ -616,6 +696,10 @@ def interpret(text, state, history, streaming, request_id):
 def full_instructions():
     return system_instructions() + (
         "\nПонимай команды и вопросы водителя. Для явной команды вызови соответствующий инструмент. "
+        "Доступность водителя («Занят» или «Свободен») и автоотклики — разные настройки. "
+        "Меняй доступность через availability_smart_enable или availability_smart_disable только по просьбе водителя. "
+        "Вопрос о текущем статусе передай availability_read_status. Если новый статус неясен, уточни его. "
+        "Не утверждай, что статус изменился, без вызова инструмента. "
         "Для вопросов о том, как выполнить действие, или при отрицании отвечай словами. "
         "Если неизвестен адресат, сумма или действие, задай уточнение. "
         "Вызови conversation_break_advice, только если из текущей реплики ясно, "
@@ -630,8 +714,8 @@ def full_instructions():
         "даже если говорит «Давай на этом закончим, дальше я сам». "
         "Просьбы закончить поездку, отключить автоотклики или отменить маршрут относятся к своим инструментам. "
         "Не завершай диалог по одной благодарности, вопросу о функции или цитате. "
-        "Начало смены выводит водителя на линию и запускает автоматические отклики по сохранённым условиям. "
-        "Если минимальная сумма неизвестна, приложение сначала спрашивает её у водителя. "
+        "Начало смены выводит водителя на линию. Для включения автооткликов нужна отдельная просьба водителя. "
+        "При такой просьбе без суммы приложение предлагает подтвердить сохранённый или рекомендуемый минимум. "
         "Не сообщай, что смена началась или режим изменился, если сервер не выполнил команду. "
         "При вопросе включены ли автоматические отклики используй earnings_status. "
         "В этом симуляторе есть автоотклик: помощница сама откликается, торгуется и пропускает заказы. "

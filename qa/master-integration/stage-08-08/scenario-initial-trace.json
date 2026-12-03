@@ -1,0 +1,3737 @@
+{
+  "actions": [
+    {
+      "text": "Сколько ехать до пассажира",
+      "before": {
+        "revision": 1,
+        "snapshot_at_ms": 1796334251034.5305,
+        "stage": "offer",
+        "visible": [
+          "908070000000000000000000",
+          "908070000000000000000001"
+        ],
+        "order": null,
+        "price": 0,
+        "ratings": {},
+        "completed_fares": {},
+        "messages": [],
+        "draft": null,
+        "earnings": {
+          "city_only": false,
+          "work_area": null,
+          "home_direction": null,
+          "enabled": false,
+          "configuring": false,
+          "suggested_fare": null,
+          "min_fare": null,
+          "max_pickup": null,
+          "max_pickup_m": null,
+          "offer": null
+        },
+        "orders": {
+          "908070000000000000000000": {
+            "id": "908070000000000000000000",
+            "fare": 480,
+            "pickup": "Зона 1",
+            "meeting": "Подача в зоне 1",
+            "passenger": "Заказ №908070000000000000000000",
+            "destination": "Зона 2",
+            "pickup_area": 1,
+            "dropoff_area": 2,
+            "pickup_point": null,
+            "trip_minutes": 4,
+            "counter_limit": 552,
+            "dropoff_point": null,
+            "suggested_fare": 480,
+            "pickup_m": 490,
+            "pickup_minutes": 2,
+            "feed_occurrence": 0,
+            "created_offset": -1,
+            "on_way_zones": [
+              2,
+              3
+            ]
+          },
+          "908070000000000000000001": {
+            "id": "908070000000000000000001",
+            "fare": 75,
+            "pickup": "Зона 2",
+            "meeting": "Подача в зоне 2",
+            "passenger": "Заказ №908070000000000000000001",
+            "destination": "Зона 3",
+            "pickup_area": 2,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 11,
+            "counter_limit": 86,
+            "dropoff_point": null,
+            "suggested_fare": 75,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "feed_occurrence": 0,
+            "created_offset": -1,
+            "on_way_zones": [
+              3
+            ]
+          }
+        },
+        "order_versions": {
+          "908070000000000000000000": "37ef78a620a004077404adf7",
+          "908070000000000000000001": "fdafe047539efdeb949323e0"
+        },
+        "notification_ids": [],
+        "smart_order_ids": [],
+        "feed_ids": [
+          "908070000000000000000000",
+          "908070000000000000000001"
+        ],
+        "recorded_sources": {
+          "frame": {
+            "offset": 0,
+            "orders": [
+              {
+                "order_id": "908070000000000000000000",
+                "pickup_m": 490,
+                "price": 480
+              },
+              {
+                "order_id": "908070000000000000000001",
+                "pickup_m": 1250,
+                "price": 75
+              }
+            ]
+          },
+          "notifications": []
+        },
+        "replay": {
+          "shift_id": -1,
+          "start": "2026-12-06 23:56:00",
+          "end": "2026-12-07 00:05:59",
+          "started_at": 1796334245.6918006,
+          "competition": true
+        },
+        "replay_ended": false,
+        "break_due": false
+      },
+      "at": 1796334251529
+    },
+    {
+      "text": "Бери",
+      "before": {
+        "revision": 1,
+        "snapshot_at_ms": 1796334254276.716,
+        "stage": "offer",
+        "visible": [
+          "908070000000000000000000",
+          "908070000000000000000001"
+        ],
+        "order": null,
+        "price": 0,
+        "ratings": {},
+        "completed_fares": {},
+        "messages": [],
+        "draft": null,
+        "earnings": {
+          "city_only": false,
+          "work_area": null,
+          "home_direction": null,
+          "enabled": false,
+          "configuring": false,
+          "suggested_fare": null,
+          "min_fare": null,
+          "max_pickup": null,
+          "max_pickup_m": null,
+          "offer": null
+        },
+        "orders": {
+          "908070000000000000000000": {
+            "id": "908070000000000000000000",
+            "fare": 480,
+            "pickup": "Зона 1",
+            "meeting": "Подача в зоне 1",
+            "passenger": "Заказ №908070000000000000000000",
+            "destination": "Зона 2",
+            "pickup_area": 1,
+            "dropoff_area": 2,
+            "pickup_point": null,
+            "trip_minutes": 4,
+            "counter_limit": 552,
+            "dropoff_point": null,
+            "suggested_fare": 480,
+            "pickup_m": 490,
+            "pickup_minutes": 2,
+            "feed_occurrence": 0,
+            "created_offset": -1,
+            "on_way_zones": [
+              2,
+              3
+            ]
+          },
+          "908070000000000000000001": {
+            "id": "908070000000000000000001",
+            "fare": 75,
+            "pickup": "Зона 2",
+            "meeting": "Подача в зоне 2",
+            "passenger": "Заказ №908070000000000000000001",
+            "destination": "Зона 3",
+            "pickup_area": 2,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 11,
+            "counter_limit": 86,
+            "dropoff_point": null,
+            "suggested_fare": 75,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "feed_occurrence": 0,
+            "created_offset": -1,
+            "on_way_zones": [
+              3
+            ]
+          }
+        },
+        "order_versions": {
+          "908070000000000000000000": "37ef78a620a004077404adf7",
+          "908070000000000000000001": "fdafe047539efdeb949323e0"
+        },
+        "notification_ids": [],
+        "smart_order_ids": [],
+        "feed_ids": [
+          "908070000000000000000000",
+          "908070000000000000000001"
+        ],
+        "recorded_sources": {
+          "frame": {
+            "offset": 0,
+            "orders": [
+              {
+                "order_id": "908070000000000000000000",
+                "pickup_m": 490,
+                "price": 480
+              },
+              {
+                "order_id": "908070000000000000000001",
+                "pickup_m": 1250,
+                "price": 75
+              }
+            ]
+          },
+          "notifications": []
+        },
+        "replay": {
+          "shift_id": -1,
+          "start": "2026-12-06 23:56:00",
+          "end": "2026-12-07 00:05:59",
+          "started_at": 1796334245.6918006,
+          "competition": true
+        },
+        "replay_ended": false,
+        "break_due": false
+      },
+      "at": 1796334254758,
+      "after": {
+        "revision": 2,
+        "snapshot_at_ms": 1796334256157.933,
+        "stage": "offer",
+        "visible": [
+          "908070000000000000000001"
+        ],
+        "order": null,
+        "price": 0,
+        "ratings": {},
+        "completed_fares": {},
+        "messages": [],
+        "draft": null,
+        "earnings": {
+          "city_only": false,
+          "work_area": null,
+          "home_direction": null,
+          "enabled": false,
+          "configuring": false,
+          "suggested_fare": null,
+          "min_fare": null,
+          "max_pickup": null,
+          "max_pickup_m": null,
+          "offer": {
+            "order": "908070000000000000000000",
+            "price": 480
+          }
+        },
+        "orders": {
+          "908070000000000000000000": {
+            "id": "908070000000000000000000",
+            "fare": 480,
+            "pickup": "Зона 1",
+            "meeting": "Подача в зоне 1",
+            "pickup_m": 490,
+            "passenger": "Заказ №908070000000000000000000",
+            "destination": "Зона 2",
+            "pickup_area": 1,
+            "dropoff_area": 2,
+            "on_way_zones": [
+              2,
+              3
+            ],
+            "pickup_point": null,
+            "trip_minutes": 4,
+            "counter_limit": 552,
+            "dropoff_point": null,
+            "created_offset": -1,
+            "pickup_minutes": 2,
+            "suggested_fare": 480,
+            "feed_occurrence": 0
+          },
+          "908070000000000000000001": {
+            "id": "908070000000000000000001",
+            "fare": 75,
+            "pickup": "Зона 2",
+            "meeting": "Подача в зоне 2",
+            "passenger": "Заказ №908070000000000000000001",
+            "destination": "Зона 3",
+            "pickup_area": 2,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 11,
+            "counter_limit": 86,
+            "dropoff_point": null,
+            "suggested_fare": 75,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "feed_occurrence": 0,
+            "created_offset": -1,
+            "on_way_zones": [
+              3
+            ]
+          }
+        },
+        "order_versions": {
+          "908070000000000000000001": "fdafe047539efdeb949323e0"
+        },
+        "notification_ids": [],
+        "smart_order_ids": [],
+        "feed_ids": [
+          "908070000000000000000001"
+        ],
+        "recorded_sources": {
+          "frame": {
+            "offset": 0,
+            "orders": [
+              {
+                "order_id": "908070000000000000000000",
+                "pickup_m": 490,
+                "price": 480
+              },
+              {
+                "order_id": "908070000000000000000001",
+                "pickup_m": 1250,
+                "price": 75
+              }
+            ]
+          },
+          "notifications": []
+        },
+        "replay": {
+          "shift_id": -1,
+          "start": "2026-12-06 23:56:00",
+          "end": "2026-12-07 00:05:59",
+          "started_at": 1796334245.6918006,
+          "competition": true
+        },
+        "replay_ended": false,
+        "break_due": false
+      }
+    },
+    {
+      "text": "Я на месте",
+      "before": {
+        "revision": 3,
+        "snapshot_at_ms": 1796334263272.8276,
+        "stage": "pickup",
+        "stage_started_at_ms": 1796334258468,
+        "visible": [
+          "908070000000000000000001"
+        ],
+        "order": "908070000000000000000000",
+        "price": 480,
+        "ratings": {},
+        "completed_fares": {},
+        "messages": [],
+        "draft": null,
+        "earnings": {
+          "city_only": false,
+          "work_area": null,
+          "home_direction": null,
+          "enabled": false,
+          "configuring": false,
+          "suggested_fare": null,
+          "min_fare": null,
+          "max_pickup": null,
+          "max_pickup_m": null,
+          "offer": null
+        },
+        "orders": {
+          "908070000000000000000000": {
+            "id": "908070000000000000000000",
+            "fare": 480,
+            "pickup": "Зона 1",
+            "meeting": "Подача в зоне 1",
+            "pickup_m": 490,
+            "passenger": "Заказ №908070000000000000000000",
+            "destination": "Зона 2",
+            "pickup_area": 1,
+            "dropoff_area": 2,
+            "on_way_zones": [
+              2,
+              3
+            ],
+            "pickup_point": null,
+            "trip_minutes": 4,
+            "counter_limit": 552,
+            "dropoff_point": null,
+            "created_offset": -1,
+            "pickup_minutes": 2,
+            "suggested_fare": 480,
+            "feed_occurrence": 0
+          },
+          "908070000000000000000001": {
+            "id": "908070000000000000000001",
+            "fare": 75,
+            "pickup": "Зона 2",
+            "meeting": "Подача в зоне 2",
+            "passenger": "Заказ №908070000000000000000001",
+            "destination": "Зона 3",
+            "pickup_area": 2,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 11,
+            "counter_limit": 86,
+            "dropoff_point": null,
+            "suggested_fare": 75,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "feed_occurrence": 0,
+            "created_offset": -1,
+            "on_way_zones": [
+              3
+            ]
+          }
+        },
+        "order_versions": {
+          "908070000000000000000001": "fdafe047539efdeb949323e0"
+        },
+        "notification_ids": [],
+        "smart_order_ids": [],
+        "feed_ids": [
+          "908070000000000000000001"
+        ],
+        "recorded_sources": {
+          "frame": {
+            "offset": 0,
+            "orders": [
+              {
+                "order_id": "908070000000000000000000",
+                "pickup_m": 490,
+                "price": 480
+              },
+              {
+                "order_id": "908070000000000000000001",
+                "pickup_m": 1250,
+                "price": 75
+              }
+            ]
+          },
+          "notifications": []
+        },
+        "replay": {
+          "shift_id": -1,
+          "start": "2026-12-06 23:56:00",
+          "end": "2026-12-07 00:05:59",
+          "started_at": 1796334245.6918006,
+          "competition": true
+        },
+        "replay_ended": false,
+        "break_due": false
+      },
+      "at": 1796334263720,
+      "after": {
+        "revision": 4,
+        "snapshot_at_ms": 1796334265126.5085,
+        "stage": "waiting",
+        "stage_started_at_ms": 1796334265011,
+        "visible": [
+          "908070000000000000000001"
+        ],
+        "order": "908070000000000000000000",
+        "price": 480,
+        "ratings": {},
+        "completed_fares": {},
+        "messages": [],
+        "draft": null,
+        "earnings": {
+          "city_only": false,
+          "work_area": null,
+          "home_direction": null,
+          "enabled": false,
+          "configuring": false,
+          "suggested_fare": null,
+          "min_fare": null,
+          "max_pickup": null,
+          "max_pickup_m": null,
+          "offer": null
+        },
+        "orders": {
+          "908070000000000000000000": {
+            "id": "908070000000000000000000",
+            "fare": 480,
+            "pickup": "Зона 1",
+            "meeting": "Подача в зоне 1",
+            "pickup_m": 490,
+            "passenger": "Заказ №908070000000000000000000",
+            "destination": "Зона 2",
+            "pickup_area": 1,
+            "dropoff_area": 2,
+            "on_way_zones": [
+              2,
+              3
+            ],
+            "pickup_point": null,
+            "trip_minutes": 4,
+            "counter_limit": 552,
+            "dropoff_point": null,
+            "created_offset": -1,
+            "pickup_minutes": 2,
+            "suggested_fare": 480,
+            "feed_occurrence": 0
+          },
+          "908070000000000000000001": {
+            "id": "908070000000000000000001",
+            "fare": 75,
+            "pickup": "Зона 2",
+            "meeting": "Подача в зоне 2",
+            "passenger": "Заказ №908070000000000000000001",
+            "destination": "Зона 3",
+            "pickup_area": 2,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 11,
+            "counter_limit": 86,
+            "dropoff_point": null,
+            "suggested_fare": 75,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "feed_occurrence": 0,
+            "created_offset": -1,
+            "on_way_zones": [
+              3
+            ]
+          }
+        },
+        "order_versions": {
+          "908070000000000000000001": "fdafe047539efdeb949323e0"
+        },
+        "notification_ids": [],
+        "smart_order_ids": [],
+        "feed_ids": [
+          "908070000000000000000001"
+        ],
+        "recorded_sources": {
+          "frame": {
+            "offset": 0,
+            "orders": [
+              {
+                "order_id": "908070000000000000000000",
+                "pickup_m": 490,
+                "price": 480
+              },
+              {
+                "order_id": "908070000000000000000001",
+                "pickup_m": 1250,
+                "price": 75
+              }
+            ]
+          },
+          "notifications": []
+        },
+        "replay": {
+          "shift_id": -1,
+          "start": "2026-12-06 23:56:00",
+          "end": "2026-12-07 00:05:59",
+          "started_at": 1796334245.6918006,
+          "competition": true
+        },
+        "replay_ended": false,
+        "break_due": false
+      }
+    },
+    {
+      "text": "Поехали",
+      "before": {
+        "revision": 4,
+        "snapshot_at_ms": 1796334268552.3096,
+        "stage": "waiting",
+        "stage_started_at_ms": 1796334265011,
+        "visible": [
+          "908070000000000000000001"
+        ],
+        "order": "908070000000000000000000",
+        "price": 480,
+        "ratings": {},
+        "completed_fares": {},
+        "messages": [],
+        "draft": null,
+        "earnings": {
+          "city_only": false,
+          "work_area": null,
+          "home_direction": null,
+          "enabled": false,
+          "configuring": false,
+          "suggested_fare": null,
+          "min_fare": null,
+          "max_pickup": null,
+          "max_pickup_m": null,
+          "offer": null
+        },
+        "orders": {
+          "908070000000000000000000": {
+            "id": "908070000000000000000000",
+            "fare": 480,
+            "pickup": "Зона 1",
+            "meeting": "Подача в зоне 1",
+            "pickup_m": 490,
+            "passenger": "Заказ №908070000000000000000000",
+            "destination": "Зона 2",
+            "pickup_area": 1,
+            "dropoff_area": 2,
+            "on_way_zones": [
+              2,
+              3
+            ],
+            "pickup_point": null,
+            "trip_minutes": 4,
+            "counter_limit": 552,
+            "dropoff_point": null,
+            "created_offset": -1,
+            "pickup_minutes": 2,
+            "suggested_fare": 480,
+            "feed_occurrence": 0
+          },
+          "908070000000000000000001": {
+            "id": "908070000000000000000001",
+            "fare": 75,
+            "pickup": "Зона 2",
+            "meeting": "Подача в зоне 2",
+            "passenger": "Заказ №908070000000000000000001",
+            "destination": "Зона 3",
+            "pickup_area": 2,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 11,
+            "counter_limit": 86,
+            "dropoff_point": null,
+            "suggested_fare": 75,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "feed_occurrence": 0,
+            "created_offset": -1,
+            "on_way_zones": [
+              3
+            ]
+          }
+        },
+        "order_versions": {
+          "908070000000000000000001": "fdafe047539efdeb949323e0"
+        },
+        "notification_ids": [],
+        "smart_order_ids": [],
+        "feed_ids": [
+          "908070000000000000000001"
+        ],
+        "recorded_sources": {
+          "frame": {
+            "offset": 0,
+            "orders": [
+              {
+                "order_id": "908070000000000000000000",
+                "pickup_m": 490,
+                "price": 480
+              },
+              {
+                "order_id": "908070000000000000000001",
+                "pickup_m": 1250,
+                "price": 75
+              }
+            ]
+          },
+          "notifications": []
+        },
+        "replay": {
+          "shift_id": -1,
+          "start": "2026-12-06 23:56:00",
+          "end": "2026-12-07 00:05:59",
+          "started_at": 1796334245.6918006,
+          "competition": true
+        },
+        "replay_ended": false,
+        "break_due": false
+      },
+      "at": 1796334268980,
+      "after": {
+        "revision": 5,
+        "snapshot_at_ms": 1796334270417.2725,
+        "stage": "trip",
+        "stage_started_at_ms": 1796334270296,
+        "visible": [
+          "908070000000000000000001"
+        ],
+        "order": "908070000000000000000000",
+        "price": 480,
+        "ratings": {},
+        "completed_fares": {},
+        "messages": [],
+        "draft": null,
+        "earnings": {
+          "city_only": false,
+          "work_area": null,
+          "home_direction": null,
+          "enabled": false,
+          "configuring": false,
+          "suggested_fare": null,
+          "min_fare": null,
+          "max_pickup": null,
+          "max_pickup_m": null,
+          "offer": null
+        },
+        "orders": {
+          "908070000000000000000000": {
+            "id": "908070000000000000000000",
+            "fare": 480,
+            "pickup": "Зона 1",
+            "meeting": "Подача в зоне 1",
+            "pickup_m": 490,
+            "passenger": "Заказ №908070000000000000000000",
+            "destination": "Зона 2",
+            "pickup_area": 1,
+            "dropoff_area": 2,
+            "on_way_zones": [
+              2,
+              3
+            ],
+            "pickup_point": null,
+            "trip_minutes": 4,
+            "counter_limit": 552,
+            "dropoff_point": null,
+            "created_offset": -1,
+            "pickup_minutes": 2,
+            "suggested_fare": 480,
+            "feed_occurrence": 0
+          },
+          "908070000000000000000001": {
+            "id": "908070000000000000000001",
+            "fare": 75,
+            "pickup": "Зона 2",
+            "meeting": "Подача в зоне 2",
+            "passenger": "Заказ №908070000000000000000001",
+            "destination": "Зона 3",
+            "pickup_area": 2,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 11,
+            "counter_limit": 86,
+            "dropoff_point": null,
+            "suggested_fare": 75,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "feed_occurrence": 0,
+            "created_offset": -1,
+            "on_way_zones": [
+              3
+            ]
+          }
+        },
+        "order_versions": {
+          "908070000000000000000001": "fdafe047539efdeb949323e0"
+        },
+        "notification_ids": [],
+        "smart_order_ids": [],
+        "feed_ids": [
+          "908070000000000000000001"
+        ],
+        "recorded_sources": {
+          "frame": {
+            "offset": 0,
+            "orders": [
+              {
+                "order_id": "908070000000000000000000",
+                "pickup_m": 490,
+                "price": 480
+              },
+              {
+                "order_id": "908070000000000000000001",
+                "pickup_m": 1250,
+                "price": 75
+              }
+            ]
+          },
+          "notifications": []
+        },
+        "replay": {
+          "shift_id": -1,
+          "start": "2026-12-06 23:56:00",
+          "end": "2026-12-07 00:05:59",
+          "started_at": 1796334245.6918006,
+          "competition": true
+        },
+        "replay_ended": false,
+        "break_due": false
+      }
+    },
+    {
+      "text": "Мы на месте",
+      "before": {
+        "revision": 5,
+        "snapshot_at_ms": 1796334273308.2405,
+        "stage": "trip",
+        "stage_started_at_ms": 1796334270296,
+        "visible": [
+          "908070000000000000000001"
+        ],
+        "order": "908070000000000000000000",
+        "price": 480,
+        "ratings": {},
+        "completed_fares": {},
+        "messages": [],
+        "draft": null,
+        "earnings": {
+          "city_only": false,
+          "work_area": null,
+          "home_direction": null,
+          "enabled": false,
+          "configuring": false,
+          "suggested_fare": null,
+          "min_fare": null,
+          "max_pickup": null,
+          "max_pickup_m": null,
+          "offer": null
+        },
+        "orders": {
+          "908070000000000000000000": {
+            "id": "908070000000000000000000",
+            "fare": 480,
+            "pickup": "Зона 1",
+            "meeting": "Подача в зоне 1",
+            "pickup_m": 490,
+            "passenger": "Заказ №908070000000000000000000",
+            "destination": "Зона 2",
+            "pickup_area": 1,
+            "dropoff_area": 2,
+            "on_way_zones": [
+              2,
+              3
+            ],
+            "pickup_point": null,
+            "trip_minutes": 4,
+            "counter_limit": 552,
+            "dropoff_point": null,
+            "created_offset": -1,
+            "pickup_minutes": 2,
+            "suggested_fare": 480,
+            "feed_occurrence": 0
+          },
+          "908070000000000000000001": {
+            "id": "908070000000000000000001",
+            "fare": 75,
+            "pickup": "Зона 2",
+            "meeting": "Подача в зоне 2",
+            "passenger": "Заказ №908070000000000000000001",
+            "destination": "Зона 3",
+            "pickup_area": 2,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 11,
+            "counter_limit": 86,
+            "dropoff_point": null,
+            "suggested_fare": 75,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "feed_occurrence": 0,
+            "created_offset": -1,
+            "on_way_zones": [
+              3
+            ]
+          }
+        },
+        "order_versions": {
+          "908070000000000000000001": "fdafe047539efdeb949323e0"
+        },
+        "notification_ids": [],
+        "smart_order_ids": [],
+        "feed_ids": [
+          "908070000000000000000001"
+        ],
+        "recorded_sources": {
+          "frame": {
+            "offset": 0,
+            "orders": [
+              {
+                "order_id": "908070000000000000000000",
+                "pickup_m": 490,
+                "price": 480
+              },
+              {
+                "order_id": "908070000000000000000001",
+                "pickup_m": 1250,
+                "price": 75
+              }
+            ]
+          },
+          "notifications": []
+        },
+        "replay": {
+          "shift_id": -1,
+          "start": "2026-12-06 23:56:00",
+          "end": "2026-12-07 00:05:59",
+          "started_at": 1796334245.6918006,
+          "competition": true
+        },
+        "replay_ended": false,
+        "break_due": false
+      },
+      "at": 1796334273717,
+      "after": {
+        "revision": 6,
+        "snapshot_at_ms": 1796334275195.1257,
+        "stage": "trip",
+        "stage_started_at_ms": 1796334270296,
+        "trip_prompt": "finish",
+        "visible": [
+          "908070000000000000000001"
+        ],
+        "order": "908070000000000000000000",
+        "price": 480,
+        "ratings": {},
+        "completed_fares": {},
+        "messages": [],
+        "draft": null,
+        "earnings": {
+          "city_only": false,
+          "work_area": null,
+          "home_direction": null,
+          "enabled": false,
+          "configuring": false,
+          "suggested_fare": null,
+          "min_fare": null,
+          "max_pickup": null,
+          "max_pickup_m": null,
+          "offer": null
+        },
+        "orders": {
+          "908070000000000000000000": {
+            "id": "908070000000000000000000",
+            "fare": 480,
+            "pickup": "Зона 1",
+            "meeting": "Подача в зоне 1",
+            "pickup_m": 490,
+            "passenger": "Заказ №908070000000000000000000",
+            "destination": "Зона 2",
+            "pickup_area": 1,
+            "dropoff_area": 2,
+            "on_way_zones": [
+              2,
+              3
+            ],
+            "pickup_point": null,
+            "trip_minutes": 4,
+            "counter_limit": 552,
+            "dropoff_point": null,
+            "created_offset": -1,
+            "pickup_minutes": 2,
+            "suggested_fare": 480,
+            "feed_occurrence": 0
+          },
+          "908070000000000000000001": {
+            "id": "908070000000000000000001",
+            "fare": 75,
+            "pickup": "Зона 2",
+            "meeting": "Подача в зоне 2",
+            "passenger": "Заказ №908070000000000000000001",
+            "destination": "Зона 3",
+            "pickup_area": 2,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 11,
+            "counter_limit": 86,
+            "dropoff_point": null,
+            "suggested_fare": 75,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "feed_occurrence": 0,
+            "created_offset": -1,
+            "on_way_zones": [
+              3
+            ]
+          }
+        },
+        "order_versions": {
+          "908070000000000000000001": "fdafe047539efdeb949323e0"
+        },
+        "notification_ids": [],
+        "smart_order_ids": [],
+        "feed_ids": [
+          "908070000000000000000001"
+        ],
+        "recorded_sources": {
+          "frame": {
+            "offset": 0,
+            "orders": [
+              {
+                "order_id": "908070000000000000000000",
+                "pickup_m": 490,
+                "price": 480
+              },
+              {
+                "order_id": "908070000000000000000001",
+                "pickup_m": 1250,
+                "price": 75
+              }
+            ]
+          },
+          "notifications": []
+        },
+        "replay": {
+          "shift_id": -1,
+          "start": "2026-12-06 23:56:00",
+          "end": "2026-12-07 00:05:59",
+          "started_at": 1796334245.6918006,
+          "competition": true
+        },
+        "replay_ended": false,
+        "break_due": false
+      }
+    },
+    {
+      "text": "Нет",
+      "before": {
+        "revision": 6,
+        "snapshot_at_ms": 1796334276959.0747,
+        "stage": "trip",
+        "stage_started_at_ms": 1796334270296,
+        "trip_prompt": "finish",
+        "visible": [
+          "908070000000000000000001"
+        ],
+        "order": "908070000000000000000000",
+        "price": 480,
+        "ratings": {},
+        "completed_fares": {},
+        "messages": [],
+        "draft": null,
+        "earnings": {
+          "city_only": false,
+          "work_area": null,
+          "home_direction": null,
+          "enabled": false,
+          "configuring": false,
+          "suggested_fare": null,
+          "min_fare": null,
+          "max_pickup": null,
+          "max_pickup_m": null,
+          "offer": null
+        },
+        "orders": {
+          "908070000000000000000000": {
+            "id": "908070000000000000000000",
+            "fare": 480,
+            "pickup": "Зона 1",
+            "meeting": "Подача в зоне 1",
+            "pickup_m": 490,
+            "passenger": "Заказ №908070000000000000000000",
+            "destination": "Зона 2",
+            "pickup_area": 1,
+            "dropoff_area": 2,
+            "on_way_zones": [
+              2,
+              3
+            ],
+            "pickup_point": null,
+            "trip_minutes": 4,
+            "counter_limit": 552,
+            "dropoff_point": null,
+            "created_offset": -1,
+            "pickup_minutes": 2,
+            "suggested_fare": 480,
+            "feed_occurrence": 0
+          },
+          "908070000000000000000001": {
+            "id": "908070000000000000000001",
+            "fare": 75,
+            "pickup": "Зона 2",
+            "meeting": "Подача в зоне 2",
+            "passenger": "Заказ №908070000000000000000001",
+            "destination": "Зона 3",
+            "pickup_area": 2,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 11,
+            "counter_limit": 86,
+            "dropoff_point": null,
+            "suggested_fare": 75,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "feed_occurrence": 0,
+            "created_offset": -1,
+            "on_way_zones": [
+              3
+            ]
+          }
+        },
+        "order_versions": {
+          "908070000000000000000001": "fdafe047539efdeb949323e0"
+        },
+        "notification_ids": [],
+        "smart_order_ids": [],
+        "feed_ids": [
+          "908070000000000000000001"
+        ],
+        "recorded_sources": {
+          "frame": {
+            "offset": 0,
+            "orders": [
+              {
+                "order_id": "908070000000000000000000",
+                "pickup_m": 490,
+                "price": 480
+              },
+              {
+                "order_id": "908070000000000000000001",
+                "pickup_m": 1250,
+                "price": 75
+              }
+            ]
+          },
+          "notifications": []
+        },
+        "replay": {
+          "shift_id": -1,
+          "start": "2026-12-06 23:56:00",
+          "end": "2026-12-07 00:05:59",
+          "started_at": 1796334245.6918006,
+          "competition": true
+        },
+        "replay_ended": false,
+        "break_due": false
+      },
+      "at": 1796334276962,
+      "after": {
+        "revision": 7,
+        "snapshot_at_ms": 1796334278851.4062,
+        "stage": "trip",
+        "stage_started_at_ms": 1796334270296,
+        "visible": [
+          "908070000000000000000001"
+        ],
+        "order": "908070000000000000000000",
+        "price": 480,
+        "ratings": {},
+        "completed_fares": {},
+        "messages": [],
+        "draft": null,
+        "earnings": {
+          "city_only": false,
+          "work_area": null,
+          "home_direction": null,
+          "enabled": false,
+          "configuring": false,
+          "suggested_fare": null,
+          "min_fare": null,
+          "max_pickup": null,
+          "max_pickup_m": null,
+          "offer": null
+        },
+        "orders": {
+          "908070000000000000000000": {
+            "id": "908070000000000000000000",
+            "fare": 480,
+            "pickup": "Зона 1",
+            "meeting": "Подача в зоне 1",
+            "pickup_m": 490,
+            "passenger": "Заказ №908070000000000000000000",
+            "destination": "Зона 2",
+            "pickup_area": 1,
+            "dropoff_area": 2,
+            "on_way_zones": [
+              2,
+              3
+            ],
+            "pickup_point": null,
+            "trip_minutes": 4,
+            "counter_limit": 552,
+            "dropoff_point": null,
+            "created_offset": -1,
+            "pickup_minutes": 2,
+            "suggested_fare": 480,
+            "feed_occurrence": 0
+          },
+          "908070000000000000000001": {
+            "id": "908070000000000000000001",
+            "fare": 75,
+            "pickup": "Зона 2",
+            "meeting": "Подача в зоне 2",
+            "passenger": "Заказ №908070000000000000000001",
+            "destination": "Зона 3",
+            "pickup_area": 2,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 11,
+            "counter_limit": 86,
+            "dropoff_point": null,
+            "suggested_fare": 75,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "feed_occurrence": 0,
+            "created_offset": -1,
+            "on_way_zones": [
+              3
+            ]
+          }
+        },
+        "order_versions": {
+          "908070000000000000000001": "fdafe047539efdeb949323e0"
+        },
+        "notification_ids": [],
+        "smart_order_ids": [],
+        "feed_ids": [
+          "908070000000000000000001"
+        ],
+        "recorded_sources": {
+          "frame": {
+            "offset": 0,
+            "orders": [
+              {
+                "order_id": "908070000000000000000000",
+                "pickup_m": 490,
+                "price": 480
+              },
+              {
+                "order_id": "908070000000000000000001",
+                "pickup_m": 1250,
+                "price": 75
+              }
+            ]
+          },
+          "notifications": []
+        },
+        "replay": {
+          "shift_id": -1,
+          "start": "2026-12-06 23:56:00",
+          "end": "2026-12-07 00:05:59",
+          "started_at": 1796334245.6918006,
+          "competition": true
+        },
+        "replay_ended": false,
+        "break_due": false
+      }
+    },
+    {
+      "text": "Мы на месте",
+      "before": {
+        "revision": 7,
+        "snapshot_at_ms": 1796334280215.8352,
+        "stage": "trip",
+        "stage_started_at_ms": 1796334270296,
+        "visible": [
+          "908070000000000000000001"
+        ],
+        "order": "908070000000000000000000",
+        "price": 480,
+        "ratings": {},
+        "completed_fares": {},
+        "messages": [],
+        "draft": null,
+        "earnings": {
+          "city_only": false,
+          "work_area": null,
+          "home_direction": null,
+          "enabled": false,
+          "configuring": false,
+          "suggested_fare": null,
+          "min_fare": null,
+          "max_pickup": null,
+          "max_pickup_m": null,
+          "offer": null
+        },
+        "orders": {
+          "908070000000000000000000": {
+            "id": "908070000000000000000000",
+            "fare": 480,
+            "pickup": "Зона 1",
+            "meeting": "Подача в зоне 1",
+            "pickup_m": 490,
+            "passenger": "Заказ №908070000000000000000000",
+            "destination": "Зона 2",
+            "pickup_area": 1,
+            "dropoff_area": 2,
+            "on_way_zones": [
+              2,
+              3
+            ],
+            "pickup_point": null,
+            "trip_minutes": 4,
+            "counter_limit": 552,
+            "dropoff_point": null,
+            "created_offset": -1,
+            "pickup_minutes": 2,
+            "suggested_fare": 480,
+            "feed_occurrence": 0
+          },
+          "908070000000000000000001": {
+            "id": "908070000000000000000001",
+            "fare": 75,
+            "pickup": "Зона 2",
+            "meeting": "Подача в зоне 2",
+            "passenger": "Заказ №908070000000000000000001",
+            "destination": "Зона 3",
+            "pickup_area": 2,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 11,
+            "counter_limit": 86,
+            "dropoff_point": null,
+            "suggested_fare": 75,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "feed_occurrence": 0,
+            "created_offset": -1,
+            "on_way_zones": [
+              3
+            ]
+          }
+        },
+        "order_versions": {
+          "908070000000000000000001": "fdafe047539efdeb949323e0"
+        },
+        "notification_ids": [],
+        "smart_order_ids": [],
+        "feed_ids": [
+          "908070000000000000000001"
+        ],
+        "recorded_sources": {
+          "frame": {
+            "offset": 0,
+            "orders": [
+              {
+                "order_id": "908070000000000000000000",
+                "pickup_m": 490,
+                "price": 480
+              },
+              {
+                "order_id": "908070000000000000000001",
+                "pickup_m": 1250,
+                "price": 75
+              }
+            ]
+          },
+          "notifications": []
+        },
+        "replay": {
+          "shift_id": -1,
+          "start": "2026-12-06 23:56:00",
+          "end": "2026-12-07 00:05:59",
+          "started_at": 1796334245.6918006,
+          "competition": true
+        },
+        "replay_ended": false,
+        "break_due": false
+      },
+      "at": 1796334280229,
+      "after": {
+        "revision": 8,
+        "snapshot_at_ms": 1796334282112.586,
+        "stage": "trip",
+        "stage_started_at_ms": 1796334270296,
+        "trip_prompt": "finish",
+        "visible": [
+          "908070000000000000000001"
+        ],
+        "order": "908070000000000000000000",
+        "price": 480,
+        "ratings": {},
+        "completed_fares": {},
+        "messages": [],
+        "draft": null,
+        "earnings": {
+          "city_only": false,
+          "work_area": null,
+          "home_direction": null,
+          "enabled": false,
+          "configuring": false,
+          "suggested_fare": null,
+          "min_fare": null,
+          "max_pickup": null,
+          "max_pickup_m": null,
+          "offer": null
+        },
+        "orders": {
+          "908070000000000000000000": {
+            "id": "908070000000000000000000",
+            "fare": 480,
+            "pickup": "Зона 1",
+            "meeting": "Подача в зоне 1",
+            "pickup_m": 490,
+            "passenger": "Заказ №908070000000000000000000",
+            "destination": "Зона 2",
+            "pickup_area": 1,
+            "dropoff_area": 2,
+            "on_way_zones": [
+              2,
+              3
+            ],
+            "pickup_point": null,
+            "trip_minutes": 4,
+            "counter_limit": 552,
+            "dropoff_point": null,
+            "created_offset": -1,
+            "pickup_minutes": 2,
+            "suggested_fare": 480,
+            "feed_occurrence": 0
+          },
+          "908070000000000000000001": {
+            "id": "908070000000000000000001",
+            "fare": 75,
+            "pickup": "Зона 2",
+            "meeting": "Подача в зоне 2",
+            "passenger": "Заказ №908070000000000000000001",
+            "destination": "Зона 3",
+            "pickup_area": 2,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 11,
+            "counter_limit": 86,
+            "dropoff_point": null,
+            "suggested_fare": 75,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "feed_occurrence": 0,
+            "created_offset": -1,
+            "on_way_zones": [
+              3
+            ]
+          }
+        },
+        "order_versions": {
+          "908070000000000000000001": "fdafe047539efdeb949323e0"
+        },
+        "notification_ids": [],
+        "smart_order_ids": [],
+        "feed_ids": [
+          "908070000000000000000001"
+        ],
+        "recorded_sources": {
+          "frame": {
+            "offset": 0,
+            "orders": [
+              {
+                "order_id": "908070000000000000000000",
+                "pickup_m": 490,
+                "price": 480
+              },
+              {
+                "order_id": "908070000000000000000001",
+                "pickup_m": 1250,
+                "price": 75
+              }
+            ]
+          },
+          "notifications": []
+        },
+        "replay": {
+          "shift_id": -1,
+          "start": "2026-12-06 23:56:00",
+          "end": "2026-12-07 00:05:59",
+          "started_at": 1796334245.6918006,
+          "competition": true
+        },
+        "replay_ended": false,
+        "break_due": false
+      }
+    },
+    {
+      "text": "Да",
+      "before": {
+        "revision": 8,
+        "snapshot_at_ms": 1796334283473.6997,
+        "stage": "trip",
+        "stage_started_at_ms": 1796334270296,
+        "trip_prompt": "finish",
+        "visible": [
+          "908070000000000000000001"
+        ],
+        "order": "908070000000000000000000",
+        "price": 480,
+        "ratings": {},
+        "completed_fares": {},
+        "messages": [],
+        "draft": null,
+        "earnings": {
+          "city_only": false,
+          "work_area": null,
+          "home_direction": null,
+          "enabled": false,
+          "configuring": false,
+          "suggested_fare": null,
+          "min_fare": null,
+          "max_pickup": null,
+          "max_pickup_m": null,
+          "offer": null
+        },
+        "orders": {
+          "908070000000000000000000": {
+            "id": "908070000000000000000000",
+            "fare": 480,
+            "pickup": "Зона 1",
+            "meeting": "Подача в зоне 1",
+            "pickup_m": 490,
+            "passenger": "Заказ №908070000000000000000000",
+            "destination": "Зона 2",
+            "pickup_area": 1,
+            "dropoff_area": 2,
+            "on_way_zones": [
+              2,
+              3
+            ],
+            "pickup_point": null,
+            "trip_minutes": 4,
+            "counter_limit": 552,
+            "dropoff_point": null,
+            "created_offset": -1,
+            "pickup_minutes": 2,
+            "suggested_fare": 480,
+            "feed_occurrence": 0
+          },
+          "908070000000000000000001": {
+            "id": "908070000000000000000001",
+            "fare": 75,
+            "pickup": "Зона 2",
+            "meeting": "Подача в зоне 2",
+            "passenger": "Заказ №908070000000000000000001",
+            "destination": "Зона 3",
+            "pickup_area": 2,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 11,
+            "counter_limit": 86,
+            "dropoff_point": null,
+            "suggested_fare": 75,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "feed_occurrence": 0,
+            "created_offset": -1,
+            "on_way_zones": [
+              3
+            ]
+          }
+        },
+        "order_versions": {
+          "908070000000000000000001": "fdafe047539efdeb949323e0"
+        },
+        "notification_ids": [],
+        "smart_order_ids": [],
+        "feed_ids": [
+          "908070000000000000000001"
+        ],
+        "recorded_sources": {
+          "frame": {
+            "offset": 0,
+            "orders": [
+              {
+                "order_id": "908070000000000000000000",
+                "pickup_m": 490,
+                "price": 480
+              },
+              {
+                "order_id": "908070000000000000000001",
+                "pickup_m": 1250,
+                "price": 75
+              }
+            ]
+          },
+          "notifications": []
+        },
+        "replay": {
+          "shift_id": -1,
+          "start": "2026-12-06 23:56:00",
+          "end": "2026-12-07 00:05:59",
+          "started_at": 1796334245.6918006,
+          "competition": true
+        },
+        "replay_ended": false,
+        "break_due": false
+      },
+      "at": 1796334283497,
+      "after": {
+        "revision": 9,
+        "snapshot_at_ms": 1796334285356.8643,
+        "stage": "completed",
+        "stage_started_at_ms": 1796334285195,
+        "visible": [
+          "908070000000000000000001"
+        ],
+        "order": "908070000000000000000000",
+        "price": 480,
+        "ratings": {},
+        "completed_fares": {
+          "908070000000000000000000": 480
+        },
+        "completed_trips": {
+          "908070000000000000000000": {
+            "pickup": "Зона 1",
+            "destination": "Зона 2",
+            "completed_at": 1796334285195
+          }
+        },
+        "messages": [],
+        "draft": null,
+        "earnings": {
+          "city_only": false,
+          "work_area": null,
+          "home_direction": null,
+          "enabled": false,
+          "configuring": false,
+          "suggested_fare": null,
+          "min_fare": null,
+          "max_pickup": null,
+          "max_pickup_m": null,
+          "offer": null
+        },
+        "orders": {
+          "908070000000000000000001": {
+            "id": "908070000000000000000001",
+            "fare": 75,
+            "pickup": "Зона 2",
+            "meeting": "Подача в зоне 2",
+            "passenger": "Заказ №908070000000000000000001",
+            "destination": "Зона 3",
+            "pickup_area": 2,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 11,
+            "counter_limit": 86,
+            "dropoff_point": null,
+            "suggested_fare": 75,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "feed_occurrence": 0,
+            "created_offset": -1,
+            "on_way_zones": [
+              3
+            ]
+          },
+          "908070000000000000000000": {
+            "id": "908070000000000000000000",
+            "fare": 480,
+            "pickup": "Зона 1",
+            "meeting": "Подача в зоне 1",
+            "pickup_m": 490,
+            "passenger": "Заказ №908070000000000000000000",
+            "destination": "Зона 2",
+            "pickup_area": 1,
+            "dropoff_area": 2,
+            "on_way_zones": [],
+            "pickup_point": null,
+            "trip_minutes": 4,
+            "counter_limit": 552,
+            "dropoff_point": null,
+            "created_offset": -1,
+            "pickup_minutes": 2,
+            "suggested_fare": 480,
+            "feed_occurrence": 0
+          }
+        },
+        "order_versions": {
+          "908070000000000000000001": "fdafe047539efdeb949323e0"
+        },
+        "notification_ids": [],
+        "smart_order_ids": [],
+        "feed_ids": [
+          "908070000000000000000001"
+        ],
+        "recorded_sources": {
+          "frame": {
+            "offset": 0,
+            "orders": [
+              {
+                "order_id": "908070000000000000000000",
+                "pickup_m": 490,
+                "price": 480
+              },
+              {
+                "order_id": "908070000000000000000001",
+                "pickup_m": 1250,
+                "price": 75
+              }
+            ]
+          },
+          "notifications": []
+        },
+        "replay": {
+          "shift_id": -1,
+          "start": "2026-12-06 23:56:00",
+          "end": "2026-12-07 00:05:59",
+          "started_at": 1796334245.6918006,
+          "competition": true
+        },
+        "replay_ended": false,
+        "break_due": false
+      }
+    },
+    {
+      "text": "5 звёзд",
+      "before": {
+        "revision": 9,
+        "snapshot_at_ms": 1796334289296.546,
+        "stage": "completed",
+        "stage_started_at_ms": 1796334285195,
+        "visible": [
+          "908070000000000000000001"
+        ],
+        "order": "908070000000000000000000",
+        "price": 480,
+        "ratings": {},
+        "completed_fares": {
+          "908070000000000000000000": 480
+        },
+        "completed_trips": {
+          "908070000000000000000000": {
+            "pickup": "Зона 1",
+            "destination": "Зона 2",
+            "completed_at": 1796334285195
+          }
+        },
+        "messages": [],
+        "draft": null,
+        "earnings": {
+          "city_only": false,
+          "work_area": null,
+          "home_direction": null,
+          "enabled": false,
+          "configuring": false,
+          "suggested_fare": null,
+          "min_fare": null,
+          "max_pickup": null,
+          "max_pickup_m": null,
+          "offer": null
+        },
+        "orders": {
+          "908070000000000000000001": {
+            "id": "908070000000000000000001",
+            "fare": 75,
+            "pickup": "Зона 2",
+            "meeting": "Подача в зоне 2",
+            "passenger": "Заказ №908070000000000000000001",
+            "destination": "Зона 3",
+            "pickup_area": 2,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 11,
+            "counter_limit": 86,
+            "dropoff_point": null,
+            "suggested_fare": 75,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "feed_occurrence": 0,
+            "created_offset": -1,
+            "on_way_zones": [
+              3
+            ]
+          },
+          "908070000000000000000000": {
+            "id": "908070000000000000000000",
+            "fare": 480,
+            "pickup": "Зона 1",
+            "meeting": "Подача в зоне 1",
+            "pickup_m": 490,
+            "passenger": "Заказ №908070000000000000000000",
+            "destination": "Зона 2",
+            "pickup_area": 1,
+            "dropoff_area": 2,
+            "on_way_zones": [],
+            "pickup_point": null,
+            "trip_minutes": 4,
+            "counter_limit": 552,
+            "dropoff_point": null,
+            "created_offset": -1,
+            "pickup_minutes": 2,
+            "suggested_fare": 480,
+            "feed_occurrence": 0
+          }
+        },
+        "order_versions": {
+          "908070000000000000000001": "fdafe047539efdeb949323e0"
+        },
+        "notification_ids": [],
+        "smart_order_ids": [],
+        "feed_ids": [
+          "908070000000000000000001"
+        ],
+        "recorded_sources": {
+          "frame": {
+            "offset": 0,
+            "orders": [
+              {
+                "order_id": "908070000000000000000000",
+                "pickup_m": 490,
+                "price": 480
+              },
+              {
+                "order_id": "908070000000000000000001",
+                "pickup_m": 1250,
+                "price": 75
+              }
+            ]
+          },
+          "notifications": []
+        },
+        "replay": {
+          "shift_id": -1,
+          "start": "2026-12-06 23:56:00",
+          "end": "2026-12-07 00:05:59",
+          "started_at": 1796334245.6918006,
+          "competition": true
+        },
+        "replay_ended": false,
+        "break_due": false
+      },
+      "at": 1796334289323,
+      "after": {
+        "zone_advice": {
+          "title": "Мало данных для совета о переезде",
+          "detail": "Для сравнения нужны зона высадки, частота заявок и время дороги.",
+          "speech": "Пока мало данных, чтобы советовать переезд."
+        },
+        "revision": 10,
+        "snapshot_at_ms": 1796334291195.8962,
+        "stage": "offer",
+        "stage_started_at_ms": 1796334291038,
+        "visible": [
+          "908070000000000000000001"
+        ],
+        "order": null,
+        "price": 0,
+        "ratings": {
+          "908070000000000000000000": 5
+        },
+        "completed_fares": {
+          "908070000000000000000000": 480
+        },
+        "completed_trips": {
+          "908070000000000000000000": {
+            "pickup": "Зона 1",
+            "destination": "Зона 2",
+            "completed_at": 1796334285195
+          }
+        },
+        "messages": [],
+        "draft": null,
+        "earnings": {
+          "city_only": false,
+          "work_area": null,
+          "home_direction": null,
+          "enabled": false,
+          "configuring": false,
+          "suggested_fare": null,
+          "min_fare": null,
+          "max_pickup": null,
+          "max_pickup_m": null,
+          "offer": null
+        },
+        "orders": {
+          "908070000000000000000001": {
+            "id": "908070000000000000000001",
+            "fare": 75,
+            "pickup": "Зона 2",
+            "meeting": "Подача в зоне 2",
+            "passenger": "Заказ №908070000000000000000001",
+            "destination": "Зона 3",
+            "pickup_area": 2,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 11,
+            "counter_limit": 86,
+            "dropoff_point": null,
+            "suggested_fare": 75,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "feed_occurrence": 0,
+            "created_offset": -1,
+            "on_way_zones": [
+              3
+            ]
+          }
+        },
+        "order_versions": {
+          "908070000000000000000001": "fdafe047539efdeb949323e0"
+        },
+        "notification_ids": [],
+        "smart_order_ids": [],
+        "feed_ids": [
+          "908070000000000000000001"
+        ],
+        "recorded_sources": {
+          "frame": {
+            "offset": 0,
+            "orders": [
+              {
+                "order_id": "908070000000000000000000",
+                "pickup_m": 490,
+                "price": 480
+              },
+              {
+                "order_id": "908070000000000000000001",
+                "pickup_m": 1250,
+                "price": 75
+              }
+            ]
+          },
+          "notifications": []
+        },
+        "replay": {
+          "shift_id": -1,
+          "start": "2026-12-06 23:56:00",
+          "end": "2026-12-07 00:05:59",
+          "started_at": 1796334245.6918006,
+          "competition": true
+        },
+        "replay_ended": false,
+        "break_due": false
+      }
+    },
+    {
+      "text": "Спасибо",
+      "before": {
+        "zone_advice": {
+          "title": "Мало данных для совета о переезде",
+          "detail": "Для сравнения нужны зона высадки, частота заявок и время дороги.",
+          "speech": "Пока мало данных, чтобы советовать переезд."
+        },
+        "revision": 10,
+        "snapshot_at_ms": 1796334294100.3296,
+        "stage": "offer",
+        "stage_started_at_ms": 1796334291038,
+        "visible": [
+          "908070000000000000000001"
+        ],
+        "order": null,
+        "price": 0,
+        "ratings": {
+          "908070000000000000000000": 5
+        },
+        "completed_fares": {
+          "908070000000000000000000": 480
+        },
+        "completed_trips": {
+          "908070000000000000000000": {
+            "pickup": "Зона 1",
+            "destination": "Зона 2",
+            "completed_at": 1796334285195
+          }
+        },
+        "messages": [],
+        "draft": null,
+        "earnings": {
+          "city_only": false,
+          "work_area": null,
+          "home_direction": null,
+          "enabled": false,
+          "configuring": false,
+          "suggested_fare": null,
+          "min_fare": null,
+          "max_pickup": null,
+          "max_pickup_m": null,
+          "offer": null
+        },
+        "orders": {
+          "908070000000000000000001": {
+            "id": "908070000000000000000001",
+            "fare": 75,
+            "pickup": "Зона 2",
+            "meeting": "Подача в зоне 2",
+            "passenger": "Заказ №908070000000000000000001",
+            "destination": "Зона 3",
+            "pickup_area": 2,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 11,
+            "counter_limit": 86,
+            "dropoff_point": null,
+            "suggested_fare": 75,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "feed_occurrence": 0,
+            "created_offset": -1,
+            "on_way_zones": [
+              3
+            ]
+          }
+        },
+        "order_versions": {
+          "908070000000000000000001": "fdafe047539efdeb949323e0"
+        },
+        "notification_ids": [],
+        "smart_order_ids": [],
+        "feed_ids": [
+          "908070000000000000000001"
+        ],
+        "recorded_sources": {
+          "frame": {
+            "offset": 0,
+            "orders": [
+              {
+                "order_id": "908070000000000000000000",
+                "pickup_m": 490,
+                "price": 480
+              },
+              {
+                "order_id": "908070000000000000000001",
+                "pickup_m": 1250,
+                "price": 75
+              }
+            ]
+          },
+          "notifications": []
+        },
+        "replay": {
+          "shift_id": -1,
+          "start": "2026-12-06 23:56:00",
+          "end": "2026-12-07 00:05:59",
+          "started_at": 1796334245.6918006,
+          "competition": true
+        },
+        "replay_ended": false,
+        "break_due": false
+      },
+      "at": 1796334294114,
+      "after": {
+        "zone_advice": {
+          "title": "Мало данных для совета о переезде",
+          "detail": "Для сравнения нужны зона высадки, частота заявок и время дороги.",
+          "speech": "Пока мало данных, чтобы советовать переезд."
+        },
+        "revision": 11,
+        "snapshot_at_ms": 1796334295978.699,
+        "stage": "offer",
+        "stage_started_at_ms": 1796334291038,
+        "visible": [
+          "908070000000000000000001"
+        ],
+        "order": null,
+        "price": 0,
+        "ratings": {
+          "908070000000000000000000": 5
+        },
+        "completed_fares": {
+          "908070000000000000000000": 480
+        },
+        "completed_trips": {
+          "908070000000000000000000": {
+            "pickup": "Зона 1",
+            "destination": "Зона 2",
+            "completed_at": 1796334285195
+          }
+        },
+        "messages": [],
+        "draft": null,
+        "earnings": {
+          "city_only": false,
+          "work_area": null,
+          "home_direction": null,
+          "enabled": false,
+          "configuring": false,
+          "suggested_fare": null,
+          "min_fare": null,
+          "max_pickup": null,
+          "max_pickup_m": null,
+          "offer": null
+        },
+        "orders": {
+          "908070000000000000000001": {
+            "id": "908070000000000000000001",
+            "fare": 75,
+            "pickup": "Зона 2",
+            "meeting": "Подача в зоне 2",
+            "passenger": "Заказ №908070000000000000000001",
+            "destination": "Зона 3",
+            "pickup_area": 2,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 11,
+            "counter_limit": 86,
+            "dropoff_point": null,
+            "suggested_fare": 75,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "feed_occurrence": 0,
+            "created_offset": -1,
+            "on_way_zones": [
+              3
+            ]
+          }
+        },
+        "order_versions": {
+          "908070000000000000000001": "fdafe047539efdeb949323e0"
+        },
+        "notification_ids": [],
+        "smart_order_ids": [],
+        "feed_ids": [
+          "908070000000000000000001"
+        ],
+        "recorded_sources": {
+          "frame": {
+            "offset": 0,
+            "orders": [
+              {
+                "order_id": "908070000000000000000000",
+                "pickup_m": 490,
+                "price": 480
+              },
+              {
+                "order_id": "908070000000000000000001",
+                "pickup_m": 1250,
+                "price": 75
+              }
+            ]
+          },
+          "notifications": []
+        },
+        "replay": {
+          "shift_id": -1,
+          "start": "2026-12-06 23:56:00",
+          "end": "2026-12-07 00:05:59",
+          "started_at": 1796334245.6918006,
+          "competition": true
+        },
+        "replay_ended": false,
+        "break_due": false
+      }
+    },
+    {
+      "text": "Помолчи",
+      "before": {
+        "zone_advice": {
+          "title": "Мало данных для совета о переезде",
+          "detail": "Для сравнения нужны зона высадки, частота заявок и время дороги.",
+          "speech": "Пока мало данных, чтобы советовать переезд."
+        },
+        "revision": 11,
+        "snapshot_at_ms": 1796334314616.5178,
+        "stage": "offer",
+        "stage_started_at_ms": 1796334291038,
+        "visible": [
+          "908070000000000000000003",
+          "908070000000000000000004"
+        ],
+        "order": null,
+        "price": 0,
+        "ratings": {
+          "908070000000000000000000": 5
+        },
+        "completed_fares": {
+          "908070000000000000000000": 480
+        },
+        "completed_trips": {
+          "908070000000000000000000": {
+            "pickup": "Зона 1",
+            "destination": "Зона 2",
+            "completed_at": 1796334285195
+          }
+        },
+        "messages": [],
+        "draft": null,
+        "earnings": {
+          "city_only": false,
+          "work_area": null,
+          "home_direction": null,
+          "enabled": false,
+          "configuring": false,
+          "suggested_fare": null,
+          "min_fare": null,
+          "max_pickup": null,
+          "max_pickup_m": null,
+          "offer": null
+        },
+        "orders": {
+          "908070000000000000000003": {
+            "id": "908070000000000000000003",
+            "fare": 499,
+            "pickup": "Зона 1",
+            "meeting": "Подача в зоне 1",
+            "passenger": "Заказ №908070000000000000000003",
+            "destination": "Зона 3",
+            "pickup_area": 1,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 4,
+            "counter_limit": 573,
+            "dropoff_point": null,
+            "suggested_fare": 499,
+            "pickup_m": 490,
+            "pickup_minutes": 2,
+            "feed_occurrence": 2,
+            "created_offset": 63,
+            "on_way_zones": [
+              3
+            ]
+          },
+          "908070000000000000000004": {
+            "id": "908070000000000000000004",
+            "fare": 76,
+            "pickup": "Зона 2",
+            "meeting": "Подача в зоне 2",
+            "passenger": "Заказ №908070000000000000000004",
+            "destination": "Зона 3",
+            "pickup_area": 2,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 11,
+            "counter_limit": 87,
+            "dropoff_point": null,
+            "suggested_fare": 76,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "feed_occurrence": 2,
+            "created_offset": 63,
+            "on_way_zones": [
+              3
+            ]
+          }
+        },
+        "order_versions": {
+          "908070000000000000000003": "b53c15bddc7d8de5ffe7a90a",
+          "908070000000000000000004": "a9b5d81795b327bc0efde451"
+        },
+        "notification_ids": [],
+        "smart_order_ids": [],
+        "feed_ids": [
+          "908070000000000000000003",
+          "908070000000000000000004"
+        ],
+        "recorded_sources": {
+          "frame": {
+            "offset": 64,
+            "orders": [
+              {
+                "order_id": "908070000000000000000003",
+                "pickup_m": 490,
+                "price": 499
+              },
+              {
+                "order_id": "908070000000000000000004",
+                "pickup_m": 1250,
+                "price": 76
+              }
+            ]
+          },
+          "notifications": []
+        },
+        "replay": {
+          "shift_id": -1,
+          "start": "2026-12-06 23:56:00",
+          "end": "2026-12-07 00:05:59",
+          "started_at": 1796334245.6918006,
+          "competition": true
+        },
+        "replay_ended": false,
+        "break_due": false
+      },
+      "at": 1796334315098
+    },
+    {
+      "text": "Сколько я заработал",
+      "before": {
+        "zone_advice": {
+          "title": "Мало данных для совета о переезде",
+          "detail": "Для сравнения нужны зона высадки, частота заявок и время дороги.",
+          "speech": "Пока мало данных, чтобы советовать переезд."
+        },
+        "revision": 11,
+        "snapshot_at_ms": 1796334323939.1426,
+        "stage": "offer",
+        "stage_started_at_ms": 1796334291038,
+        "visible": [
+          "908070000000000000000003",
+          "908070000000000000000004"
+        ],
+        "order": null,
+        "price": 0,
+        "ratings": {
+          "908070000000000000000000": 5
+        },
+        "completed_fares": {
+          "908070000000000000000000": 480
+        },
+        "completed_trips": {
+          "908070000000000000000000": {
+            "pickup": "Зона 1",
+            "destination": "Зона 2",
+            "completed_at": 1796334285195
+          }
+        },
+        "messages": [],
+        "draft": null,
+        "earnings": {
+          "city_only": false,
+          "work_area": null,
+          "home_direction": null,
+          "enabled": false,
+          "configuring": false,
+          "suggested_fare": null,
+          "min_fare": null,
+          "max_pickup": null,
+          "max_pickup_m": null,
+          "offer": null
+        },
+        "orders": {
+          "908070000000000000000003": {
+            "id": "908070000000000000000003",
+            "fare": 499,
+            "pickup": "Зона 1",
+            "meeting": "Подача в зоне 1",
+            "passenger": "Заказ №908070000000000000000003",
+            "destination": "Зона 3",
+            "pickup_area": 1,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 4,
+            "counter_limit": 573,
+            "dropoff_point": null,
+            "suggested_fare": 499,
+            "pickup_m": 490,
+            "pickup_minutes": 2,
+            "feed_occurrence": 2,
+            "created_offset": 63,
+            "on_way_zones": [
+              3
+            ]
+          },
+          "908070000000000000000004": {
+            "id": "908070000000000000000004",
+            "fare": 76,
+            "pickup": "Зона 2",
+            "meeting": "Подача в зоне 2",
+            "passenger": "Заказ №908070000000000000000004",
+            "destination": "Зона 3",
+            "pickup_area": 2,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 11,
+            "counter_limit": 87,
+            "dropoff_point": null,
+            "suggested_fare": 76,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "feed_occurrence": 2,
+            "created_offset": 63,
+            "on_way_zones": [
+              3
+            ]
+          }
+        },
+        "order_versions": {
+          "908070000000000000000003": "b53c15bddc7d8de5ffe7a90a",
+          "908070000000000000000004": "a9b5d81795b327bc0efde451"
+        },
+        "notification_ids": [],
+        "smart_order_ids": [],
+        "feed_ids": [
+          "908070000000000000000003",
+          "908070000000000000000004"
+        ],
+        "recorded_sources": {
+          "frame": {
+            "offset": 64,
+            "orders": [
+              {
+                "order_id": "908070000000000000000003",
+                "pickup_m": 490,
+                "price": 499
+              },
+              {
+                "order_id": "908070000000000000000004",
+                "pickup_m": 1250,
+                "price": 76
+              }
+            ]
+          },
+          "notifications": []
+        },
+        "replay": {
+          "shift_id": -1,
+          "start": "2026-12-06 23:56:00",
+          "end": "2026-12-07 00:05:59",
+          "started_at": 1796334245.6918006,
+          "competition": true
+        },
+        "replay_ended": false,
+        "break_due": false
+      },
+      "at": 1796334324383,
+      "after": {
+        "zone_advice": {
+          "title": "Мало данных для совета о переезде",
+          "detail": "Для сравнения нужны зона высадки, частота заявок и время дороги.",
+          "speech": "Пока мало данных, чтобы советовать переезд."
+        },
+        "revision": 12,
+        "snapshot_at_ms": 1796334325847.1038,
+        "stage": "offer",
+        "stage_started_at_ms": 1796334291038,
+        "visible": [
+          "908070000000000000000003",
+          "908070000000000000000004"
+        ],
+        "order": null,
+        "price": 0,
+        "ratings": {
+          "908070000000000000000000": 5
+        },
+        "completed_fares": {
+          "908070000000000000000000": 480
+        },
+        "completed_trips": {
+          "908070000000000000000000": {
+            "pickup": "Зона 1",
+            "destination": "Зона 2",
+            "completed_at": 1796334285195
+          }
+        },
+        "messages": [],
+        "draft": null,
+        "earnings": {
+          "city_only": false,
+          "work_area": null,
+          "home_direction": null,
+          "enabled": false,
+          "configuring": false,
+          "suggested_fare": null,
+          "min_fare": null,
+          "max_pickup": null,
+          "max_pickup_m": null,
+          "offer": null
+        },
+        "orders": {
+          "908070000000000000000003": {
+            "id": "908070000000000000000003",
+            "fare": 499,
+            "pickup": "Зона 1",
+            "meeting": "Подача в зоне 1",
+            "passenger": "Заказ №908070000000000000000003",
+            "destination": "Зона 3",
+            "pickup_area": 1,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 4,
+            "counter_limit": 573,
+            "dropoff_point": null,
+            "suggested_fare": 499,
+            "pickup_m": 490,
+            "pickup_minutes": 2,
+            "feed_occurrence": 2,
+            "created_offset": 63,
+            "on_way_zones": [
+              3
+            ]
+          },
+          "908070000000000000000004": {
+            "id": "908070000000000000000004",
+            "fare": 76,
+            "pickup": "Зона 2",
+            "meeting": "Подача в зоне 2",
+            "passenger": "Заказ №908070000000000000000004",
+            "destination": "Зона 3",
+            "pickup_area": 2,
+            "dropoff_area": 3,
+            "pickup_point": null,
+            "trip_minutes": 11,
+            "counter_limit": 87,
+            "dropoff_point": null,
+            "suggested_fare": 76,
+            "pickup_m": 1250,
+            "pickup_minutes": 4,
+            "feed_occurrence": 2,
+            "created_offset": 63,
+            "on_way_zones": [
+              3
+            ]
+          }
+        },
+        "order_versions": {
+          "908070000000000000000003": "b53c15bddc7d8de5ffe7a90a",
+          "908070000000000000000004": "a9b5d81795b327bc0efde451"
+        },
+        "notification_ids": [],
+        "smart_order_ids": [],
+        "feed_ids": [
+          "908070000000000000000003",
+          "908070000000000000000004"
+        ],
+        "recorded_sources": {
+          "frame": {
+            "offset": 64,
+            "orders": [
+              {
+                "order_id": "908070000000000000000003",
+                "pickup_m": 490,
+                "price": 499
+              },
+              {
+                "order_id": "908070000000000000000004",
+                "pickup_m": 1250,
+                "price": 76
+              }
+            ]
+          },
+          "notifications": []
+        },
+        "replay": {
+          "shift_id": -1,
+          "start": "2026-12-06 23:56:00",
+          "end": "2026-12-07 00:05:59",
+          "started_at": 1796334245.6918006,
+          "competition": true
+        },
+        "replay_ended": false,
+        "break_due": false
+      }
+    }
+  ],
+  "http": [
+    {
+      "path": "/api/demo/replay/",
+      "method": "GET",
+      "status": 200,
+      "ms": 8.784
+    },
+    {
+      "path": "/api/demo/replay/final/",
+      "method": "POST",
+      "status": 201,
+      "ms": 29.886
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 21.899
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "PATCH",
+      "status": 200,
+      "ms": 38.094
+    },
+    {
+      "path": "/api/voice/warmup/",
+      "method": "POST",
+      "status": 204,
+      "ms": 9.493
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 17.901
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 16.804
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 21.284
+    },
+    {
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 200,
+      "ms": 23.052
+    },
+    {
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "ms": 5.766
+    },
+    {
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "ms": 6.273
+    },
+    {
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 200,
+      "ms": 19.691
+    },
+    {
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "ms": 22.257
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 23.663999999999998
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 23.018
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 23.366
+    },
+    {
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "ms": 4.368
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 25.648999999999997
+    },
+    {
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "ms": 4.634
+    },
+    {
+      "path": "/api/voice/answer/",
+      "method": "POST",
+      "status": 200,
+      "ms": 15.66
+    },
+    {
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "ms": 4.0809999999999995
+    },
+    {
+      "path": "/api/voice/timing/",
+      "method": "POST",
+      "status": 204,
+      "ms": 7.123
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 19.937
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 21.694
+    },
+    {
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "ms": 3.43
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 23.968
+    },
+    {
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "ms": 3.577
+    },
+    {
+      "path": "/api/voice/answer/",
+      "method": "POST",
+      "status": 200,
+      "ms": 20.8
+    },
+    {
+      "path": "/api/voice/timing/",
+      "method": "POST",
+      "status": 204,
+      "ms": 5.996
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 18.273999999999997
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 15.990999999999998
+    },
+    {
+      "path": "/api/demo/command/",
+      "method": "POST",
+      "status": 200,
+      "ms": 25.296
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 25.624
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 16.707
+    },
+    {
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "ms": 5.65
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 16.202
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 19.857999999999997
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 16.066
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 22.067
+    },
+    {
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "ms": 4.582
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 18.181
+    },
+    {
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "ms": 3.595
+    },
+    {
+      "path": "/api/voice/answer/",
+      "method": "POST",
+      "status": 200,
+      "ms": 18.849
+    },
+    {
+      "path": "/api/voice/timing/",
+      "method": "POST",
+      "status": 204,
+      "ms": 7.701
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 19.773999999999997
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 21.232000000000003
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 17.745
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 16.831
+    },
+    {
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "ms": 3.446
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 16.268
+    },
+    {
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "ms": 2.8600000000000003
+    },
+    {
+      "path": "/api/voice/answer/",
+      "method": "POST",
+      "status": 200,
+      "ms": 15.241
+    },
+    {
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "ms": 4.492
+    },
+    {
+      "path": "/api/voice/timing/",
+      "method": "POST",
+      "status": 204,
+      "ms": 8.691
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 17.201999999999998
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 17.03
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 17.116999999999997
+    },
+    {
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "ms": 3.957
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 23.156000000000002
+    },
+    {
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "ms": 3.999
+    },
+    {
+      "path": "/api/voice/answer/",
+      "method": "POST",
+      "status": 200,
+      "ms": 15.968
+    },
+    {
+      "path": "/api/voice/timing/",
+      "method": "POST",
+      "status": 204,
+      "ms": 7.362
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 20.767999999999997
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 17.765
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 16.876
+    },
+    {
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "ms": 3.14
+    },
+    {
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "ms": 3.116
+    },
+    {
+      "path": "/api/voice/answer/",
+      "method": "POST",
+      "status": 200,
+      "ms": 17.997
+    },
+    {
+      "path": "/api/voice/timing/",
+      "method": "POST",
+      "status": 204,
+      "ms": 7.055999999999999
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 17.09
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 20.817
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 16.287
+    },
+    {
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "ms": 3.448
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 22.976
+    },
+    {
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "ms": 4.475
+    },
+    {
+      "path": "/api/voice/answer/",
+      "method": "POST",
+      "status": 200,
+      "ms": 26.801
+    },
+    {
+      "path": "/api/voice/timing/",
+      "method": "POST",
+      "status": 204,
+      "ms": 23.273
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 28.043
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 22.612000000000002
+    },
+    {
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "ms": 2.887
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 18.705
+    },
+    {
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "ms": 4.811
+    },
+    {
+      "path": "/api/voice/answer/",
+      "method": "POST",
+      "status": 200,
+      "ms": 18.896
+    },
+    {
+      "path": "/api/voice/timing/",
+      "method": "POST",
+      "status": 204,
+      "ms": 8.642999999999999
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 23.517
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 17.485
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 18.529999999999998
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 18.813000000000002
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 18.204
+    },
+    {
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "ms": 2.8529999999999998
+    },
+    {
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "ms": 3.779
+    },
+    {
+      "path": "/api/voice/answer/",
+      "method": "POST",
+      "status": 200,
+      "ms": 16.261
+    },
+    {
+      "path": "/api/voice/timing/",
+      "method": "POST",
+      "status": 204,
+      "ms": 6.595
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 18.051000000000002
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 19.941
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 17.404
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 22.275
+    },
+    {
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "ms": 3.233
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 21.386
+    },
+    {
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "ms": 3.103
+    },
+    {
+      "path": "/api/voice/answer/",
+      "method": "POST",
+      "status": 200,
+      "ms": 17.032
+    },
+    {
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "ms": 3.449
+    },
+    {
+      "path": "/api/voice/timing/",
+      "method": "POST",
+      "status": 204,
+      "ms": 6.529
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 20.212
+    },
+    {
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "ms": 3.703
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 37.038000000000004
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 18.369
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 18.154999999999998
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 21.548000000000002
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 19.574
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 17.775000000000002
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 24.240000000000002
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 17.306
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 20.488
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 19.96
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 16.199
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 17.596
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 19.83
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 20.384999999999998
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 26.085
+    },
+    {
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 200,
+      "ms": 25.304
+    },
+    {
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "ms": 6.247
+    },
+    {
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "ms": 6.809
+    },
+    {
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 200,
+      "ms": 24.718
+    },
+    {
+      "path": "/api/demo/recommendation/",
+      "method": "POST",
+      "status": 204,
+      "ms": 23.527
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 20.723
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 22.433
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 17.975
+    },
+    {
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "ms": 4.508
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 26.576
+    },
+    {
+      "path": "/api/voice/timing/",
+      "method": "POST",
+      "status": 204,
+      "ms": 7.022
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 28.770000000000003
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 23.64
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 22.755000000000003
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 29.014000000000003
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 18.695
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 42.422000000000004
+    },
+    {
+      "path": "/api/voice/warmup/",
+      "method": "POST",
+      "status": 204,
+      "ms": 10.651
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 30.579
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 15.826
+    },
+    {
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "ms": 5.452
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 27.446
+    },
+    {
+      "path": "/api/voice/transcribe/",
+      "method": "POST",
+      "status": 200,
+      "ms": 4.1080000000000005
+    },
+    {
+      "path": "/api/voice/answer/",
+      "method": "POST",
+      "status": 200,
+      "ms": 19.882
+    },
+    {
+      "path": "/api/voice/synthesize/",
+      "method": "POST",
+      "status": 200,
+      "ms": 3.945
+    },
+    {
+      "path": "/api/voice/timing/",
+      "method": "POST",
+      "status": 204,
+      "ms": 9.239
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 24.355
+    },
+    {
+      "path": "/api/demo/replay/{session}/",
+      "method": "GET",
+      "status": 200,
+      "ms": 20.411
+    }
+  ],
+  "audio": [
+    {
+      "event": "playing",
+      "player": 1,
+      "at": 1796334245920
+    },
+    {
+      "event": "pause",
+      "player": 1,
+      "at": 1796334247229
+    },
+    {
+      "event": "ended",
+      "player": 1,
+      "at": 1796334247229
+    },
+    {
+      "event": "playing",
+      "player": 1,
+      "at": 1796334248812
+    },
+    {
+      "event": "pause",
+      "player": 1,
+      "at": 1796334250079
+    },
+    {
+      "event": "ended",
+      "player": 1,
+      "at": 1796334250079
+    },
+    {
+      "event": "playing",
+      "player": 1,
+      "at": 1796334250093
+    },
+    {
+      "event": "pause",
+      "player": 1,
+      "at": 1796334251372
+    },
+    {
+      "event": "ended",
+      "player": 1,
+      "at": 1796334251373
+    },
+    {
+      "event": "playing",
+      "player": 1,
+      "at": 1796334253266
+    },
+    {
+      "event": "pause",
+      "player": 1,
+      "at": 1796334254539
+    },
+    {
+      "event": "ended",
+      "player": 1,
+      "at": 1796334254539
+    },
+    {
+      "event": "playing",
+      "player": 1,
+      "at": 1796334256521
+    },
+    {
+      "event": "pause",
+      "player": 1,
+      "at": 1796334260370
+    },
+    {
+      "event": "ended",
+      "player": 1,
+      "at": 1796334260370
+    },
+    {
+      "event": "playing",
+      "player": 1,
+      "at": 1796334260549
+    },
+    {
+      "event": "pause",
+      "player": 1,
+      "at": 1796334262059
+    },
+    {
+      "event": "ended",
+      "player": 1,
+      "at": 1796334262059
+    },
+    {
+      "event": "playing",
+      "player": 1,
+      "at": 1796334262070
+    },
+    {
+      "event": "pause",
+      "player": 1,
+      "at": 1796334263349
+    },
+    {
+      "event": "ended",
+      "player": 1,
+      "at": 1796334263349
+    },
+    {
+      "event": "playing",
+      "player": 1,
+      "at": 1796334265478
+    },
+    {
+      "event": "pause",
+      "player": 1,
+      "at": 1796334268739
+    },
+    {
+      "event": "ended",
+      "player": 1,
+      "at": 1796334268739
+    },
+    {
+      "event": "playing",
+      "player": 1,
+      "at": 1796334270742
+    },
+    {
+      "event": "pause",
+      "player": 1,
+      "at": 1796334272139
+    },
+    {
+      "event": "ended",
+      "player": 1,
+      "at": 1796334272139
+    },
+    {
+      "event": "playing",
+      "player": 1,
+      "at": 1796334272154
+    },
+    {
+      "event": "pause",
+      "player": 1,
+      "at": 1796334273440
+    },
+    {
+      "event": "ended",
+      "player": 1,
+      "at": 1796334273440
+    },
+    {
+      "event": "playing",
+      "player": 1,
+      "at": 1796334275499
+    },
+    {
+      "event": "pause",
+      "player": 1,
+      "at": 1796334276889
+    },
+    {
+      "event": "ended",
+      "player": 1,
+      "at": 1796334276889
+    },
+    {
+      "event": "playing",
+      "player": 1,
+      "at": 1796334278703
+    },
+    {
+      "event": "pause",
+      "player": 1,
+      "at": 1796334280039
+    },
+    {
+      "event": "ended",
+      "player": 1,
+      "at": 1796334280039
+    },
+    {
+      "event": "playing",
+      "player": 1,
+      "at": 1796334282025
+    },
+    {
+      "event": "pause",
+      "player": 1,
+      "at": 1796334283420
+    },
+    {
+      "event": "ended",
+      "player": 1,
+      "at": 1796334283420
+    },
+    {
+      "event": "playing",
+      "player": 1,
+      "at": 1796334285259
+    },
+    {
+      "event": "pause",
+      "player": 1,
+      "at": 1796334289209
+    },
+    {
+      "event": "ended",
+      "player": 1,
+      "at": 1796334289210
+    },
+    {
+      "event": "playing",
+      "player": 1,
+      "at": 1796334291084
+    },
+    {
+      "event": "pause",
+      "player": 1,
+      "at": 1796334294079
+    },
+    {
+      "event": "ended",
+      "player": 1,
+      "at": 1796334294079
+    },
+    {
+      "event": "playing",
+      "player": 1,
+      "at": 1796334295837
+    },
+    {
+      "event": "pause",
+      "player": 1,
+      "at": 1796334297119
+    },
+    {
+      "event": "ended",
+      "player": 1,
+      "at": 1796334297119
+    },
+    {
+      "event": "playing",
+      "player": 1,
+      "at": 1796334297387
+    },
+    {
+      "event": "pause",
+      "player": 1,
+      "at": 1796334298659
+    },
+    {
+      "event": "ended",
+      "player": 1,
+      "at": 1796334298659
+    },
+    {
+      "event": "playing",
+      "player": 1,
+      "at": 1796334312401
+    },
+    {
+      "event": "pause",
+      "player": 1,
+      "at": 1796334313699
+    },
+    {
+      "event": "ended",
+      "player": 1,
+      "at": 1796334313699
+    },
+    {
+      "event": "playing",
+      "player": 1,
+      "at": 1796334313721
+    },
+    {
+      "event": "pause",
+      "player": 1,
+      "at": 1796334314989
+    },
+    {
+      "event": "ended",
+      "player": 1,
+      "at": 1796334314989
+    },
+    {
+      "event": "playing",
+      "player": 1,
+      "at": 1796334316331
+    },
+    {
+      "event": "pause",
+      "player": 1,
+      "at": 1796334317739
+    },
+    {
+      "event": "ended",
+      "player": 1,
+      "at": 1796334317739
+    },
+    {
+      "event": "playing",
+      "player": 1,
+      "at": 1796334322536
+    },
+    {
+      "event": "pause",
+      "player": 1,
+      "at": 1796334323929
+    },
+    {
+      "event": "ended",
+      "player": 1,
+      "at": 1796334323929
+    },
+    {
+      "event": "playing",
+      "player": 1,
+      "at": 1796334326146
+    },
+    {
+      "event": "pause",
+      "player": 1,
+      "at": 1796334327439
+    },
+    {
+      "event": "ended",
+      "player": 1,
+      "at": 1796334327439
+    }
+  ],
+  "errors": [],
+  "httpPeakConcurrent": 3,
+  "session": "dc4da5d6-0534-421e-a944-ac9aa2a7334e",
+  "start": 1796334245.6918006,
+  "initialAdvice": "908070000000000000000000",
+  "nextAdvice": "908070000000000000000003",
+  "quiet": true,
+  "resumed": true,
+  "peakPlaying": 1,
+  "pendingHttpAfterExport": 0
+}

@@ -1,0 +1,80 @@
+{
+  "backend_target": "production",
+  "stt": "groq",
+  "llm": "openai",
+  "data_network_internal": true,
+  "service_volumes": [
+    {
+      "source": "uploads",
+      "read_only": null,
+      "service": "backend",
+      "target": "/srv/uploads"
+    },
+    {
+      "source": "C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\data/processed/feed_snapshots",
+      "read_only": true,
+      "service": "backend",
+      "target": "/srv/drivee-data/processed/feed_snapshots"
+    },
+    {
+      "source": "C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\data/experiments/out/read_speed",
+      "read_only": true,
+      "service": "backend",
+      "target": "/srv/drivee-data/experiments/out/read_speed"
+    },
+    {
+      "source": "postgres_data",
+      "read_only": null,
+      "service": "postgres",
+      "target": "/var/lib/postgresql/data"
+    },
+    {
+      "source": "redis_data",
+      "read_only": null,
+      "service": "redis",
+      "target": "/data"
+    },
+    {
+      "source": "C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.master-merge\\infra\\Caddyfile",
+      "read_only": true,
+      "service": "caddy",
+      "target": "/etc/caddy/Caddyfile"
+    },
+    {
+      "source": "caddy_data",
+      "read_only": null,
+      "service": "caddy",
+      "target": "/data"
+    },
+    {
+      "source": "caddy_config",
+      "read_only": null,
+      "service": "caddy",
+      "target": "/config"
+    },
+    {
+      "source": "C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.master-merge\\infra\\caddy-tls",
+      "read_only": true,
+      "service": "caddy",
+      "target": "/etc/caddy/tls"
+    },
+    {
+      "source": "C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.master-merge\\infra",
+      "read_only": true,
+      "service": "caddy",
+      "target": "/etc/caddy/origin"
+    }
+  ],
+  "backend_health": [
+    "CMD",
+    "python",
+    "-c",
+    "from http.client import HTTPConnection; connection = HTTPConnection('127.0.0.1', 8000, timeout=4); connection.request('GET', '/api/health/', headers={'Host': 'api.drive-assist.ru', 'X-Forwarded-Proto': 'https'}); raise SystemExit(connection.getresponse().status != 200)"
+  ],
+  "frontend_health": [
+    "CMD",
+    "node",
+    "-e",
+    "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+  ]
+}

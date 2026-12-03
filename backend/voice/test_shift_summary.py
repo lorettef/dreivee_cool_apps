@@ -108,7 +108,7 @@ class ShiftSummaryTests(TestCase):
                 "transcript": "Подведи итоги архивной смены",
                 "demo": {"session": opened["session"], "request_id": str(uuid4()),
                          "revision": opened["state"]["revision"]},
-            }, content_type="application/json").json()
+            }, content_type="application/json", REMOTE_ADDR="198.18.88.10").json()
         self.assertIn("1000 рублей, 2 поездки", response["answer"])
         self.assertIn("примерно 30 минут, включая возможные перерывы", response["answer"])
         self.assertIn("проверь спрос в соседнем районе", response["answer"])

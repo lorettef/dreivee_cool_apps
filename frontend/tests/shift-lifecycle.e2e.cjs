@@ -24,7 +24,7 @@ test("final fragment prepares, resumes, exports and restarts in the browser", { 
     page.setDefaultTimeout(20000);
     await page.goto(`${origin}/replay/`);
     const files = {
-      zone_distances: readFileSync(join(__dirname, "../../data/zone_distances.csv"), "utf8"),
+      zone_distances: readFileSync(join(__dirname, "../../qa/dataset-acceptance/stage-08-02/fixture/final_shift/zone_distances.csv"), "utf8"),
       feed_snapshots: `ts,order_ids,pickup_m\n${stamp(0)},984123,500\n${stamp(5)},984124,300\n${stamp(seconds)},984124,200\n`,
       smart_notifications: `sent_ts,order_id,pickup_m,price\n${stamp(0)},984123,500,450\n`,
       orders: `order_id,created_ts,from_zone,to_zone,passenger_price,recommended_price,trip_duration_s\n984123,${stamp(-60)},20,29,450,500,300\n984124,${stamp(4)},21,30,550,600,300\n`,
@@ -41,7 +41,7 @@ test("final fragment prepares, resumes, exports and restarts in the browser", { 
     await page.getByRole("button", { name: "Подготовить смену" }).click();
     const upload = await uploadPromise;
     assert.equal(upload.status(), 201, await upload.text());
-    const start = page.getByRole("button", { name: "Запустить смену" });
+    const start = page.getByRole("button", { name: "Начать смену" });
     await start.waitFor();
     console.log(`Preparation to ready control: ${Math.round(performance.now() - preparing)} ms`);
     const finalUrl = page.url();
@@ -70,7 +70,7 @@ test("final fragment prepares, resumes, exports and restarts in the browser", { 
 
     const sameTab = await context.newPage();
     await sameTab.goto(finalUrl);
-    assert.equal(await sameTab.getByRole("button", { name: "Запустить смену" }).count(), 0);
+    assert.equal(await sameTab.getByRole("button", { name: "Начать смену" }).count(), 0);
     assert.equal((await read()).replay.started_at, started.replay.started_at);
     await sameTab.close();
     await context.setOffline(true);
@@ -96,7 +96,7 @@ test("final fragment prepares, resumes, exports and restarts in the browser", { 
     const active = await read();
     assert.equal(active.replay_ended, false);
     const toUtc = value => Date.parse(value.replace(" ", "T") + "Z");
-    assert.equal(toUtc(active.replay.end) - toUtc(active.replay.start), 600_000);
+    assert.equal(toUtc(active.replay.end) - toUtc(active.replay.start), (seconds + 15) * 1000);
 
     // Exercise the real download with a fixture entry. This run has no speech provider.
     await page.evaluate(() => {
@@ -132,10 +132,17 @@ test("final fragment prepares, resumes, exports and restarts in the browser", { 
     assert.equal(restartedStates[0].replay.started_at, restartedStates[1].replay.started_at);
     assert.equal(restartedStates[0].revision, restartedStates[1].revision);
     assert.equal((await read()).replay.started_at, started.replay.started_at);
-    const duplicateRestart = await page.request.post(`${origin}/api/demo/replay/final/`, {
-      multipart: { source_session: session, session: randomUUID() },
+    const secondSession = randomUUID();
+    const restartAgain = () => page.request.post(`${origin}/api/demo/replay/final/`, {
+      multipart: { source_session: session, session: secondSession },
     });
-    assert.equal(duplicateRestart.status(), 409);
+    const secondRestart = await restartAgain();
+    assert.equal(secondRestart.status(), 201);
+    assert.equal((await secondRestart.json()).session, secondSession);
+    const retry = await restartAgain();
+    assert.equal(retry.status(), 200);
+    assert.equal((await retry.json()).session, secondSession);
+    assert.equal((await read()).replay.started_at, started.replay.started_at);
   } finally {
     await browser.close();
   }
@@ -160,36 +167,30 @@ test("main demo retries initial feed creation with the same session", { timeout:
   }
 });
 
-test("switching between historical previews restores each session", { timeout: 30000 }, async () => {
+test("switching between historical previews starts the selected replay", { timeout: 30000 }, async () => {
   const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || undefined });
   try {
     const page = await browser.newPage();
-    const start = page.getByRole("button", { name: "Запустить смену" });
     const open = async id => {
-      const prepared = page.waitForResponse(response => new URL(response.url()).pathname === "/api/demo/replay/"
+      const started = page.waitForResponse(response => new URL(response.url()).pathname === "/api/demo/replay/"
         && response.request().method() === "POST");
       await page.goto(`${origin}/replay/?shift=${id}`);
-      const response = await prepared;
+      const response = await started;
       assert.ok(response.ok());
       const snapshot = await response.json();
       assert.equal(snapshot.state.replay.shift_id, id);
+      assert.equal(typeof snapshot.state.replay.started_at, "number");
+      assert.equal(await page.getByRole("button", { name: "Начать смену" }).count(), 0);
       return snapshot;
     };
-
     const first = await open(70736);
-    await start.waitFor();
-    assert.equal(first.state.replay.started_at, null);
-    const responsePromise = page.waitForResponse(response => response.request().method() === "PATCH"
-      && new URL(response.url()).pathname === `/api/demo/replay/${first.session}/`);
-    await start.click();
-    const running = await (await responsePromise).json();
-    assert.equal(typeof running.state.replay.started_at, "number");
     const second = await open(65266);
+    const reopened = await open(70736);
     assert.notEqual(second.session, first.session);
-    assert.equal(second.state.replay.started_at, null);
-    const restored = await open(70736);
-    assert.equal(restored.session, first.session);
-    assert.equal(restored.state.replay.started_at, running.state.replay.started_at);
+    assert.notEqual(reopened.session, first.session);
+    const preserved = await page.request.get(`${origin}/api/demo/replay/${first.session}/`);
+    assert.equal(preserved.status(), 200);
+    assert.equal((await preserved.json()).state.replay.started_at, first.state.replay.started_at);
   } finally {
     await browser.close();
   }

@@ -1,0 +1,202 @@
+TAP version 13
+# Subtest: DATA8-01 valid package
+ok 1 - DATA8-01 valid package
+  ---
+  duration_ms: 123.7886
+  type: 'test'
+  ...
+# Subtest: DATA8-02 missing file
+ok 2 - DATA8-02 missing file
+  ---
+  duration_ms: 29.8143
+  type: 'test'
+  ...
+# Subtest: DATA8-02 duplicate multipart file
+ok 3 - DATA8-02 duplicate multipart file
+  ---
+  duration_ms: 32.4654
+  type: 'test'
+  ...
+# Subtest: DATA8-03 missing column
+ok 4 - DATA8-03 missing column
+  ---
+  duration_ms: 43.9174
+  type: 'test'
+  ...
+# Subtest: DATA8-03 extra columns allowed
+ok 5 - DATA8-03 extra columns allowed
+  ---
+  duration_ms: 64.5095
+  type: 'test'
+  ...
+# Subtest: DATA8-03 duplicate header
+ok 6 - DATA8-03 duplicate header
+  ---
+  duration_ms: 42.7153
+  type: 'test'
+  ...
+# Subtest: DATA8-03 corrupt CSV quoting
+ok 7 - DATA8-03 corrupt CSV quoting
+  ---
+  duration_ms: 49.9635
+  type: 'test'
+  ...
+# Subtest: DATA8-03 ragged row
+ok 8 - DATA8-03 ragged row
+  ---
+  duration_ms: 57.0031
+  type: 'test'
+  ...
+# Subtest: DATA8-04 BOM CRLF and LF
+ok 9 - DATA8-04 BOM CRLF and LF
+  ---
+  duration_ms: 58.8008
+  type: 'test'
+  ...
+# Subtest: DATA8-04 invalid UTF-8
+ok 10 - DATA8-04 invalid UTF-8
+  ---
+  duration_ms: 40.0727
+  type: 'test'
+  ...
+# Subtest: DATA8-05 exact 24-digit IDs
+ok 11 - DATA8-05 exact 24-digit IDs
+  ---
+  duration_ms: 55.937
+  type: 'test'
+  ...
+# Subtest: DATA8-06 negative distance
+ok 12 - DATA8-06 negative distance
+  ---
+  duration_ms: 38.7699
+  type: 'test'
+  ...
+# Subtest: DATA8-06 overflow
+ok 13 - DATA8-06 overflow
+  ---
+  duration_ms: 35.8074
+  type: 'test'
+  ...
+# Subtest: DATA8-06 negative duration
+ok 14 - DATA8-06 negative duration
+  ---
+  duration_ms: 35.6516
+  type: 'test'
+  ...
+# Subtest: DATA8-06 invalid timestamp
+ok 15 - DATA8-06 invalid timestamp
+  ---
+  duration_ms: 40.0254
+  type: 'test'
+  ...
+# Subtest: DATA8-07 absent order
+ok 16 - DATA8-07 absent order
+  ---
+  duration_ms: 39.4755
+  type: 'test'
+  ...
+# Subtest: DATA8-07 duplicate order
+ok 17 - DATA8-07 duplicate order
+  ---
+  duration_ms: 35.2747
+  type: 'test'
+  ...
+# Subtest: DATA8-08 unequal lists
+ok 18 - DATA8-08 unequal lists
+  ---
+  duration_ms: 34.3465
+  type: 'test'
+  ...
+# Subtest: DATA8-08 repeated ID in frame
+ok 19 - DATA8-08 repeated ID in frame
+  ---
+  duration_ms: 38.6903
+  type: 'test'
+  ...
+# Subtest: DATA8-09 empty feed rejected
+ok 20 - DATA8-09 empty feed rejected
+  ---
+  duration_ms: 32.824
+  type: 'test'
+  ...
+# Subtest: DATA8-09 empty snapshot accepted
+ok 21 - DATA8-09 empty snapshot accepted
+  ---
+  duration_ms: 47.1059
+  type: 'test'
+  ...
+# Subtest: DATA8-10 empty notifications with header
+ok 22 - DATA8-10 empty notifications with header
+  ---
+  duration_ms: 47.8978
+  type: 'test'
+  ...
+# Subtest: DATA8-10 zero-byte file rejected
+ok 23 - DATA8-10 zero-byte file rejected
+  ---
+  duration_ms: 37.3746
+  type: 'test'
+  ...
+# Subtest: DATA8-11 missing matrix pair
+ok 24 - DATA8-11 missing matrix pair
+  ---
+  duration_ms: 41.5639
+  type: 'test'
+  ...
+# Subtest: DATA8-11 nonzero diagonal
+ok 25 - DATA8-11 nonzero diagonal
+  ---
+  duration_ms: 21.831
+  type: 'test'
+  ...
+# Subtest: DATA8-11 non-finite NaN
+ok 26 - DATA8-11 non-finite NaN
+  ---
+  duration_ms: 24.6592
+  type: 'test'
+  ...
+# Subtest: DATA8-11 non-finite infinity
+ok 27 - DATA8-11 non-finite infinity
+  ---
+  duration_ms: 23.8547
+  type: 'test'
+  ...
+# Subtest: DATA8-12 duplicate matrix pair
+ok 28 - DATA8-12 duplicate matrix pair
+  ---
+  duration_ms: 33.8722
+  type: 'test'
+  ...
+# Subtest: DATA8-13 unknown driver zone
+ok 29 - DATA8-13 unknown driver zone
+  ---
+  duration_ms: 33.524
+  type: 'test'
+  ...
+# Subtest: DATA8-13 unknown order zone
+ok 30 - DATA8-13 unknown order zone
+  ---
+  duration_ms: 33.023
+  type: 'test'
+  ...
+# Subtest: DATA8-13 other order and driver zone
+ok 31 - DATA8-13 other order and driver zone
+  ---
+  duration_ms: 49.3931
+  type: 'test'
+  ...
+# Subtest: application limit above 10 MiB
+ok 32 - application limit above 10 MiB
+  ---
+  duration_ms: 130.5272
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1552.3393

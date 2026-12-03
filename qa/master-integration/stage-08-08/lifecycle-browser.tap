@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: browser bid, next order, rating, restart, cutoff and original CSV
+ok 1 - browser bid, next order, rating, restart, cutoff and original CSV
+  ---
+  duration_ms: 28484.0984
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28838.2461

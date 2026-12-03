@@ -1,0 +1,68 @@
+{
+  "package_orders": 20,
+  "package_frames": 13,
+  "package_notices": 3,
+  "package_start": "2025-12-22 10:00:00",
+  "package_last_frame": "2025-12-22 10:09:45",
+  "results": [
+    {
+      "journal": "log (4).csv",
+      "sha256": "edacd35b35e1089a147ee48405d1b9065aa1b7221c63fb0f80d992c95275fa9f",
+      "entries": 11,
+      "driver_rows": 5,
+      "assistant_recommendations": [
+        {
+          "shift_ts": "2025-12-01 17:30:13",
+          "id": "428372",
+          "previous_driver_at": "2025-12-01 17:30:08",
+          "package_order": false,
+          "feed_at_speech": false,
+          "active_notice_at_speech": false
+        }
+      ],
+      "elapsed_s": 112.0
+    },
+    {
+      "journal": "log (5).csv",
+      "sha256": "43926f7ee62558ff715502eb46f490a8cd8dced5fdf5e9959add170b852243b5",
+      "entries": 8,
+      "driver_rows": 4,
+      "assistant_recommendations": [
+        {
+          "shift_ts": "2025-12-22 10:00:20",
+          "id": "1900000001",
+          "previous_driver_at": "2025-12-22 10:00:09",
+          "package_order": true,
+          "feed_at_speech": true,
+          "active_notice_at_speech": false
+        },
+        {
+          "shift_ts": "2025-12-22 10:01:22",
+          "id": "1900000003",
+          "previous_driver_at": "2025-12-22 10:01:12",
+          "package_order": true,
+          "feed_at_speech": true,
+          "active_notice_at_speech": false
+        },
+        {
+          "shift_ts": "2025-12-22 10:02:18",
+          "id": "1900000005",
+          "previous_driver_at": "2025-12-22 10:02:12",
+          "package_order": true,
+          "feed_at_speech": true,
+          "active_notice_at_speech": false
+        },
+        {
+          "shift_ts": "2025-12-22 10:02:35",
+          "id": "1900000005",
+          "previous_driver_at": "2025-12-22 10:02:25",
+          "package_order": true,
+          "feed_at_speech": true,
+          "active_notice_at_speech": false
+        }
+      ],
+      "elapsed_s": 146.0
+    }
+  ],
+  "notes": "Includes only order IDs, timestamps and structural metrics. A preceding driver event cannot alone prove causality."
+}

@@ -1,0 +1,23 @@
+b759ba9 Merge pull request #36 from NocarDvanSiegfried/codex/driver-voice-shift-controls
+4af4dea fix: make driver voice commands update shift state
+3dbea61 fix(ci): apply the existing production voice budget
+444d54a ci: add manual production voice budget workflow
+b3d7c13 merge: integrate Driveassist into master
+56c3ac9 fix(voice): restore Groq and OpenAI defaults
+M	.github/workflows/production.yml
+A	.github/workflows/voice-budget.yml
+M	backend/voice/demo_api.py
+M	backend/voice/demo_intent.py
+M	backend/voice/llm_service.py
+M	backend/voice/shift_summary.py
+M	backend/voice/test_harness.py
+M	backend/voice/test_replay.py
+M	backend/voice/test_shift_summary.py
+M	backend/voice/tests.py
+M	compose.production.yaml
+M	compose.yaml
+M	docs/api-integration.md
+M	docs/production-deploy.md
+M	docs/project-context.md
+M	frontend/app/demo-order.tsx
+M	frontend/app/globals.css

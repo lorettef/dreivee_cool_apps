@@ -1,0 +1,7 @@
+{
+  "session": "6688b0bc-a7cb-4909-a0cd-7a5695868168",
+  "foreign_owner": 404,
+  "old_ack_keeps_new_unheard_claim_expirable": true,
+  "heard_ack_survives_old_release": true,
+  "material_change_requalifies": true
+}

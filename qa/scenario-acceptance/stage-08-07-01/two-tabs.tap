@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: normal polling in two tabs sharing one final replay UUID
+ok 1 - normal polling in two tabs sharing one final replay UUID
+  ---
+  duration_ms: 64196.5455
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 64536.0763

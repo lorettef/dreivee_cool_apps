@@ -1,0 +1,44 @@
+TAP version 13
+# Subtest: after a park dropoff the driver can take the suggested route by button
+not ok 1 - after a park dropoff the driver can take the suggested route by button
+  ---
+  duration_ms: 15931.0696
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.master-merge\\frontend\\tests\\voice-session.test.cjs:1302:1'
+  failureType: 'testCodeFailure'
+  error: 'Expected relocation speech after voice advice was explicitly enabled'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    assertEventually (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.master-merge\frontend\tests\voice-session.test.cjs:1224:10)
+    async checkParkRelocation (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.master-merge\frontend\tests\voice-session.test.cjs:1251:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: after a park dropoff the assistant understands Поехали туда
+not ok 2 - after a park dropoff the assistant understands Поехали туда
+  ---
+  duration_ms: 15221.7382
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.master-merge\\frontend\\tests\\voice-session.test.cjs:1303:1'
+  failureType: 'testCodeFailure'
+  error: 'Expected relocation speech after voice advice was explicitly enabled'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    assertEventually (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.master-merge\frontend\tests\voice-session.test.cjs:1224:10)
+    async checkParkRelocation (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.master-merge\frontend\tests\voice-session.test.cjs:1251:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 31885.2502

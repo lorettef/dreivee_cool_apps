@@ -17,6 +17,10 @@ PREFIX = r"(?:(?:можешь|давай|пожалуйста) )?"
 STOP = re.compile(rf"{PREFIX}(?:выключи|выключить|отключи|отключить|останови|остановить|заверши|стоп) (?:мне )?{MODE}(?: пожалуйста)?")
 START = re.compile(rf"{PREFIX}(?:(?:включи|включить|запусти|запустить|активируй) (?:(?:пожалуйста|мне) )?{MODE}|откликайся сама|начинай работать|начни работать)\b(?: пожалуйста\b)?")
 STATUS = re.compile(rf"(?:(?:есть ли|есть|у тебя есть|есть ли у тебя|как включить) {MODE}|{MODE} (?:включен|работает))")
+CLEAR_MIN_FARE = re.compile(
+    rf"{PREFIX}(?:убери|убрать|сними|снять|сбрось|сбросить|отмени|отменить) "
+    r"(?:ограничение по цене|минимальную цену|минимум по цене)(?: пожалуйста)?"
+)
 WORDS = {
     "одной": 1, "одну": 1, "двух": 2, "две": 2, "трех": 3, "три": 3,
     "четырех": 4, "четыре": 4, "пяти": 5, "пять": 5, "шести": 6, "шесть": 6,
@@ -42,6 +46,8 @@ def earnings_intent(phrase, state):
         return {"action": "earnings_status"}
     if STOP.fullmatch(phrase):
         return {"action": "earnings_stop"}
+    if CLEAR_MIN_FARE.fullmatch(phrase):
+        return {"action": "earnings_configure", "min_fare": None, "preference_only": True}
     mode = state.get("earnings") or initial_mode()
     suggestion = mode.get("suggested_fare")
     if suggestion and mode["configuring"]:
@@ -130,12 +136,19 @@ def configure(mode, cmd, available, origin):
     if cmd["action"] == "earnings_stop":
         mode.pop("pending_preferences", None)
         mode.update(enabled=False, configuring=False, suggested_fare=None)
+        if mode["offer"] and not mode["offer"].get("confirmed"):
+            return "Автоотклики выключены. Уже отправленный отклик ждёт ответа пассажира."
         return "Теперь откликаюсь только по вашей команде."
     if cmd["action"] == "earnings_clarify":
         mode.pop("pending_preferences", None)
         mode.update(enabled=False, configuring=True, suggested_fare=None)
         return "Жду ваших условий. Назовите минимальную цену или время подачи."
     if cmd.get("preference_only"):
+        if "min_fare" in cmd:
+            mode["min_fare"] = None
+            mode.get("pending_preferences", {}).pop("min_fare", None)
+            mode["suggested_fare"] = None
+            return "Минимум по цене снят."
         mode["city_only"] = cmd["city_only"]
         mode.get("pending_preferences", {}).pop("city_only", None)
         return "Только поездки с высадкой в городе." if mode["city_only"] else "Поездки в область снова подходят."

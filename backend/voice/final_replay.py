@@ -7,11 +7,10 @@ from io import TextIOWrapper
 
 from rest_framework.exceptions import ValidationError
 
-from .replay import instant, replay_order
+from .replay import ArchiveUnavailable, NOTIFICATION_LIFETIME, instant, replay_order, zone_distances
 
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
-COMPETITION_SECONDS = 600
 LOCAL_TIMESTAMP = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}[ T][0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?")
 
 
@@ -94,23 +93,39 @@ def read_distances(upload):
 
 
 def import_fragment(files):
-    names = ("feed_snapshots", "smart_notifications", "orders", "zone_distances")
+    names = ("feed_snapshots", "smart_notifications", "orders")
     for name in names:
         if name not in files or len(files.getlist(name)) != 1:
             raise ValidationError(f"Выберите один файл {name}.csv.")
-    if sum(files[name].size for name in names) > MAX_UPLOAD_BYTES:
-        raise ValidationError("Загрузите фрагмент одной смены. Общий лимит четырёх файлов — 10 МБ.")
+    matrix = files.getlist("zone_distances")
+    if len(matrix) > 1:
+        raise ValidationError("Выберите один файл zone_distances.csv.")
+    if sum(files[name].size for name in names) + sum(upload.size for upload in matrix) > MAX_UPLOAD_BYTES:
+        raise ValidationError("Загрузите фрагмент одной смены. Общий лимит файлов — 10 МБ.")
 
-    distances = read_distances(files["zone_distances"])
+    if matrix:
+        distances = read_distances(matrix[0])
+    else:
+        try:
+            distances = {str(source): {str(target): meters for target, meters in row.items()}
+                         for source, row in zone_distances().items()}
+        except ArchiveUnavailable:
+            distances = {}
+        if not distances:
+            raise ValidationError("Встроенная матрица недоступна. Добавьте zone_distances.csv.")
     frames = sorted(read_rows(files["feed_snapshots"], ("ts", "order_ids", "pickup_m"), parse_frame),
                     key=lambda frame: frame[0])
     notices = sorted(read_rows(files["smart_notifications"], ("sent_ts", "order_id", "pickup_m", "price"), parse_notice))
     if not frames:
         raise ValidationError("В feed_snapshots.csv нужен хотя бы один снимок ленты.")
     start = min(frames[0][0], notices[0][0]) if notices else frames[0][0]
-    end = start + timedelta(seconds=COMPETITION_SECONDS)
-    if frames[-1][0] > end or (notices and notices[-1][0] > end):
-        raise ValidationError("Загрузите фрагмент продолжительностью до 10 минут.")
+    # An empty trailing frame closes the feed. A populated final frame and
+    # outgoing notifications retain their normal availability window.
+    frame_time, frame_orders, _ = frames[-1]
+    lifetime = timedelta(seconds=NOTIFICATION_LIFETIME)
+    end = max(start + timedelta(seconds=1), frame_time + lifetime if frame_orders else frame_time)
+    if notices:
+        end = max(end, notices[-1][0] + lifetime)
     ids = {key for _, entries, _ in frames for key, _ in entries}
     ids.update(key for _, key, _, _ in notices)
 
@@ -125,9 +140,6 @@ def import_fragment(files):
                   "to_zone": zone(row["to_zone"]), "passenger_price": number(row["passenger_price"], 1),
                   "recommended_price": number(row["recommended_price"]) if row["recommended_price"] else None,
                   "trip_duration_s": number(row["trip_duration_s"], 1)}
-        if any(value != "other" and str(value) not in distances
-               for value in (cooked["from_zone"], cooked["to_zone"])):
-            raise ValueError("числовой зоны заказа нет в zone_distances.csv")
         return key, (seconds(timestamp(row["created_ts"])), replay_order(cooked))
 
     orders = {}
@@ -142,8 +154,15 @@ def import_fragment(files):
     if missing:
         raise ValidationError(f"В orders.csv отсутствуют заказы из ленты или уведомлений: {', '.join(sorted(missing)[:5])}.")
 
-    if any(value not in (None, "other") and str(value) not in distances for _, _, value in frames):
-        raise ValidationError("Числовой зоны водителя из feed_snapshots.csv нет в zone_distances.csv.")
+    used_zones = {str(value) for _, _, value in frames if value not in (None, "other")}
+    for _, order in orders.values():
+        used_zones.update(str(order[field]) for field in ("pickup_area", "dropoff_area") if order[field] != "other")
+    missing_zones = used_zones - distances.keys()
+    if missing_zones:
+        missing_list = ", ".join(sorted(missing_zones, key=int))
+        raise ValidationError(f"В матрице нет зон: {missing_list}. Добавьте подходящий zone_distances.csv.")
+    if any(not used_zones.issubset(distances[source]) for source in used_zones):
+        raise ValidationError("В матрице нет расстояний между всеми зонами смены. Добавьте подходящий zone_distances.csv.")
     metadata = {"shift_id": -1, "start": start.isoformat(" "), "end": end.isoformat(" "),
                 "competition": True}
     return (metadata, orders, [(seconds(stamp), entries, value) for stamp, entries, value in frames],

@@ -1,0 +1,103 @@
+{
+  "wall_s": 63.97799859299994,
+  "latency": {
+    "n": 300,
+    "p50_ms": 60.971,
+    "p95_ms": 85.408,
+    "p99_ms": 98.488,
+    "max_ms": 139.35
+  },
+  "samples_every_50": [
+    {
+      "rss_kib": 415600,
+      "peak_kib": 436740,
+      "postgres_connections": {
+        "active": 1
+      },
+      "redis_used_memory": 1246928,
+      "redis_commands": 39916,
+      "redis_hits": 543,
+      "redis_misses": 138,
+      "fds": 20,
+      "cpu_seconds": 17.4
+    },
+    {
+      "rss_kib": 414228,
+      "peak_kib": 440228,
+      "postgres_connections": {
+        "active": 1
+      },
+      "redis_used_memory": 1231568,
+      "redis_commands": 39923,
+      "redis_hits": 543,
+      "redis_misses": 138,
+      "fds": 20,
+      "cpu_seconds": 19.02
+    },
+    {
+      "rss_kib": 414528,
+      "peak_kib": 440228,
+      "postgres_connections": {
+        "active": 1
+      },
+      "redis_used_memory": 1231568,
+      "redis_commands": 39930,
+      "redis_hits": 543,
+      "redis_misses": 138,
+      "fds": 20,
+      "cpu_seconds": 20.7
+    },
+    {
+      "rss_kib": 414616,
+      "peak_kib": 440228,
+      "postgres_connections": {
+        "active": 1
+      },
+      "redis_used_memory": 1231568,
+      "redis_commands": 39934,
+      "redis_hits": 543,
+      "redis_misses": 138,
+      "fds": 20,
+      "cpu_seconds": 22.35
+    },
+    {
+      "rss_kib": 415828,
+      "peak_kib": 440228,
+      "postgres_connections": {
+        "active": 1
+      },
+      "redis_used_memory": 1231568,
+      "redis_commands": 39941,
+      "redis_hits": 543,
+      "redis_misses": 138,
+      "fds": 20,
+      "cpu_seconds": 24.11
+    },
+    {
+      "rss_kib": 416268,
+      "peak_kib": 440228,
+      "postgres_connections": {
+        "active": 1
+      },
+      "redis_used_memory": 1231568,
+      "redis_commands": 39948,
+      "redis_hits": 543,
+      "redis_misses": 138,
+      "fds": 20,
+      "cpu_seconds": 25.86
+    },
+    {
+      "rss_kib": 416216,
+      "peak_kib": 440228,
+      "postgres_connections": {
+        "active": 1
+      },
+      "redis_used_memory": 1231568,
+      "redis_commands": 39953,
+      "redis_hits": 543,
+      "redis_misses": 138,
+      "fds": 20,
+      "cpu_seconds": 27.65
+    }
+  ]
+}

@@ -6,9 +6,9 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from evaluator import (COLUMNS, COMMAND_FIELDS, WORDS, Event, bid_evidence, command_protocol, evaluate, group,
-                       latency_stats, next_pairs, precision, read_log, speed, spoken_orders)
+                       latency_stats, main, next_pairs, precision, read_log, speed, spoken_orders)
 from legacy.evaluator import digest
-from timeline import Timeline
+from timeline import Timeline, read_package
 
 
 START = datetime(2026, 12, 4, 8)
@@ -42,22 +42,22 @@ def csv_file(path, header, entries):
     return path
 
 
-def protocol(path, results=None, retries=0, matched_fixture=False):
+def protocol(path, results=None, retries=0, matched_fixture=False, offsets=range(0, 300, 30)):
     results = results or ["PASS"] * 10
     records = [[n, "Бери" if result != "UNSPOKEN" else "", "accept", "accept", "1", "", "", "{}",
                 '{"stage":"pickup"}', retries if n == 1 else 0,
                 "STT_UNRECOGNIZED" if n == 1 and retries else "", result, "", "fixture:evidence", "1", "", ""]
                for n, result in enumerate(results, 1)]
     if matched_fixture:
-        for index, row in enumerate(records):
+        for offset, row in zip(offsets, records, strict=True):
             row[1:4] = ["Какой заказ лучше?", "recommend", "recommend"]
             row[7:9] = ['{"stage":"offer","focus":null}', '{"stage":"offer","focus":"1"}']
-            row[-2:] = [at(30 * index + 1.1).isoformat(sep=" ", timespec="milliseconds"),
-                         at(30 * index + 2).isoformat(sep=" ", timespec="milliseconds")]
+            row[-2:] = [at(offset + 1.1).isoformat(sep=" ", timespec="milliseconds"),
+                         at(offset + 2).isoformat(sep=" ", timespec="milliseconds")]
     return csv_file(path, COMMAND_FIELDS, records)
 
 
-def mini_run(folder):
+def mini_run(folder, offsets=range(0, 300, 30)):
     csv_file(folder / "feed_snapshots.csv", ["ts", "order_ids", "pickup_m"], [["2026-12-04 08:00:00", "1", "350"]])
     csv_file(folder / "smart_notifications.csv", ["sent_ts", "order_id", "pickup_m", "price"], [])
     csv_file(folder / "orders.csv", ["order_id", "created_ts", "from_zone", "to_zone",
@@ -65,16 +65,16 @@ def mini_run(folder):
              [["1", "2026-12-04 08:00:00", 1, 1, 500, "", 90]])
     csv_file(folder / "zone_distances.csv", ["zone_a", "zone_b", "distance_km"], [[1, 1, 0]])
     log = csv_file(folder / "log.csv", COLUMNS, (
-        (at(30 * index + offset).isoformat(sep=" ", timespec="seconds"), speaker, key, action, bid, text,
-         at(30 * index + offset).isoformat(sep=" ", timespec="milliseconds"))
-        for index in range(10)
+        (at(turn + offset).isoformat(sep=" ", timespec="seconds"), speaker, key, action, bid, text,
+         at(turn + offset).isoformat(sep=" ", timespec="milliseconds"))
+        for turn in offsets
         for offset, speaker, key, action, bid, text in (
             (1.1, "driver", "", "command", "", "Какой заказ лучше?"),
             (2, "assistant", "1", "recommend", "500", "Короткий заказ за 500 рублей."),
         )
     ))
     return log, {"origin": "synthetic_fixture", "session_id": "control", "log_sha256": digest(log),
-                 "label_source": "synthetic"}
+                 "label_source": "synthetic", "shift_start": str(START), "shift_end": str(at(max(offsets) + 15))}
 
 
 class EvaluatorTests(unittest.TestCase):
@@ -214,7 +214,8 @@ class EvaluatorTests(unittest.TestCase):
             path = csv_file(Path(temp) / "log.csv", COLUMNS,
                             [["2026-12-04 08:00:00", "assistant", "", "info", "", "А", "2026-12-04 08:00:00.000"],
                              ["2026-12-04 08:00:01", "assistant", "", "info", "", "Б", "2026-12-04 08:11:00.000"]])
-            self.assertEqual(evaluate(path)["validation"], "ERROR")
+            manifest = {"shift_start": str(START), "shift_end": str(END)}
+            self.assertEqual(evaluate(path, manifest=manifest)["validation"], "ERROR")
 
     def test_EVAL_31_word_bid(self):
         for text, amount in [("Предложи пятьсот рублей", 500), ("Тысяча двести рублей", 1200),
@@ -243,6 +244,52 @@ class EvaluatorTests(unittest.TestCase):
                               commands_path=protocol(root / "cmd.csv", matched_fixture=True))
             self.assertEqual(report["total"], 100, json.dumps(report, ensure_ascii=False))
             self.assertEqual(report["understanding"]["causal_latency"]["n"], 10)
+
+    def test_twenty_minute_run_scores_through_the_last_second(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            offsets = (*range(0, 1080, 120), 1197.999)
+            log, manifest = mini_run(root, offsets)
+            manifest.update(shift_start=str(START), shift_end=str(at(1200)), real_start=str(START))
+            passport = root / "manifest.json"
+            passport.write_text(json.dumps(manifest), encoding="utf-8")
+            tag = csv_file(root / "labels.csv", ("order_id", "useful"), [("1", "1")])
+            commands = protocol(root / "cmd.csv", matched_fixture=True, offsets=offsets)
+            output = root / "evaluation"
+            self.assertEqual(main(["--log", str(log), "--package", str(root), "--manifest", str(passport),
+                                   "--labels", str(tag), "--commands", str(commands), "--output", str(output)]), 0)
+            report = json.loads((output / "report.json").read_text(encoding="utf-8"))
+            self.assertEqual(report["total"], 100)
+            self.assertEqual(report["understanding"]["causal_latency"]["n"], 10)
+            self.assertEqual(report["speed"]["median_ms"], 900)
+            self.assertTrue(report["recommendation_rows"][-1]["available"])
+            self.assertEqual(evaluate(log, manifest=manifest)["validation"], "PASS")
+            self.assertEqual(evaluate(log)["validation"], "PASS")
+
+    def test_fifteen_minute_window_inferred_from_package_and_end_is_exclusive(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            log, manifest = mini_run(root, offsets=(897,))
+            manifest.pop("shift_end")
+            self.assertEqual(read_package(root, manifest)[-1], at(15))
+            with (root / "feed_snapshots.csv").open("a", encoding="utf-8", newline="") as feed:
+                csv.writer(feed).writerow([str(at(900)), "1", "350"])
+            manifest["real_start"] = str(START)
+            self.assertEqual(read_package(root, manifest)[-1], at(915))
+            self.assertEqual(evaluate(log, package=root, manifest=manifest)["validation"], "PASS")
+            with (root / "feed_snapshots.csv").open("a", encoding="utf-8", newline="") as feed:
+                csv.writer(feed).writerow([str(at(900)), "", ""])
+            self.assertEqual(read_package(root, manifest)[-1], at(900))
+            log, manifest = mini_run(root, offsets=(898,))
+            manifest.update(shift_start=str(START), shift_end=str(at(900)), real_start=str(START))
+            report = evaluate(log, package=root, manifest=manifest)
+            self.assertEqual(report["validation"], "ERROR")
+            errors = {issue["code"] for issue in report["issues"] if issue["severity"] == "ERROR"}
+            self.assertEqual(errors, {"OUTSIDE_SHIFT", "OUTSIDE_REAL_RUN"})
+            self.assertEqual(evaluate(log, manifest=manifest)["validation"], "ERROR")
+            manifest["shift_end"] = str(at(0))
+            with self.assertRaisesRegex(ValueError, "shift end must follow shift start"):
+                evaluate(log, package=root, manifest=manifest)
 
     def test_EVAL_35_incomplete_total(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -1,0 +1,578 @@
+Found 229 test(s).
+Creating test database for alias 'default' ('test_drivee')...
+Operations to perform:
+  Synchronize unmigrated apps: channels, corsheaders, drf_spectacular, rest_framework
+  Apply all migrations: contenttypes, sessions, voice
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying sessions.0001_initial... OK
+  Applying voice.0001_demo_ride... OK
+  Applying voice.0002_event... OK
+  Applying voice.0003_rag_storage... OK
+  Applying voice.0004_final_replay... OK
+  Applying voice.0005_demo_driver_preferences... OK
+  Applying voice.0006_demoride_owner... OK
+  Applying voice.0007_airequestbudget... OK
+System check identified no issues (0 silenced).
+test_answer_exposes_only_bounded_provenance (voice.rag.test_service.ServiceTests.test_answer_exposes_only_bounded_provenance) ... ok
+test_daily_question_uses_calendar_day_in_yakutsk (voice.rag.test_service.ServiceTests.test_daily_question_uses_calendar_day_in_yakutsk) ... ok
+test_disabled_service_returns_none_without_context_access (voice.rag.test_service.ServiceTests.test_disabled_service_returns_none_without_context_access) ... ok
+test_explicit_december_date_is_sql_filter (voice.rag.test_service.ServiceTests.test_explicit_december_date_is_sql_filter) ... ok
+test_only_event_questions_are_routed (voice.rag.test_service.ServiceTests.test_only_event_questions_are_routed) ... ok
+test_public_retrieval_is_cached_without_personal_scope (voice.rag.test_service.ServiceTests.test_public_retrieval_is_cached_without_personal_scope) ... ok
+test_candidate_order_keeps_nearest_relevant_event_before_limit (voice.rag.test_storage.StorageTests.test_candidate_order_keeps_nearest_relevant_event_before_limit) ... ok
+test_context_isolated_and_reference_resolution_is_deterministic (voice.rag.test_storage.StorageTests.test_context_isolated_and_reference_resolution_is_deterministic) ... ok
+test_float16_codec_is_little_endian_and_rejects_bad_data (voice.rag.test_storage.StorageTests.test_float16_codec_is_little_endian_and_rejects_bad_data) ... ok
+test_indexer_is_incremental (voice.rag.test_storage.StorageTests.test_indexer_is_incremental) ... ok
+test_repository_filters_before_vector_decode (voice.rag.test_storage.StorageTests.test_repository_filters_before_vector_decode) ... ok
+test_sakha_adapter_accepts_only_explicit_json_ld_event (voice.rag.test_storage.StorageTests.test_sakha_adapter_accepts_only_explicit_json_ld_event) ... ok
+test_ysia_adapter_requires_explicit_programme_fields (voice.rag.test_storage.StorageTests.test_ysia_adapter_requires_explicit_programme_fields) ... ok
+test_repeated_voice_bid_recovers_pending_status_even_with_stale_revision (voice.test_bid_retry.BidRetryTests.test_repeated_voice_bid_recovers_pending_status_even_with_stale_revision) ... voice_route request_id=b615dd27-d246-4b7f-bef6-7fd9437630b3 path=bid
+voice_route request_id=504f8416-edbc-4abc-8502-21a67b99b6a8 path=bid
+ok
+test_retry_recovers_original_reply_after_another_command (voice.test_bid_retry.BidRetryTests.test_retry_recovers_original_reply_after_another_command) ... voice_route request_id=42043823-608e-44c4-9ea7-7138fce1ce8a path=bid
+voice_route request_id=ee77e2ee-5e0a-4755-a66e-70a63c2886b0 path=arrive
+ok
+test_baseline_weights_each_shift_once_and_excludes_unfinished_cohorts (voice.test_demand.DemandTests.test_baseline_weights_each_shift_once_and_excludes_unfinished_cohorts) ... ok
+test_cancel_after_bid_preserves_submitted_price (voice.test_demand.DemandTests.test_cancel_after_bid_preserves_submitted_price) ... voice_route request_id=45bd6292-819e-4ff9-b99d-af0414e48eb6 path=bid
+voice_route request_id=b4a2a288-6f8e-4e51-ab08-e2d2d1a52cd4 path=demand_cancel_route
+ok
+test_closed_card_or_explicit_district_uses_district_route (voice.test_demand.DemandTests.test_closed_card_or_explicit_district_uses_district_route) ... voice_route request_id=5cc200ff-d628-4918-a0bb-5cf0d2c0154c path=demand_events
+voice_route request_id=14f9c9a3-bc86-4176-95d2-33df19c05b8a path=demand_depart
+voice_route request_id=e49253c2-42c6-4a71-b887-6eb0d0d74a7a path=demand_events
+voice_route request_id=dd24459d-b6e7-46fa-abb4-3f8313967c1e path=demand_depart
+voice_route request_id=b15f2f6f-32f2-47cd-a7bd-fc3bb7cfd759 path=demand_events
+ok
+test_csv_planning_uses_historical_rate_and_unique_observed_pickups (voice.test_demand.DemandTests.test_csv_planning_uses_historical_rate_and_unique_observed_pickups) ... ok
+test_depart_uses_open_card_even_when_two_events_share_a_district (voice.test_demand.DemandTests.test_depart_uses_open_card_even_when_two_events_share_a_district) ... voice_route request_id=9f143856-fff7-4dd6-a6db-50db9ba45637 path=demand_events
+voice_route request_id=70c6c87c-ed41-4bda-b955-4ca591e69acf path=demand_depart
+ok
+test_event_window_moves_with_demo_clock_and_keeps_map_if_empty (voice.test_demand.DemandTests.test_event_window_moves_with_demo_clock_and_keeps_map_if_empty) ... voice_route request_id=3c4d944d-5a61-4c5d-aa77-3baaa7458138 path=demand_events
+voice_route request_id=19f1bce0-2a70-44d8-bc2f-072ae7fd2b11 path=demand_events
+ok
+test_forecast_show_and_depart_to_different_district (voice.test_demand.DemandTests.test_forecast_show_and_depart_to_different_district) ... voice_route request_id=9385ed8f-b040-4eff-a718-5608104c1965 path=demand_forecast
+voice_route request_id=fb7612a4-b9dc-4b87-99a8-30b1149776f6 path=demand_forecast
+voice_route request_id=a75c6dad-31d9-4009-bee6-f4ae9cb24d58 path=demand_show
+voice_route request_id=fed31fbc-7f19-42ac-8f8a-dd3a8eafb462 path=demand_depart
+ok
+test_manual_selection_takes_precedence_and_retry_is_idempotent (voice.test_demand.DemandTests.test_manual_selection_takes_precedence_and_retry_is_idempotent) ... voice_route request_id=bba1ee75-9dc9-4519-b8da-c843097758de path=demand_forecast
+voice_route request_id=583ea517-43df-4f94-9a32-0b7e2f87d30b path=demand_depart
+ok
+test_no_destination_or_occupied_driver (voice.test_demand.DemandTests.test_no_destination_or_occupied_driver) ... voice_route request_id=0362d2f2-780a-4477-9a9a-ef491ac1420b path=demand_depart
+voice_route request_id=2c55d7af-46d6-4ce6-9b5b-eb29d7c4d3b9 path=demand_show
+voice_route request_id=b44dbbb2-6775-488d-be5f-6e4817fefd95 path=demand_depart
+voice_route request_id=cce26ae9-bf85-4b56-a69d-bf13f02a5ef3 path=destination
+ok
+test_plan_selects_weekly_best_then_uses_named_day_and_hour (voice.test_demand.DemandTests.test_plan_selects_weekly_best_then_uses_named_day_and_hour) ... voice_route request_id=7a7921f8-2ab4-45da-ad5c-87beb8aae085 path=demand_plan
+voice_route request_id=1e99b55c-b448-49b7-9960-e5ea208f5aee path=demand_plan
+voice_route request_id=40bc44af-90a1-48fc-8a96-b5eda780dec9 path=demand_plan
+voice_route request_id=2482a56b-d800-4516-9b76-ea43089ad309 path=demand_depart
+ok
+test_skip_on_way_targets_visible_notification_and_preserves_route (voice.test_demand.DemandTests.test_skip_on_way_targets_visible_notification_and_preserves_route) ... voice_route request_id=774d1a0d-d100-4439-be2a-8627e986aa3a path=demand_show
+voice_route request_id=6b82e10e-b4cc-41a4-bb02-c89e9118c059 path=demand_depart
+voice_route request_id=cf311a9e-404d-4e70-9de8-3518438c705c path=decline
+voice_route request_id=2734c034-2764-4177-9424-0adc811c916d path=decline
+voice_route request_id=ff470acf-6ba1-4331-a6c2-4caeab6478f0 path=demand_cancel_route
+ok
+test_unavailable_hour_or_active_route_does_not_replace_map (voice.test_demand.DemandTests.test_unavailable_hour_or_active_route_does_not_replace_map) ... voice_route request_id=75ce97d6-3ecb-4a23-9ae9-15f38848f628 path=demand_show
+voice_route request_id=90d5fb36-cad1-43ea-b25e-d5ab7347a6a6 path=demand_plan
+voice_route request_id=635e2049-5fb8-4c4e-b222-c0b43786e959 path=demand_depart
+voice_route request_id=1b36375c-2486-42c4-b38c-7f6b6b64cab4 path=demand_plan
+ok
+test_voice_accept_then_passenger_confirmation (voice.test_demand.DemandTests.test_voice_accept_then_passenger_confirmation) ... voice_route request_id=3363e9c9-ea6d-4a6b-959c-02c0e327eb98 path=accept
+voice_route request_id=3d3bf5dc-1816-48b7-a752-c444392348d8 path=demand_cancel_route
+ok
+test_voice_opens_event_at_its_forecast_time (voice.test_demand.DemandTests.test_voice_opens_event_at_its_forecast_time) ... voice_route request_id=e4bb76bc-43af-4e48-a086-81a7649725d4 path=demand_plan
+voice_route request_id=b884f4e5-6141-4aea-900c-7c54684a8fd5 path=demand_events
+voice_route request_id=22668870-80c0-4fa1-a05d-8a30c4ce3032 path=demand_depart
+ok
+test_cancel_during_setup_leaves_orders_untouched (voice.test_earnings.EarningsDemoTests.test_cancel_during_setup_leaves_orders_untouched) ... voice_route request_id=df9399f4-e282-4c7e-86d8-24ee11443b6f path=earnings_configure
+voice_route request_id=e688aaf5-474a-4ef8-9f58-01578b665c2c path=earnings_stop
+ok
+test_city_only_checks_dropoff_for_recommendations_and_automatic_replies (voice.test_earnings.EarningsDemoTests.test_city_only_checks_dropoff_for_recommendations_and_automatic_replies) ... voice_route request_id=be78a0d1-1f56-4452-a285-c98cc403ac04 path=earnings_configure
+voice_route request_id=982fb4fe-f66d-4f8e-bcba-6e5bbe90f27b path=recommend
+voice_route request_id=d104b720-3c6e-4e2d-bba2-56ef2c1d2fcd path=earnings_configure
+ok
+test_confirmed_preferences_follow_browser_profile_to_new_shift (voice.test_earnings.EarningsDemoTests.test_confirmed_preferences_follow_browser_profile_to_new_shift) ... voice_route request_id=eb9778d5-83ea-45bf-a1bf-1afd3847da2e path=earnings_configure
+voice_route request_id=f6053575-b7b9-4073-a2dc-d3f6b175b02f path=earnings_configure
+voice_route request_id=28d9105f-e70b-474b-8e0f-7460e7936340 path=earnings_configure
+ok
+test_counter_and_passenger_confirmation_are_separate (voice.test_earnings.EarningsDemoTests.test_counter_and_passenger_confirmation_are_separate) ... voice_route request_id=dd3eef23-b7a4-4624-9a2a-481676d799e0 path=earnings_configure
+voice_route request_id=5dbb894f-7400-433b-9aca-2f9218ef0ef3 path=earnings_configure
+ok
+test_distance_limit_skips_a_restricted_order_without_sending_or_removing_it (voice.test_earnings.EarningsDemoTests.test_distance_limit_skips_a_restricted_order_without_sending_or_removing_it) ... voice_route request_id=b4adb72f-0379-4582-b464-f1ca55601ef2 path=earnings_configure
+ok
+test_enroute_notification_only_processes_the_displayed_order (voice.test_earnings.EarningsDemoTests.test_enroute_notification_only_processes_the_displayed_order) ... voice_route request_id=a0caca37-5a8f-4b0d-816f-8444af8dee36 path=earnings_configure
+voice_route request_id=d74aa354-7a3b-4ffb-85c3-ff309cc7c902 path=earnings_configure
+ok
+test_existing_ride_and_reload (voice.test_earnings.EarningsDemoTests.test_existing_ride_and_reload) ... voice_route request_id=2a8835b5-fdaf-455b-a242-5a226d6bc662 path=earnings_configure
+ok
+test_home_uses_current_position_and_can_be_cleared (voice.test_earnings.EarningsDemoTests.test_home_uses_current_position_and_can_be_cleared) ... voice_route request_id=6b54977c-a327-4176-90e0-aca0b82a2a5c path=earnings_configure
+voice_route request_id=9f1a34cc-2e99-4b19-b1ce-5b17bead8148 path=earnings_configure
+voice_route request_id=512442db-972e-4339-9146-d8df45ff6095 path=earnings_configure
+ok
+test_plain_voice_start_waits_for_minimum_before_processing_offers (voice.test_earnings.EarningsDemoTests.test_plain_voice_start_waits_for_minimum_before_processing_offers) ... voice_route request_id=9630a076-dc0e-4918-ad45-13ff2608a2d3 path=earnings_configure
+voice_route request_id=1d4c89b9-1f9f-4d37-a894-8ae9427bbbe4 path=earnings_configure
+ok
+test_restart_uses_saved_limits_without_adding_defaults (voice.test_earnings.EarningsDemoTests.test_restart_uses_saved_limits_without_adding_defaults) ... voice_route request_id=ba66fa8b-303b-4a4e-8803-81adf60f8764 path=earnings_configure
+voice_route request_id=99ea8e86-2fce-494c-8f02-901b1168415c path=earnings_configure
+voice_route request_id=ce06f41a-2235-4878-ba98-4a76f25ed8e0 path=earnings_configure
+ok
+test_shift_start_and_automatic_reply_are_separate_permissions (voice.test_earnings.EarningsDemoTests.test_shift_start_and_automatic_reply_are_separate_permissions) ... voice_route request_id=bb05a592-b7ee-4937-b722-14b5e82b8b01 path=shift_start
+voice_route request_id=185512f8-2efc-48bc-87ce-1a954ff9bcdd path=earnings_configure
+voice_route request_id=df47c1f3-32fa-4455-b563-a7fa4b4f495e path=smart_disable
+voice_route request_id=d43dae4e-c6a3-4db5-8081-10617098b42f path=earnings_stop
+ok
+test_skips_low_fare_silently_without_removing_the_card (voice.test_earnings.EarningsDemoTests.test_skips_low_fare_silently_without_removing_the_card) ... voice_route request_id=0115e485-38f8-4878-97fd-b07ee3edcec4 path=earnings_configure
+ok
+test_spoken_questions_distinguish_capability_from_request (voice.test_earnings.EarningsDemoTests.test_spoken_questions_distinguish_capability_from_request) ... voice_route request_id=1b62e515-1d48-40a6-9aed-e52f11c21ec1 path=earnings_status
+voice_route request_id=8e3edd27-ca22-45d7-81a6-00c7a4c71508 path=earnings_configure
+voice_route request_id=ba3f8018-73bc-4982-9e30-c31dc2b61aa8 path=earnings_configure
+voice_route request_id=671a94b2-73ca-4a68-8e07-a889fede5b35 path=earnings_status
+ok
+test_starts_by_voice_and_ranks_by_hourly_income_instead_of_list_position (voice.test_earnings.EarningsDemoTests.test_starts_by_voice_and_ranks_by_hourly_income_instead_of_list_position) ... voice_route request_id=9317a4b1-a1af-45ba-81ce-a6f73dc56cab path=earnings_configure
+voice_route request_id=06cbe719-7244-401c-97ea-b88062d6ead7 path=earnings_configure
+voice_route request_id=cebb4be7-719a-493b-8843-8223b7ce8fe7 path=earnings_configure
+voice_route request_id=c7075b17-a809-4a28-b3a3-2dcbfab63a77 path=recommend
+ok
+test_suggestion_uses_visible_offers_and_accepts_spoken_alternative (voice.test_earnings.EarningsDemoTests.test_suggestion_uses_visible_offers_and_accepts_spoken_alternative) ... voice_route request_id=706dcb75-3b67-40a3-a337-4453de5297cf path=earnings_configure
+voice_route request_id=b3a1eae9-d553-4bb0-8921-47ec2cad2130 path=earnings_configure
+ok
+test_toward_home_replaces_area_and_preserves_price (voice.test_earnings.EarningsDemoTests.test_toward_home_replaces_area_and_preserves_price) ... voice_route request_id=e64f52e5-dd3d-4908-b2f3-cf7195448e3b path=earnings_configure
+voice_route request_id=85d6696a-7655-4c25-bfae-1831c85bff03 path=earnings_configure
+voice_route request_id=46296234-7b03-4a39-94ed-40a54e7a041f path=recommend
+ok
+test_unknown_condition_and_close_block_future_replies (voice.test_earnings.EarningsDemoTests.test_unknown_condition_and_close_block_future_replies) ... voice_route request_id=7cb06cf6-6019-4570-83a5-081fb6c24333 path=earnings_configure
+voice_route request_id=1cb1757e-b0cc-43eb-bfb8-271a1703e68b path=earnings_configure
+voice_route request_id=ac82b0d8-7a1f-495b-ba44-a674918ff437 path=earnings_clarify
+voice_route request_id=dc57ceaf-52c9-45c4-b906-0f0e874b57b6 path=earnings_configure
+ok
+test_within_district_applies_before_price_and_counter (voice.test_earnings.EarningsDemoTests.test_within_district_applies_before_price_and_counter) ... voice_route request_id=1bb7ed4c-206e-4f34-b24e-21044920f9c2 path=earnings_configure
+voice_route request_id=3aac154c-3b02-4438-a2ce-57282823b1a0 path=earnings_configure
+ok
+test_accept_at_a_price_does_not_submit_a_different_price (voice.test_harness.HarnessTests.test_accept_at_a_price_does_not_submit_a_different_price) ... voice_route request_id=c1b31eef-c329-4436-8b13-cdd9504e7263 path=accept
+ok
+test_bid_cannot_override_action_or_add_arguments (voice.test_harness.HarnessTests.test_bid_cannot_override_action_or_add_arguments) ... voice_route request_id=3f84439b-8720-4c25-8ee7-ebd8352293a1 path=openai
+ok
+test_combined_bid_clarifies_order_without_calling_model (voice.test_harness.HarnessTests.test_combined_bid_clarifies_order_without_calling_model) ... voice_route request_id=afa97bf2-1fa9-45d6-afb5-e9b54a77a47d path=bid
+voice_route request_id=94b9be0f-1b68-4b52-958a-6e2d3a7f8c3d path=bid
+ok
+test_common_trip_phrases_use_local_state_and_prepared_replies (voice.test_harness.HarnessTests.test_common_trip_phrases_use_local_state_and_prepared_replies) ... voice_route request_id=d153a09d-9ac3-4d11-97aa-48d99927d48b path=accept
+voice_route request_id=be4667c3-401d-44b6-8083-5760bf24b30d path=arrive
+voice_route request_id=cc68632b-00c8-40dd-956d-eab749b1cd36 path=start
+voice_route request_id=91d44197-ba41-4fea-9887-d752d62b00d7 path=clarify_finish
+voice_route request_id=5679ecff-c7db-49db-8955-54e26bfef23a path=finish
+voice_route request_id=9846527c-7e1c-44ec-aaad-fe4ee85a3a66 path=confirm_finish
+voice_route request_id=b88df638-3ae3-4620-a250-21f259f6fc2d path=rate
+voice_route request_id=3a00275f-c28d-4c9c-b086-127ba57ac3ba path=conversation_end
+ok
+test_complex_recommendation_does_not_replace_missing_or_invalid_match (voice.test_harness.HarnessTests.test_complex_recommendation_does_not_replace_missing_or_invalid_match) ... voice_route request_id=9c346885-2d63-4aad-baff-542c03aef706 path=recommend
+voice_recommendation request_id=9c346885-2d63-4aad-baff-542c03aef706 model_ms=0
+voice_route request_id=5347e8e5-55a9-4d87-b749-a3a32f72ca52 path=recommend
+voice_recommendation request_id=5347e8e5-55a9-4d87-b749-a3a32f72ca52 model_ms=0
+ok
+test_complex_recommendation_sends_filtered_orders_and_conditions_once (voice.test_harness.HarnessTests.test_complex_recommendation_sends_filtered_orders_and_conditions_once) ... voice_route request_id=48001d92-9d6a-4522-8bcf-80285689c96a path=recommend
+voice_recommendation request_id=48001d92-9d6a-4522-8bcf-80285689c96a model_ms=0
+ok
+test_conversational_fatigue_schedules_break_without_pausing (voice.test_harness.HarnessTests.test_conversational_fatigue_schedules_break_without_pausing) ... voice_route request_id=bbcf248d-8b8d-4645-bbe1-c6971a325920 path=openai
+ok
+test_conversational_request_enables_auto_replies (voice.test_harness.HarnessTests.test_conversational_request_enables_auto_replies) ... voice_route request_id=79763957-d7dc-4900-9dbe-c6c447056d04 path=openai
+ok
+test_explicit_bid_uses_order_tools_and_checks_the_amount (voice.test_harness.HarnessTests.test_explicit_bid_uses_order_tools_and_checks_the_amount) ... voice_route request_id=e56d3f7a-7624-4427-9f30-2d229fb70fd5 path=recommend
+voice_route request_id=42e16623-39b3-4a01-9fcb-928729e76269 path=openai
+voice_route request_id=42e16623-39b3-4a01-9fcb-928729e76269 path=openai
+ok
+test_general_advice_sends_no_tools_or_shift_history (voice.test_harness.HarnessTests.test_general_advice_sends_no_tools_or_shift_history) ... voice_route request_id=1647b190-f5e7-49d3-95a6-2daf9824fae8 path=openai
+ok
+test_generic_model_refusal_becomes_pickup_hint (voice.test_harness.HarnessTests.test_generic_model_refusal_becomes_pickup_hint) ... voice_route request_id=bd03716e-3815-4cc7-81cf-5884e5ab76d0 path=openai
+ok
+test_incomplete_phrase_asks_for_clarification (voice.test_harness.HarnessTests.test_incomplete_phrase_asks_for_clarification) ... ok
+test_local_bid_correction_requires_a_complete_absolute_amount (voice.test_harness.HarnessTests.test_local_bid_correction_requires_a_complete_absolute_amount) ... voice_route request_id=9b58700f-dfb4-47c3-a017-5720ca49990c path=recommend
+voice_route request_id=6edfbde7-4f45-4334-a778-bd6bc3438bf0 path=clarify_bid
+voice_route request_id=51cc26a7-2fb1-4844-ad19-188a1898b1b1 path=clarify_bid
+voice_route request_id=d3ba7a9d-0e59-471c-aaeb-6c19a89b5b45 path=clarify_bid
+voice_route request_id=2e919108-3f9d-4542-9eb4-6c8cfb789dee path=bid
+ok
+test_model_can_close_conversation_without_finishing_the_trip (voice.test_harness.HarnessTests.test_model_can_close_conversation_without_finishing_the_trip) ... voice_route request_id=80ea00cd-a3ee-4ee1-bedd-7301c8fd0f7b path=bid
+voice_route request_id=a1763598-e9a4-4ede-9dd6-1761bf37eaf6 path=openai
+voice_route request_id=1d855d29-26dd-4513-a4e8-18ca272c5c1a path=arrive
+ok
+test_model_cannot_start_with_invalid_limit (voice.test_harness.HarnessTests.test_model_cannot_start_with_invalid_limit) ... voice_route request_id=fb36788f-f6c1-47f2-b8f0-92bb37c99731 path=openai
+ok
+test_observation_budget_ends_the_loop (voice.test_harness.HarnessTests.test_observation_budget_ends_the_loop) ... voice_route request_id=158cf786-ee33-482c-8ee0-13b73d4fc7cb path=openai
+ok
+test_observation_cannot_turn_into_a_bid (voice.test_harness.HarnessTests.test_observation_cannot_turn_into_a_bid) ... voice_route request_id=508076db-5c7c-4d62-b279-75776290af98 path=openai
+ok
+test_observation_returns_to_model (voice.test_harness.HarnessTests.test_observation_returns_to_model) ... voice_route request_id=35fd91bc-9c98-48a1-9abf-166b1cf50f7e path=openai
+ok
+test_pain_reports_start_wellbeing_followup (voice.test_harness.HarnessTests.test_pain_reports_start_wellbeing_followup) ... ok
+test_recommendation_and_combined_bid_do_not_call_model (voice.test_harness.HarnessTests.test_recommendation_and_combined_bid_do_not_call_model) ... voice_route request_id=9e14f170-a87b-43fd-8d63-64f244e3c695 path=recommend
+voice_route request_id=b1320a76-6ae2-4ab8-a531-f3c31465e7cb path=bid
+ok
+test_recommendation_uses_current_position_and_asks_for_unknown_home (voice.test_harness.HarnessTests.test_recommendation_uses_current_position_and_asks_for_unknown_home) ... voice_route request_id=1323fe4b-b7a5-4221-b31c-d6560940bae3 path=recommend
+voice_route request_id=701a509e-9ac8-4cb0-9731-05f485986062 path=recommend
+voice_route request_id=46d1e324-191f-4792-a461-83b4802c93b4 path=recommend
+ok
+test_relative_amount_cannot_be_submitted_as_an_absolute_bid (voice.test_harness.HarnessTests.test_relative_amount_cannot_be_submitted_as_an_absolute_bid) ... voice_route request_id=ef257dee-11ae-4075-8caa-47f94c0576e5 path=recommend
+voice_route request_id=151ff417-594a-4aac-8a3e-5061fe413c1f path=openai
+ok
+test_running_out_of_fuel_does_not_schedule_a_break (voice.test_harness.HarnessTests.test_running_out_of_fuel_does_not_schedule_a_break) ... voice_route request_id=029280a5-f5ac-49ba-aad7-1ba130ec5491 path=openai
+voice_route request_id=029280a5-f5ac-49ba-aad7-1ba130ec5491 path=openai
+ok
+test_short_end_is_limited_to_complete_lookups (voice.test_harness.HarnessTests.test_short_end_is_limited_to_complete_lookups) ... ok
+test_standard_recommendation_selects_focus_for_bid_without_openai (voice.test_harness.HarnessTests.test_standard_recommendation_selects_focus_for_bid_without_openai) ... voice_route request_id=78387062-d4db-434a-abad-c612183b1c0a path=recommend
+voice_route request_id=2aa851da-d0a7-4539-bcd7-7c8e766c3271 path=recommend
+voice_route request_id=640fc754-19ae-4610-8e8b-279abefc1295 path=bid
+ok
+test_unclear_requests_keep_full_tool_list_and_dynamic_context_at_end (voice.test_harness.HarnessTests.test_unclear_requests_keep_full_tool_list_and_dynamic_context_at_end) ... voice_route request_id=53c0ae74-bff3-435f-9aeb-714682faf204 path=openai
+voice_route request_id=c9d0f606-546c-4377-9453-a6583ae6c5f9 path=openai
+ok
+test_unregistered_tool_cannot_execute (voice.test_harness.HarnessTests.test_unregistered_tool_cannot_execute) ... voice_route request_id=4f7709e4-a935-440a-bf0b-d48f8d2547d9 path=openai
+ok
+test_wait_signal_only_precedes_calls_to_openai (voice.test_harness.HarnessTests.test_wait_signal_only_precedes_calls_to_openai) ... voice_route request_id=d6c87471-da82-4462-b574-b92183f7c027 path=openai
+voice_route request_id=57651546-05ed-4f23-b96b-e2c0c5eb17fd path=demand_forecast
+ok
+test_wellbeing_followup_holds_order_advice_until_driver_ends_it (voice.test_harness.HarnessTests.test_wellbeing_followup_holds_order_advice_until_driver_ends_it) ... ok
+test_wellbeing_replies_do_not_schedule_breaks_or_recommend_orders (voice.test_harness.HarnessTests.test_wellbeing_replies_do_not_schedule_breaks_or_recommend_orders) ... ok
+test_whisper_noun_requires_a_correction_to_execute_a_bid (voice.test_harness.HarnessTests.test_whisper_noun_requires_a_correction_to_execute_a_bid) ... voice_route request_id=11af3cb6-f2a0-4fea-a14c-589fd557175d path=recommend
+voice_route request_id=d451cf9f-0e6d-46da-a2be-b61a3ab9bd47 path=clarify_bid
+voice_route request_id=9c21bc5b-edad-4f73-8ab9-9948a63ea643 path=clarify_bid
+voice_route request_id=96df0c1a-f5de-4c46-8155-ff48b4b747cf path=bid
+ok
+test_combined_bid_returns_prepared_audio_without_provider_keys (voice.test_prepared_speech.PreparedSpeechTests.test_combined_bid_returns_prepared_audio_without_provider_keys) ... voice_route request_id=a519acb6-c826-4591-bffd-37be186c8f99 path=bid
+voice_route request_id=29647baa-752a-4f28-a0cb-ed82a1ea7a93 path=bid
+ok
+test_committed_reply_rotates_but_retry_keeps_same_audio (voice.test_prepared_speech.PreparedSpeechTests.test_committed_reply_rotates_but_retry_keeps_same_audio) ... ok
+test_live_price_or_pickup_never_plays_fixture_audio (voice.test_prepared_speech.PreparedSpeechTests.test_live_price_or_pickup_never_plays_fixture_audio) ... ok
+test_quiet_step_and_different_voice_have_no_clip (voice.test_prepared_speech.PreparedSpeechTests.test_quiet_step_and_different_voice_have_no_clip) ... ok
+test_rescheduled_event_speaks_new_time_and_clears_previous_clip (voice.test_prepared_speech.PreparedSpeechTests.test_rescheduled_event_speaks_new_time_and_clears_previous_clip) ... voice_route request_id=13aadde9-13a1-4808-a8ea-e71790de0d8f path=demand_events
+voice_route request_id=14c463b4-f80f-4db8-8f2a-4d49c4d813d8 path=demand_events
+ok
+test_voice_stream_and_json_retry_return_same_committed_clip (voice.test_prepared_speech.PreparedSpeechTests.test_voice_stream_and_json_retry_return_same_committed_clip) ... voice_route request_id=96f802c6-775f-49bc-991a-3042abed6f37 path=earnings_configure
+ok
+test_busy_status_suspends_new_automatic_bids_until_free (voice.test_replay.ReplayTests.test_busy_status_suspends_new_automatic_bids_until_free) ... voice_route request_id=2cc6a8d1-fc4c-47bb-9293-321c280e2fd0 path=earnings_configure
+voice_route request_id=0ce67e79-19df-47ff-8183-b3b373149830 path=earnings_configure
+ok
+test_catalog_starts_and_restores_the_selected_real_shift (voice.test_replay.ReplayTests.test_catalog_starts_and_restores_the_selected_real_shift) ... ok
+test_competition_preferences_survive_new_frames_and_explicit_cancellation (voice.test_replay.ReplayTests.test_competition_preferences_survive_new_frames_and_explicit_cancellation) ... voice_route request_id=cbcde4f6-de52-41e3-846d-1fbc9e926a4c path=earnings_configure
+voice_route request_id=5c09650f-3578-44b9-9f47-7a85cea3d43d path=earnings_configure
+voice_route request_id=aade0c18-e56b-4bb5-83a8-15a8cd66ee97 path=earnings_configure
+voice_route request_id=4a513987-da11-46c4-bdd0-619b7d755e89 path=earnings_configure
+ok
+test_competition_restart_is_forbidden_after_two_minutes (voice.test_replay.ReplayTests.test_competition_restart_is_forbidden_after_two_minutes) ... ok
+test_competition_sources_do_not_depend_on_commands_or_assistant_pause (voice.test_replay.ReplayTests.test_competition_sources_do_not_depend_on_commands_or_assistant_pause) ... voice_route request_id=da5786db-752a-4455-8bd4-8d2f494d9fe2 path=earnings_configure
+ok
+test_competition_voice_does_not_substitute_a_new_order (voice.test_replay.ReplayTests.test_competition_voice_does_not_substitute_a_new_order) ... voice_route request_id=712fe081-0c85-46cb-ab9a-f0ec8aea3253 path=accept
+voice_route request_id=fbba9e6f-1563-4f72-9576-24dce484e1eb path=accept
+ok
+test_daily_events_question_in_main_demo_and_csv_shift (voice.test_replay.ReplayTests.test_daily_events_question_in_main_demo_and_csv_shift) ... ok
+test_feed_update_invalidates_spoken_terms_even_when_the_order_remains (voice.test_replay.ReplayTests.test_feed_update_invalidates_spoken_terms_even_when_the_order_remains) ... ok
+test_final_clone_and_upload_retry_do_not_inherit_the_previous_shift (voice.test_replay.ReplayTests.test_final_clone_and_upload_retry_do_not_inherit_the_previous_shift) ... ok
+test_final_decline_and_recommendation_are_scoped_to_the_effective_feed_occurrence (voice.test_replay.ReplayTests.test_final_decline_and_recommendation_are_scoped_to_the_effective_feed_occurrence) ... ok
+test_final_offer_rejects_stale_terms_and_preserves_a_submitted_order (voice.test_replay.ReplayTests.test_final_offer_rejects_stale_terms_and_preserves_a_submitted_order) ... ok
+test_final_rejects_misaligned_snapshot (voice.test_replay.ReplayTests.test_final_rejects_misaligned_snapshot) ... ok
+test_final_upload_restores_city_only_and_filters_outside_notice (voice.test_replay.ReplayTests.test_final_upload_restores_city_only_and_filters_outside_notice) ... ok
+test_imported_geography_is_session_local (voice.test_replay.ReplayTests.test_imported_geography_is_session_local) ... voice_route request_id=636afc37-8e45-4a71-8856-a0819a4eea07 path=demand_depart
+voice_route request_id=c7e1171e-5702-470e-aa23-9044d865a4cc path=demand_depart
+voice_route request_id=1298cf46-c044-4ec7-b977-51eeb433acf5 path=demand_depart
+voice_route request_id=53683fbd-b837-4fb3-b185-a87325801af4 path=demand_depart
+voice_route request_id=aafca8e0-7025-4667-8db2-f9b83f5ea23e path=demand_depart
+voice_route request_id=867ab3aa-2250-412e-afc0-710a40209a81 path=demand_depart
+voice_route request_id=408a2041-492c-448e-a925-bbc070cd22c1 path=demand_depart
+voice_route request_id=0f0830eb-1824-4c19-9785-7deb2ddd77e1 path=demand_depart
+voice_route request_id=0c823db7-3682-4b69-8841-1157c3d2e036 path=demand_depart
+ok
+test_invalid_final_packages_create_no_session (voice.test_replay.ReplayTests.test_invalid_final_packages_create_no_session) ... ok
+test_lookup_and_open_shift_outside_curated_catalog (voice.test_replay.ReplayTests.test_lookup_and_open_shift_outside_curated_catalog) ... ok
+test_main_demo_keeps_feed_after_notice_expiry_and_supports_counteroffers (voice.test_replay.ReplayTests.test_main_demo_keeps_feed_after_notice_expiry_and_supports_counteroffers) ... ok
+test_manual_shift_feed_advances_only_on_refresh_while_smart_notices_follow_clock (voice.test_replay.ReplayTests.test_manual_shift_feed_advances_only_on_refresh_while_smart_notices_follow_clock) ... ok
+test_manual_shift_waits_for_first_populated_snapshot (voice.test_replay.ReplayTests.test_manual_shift_waits_for_first_populated_snapshot) ... ok
+test_named_preference_is_preserved_and_explained_in_both_csv_modes (voice.test_replay.ReplayTests.test_named_preference_is_preserved_and_explained_in_both_csv_modes) ... ok
+test_natural_end_keeps_active_trip_and_records_its_completion (voice.test_replay.ReplayTests.test_natural_end_keeps_active_trip_and_records_its_completion) ... ok
+test_normal_demo_resumes_a_pinned_session_in_snapshot_mode (voice.test_replay.ReplayTests.test_normal_demo_resumes_a_pinned_session_in_snapshot_mode) ... ok
+test_notice_clock_and_reservation_share_the_official_deadline (voice.test_replay.ReplayTests.test_notice_clock_and_reservation_share_the_official_deadline) ... ok
+test_overlapping_feed_and_notice_keep_the_terms_of_the_selected_card (voice.test_replay.ReplayTests.test_overlapping_feed_and_notice_keep_the_terms_of_the_selected_card) ... voice_route request_id=eb6cefc4-da4a-4822-aa5e-5793833b107b path=accept
+voice_route request_id=d735c40d-096c-4b7c-aaa3-2bf585e89fa1 path=accept
+voice_route request_id=832bca0b-d5eb-4c37-9ffc-1587474e7b54 path=earnings_configure
+ok
+test_pause_keeps_replaying_and_close_hides_manual_feed (voice.test_replay.ReplayTests.test_pause_keeps_replaying_and_close_hides_manual_feed) ... voice_route request_id=b6fe65fc-c6d3-4fd1-941d-1e620c89bbc1 path=shift_close
+ok
+test_planning_on_uploaded_shift_excludes_future_orders_and_future_history (voice.test_replay.ReplayTests.test_planning_on_uploaded_shift_excludes_future_orders_and_future_history) ... voice_route request_id=0f185738-c0fd-4671-9f0f-687bd3d8d0d9 path=demand_plan
+voice_route request_id=fb11c1f5-b83d-4901-8f60-0d21b849f651 path=demand_plan
+ok
+test_prepared_final_waits_for_explicit_idempotent_start (voice.test_replay.ReplayTests.test_prepared_final_waits_for_explicit_idempotent_start) ... ok
+test_proactive_revalidates_before_speech_and_before_bid (voice.test_replay.ReplayTests.test_proactive_revalidates_before_speech_and_before_bid) ... voice_route request_id=c6104c26-930a-4504-aedb-145e82115e6f path=bid
+ok
+test_proactive_smart_then_feed_recommends_once_and_waits_for_a_command (voice.test_replay.ReplayTests.test_proactive_smart_then_feed_recommends_once_and_waits_for_a_command) ... voice_route request_id=5b7e275c-8023-4feb-88a1-1820f2aa33c3 path=shift_start
+voice_route request_id=188b5be0-fecb-4ed7-876d-0c1585065ee4 path=proactive_skip
+voice_route request_id=a8aa7b06-dec1-41d4-a7f9-1dc5e20daf13 path=proactive_bid
+ok
+test_shift_lookup_reports_missing_unavailable_and_invalid_separately (voice.test_replay.ReplayTests.test_shift_lookup_reports_missing_unavailable_and_invalid_separately) ... ok
+test_smart_offer_during_trip_waits_for_current_passenger_rating (voice.test_replay.ReplayTests.test_smart_offer_during_trip_waits_for_current_passenger_rating) ... voice_route request_id=791a8684-e14b-40ad-8738-7d42d8f0f2f9 path=accept
+ok
+test_snapshot_clock_crosses_midnight_with_empty_notices_and_unsorted_feed (voice.test_replay.ReplayTests.test_snapshot_clock_crosses_midnight_with_empty_notices_and_unsorted_feed) ... ok
+test_spoken_advice_needs_confirmation_for_the_claimed_order (voice.test_replay.ReplayTests.test_spoken_advice_needs_confirmation_for_the_claimed_order) ... ok
+test_uploaded_final_advances_feed_and_smart_notices_on_the_clock (voice.test_replay.ReplayTests.test_uploaded_final_advances_feed_and_smart_notices_on_the_clock) ... ok
+test_voice_and_feed_share_the_current_snapshot_and_notice_expiry (voice.test_replay.ReplayTests.test_voice_and_feed_share_the_current_snapshot_and_notice_expiry) ... voice_route request_id=a3a29f74-eed9-47fa-be2a-5bb5149467d4 path=recommend
+voice_route request_id=f202d7d1-4258-4021-8c3b-8c6086fab034 path=earnings_configure
+ok
+test_voice_switches_notifications_and_refreshes_the_manual_feed (voice.test_replay.ReplayTests.test_voice_switches_notifications_and_refreshes_the_manual_feed) ... voice_route request_id=023dca07-8bca-4a7e-a7af-27a328fdd675 path=smart_enable
+voice_route request_id=97397e97-6ade-4f24-ae1d-3d683e0797ac path=feed_refresh
+voice_route request_id=f132a791-1ca2-421d-ad2c-7b4d6e7407aa path=smart_disable
+ok
+test_bare_position_selects_visible_order_and_bare_accept_uses_focus (voice.test_replay.ReplayVoiceCommandsTests.test_bare_position_selects_visible_order_and_bare_accept_uses_focus) ... voice_route request_id=cd7a3890-3036-471c-ac0c-83eb9e6b386c path=select_order
+voice_route request_id=9265fde3-2200-4f42-bbf6-79a6afd069dd path=accept
+ok
+test_corrected_or_negated_trip_command_does_not_change_active_trip (voice.test_replay.ReplayVoiceCommandsTests.test_corrected_or_negated_trip_command_does_not_change_active_trip) ... voice_route request_id=0bdf739e-af3f-4be5-9716-4b6add12f13c path=accept
+voice_route request_id=8633e8c6-4a72-469a-b977-109d64bab6a7 path=arrive
+voice_route request_id=e82a153e-ad7a-476e-9638-99e681c824d5 path=start
+voice_route request_id=690a025e-fe00-4771-ba82-36993d72225e path=finish
+voice_route request_id=e915abd0-22db-4a7a-8a2c-01568247f18e path=confirm_finish
+voice_route request_id=b4a1b027-67c0-4c7c-9ca4-517beed99b89 path=finish_direct
+voice_route request_id=1f0ef73d-e5eb-4707-b732-89544ae33873 path=finish
+ok
+test_district_notice_takes_precedence_over_old_feed_focus_while_busy (voice.test_replay.ReplayVoiceCommandsTests.test_district_notice_takes_precedence_over_old_feed_focus_while_busy) ... voice_route request_id=7ecb2614-cb47-4f44-9865-faadd17d0d71 path=select_order
+voice_route request_id=d64e24be-7567-46dc-84f3-27e3505a1c1f path=accept
+ok
+test_existing_shift_uses_its_archive_total_including_zero (voice.test_replay.ReplayVoiceCommandsTests.test_existing_shift_uses_its_archive_total_including_zero) ... voice_route request_id=4996e581-5ec4-44b5-a63f-1299bc6d5812 path=shift_income
+voice_route request_id=656ccd79-dd30-4df4-9ae5-55512866dc34 path=archive_shift_income
+ok
+test_expired_popup_never_redirects_a_voice_bid_to_another_order (voice.test_replay.ReplayVoiceCommandsTests.test_expired_popup_never_redirects_a_voice_bid_to_another_order) ... voice_route request_id=09e1b6f9-edbf-4188-a0e2-6d10ef0acb23 path=bid
+ok
+test_expired_recommended_notice_never_redirects_a_bare_bid (voice.test_replay.ReplayVoiceCommandsTests.test_expired_recommended_notice_never_redirects_a_bare_bid) ... voice_route request_id=f7b9f7eb-8f54-419b-9b12-8c21cc33b731 path=recommend
+voice_route request_id=2e7c9f0d-d338-4b4b-ace4-ead73741ee2a path=bid
+ok
+test_income_sums_agreed_fares_only_after_finishing (voice.test_replay.ReplayVoiceCommandsTests.test_income_sums_agreed_fares_only_after_finishing) ... voice_route request_id=348c023a-ff52-426e-8f1e-5cdff419bbfa path=shift_income
+voice_route request_id=5936e81d-3838-471a-ae64-178251a7ee65 path=bid
+voice_route request_id=b5306a26-a404-4ffe-8fcd-14cb3c3f8a0f path=bid
+voice_route request_id=8c47dbd7-6c1f-4b4a-bd4b-8016a71e8cdd path=arrive
+voice_route request_id=8e2a0c59-6b1f-40d5-9109-8fe8ca6c6e99 path=start
+voice_route request_id=7aa82cad-2ed7-4046-87b1-d3afd426ee0d path=shift_income
+voice_route request_id=918c8ba4-58af-4cee-95b5-22e2139bc1f3 path=finish
+voice_route request_id=abcb064c-c419-4418-a1c4-4afd57bc0205 path=shift_income
+voice_route request_id=f19b338b-c520-490c-becc-0cafa8d871ef path=finish_direct
+voice_route request_id=f7075266-a4ed-4853-86ae-71dfe9c837c6 path=shift_income
+voice_route request_id=ca4b42b6-9af7-4c93-aacb-d9158e0fd7cd path=rate
+voice_route request_id=7ad15cd1-4e1a-462e-9e1a-70af2d2c4711 path=accept
+voice_route request_id=1363c8a6-b63a-4935-b712-e6a97a63bbcd path=arrive
+voice_route request_id=f52aaae4-bb58-48f2-b0ea-b3513619a04d path=start
+voice_route request_id=c277b338-4cac-46c0-8b28-b6e17a083338 path=finish_direct
+voice_route request_id=25bd2995-51c5-4c63-a62a-cc7bc99dbd3a path=skip_rating
+voice_route request_id=b205b5b8-6224-4bf4-b2a0-92e288fe03d6 path=shift_income
+ok
+test_only_enroute_card_counts_on_district_route (voice.test_replay.ReplayVoiceCommandsTests.test_only_enroute_card_counts_on_district_route) ... voice_route request_id=9882eb43-6067-40cb-a529-c75203625220 path=missing_order_position
+voice_route request_id=60f28464-271a-40dc-9292-13e5651583e5 path=accept
+ok
+test_position_in_bid_clarification (voice.test_replay.ReplayVoiceCommandsTests.test_position_in_bid_clarification) ... voice_route request_id=53da256c-6732-4f49-9876-92c47accfe5c path=bid
+voice_route request_id=a91e80cf-f992-4741-aff4-7f1c11606530 path=bid
+ok
+test_positions_follow_displayed_ids_and_never_substitute_another_order (voice.test_replay.ReplayVoiceCommandsTests.test_positions_follow_displayed_ids_and_never_substitute_another_order) ... voice_route request_id=23bbe053-82da-48ba-b08a-08a2b165601f path=decline
+voice_route request_id=04a9f06c-95e8-4ae8-ba4e-e977dcd79219 path=accept
+voice_route request_id=d9a8864e-de7f-4605-9b1f-03b22b06e886 path=missing_order_position
+voice_route request_id=4175dbf8-5941-4ae5-8cb6-5ed24a55c5f1 path=accept
+ok
+test_quick_trip_commands_explain_what_the_driver_is_waiting_for (voice.test_replay.ReplayVoiceCommandsTests.test_quick_trip_commands_explain_what_the_driver_is_waiting_for) ... voice_route request_id=4fe43005-840a-4b1b-b4a3-e3e68eed4baf path=accept
+voice_route request_id=eec69748-1018-4df3-b283-2bac76b7edd2 path=arrive
+voice_route request_id=60052f68-48c4-4457-ad05-a52e48cd238f path=start
+voice_route request_id=7d29170b-cf6e-41a2-8ee3-665d5e36ff29 path=arrive
+voice_route request_id=2261a29d-e50e-4634-84ef-626c544118ef path=arrive
+voice_route request_id=cf3763c4-f8a5-4d06-ae12-dc80ff2ad1a1 path=start
+ok
+test_retry_of_spoken_400_keeps_original_bid_after_confirmation (voice.test_replay.ReplayVoiceCommandsTests.test_retry_of_spoken_400_keeps_original_bid_after_confirmation) ... voice_route request_id=0526656e-a265-49fa-81a7-e09032a718bb path=select_order
+voice_route request_id=895b5adb-40e0-4978-accb-0b147946e0f4 path=bid
+ok
+test_route_without_coordinates_vs_empty_feed (voice.test_replay.ReplayVoiceCommandsTests.test_route_without_coordinates_vs_empty_feed) ... voice_route request_id=3a29c030-1dd8-4c78-8787-a863570a5e3e path=recommend
+voice_route request_id=9e4a38ee-4764-40f9-8cf5-827323509244 path=recommend
+voice_route request_id=992c6579-27ca-42fe-b309-6f34f523e930 path=decline
+voice_route request_id=169d247e-59d9-412a-ba5b-d59f13d43c7a path=decline
+voice_route request_id=529ab3e1-17d3-432e-b097-3b5f4714fe66 path=recommend
+ok
+test_shared_microphone_guards_resolved_action_and_cancel_reason (voice.test_replay.ReplayVoiceCommandsTests.test_shared_microphone_guards_resolved_action_and_cancel_reason) ... voice_route request_id=eafd1cb5-7a87-4141-8966-880d42bbd29d path=bid
+voice_route request_id=03ebfda8-d447-4d3a-94e7-ecc7318a29f5 path=bid
+voice_route request_id=a826398b-7343-4eee-94ca-efc88c9a94b4 path=accept
+voice_route request_id=8731f62a-095e-484f-b0aa-bc4e73bbf1cd path=request_cancel
+voice_route request_id=01a8c463-3b60-4a08-b5e0-259405cadfcd path=request_cancel
+voice_route request_id=445aad4c-2b44-41c9-9b79-53aa4256993c path=cancel_trip
+voice_route request_id=1054aac8-30ed-4669-8bc1-84f30085c39b path=cancel_trip
+ok
+test_shared_microphone_requires_new_turn_before_offer_or_acceptance (voice.test_replay.ReplayVoiceCommandsTests.test_shared_microphone_requires_new_turn_before_offer_or_acceptance) ... voice_route request_id=e5d4c191-513f-46a4-bff6-01105eceb089 path=bid
+ok
+test_voice_arrival_at_destination_goes_straight_to_rating (voice.test_replay.ReplayVoiceCommandsTests.test_voice_arrival_at_destination_goes_straight_to_rating) ... voice_route request_id=aa3e5137-0f1a-4134-9e02-c34bffa1880a path=accept
+voice_route request_id=41d32bfd-d08b-4b23-befe-b2843dae291d path=arrive
+voice_route request_id=136b05cd-4c01-4914-9d12-c29013e4d27e path=start
+voice_route request_id=42a69733-921e-483c-b387-9bf609960e0b path=finish_direct
+voice_route request_id=38429d7d-0abf-4af4-bf80-ad42886c0ee2 path=finish_direct
+ok
+test_voice_cancels_once_when_the_command_includes_a_reason (voice.test_replay.ReplayVoiceCommandsTests.test_voice_cancels_once_when_the_command_includes_a_reason) ... voice_route request_id=815683a0-1563-4337-bd5c-cbdd7053d0a3 path=accept
+voice_route request_id=0910c0aa-8717-4755-b044-2153891d0434 path=cancel_trip
+voice_route request_id=087f78bb-3ae1-4281-bea7-97c177fa42e6 path=accept
+voice_route request_id=1e7d8dba-f666-437a-b2bb-d626437f2f94 path=cancel_trip
+ok
+test_voice_searches_for_orders_on_the_way_to_numbered_zone (voice.test_replay.ReplayVoiceCommandsTests.test_voice_searches_for_orders_on_the_way_to_numbered_zone) ... voice_route request_id=a9b28797-bc95-4ac1-85e1-50801e1612f4 path=demand_depart
+ok
+test_voice_skip_closes_the_notice_without_declining_the_order (voice.test_replay.ReplayVoiceCommandsTests.test_voice_skip_closes_the_notice_without_declining_the_order) ... voice_route request_id=51f065fd-bcbb-4563-83ca-837c53ea1a4c path=decline
+ok
+test_voice_uses_the_open_smart_order_and_rejects_a_bid_above_its_limit (voice.test_replay.ReplayVoiceCommandsTests.test_voice_uses_the_open_smart_order_and_rejects_a_bid_above_its_limit) ... voice_route request_id=353fb320-dc10-4cf6-bb67-1d0fa5780581 path=bid
+voice_route request_id=14b381e9-96e0-42b4-b0dd-6f78bf0774f7 path=bid
+ok
+test_background_advice_waits_for_order_disambiguation (voice.test_scenarios.ScenarioTests.test_background_advice_waits_for_order_disambiguation) ... ok
+test_completed_rating_and_gratitude_keep_the_correct_context (voice.test_scenarios.ScenarioTests.test_completed_rating_and_gratitude_keep_the_correct_context) ... voice_route request_id=8a640db5-a5c1-4b55-9663-40d5e57cd702 path=clarify_finish
+FAIL
+test_thanks_cannot_close_a_dialogue (voice.test_scenarios.ScenarioTests.test_thanks_cannot_close_a_dialogue) ... ok
+test_completed_order_reappears_in_recording_but_cannot_be_accepted_twice (voice.test_semifinal_completion.FinalStreamTests.test_completed_order_reappears_in_recording_but_cannot_be_accepted_twice) ... ok
+test_expired_or_invalid_cookie_cannot_read_state (voice.test_session_access.ReplayOwnershipTests.test_expired_or_invalid_cookie_cannot_read_state) ... ok
+test_final_package_restart_remains_owner_scoped (voice.test_session_access.ReplayOwnershipTests.test_final_package_restart_remains_owner_scoped) ... ok
+test_foreign_origin_is_rejected_before_change (voice.test_session_access.ReplayOwnershipTests.test_foreign_origin_is_rejected_before_change) ... ok
+armed=1 (one manual STT upload)
+used=0 total=3 limits={} attempts={} closed=False
+test_operator_arm_is_owned_and_consumed_once_before_stt (voice.test_session_access.ReplayOwnershipTests.test_operator_arm_is_owned_and_consumed_once_before_stt) ... ok
+test_owner_can_resume_and_share_browser_cookie (voice.test_session_access.ReplayOwnershipTests.test_owner_can_resume_and_share_browser_cookie) ... ok
+test_ownerless_existing_row_remains_private (voice.test_session_access.ReplayOwnershipTests.test_ownerless_existing_row_remains_private) ... ok
+test_unrelated_browser_cannot_read_or_change_existing_session (voice.test_session_access.ReplayOwnershipTests.test_unrelated_browser_cannot_read_or_change_existing_session) ... ok
+test_archive_estimate_merges_overlaps_and_requires_complete_history (voice.test_shift_summary.ShiftSummaryTests.test_archive_estimate_merges_overlaps_and_requires_complete_history) ... ok
+test_archive_summary_uses_whole_shift_totals_without_starting_earnings_mode (voice.test_shift_summary.ShiftSummaryTests.test_archive_summary_uses_whole_shift_totals_without_starting_earnings_mode) ... voice_route request_id=a6a6763e-c172-410e-b5bf-6d4690168a90 path=archive_shift_summary
+ok
+test_break_reminder_threshold_snooze_and_resume_survive_reopening (voice.test_shift_summary.ShiftSummaryTests.test_break_reminder_threshold_snooze_and_resume_survive_reopening) ... ok
+test_busy_pause_resume_and_finish_are_separate_from_auto_offer_consent (voice.test_shift_summary.ShiftSummaryTests.test_busy_pause_resume_and_finish_are_separate_from_auto_offer_consent) ... voice_route request_id=9251b862-d923-49d8-99fc-9bb514b0337b path=earnings_configure
+voice_route request_id=f0ca823f-2154-4fe0-bfb8-a6d39b32c295 path=earnings_configure
+voice_route request_id=e717eef8-ed85-4bf9-b893-d4e1a2d2c33a path=shift_pause
+voice_route request_id=43d7cd3f-58b0-448a-accf-f135e1b0adff path=shift_close
+ok
+test_demo_summary_counts_completed_trips_and_only_time_without_an_active_order (voice.test_shift_summary.ShiftSummaryTests.test_demo_summary_counts_completed_trips_and_only_time_without_an_active_order) ... voice_route request_id=f23e2208-04e8-4d37-9f46-0746a315058b path=shift_summary
+ok
+test_fatigue_report_during_pickup_preserves_the_order (voice.test_shift_summary.ShiftSummaryTests.test_fatigue_report_during_pickup_preserves_the_order) ... voice_route request_id=dcb17c76-4712-4796-9249-2952c64d4e65 path=break_advice
+ok
+test_shift_cannot_end_with_a_pending_offer_or_during_a_trip (voice.test_shift_summary.ShiftSummaryTests.test_shift_cannot_end_with_a_pending_offer_or_during_a_trip) ... voice_route request_id=5ff03705-8bba-42f3-b299-7131d8d6a7ee path=shift_close
+voice_route request_id=9cd636ee-2204-48ec-ae50-0c1d318e51a3 path=shift_close
+ok
+test_sleepiness_in_chat_schedules_the_break_card (voice.test_shift_summary.ShiftSummaryTests.test_sleepiness_in_chat_schedules_the_break_card) ... voice_route request_id=c96d77b5-8325-4e53-bbb6-01cc339aecd5 path=break_advice
+voice_route request_id=8d7ff8e8-3a5b-4b4e-9518-857e84f6c819 path=break_advice
+ok
+test_transcription_variant_still_requests_the_summary (voice.test_shift_summary.ShiftSummaryTests.test_transcription_variant_still_requests_the_summary) ... ok
+test_half_hour_forecast_reads_only_matching_intervals_on_prior_dates (voice.test_zone_relocation.ForecastTests.test_half_hour_forecast_reads_only_matching_intervals_on_prior_dates) ... ok
+test_cancel_prompt_shared_with_buttons_and_stale_reason_ignored (voice.tests.DemoRideTests.test_cancel_prompt_shared_with_buttons_and_stale_reason_ignored) ... voice_route request_id=06a1d01b-4262-4692-b9a8-af4cd7999477 path=accept
+voice_route request_id=3e312c3d-1831-4a85-9860-26c6ec3bbad9 path=request_cancel
+voice_route request_id=6f6c454d-5fc4-47aa-af1c-19603632b1b8 path=dismiss_trip_prompt
+voice_route request_id=768670a8-c0a4-4a66-a344-79d77205e1d4 path=request_cancel
+voice_route request_id=78b1d895-d094-45dd-ad1c-417b06b1976c path=cancel_trip
+ok
+test_clarify_target_and_reject_stale_turn (voice.tests.DemoRideTests.test_clarify_target_and_reject_stale_turn) ... voice_route request_id=40cf5f8c-b7f9-47c3-a95d-b40c6091972d path=accept
+voice_route request_id=f5bb572a-d8dc-41c0-bc67-b5e749ff00b5 path=accept
+voice_route request_id=647a28db-4e20-4585-9f17-70265315c9bc path=arrive
+ok
+test_demo_keeps_speech_separate_on_retry (voice.tests.DemoRideTests.test_demo_keeps_speech_separate_on_retry) ... voice_route request_id=6095f8ce-078e-4623-8efc-2e1452daef93 path=openai
+ok
+test_named_cancellation_reason_closes_only_active_order (voice.tests.DemoRideTests.test_named_cancellation_reason_closes_only_active_order) ... voice_route request_id=081428b1-e5c7-4e49-b54b-d793d67ce76b path=recommend
+voice_route request_id=f54da0cf-1857-431c-923f-cc480afe5185 path=accept
+voice_route request_id=3bc85511-a8d5-4127-baed-ff6e2dde6d68 path=arrive
+voice_route request_id=485c820c-3657-40a0-b775-669188784086 path=request_cancel
+voice_route request_id=708b734d-fec7-4c72-aff4-560a9a2d5611 path=cancel_trip
+ok
+test_recommendation_arrival_rating_and_explicit_second_order (voice.tests.DemoRideTests.test_recommendation_arrival_rating_and_explicit_second_order) ... voice_route request_id=765a2dbb-24f4-491e-ad5c-3427a4f897db path=recommend
+voice_route request_id=3520aa57-2ed8-4c64-8d90-cf457385a6b6 path=accept
+voice_route request_id=54535b23-7f3a-4bd8-9070-ee0843a482d3 path=draft_passenger
+voice_route request_id=6dfbc110-6ab0-4f94-8599-a02e1e5e0b7e path=confirm
+voice_route request_id=e0504f6d-f949-4cec-bca4-40ef514cdf0c path=arrive
+voice_route request_id=bb739434-30c3-4302-93b7-8292773e5298 path=arrive
+voice_route request_id=6aa3ccbe-2ae8-49ed-abe7-f7de66667e6c path=start
+voice_route request_id=7cf06377-7aa6-4016-a6e0-a3f05dbe8f3c path=finish
+voice_route request_id=bf59c08a-c578-4a82-b5fd-bdf9138e6c11 path=dismiss_trip_prompt
+voice_route request_id=120fa13e-17c3-4b03-88c2-d622f01df474 path=finish_direct
+voice_route request_id=69225bfa-8944-4e56-9e48-cf0353392a0a path=rate
+voice_route request_id=438aebba-d4a3-4605-bc62-d616ddd64ce6 path=bid
+voice_route request_id=1fbdd192-4472-4909-ac0a-d440b288db31 path=arrive
+voice_route request_id=1f4c3e9a-6ed3-4ec6-becc-34c537812d64 path=start
+voice_route request_id=6b9f8017-b7de-4836-921f-3b47a28ba4ba path=finish_direct
+voice_route request_id=57677aa3-d75d-4225-ac1c-2ed7938cd540 path=skip_rating
+ok
+test_tool_call_and_idempotent_confirmation (voice.tests.DemoRideTests.test_tool_call_and_idempotent_confirmation) ... voice_route request_id=d65200c5-8712-4ca5-8465-13685718eb59 path=openai
+voice_route request_id=dc3c2ebf-75cf-46bd-8fc7-6ed28a81126e path=draft_passenger
+voice_route request_id=bbc2b4ba-f557-4898-9ce8-bd705dc5c14e path=confirm
+ok
+test_attempts_remain_charged_after_provider_error_stream_interrupt_and_retry (voice.test_ai_budget.AIRequestBudgetTests.test_attempts_remain_charged_after_provider_error_stream_interrupt_and_retry) ... ok
+test_deepseek_client_consumes_llm_quota_before_dispatch (voice.test_ai_budget.AIRequestBudgetTests.test_deepseek_client_consumes_llm_quota_before_dispatch) ... ok
+used=0 total=5 limits={} attempts={} closed=True
+test_denials_leave_budget_intact (voice.test_ai_budget.AIRequestBudgetTests.test_denials_leave_budget_intact) ... ok
+test_local_vosk_has_no_transport_charge (voice.test_ai_budget.AIRequestBudgetTests.test_local_vosk_has_no_transport_charge) ... ok
+test_provider_clients_admit_stt_llm_tts_embeddings_and_warmup (voice.test_ai_budget.AIRequestBudgetTests.test_provider_clients_admit_stt_llm_tts_embeddings_and_warmup) ... ok
+test_redirect_is_charged_to_original_component_and_blocked_before_dispatch (voice.test_ai_budget.AIRequestBudgetTests.test_redirect_is_charged_to_original_component_and_blocked_before_dispatch) ... ok
+test_sdk_retry_stops_at_transport_budget (voice.test_ai_budget.AIRequestBudgetTests.test_sdk_retry_stops_at_transport_budget) ... ok
+test_workers_and_sessions_share_a_limit_but_independent_runs_do_not (voice.test_ai_budget.AIRequestBudgetTests.test_workers_and_sessions_share_a_limit_but_independent_runs_do_not) ... ok
+test_zero_budget_blocks_egress_but_cached_speech_remains_available (voice.test_ai_budget.AIRequestBudgetTests.test_zero_budget_blocks_egress_but_cached_speech_remains_available) ... ok
+test_cache_bounds_and_failure_do_not_poison_other_windows (voice.test_archive_optimization.ArchiveOptimizationTests.test_cache_bounds_and_failure_do_not_poison_other_windows) ... ok
+test_notice_window_carries_only_live_notices_across_midnight (voice.test_archive_optimization.ArchiveOptimizationTests.test_notice_window_carries_only_live_notices_across_midnight) ... ok
+test_queue_reuses_one_reopened_reader_after_missing_mount (voice.test_archive_optimization.ArchiveOptimizationTests.test_queue_reuses_one_reopened_reader_after_missing_mount) ... Historical reader open failed (FileNotFoundError), retry after 1s
+ok
+test_reader_retries_with_backoff_and_closes_failed_reader (voice.test_archive_optimization.ArchiveOptimizationTests.test_reader_retries_with_backoff_and_closes_failed_reader) ... Historical reader open failed (FileNotFoundError), retry after 1s
+Historical reader open failed (DatabaseError), retry after 2s
+Historical reader read failed (PermissionError), retry after 1s
+ok
+test_replay_geo_and_income_never_infer_district_or_future_income (voice.test_archive_optimization.ArchiveOptimizationTests.test_replay_geo_and_income_never_infer_district_or_future_income) ... ok
+test_simultaneous_requests_join_one_load (voice.test_archive_optimization.ArchiveOptimizationTests.test_simultaneous_requests_join_one_load) ... ok
+test_tied_frames_keep_last_physical_fares_and_sessions_are_isolated (voice.test_archive_optimization.ArchiveOptimizationTests.test_tied_frames_keep_last_physical_fares_and_sessions_are_isolated) ... ok
+test_duplicate_reaches_the_lock_while_first_bid_is_uncommitted (voice.test_bid_retry.ConcurrentBidRetryTests.test_duplicate_reaches_the_lock_while_first_bid_is_uncommitted) ... voice_route request_id=f1abe760-eb3f-4dcf-a459-19cdc3ef800d path=bid
+voice_route request_id=f1abe760-eb3f-4dcf-a459-19cdc3ef800d path=bid
+ok
+test_database_error_becomes_unavailable (voice.test_history.HistoryLogicTests.test_database_error_becomes_unavailable) ... ok
+test_demo_phrase_is_not_history (voice.test_history.HistoryLogicTests.test_demo_phrase_is_not_history) ... ok
+test_driver_outside_range_does_not_query (voice.test_history.HistoryLogicTests.test_driver_outside_range_does_not_query) ... ok
+test_earnings_question_does_not_open_feed (voice.test_history.HistoryLogicTests.test_earnings_question_does_not_open_feed) ... ok
+test_feed_queue_rejects_overflow (voice.test_history.HistoryLogicTests.test_feed_queue_rejects_overflow) ... ok
+test_interval_is_clipped_to_december (voice.test_history.HistoryLogicTests.test_interval_is_clipped_to_december) ... ok
+test_limit_is_capped (voice.test_history.HistoryLogicTests.test_limit_is_capped) ... ok
+test_missing_driver_is_not_replaced (voice.test_history.HistoryLogicTests.test_missing_driver_is_not_replaced) ... ok
+test_missing_schema_is_an_explicit_gap (voice.test_history.HistoryLogicTests.test_missing_schema_is_an_explicit_gap) ... ok
+test_naive_clock_is_kept (voice.test_history.HistoryLogicTests.test_naive_clock_is_kept) ... ok
+test_final_csv_rejects_nonpositive_duration (voice.test_order_scoring.OrderScoringTests.test_final_csv_rejects_nonpositive_duration) ... ok
+test_income_monotonicity_uses_passenger_fare (voice.test_order_scoring.OrderScoringTests.test_income_monotonicity_uses_passenger_fare) ... ok
+test_on_demand_recommendation_requires_ability_to_respond (voice.test_order_scoring.OrderScoringTests.test_on_demand_recommendation_requires_ability_to_respond) ... ok
+test_prefix_invariance_and_zero_pickup (voice.test_order_scoring.OrderScoringTests.test_prefix_invariance_and_zero_pickup) ... ok
+test_stable_ties_and_full_duration (voice.test_order_scoring.OrderScoringTests.test_stable_ties_and_full_duration) ... ok
+test_archive_uses_exact_windows_and_never_opens_past_end (voice.test_semifinal_completion.SemifinalCompletionTests.test_archive_uses_exact_windows_and_never_opens_past_end) ... ok
+test_spoken_amount_requires_bid_context (voice.test_semifinal_completion.SemifinalCompletionTests.test_spoken_amount_requires_bid_context) ... ok
+test_browser_upload_is_checked_and_rewound_for_transcription (voice.test_speaker.DriverVoiceTests.test_browser_upload_is_checked_and_rewound_for_transcription) ... ok
+test_only_verified_speech_reaches_transcription (voice.test_speaker.DriverVoiceTests.test_only_verified_speech_reaches_transcription) ... ok
+test_real_speakers_on_distinct_recordings (voice.test_speaker.DriverVoiceTests.test_real_speakers_on_distinct_recordings) ... skipped 'needs official sherpa-onnx test recordings'
+test_cache_hit_plays_without_calling_fish (voice.test_synthesis.SpeechStreamTests.test_cache_hit_plays_without_calling_fish) ... ok
+test_empty_audio_fails_before_sending_success_headers (voice.test_synthesis.SpeechStreamTests.test_empty_audio_fails_before_sending_success_headers) ... ok
+test_first_chunk_is_relayed_before_reading_the_rest (voice.test_synthesis.SpeechStreamTests.test_first_chunk_is_relayed_before_reading_the_rest) ... ok
+test_only_complete_stream_is_cached (voice.test_synthesis.SpeechStreamTests.test_only_complete_stream_is_cached) ... ok
+test_redis_failure_falls_back (voice.test_synthesis.SpeechStreamTests.test_redis_failure_falls_back) ... ok
+test_voice_cues_share_the_same_cache_key (voice.test_synthesis.SpeechStreamTests.test_voice_cues_share_the_same_cache_key) ... ok
+test_warmup_failure_is_nonblocking_and_has_cooldown (voice.test_transcription.VoiceWarmupTests.test_warmup_failure_is_nonblocking_and_has_cooldown) ... ok
+test_fragment_uses_only_visible_unique_orders_and_observed_direction (voice.test_zone_relocation.ZoneRelocationTests.test_fragment_uses_only_visible_unique_orders_and_observed_direction) ... ok
+test_travel_must_make_the_total_strictly_faster (voice.test_zone_relocation.ZoneRelocationTests.test_travel_must_make_the_total_strictly_faster) ... ok
+test_uploaded_shift_uses_current_visible_demand_and_no_archive_forecast (voice.test_zone_relocation.ZoneRelocationTests.test_uploaded_shift_uses_current_visible_demand_and_no_archive_forecast) ... ok
+test_zone_route_includes_intermediate_stops_and_rejects_detours (voice.test_zone_relocation.ZoneRelocationTests.test_zone_route_includes_intermediate_stops_and_rejects_detours) ... ok
+test_deepseek_reply_accepts_prose_before_json (voice.tests.AssistantReplyTests.test_deepseek_reply_accepts_prose_before_json) ... ok
+test_invalid_reply_uses_existing_fallback (voice.tests.AssistantReplyTests.test_invalid_reply_uses_existing_fallback) ... ok
+test_returns_separate_text_and_speech (voice.tests.AssistantReplyTests.test_returns_separate_text_and_speech) ... ok
+test_long_model_reply_is_preserved_in_chat_and_speech (voice.tests.ProgressiveReplyTests.test_long_model_reply_is_preserved_in_chat_and_speech) ... ok
+test_partial_command_arguments_are_never_spoken (voice.tests.ProgressiveReplyTests.test_partial_command_arguments_are_never_spoken) ... ok
+test_partial_json_is_spoken_once_before_final_response (voice.tests.ProgressiveReplyTests.test_partial_json_is_spoken_once_before_final_response) ... ok
+test_cache_budget_namespace_and_token_release (voice.rag.test_rag.RagCacheTests.test_cache_budget_namespace_and_token_release) ... ok
+test_pipelined_usage_retains_the_existing_byte_budget (voice.rag.test_rag.RagCacheTests.test_pipelined_usage_retains_the_existing_byte_budget) ... ok
+test_filters_bound_candidates_before_semantic_scan (voice.rag.test_rag.RagCoreTests.test_filters_bound_candidates_before_semantic_scan) ... ok
+test_hybrid_deduplicates_and_is_deterministic (voice.rag.test_rag.RagCoreTests.test_hybrid_deduplicates_and_is_deterministic) ... ok
+test_incremental_embedding_only_sends_changed_documents (voice.rag.test_rag.RagCoreTests.test_incremental_embedding_only_sends_changed_documents) ... ok
+test_normalization_and_hash_are_stable (voice.rag.test_rag.RagCoreTests.test_normalization_and_hash_are_stable) ... ok
+test_adapter_fetches_are_bounded_and_fail_independently (voice.rag.test_rag.SourceAdapterTests.test_adapter_fetches_are_bounded_and_fail_independently) ... ok
+test_source_adapter_contract_preserves_fetch_metadata (voice.rag.test_rag.SourceAdapterTests.test_source_adapter_contract_preserves_fetch_metadata) ... ok
+
+======================================================================
+FAIL: test_completed_rating_and_gratitude_keep_the_correct_context (voice.test_scenarios.ScenarioTests.test_completed_rating_and_gratitude_keep_the_correct_context)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/voice/test_scenarios.py", line 26, in test_completed_rating_and_gratitude_keep_the_correct_context
+    self.assertIn("выполнили", self.turn("Мы на месте")["answer"])
+AssertionError: 'выполнили' not found in 'Если приехали, скажи «Заверши поездку».'
+
+----------------------------------------------------------------------
+Ran 229 tests in 8.321s
+
+FAILED (failures=1, skipped=1)
+Destroying test database for alias 'default' ('test_drivee')...

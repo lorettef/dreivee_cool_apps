@@ -1,0 +1,42 @@
+[
+  {
+    "rows": 10,
+    "serializedStorageBytes": 3517,
+    "fixtureWriteMs": 1,
+    "bytes": 1265,
+    "download_event_ms": 59.66470000000004,
+    "renderer_task_ms": 9.892,
+    "renderer_js_heap_before_bytes": 6074968,
+    "renderer_js_heap_after_bytes": 6415828
+  },
+  {
+    "rows": 100,
+    "serializedStorageBytes": 34038,
+    "fixtureWriteMs": 2.7000000029802322,
+    "bytes": 12245,
+    "download_event_ms": 76.45730000000003,
+    "renderer_task_ms": 14.462000000000002,
+    "renderer_js_heap_before_bytes": 7733676,
+    "renderer_js_heap_after_bytes": 8920484
+  },
+  {
+    "rows": 1000,
+    "serializedStorageBytes": 341939,
+    "fixtureWriteMs": 21.300000000745058,
+    "bytes": 122045,
+    "download_event_ms": 117.86479999999983,
+    "renderer_task_ms": 52.212,
+    "renderer_js_heap_before_bytes": 12475240,
+    "renderer_js_heap_after_bytes": 13017612
+  },
+  {
+    "rows": 5000,
+    "serializedStorageBytes": 1717939,
+    "fixtureWriteMs": 123.89999999850988,
+    "bytes": 610045,
+    "download_event_ms": 254.0644999999995,
+    "renderer_task_ms": 192.841,
+    "renderer_js_heap_before_bytes": 61488372,
+    "renderer_js_heap_after_bytes": 40395504
+  }
+]

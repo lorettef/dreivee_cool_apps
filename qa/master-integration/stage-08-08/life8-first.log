@@ -1,0 +1,5 @@
+voice_route request_id=27bbe17f-f5aa-4894-b8ba-7075ecf9dc72 path=earnings_configure
+Traceback (most recent call last):
+  File "<stdin>", line 250, in <module>
+  File "<stdin>", line 180, in core
+AssertionError

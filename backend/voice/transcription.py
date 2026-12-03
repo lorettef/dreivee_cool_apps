@@ -1,6 +1,7 @@
 import atexit
 import json
 import os
+import re
 from functools import lru_cache
 from threading import Lock
 from time import perf_counter
@@ -17,6 +18,13 @@ STT_URL = "https://api.groq.com/openai/v1/audio/transcriptions"
 MODEL = "whisper-large-v3-turbo"
 MODEL_URL = f"https://api.groq.com/openai/v1/models/{MODEL}"
 VOSK_MODEL = "vosk-model-small-ru-0.22"
+
+
+def is_transcription_artifact(text):
+    words = " ".join(re.findall(r"\w+", text.casefold()))
+    return words == "продолжение следует" or bool(re.fullmatch(
+        r"субтитры (?:создавал|создал|подготовил|сделал)(?:а|и)? dimatorzok", words
+    ))
 
 # Shared by the synchronous Django views in each worker.
 client = httpx.Client(
@@ -70,7 +78,8 @@ def transcribe_vosk(audio):
     text = " ".join(part for part in parts if part).strip()
     if not text:
         raise TranscriptionError("Vosk returned an empty transcript.")
-    return {"model": VOSK_MODEL, "transcript": text, "stt_latency_ms": round((perf_counter() - started) * 1000, 1)}
+    return {"model": VOSK_MODEL, "transcript": "" if is_transcription_artifact(text) else text,
+            "stt_latency_ms": round((perf_counter() - started) * 1000, 1)}
 
 
 def warm_transcription():
@@ -144,4 +153,4 @@ def transcription_result(response, started):
         raise TranscriptionError("Groq returned an invalid response.") from None
     if not isinstance(text, str) or not text.strip():
         raise TranscriptionError("Groq returned an empty transcript.")
-    return {"model": MODEL, "transcript": text.strip(), "stt_latency_ms": latency_ms}
+    return {"model": MODEL, "transcript": "" if is_transcription_artifact(text) else text.strip(), "stt_latency_ms": latency_ms}

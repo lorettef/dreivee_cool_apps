@@ -1,0 +1,61 @@
+Creating test database for alias 'default' ('test_drivee')...
+Found 3 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: channels, corsheaders, drf_spectacular, rest_framework
+  Apply all migrations: contenttypes, sessions, voice
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying sessions.0001_initial... OK
+  Applying voice.0001_demo_ride... OK
+  Applying voice.0002_event... OK
+  Applying voice.0003_rag_storage... OK
+  Applying voice.0004_final_replay... OK
+  Applying voice.0005_demo_driver_preferences... OK
+  Applying voice.0006_demoride_owner... OK
+  Applying voice.0007_airequestbudget... OK
+System check identified no issues (0 silenced).
+test_background_advice_waits_for_order_disambiguation (voice.test_scenarios.ScenarioTests.test_background_advice_waits_for_order_disambiguation) ... FAIL
+test_completed_rating_and_gratitude_keep_the_correct_context (voice.test_scenarios.ScenarioTests.test_completed_rating_and_gratitude_keep_the_correct_context) ... voice_route request_id=8f1f7df9-c712-4d93-bb9d-5d819307997f path=openai
+FAIL
+test_thanks_cannot_close_a_dialogue (voice.test_scenarios.ScenarioTests.test_thanks_cannot_close_a_dialogue) ... voice_route request_id=28346b6b-f245-4ed8-ad9a-877721c395d0 path=openai
+FAIL
+
+======================================================================
+FAIL: test_background_advice_waits_for_order_disambiguation (voice.test_scenarios.ScenarioTests.test_background_advice_waits_for_order_disambiguation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/voice/test_scenarios.py", line 62, in test_background_advice_waits_for_order_disambiguation
+    self.assertEqual(ask(), 204)
+AssertionError: 200 != 204
+
+======================================================================
+FAIL: test_completed_rating_and_gratitude_keep_the_correct_context (voice.test_scenarios.ScenarioTests.test_completed_rating_and_gratitude_keep_the_correct_context)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/voice/test_scenarios.py", line 26, in test_completed_rating_and_gratitude_keep_the_correct_context
+    self.assertIn("выполнили", self.turn("Мы на месте")["answer"])
+AssertionError: 'выполнили' not found in 'Не разобрала фразу. Попробуй ещё раз.'
+
+======================================================================
+FAIL: test_thanks_cannot_close_a_dialogue (voice.test_scenarios.ScenarioTests.test_thanks_cannot_close_a_dialogue)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/unittest/mock.py", line 1861, in _inner
+    return f(*args, **kw)
+           ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/unittest/mock.py", line 1396, in patched
+    return func(*newargs, **newkeywargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/voice/test_scenarios.py", line 42, in test_thanks_cannot_close_a_dialogue
+    self.assertNotIn("end_conversation", thanked)
+AssertionError: 'end_conversation' unexpectedly found in {'answer': 'Буду молчать.', 'state': {'revision': 1, 'stage': 'offer', 'visible': ['market', 'theatre'], 'order': None, 'price': 0, 'ratings': {}, 'messages': [], 'draft': None, 'earnings': {'city_only': False, 'work_area': None, 'home_direction': None, 'enabled': False, 'configuring': False, 'suggested_fare': None, 'min_fare': None, 'max_pickup': None, 'max_pickup_m': None, 'offer': None}, 'smart_order_ids': [], 'break_due': False}, 'status': 'ok', 'end_conversation': True, 'log_details': {'action': 'info'}}
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.059s
+
+FAILED (failures=3)
+Destroying test database for alias 'default' ('test_drivee')...

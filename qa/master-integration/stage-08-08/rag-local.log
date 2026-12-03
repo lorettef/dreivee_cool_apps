@@ -1,0 +1,17 @@
+{
+  "documents": 0,
+  "saved_embeddings": 0,
+  "miss_n": 24,
+  "hit_n": 24,
+  "miss_p50_ms": 1.295695,
+  "hit_p50_ms": 0.289464,
+  "miss_p95_ms": 2.809535,
+  "hit_p95_ms": 0.47176,
+  "semantic_calls": 24,
+  "candidate_limit": 200,
+  "llm_calls": 0,
+  "embedding_provider_calls": 0,
+  "action_bypasses_rag": true,
+  "peak_rss_kib": 87292,
+  "cpu_s": 0.047579336999999944
+}

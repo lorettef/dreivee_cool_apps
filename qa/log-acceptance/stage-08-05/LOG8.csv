@@ -1,0 +1,31 @@
+id,status,evidence
+LOG8-01,PASS,wall-commands/partial-offline.csv and Playwright exact suggestedFilename assertion
+LOG8-02,PASS,journal-audit.json audits original stage 8.2 and 8.4 browser bytes
+LOG8-03,PASS,journal-audit.json exact seven-column ordered header
+LOG8-04,PASS,frontend-final.tap half-open window test with UTF-8 CRLF escaped comma quote and embedded LF
+LOG8-05,PASS,journal-audit.json zero invalid historical timestamps in original exports
+LOG8-06,PASS,journal-audit.json zero invalid real timestamps in original exports
+LOG8-07,PASS,frontend-final.tap export across midnight and original stage 8.2 package
+LOG8-08,PASS,timing-proof.json 10 out of 10 driver VAD markers match to the millisecond
+LOG8-09,PASS,timing-proof.json and diagnostics.json match the browser playback callback and same-clock intervals
+LOG8-10,PASS,wall-commands/partial-offline.csv distance and list commands have empty bid
+LOG8-11,PASS,django.log SemifinalCompletionTests explicit numeric amount
+LOG8-12,PASS,wall-commands/LEDOROOB_log.csv contains 550 from the spoken phrase
+LOG8-13,PASS,django.log bid disambiguation with several numbers and separate distance and income
+LOG8-14,PASS,wall-commands/LEDOROOB_log.csv subsequent city mode and minimum-setting commands carry no previous bid
+LOG8-15,PASS,frontend-final.tap leading-zero 24-digit identifier and journal-audit.json original stage 8.2 24-digit ID
+LOG8-16,PASS,wall-commands/partial-offline.csv and targeted-multi.tap confirm separate lines for the two spoken orders
+LOG8-17,PASS,journal-audit.json evaluator accepts speaker-action pairs and original shows command/recommend/info
+LOG8-18,PASS,wall-commands/partial-offline.csv distance response bound to the previously heard order
+LOG8-19,PASS,between-segments.tap and tts-failure.json show failed TTS without audio acknowledgment or recorded text
+LOG8-20,PASS,reservation-probe.log stale acknowledgment cannot mark a renewed reservation heard
+LOG8-21,PASS,between-segments.tap and between-segments/LEDOROOB_log.csv retain the first completed segment without the held tail
+LOG8-22,BLOCKED,REG-25 lacks verified word-level alignment within an unfinished MP3 segment
+LOG8-23,PASS,lifecycle-browser.tap restart and cutoff; owner-budget.log and reservation-probe.log foreign session rejection
+LOG8-24,PASS,wall-commands/partial-offline.csv recovered original UUID in a separate tab after reload
+LOG8-25,PASS,wall-commands/partial-offline.csv is an actual Edge download with network disabled
+LOG8-26,PASS,wall-commands/partial-offline.csv export after two minutes plus quota-write-after.log
+LOG8-27,PASS,frontend-final.tap boundary before start and at start plus 599999 and 600000 ms
+LOG8-28,PASS,journal-audit.json verifies original hashes and detects changed files and external trace UUID mismatch
+LOG8-29,PASS,evaluator-tests.log and journal-audit.json validate original downloads
+LOG8-30,PASS,django.log; frontend-final.tap; voice-final.tap; browser-final.tap; targeted-exits.txt; owner-budget.log; archive.log

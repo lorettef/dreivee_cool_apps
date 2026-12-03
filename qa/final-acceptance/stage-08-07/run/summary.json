@@ -1,0 +1,24 @@
+{
+  "rows": 44,
+  "commands_pass": 9,
+  "command_status": {
+    "FAIL": 1,
+    "PASS": 9
+  },
+  "recommendations": 9,
+  "unique_orders": 7,
+  "missing_windows": [],
+  "unchanged_repeats": [],
+  "stale_recommendations": 0,
+  "http_429": 0,
+  "ended_at_ms": 600049.73046875,
+  "minimum_command_interval_ms": 43971,
+  "evaluator_validation": "PASS",
+  "synthetic_total": 89.0,
+  "first_attempt_success_rate": 0.9,
+  "median_causal_mock_ms": 1097.0,
+  "median_next_phrase_ms": 1097.0,
+  "mean_advice_words": 3.888888888888889,
+  "format_errors": 0,
+  "unexpected_driver_bid_rows": 0
+}

@@ -1,0 +1,105 @@
+TAP version 13
+# Subtest: final CSV keeps independent sources and resolves a submitted bid once
+not ok 1 - final CSV keeps independent sources and resolves a submitted bid once
+  ---
+  duration_ms: 2447.4203
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.master-merge\\frontend\\tests\\order-lifecycle.e2e.cjs:60:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.master-merge\\data\\zone_distances.csv'"
+  code: 'ENOENT'
+  stack: |-
+    readFileSync (node:fs:440:20)
+    openShift (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.master-merge\frontend\tests\order-lifecycle.e2e.cjs:17:21)
+    TestContext.<anonymous> (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.master-merge\frontend\tests\order-lifecycle.e2e.cjs:65:48)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: a delayed browser acceptance cannot apply to updated terms
+not ok 2 - a delayed browser acceptance cannot apply to updated terms
+  ---
+  duration_ms: 917.1396
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.master-merge\\frontend\\tests\\order-lifecycle.e2e.cjs:110:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.master-merge\\data\\zone_distances.csv'"
+  code: 'ENOENT'
+  stack: |-
+    readFileSync (node:fs:440:20)
+    openShift (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.master-merge\frontend\tests\order-lifecycle.e2e.cjs:17:21)
+    TestContext.<anonymous> (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.master-merge\frontend\tests\order-lifecycle.e2e.cjs:114:32)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: final fragment prepares, resumes, exports and restarts in the browser
+not ok 3 - final fragment prepares, resumes, exports and restarts in the browser
+  ---
+  duration_ms: 1372.4863
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.master-merge\\frontend\\tests\\shift-lifecycle.e2e.cjs:19:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.master-merge\\data\\zone_distances.csv'"
+  code: 'ENOENT'
+  stack: |-
+    readFileSync (node:fs:440:20)
+    TestContext.<anonymous> (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.master-merge\frontend\tests\shift-lifecycle.e2e.cjs:27:23)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: main demo retries initial feed creation with the same session
+ok 4 - main demo retries initial feed creation with the same session
+  ---
+  duration_ms: 2773.0779
+  type: 'test'
+  ...
+# Subtest: switching between historical previews restores each session
+not ok 5 - switching between historical previews restores each session
+  ---
+  duration_ms: 30013.1943
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.master-merge\\frontend\\tests\\shift-lifecycle.e2e.cjs:163:1'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 30000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: replay clock survives skew, delayed polling and reload
+not ok 6 - replay clock survives skew, delayed polling and reload
+  ---
+  duration_ms: 30565.8326
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.master-merge\\frontend\\tests\\time-synchronization.e2e.cjs:12:1'
+  failureType: 'unhandledRejection'
+  error: 'page.waitForResponse: Timeout 30000ms exceeded while waiting for event "response"'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.master-merge\frontend\tests\time-synchronization.e2e.cjs:27:27)
+  ...
+# Browser validation to playing: 1 ms. Journal timestamp delta: 0 ms. MediaSource MP3: true
+# Subtest: local audio starts the reply once and two tabs export the same journal
+ok 7 - local audio starts the reply once and two tabs export the same journal
+  ---
+  duration_ms: 4563.1068
+  type: 'test'
+  ...
+# Subtest: mocked wake word activates the conversation microphone
+ok 8 - mocked wake word activates the conversation microphone
+  ---
+  duration_ms: 6866.7745
+  type: 'test'
+  ...
+# Subtest: synthetic microphone, mock STT, real Fast Path and native audio
+ok 9 - synthetic microphone, mock STT, real Fast Path and native audio
+  ---
+  duration_ms: 29393.9205
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 4
+# fail 4
+# cancelled 1
+# skipped 0
+# todo 0
+# duration_ms 112001.9512

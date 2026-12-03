@@ -1,0 +1,31 @@
+id,criterion,previous_status,status,evidence
+REG-01,Браузер загружает четыре исходных файла.,PASS,PASS,data8-browser.tap
+REG-02,Проверки повреждений и неполной матрицы в Django.,PASS,PASS,data8.tap
+REG-03,Разные матрицы влияют только на собственные сессии.,PASS,PASS,django.log; prefix.log
+REG-04,Загруженная матрица используется в фильтре поездки по пути.,PASS,PASS,django.log numeric zones; score8-api.log
+REG-05,Контроль и команды имеют одинаковые исходные кадры.,PASS,PASS,prefix.log repeated recorded frames
+REG-06,Контроль и команды имеют одинаковые записанные уведомления.,PASS,PASS,prefix.log; archive-validation.log
+REG-07,Скорость 1:1 и границы исторического и конкурсного окон.,PASS,PASS,run/diagnostics.json; browser.tap
+REG-08,Пауза помощника не сдвигает записанное расписание.,PASS,PASS,django.log; score8-api.log pause
+REG-09,"Кандидаты ограничены текущим моментом, сохранена проверка prefix invariance.",PASS,PASS,prefix.log
+REG-10,Выгрузка конкурсного CSV при завершении 600-секундного окна.,PASS,PASS,run/evaluator.json; rehearsal.tap
+REG-11,"Перезапуск создаёт новый UUID, ограничения и идемпотентность сохранены.",PASS,PASS,ownership-budget-rag.log; lifecycle-browser.tap
+REG-12,Edge выгружает журнал из открытой вкладки после отключения сети.,PASS,PASS,offline-fault.tap
+REG-13,"Синтетические команды прошли, живой голосовой прогон требует тестовых ключей.",BLOCKED,BLOCKED,Отдельная живая голосовая приёмка
+REG-14,Контекст последнего слышимого заказа проверен через микрофон с mock STT.,PASS,PASS,run/commands-audit.json
+REG-15,Невоспроизведённая рекомендация не назначает контекст и не экспортируется.,PASS,PASS,between-segments.tap
+REG-16,Изменение условий блокирует устаревшее действие.,PASS,PASS,life8-api.log; score8-api.log
+REG-17,"Два инициативных совета озвучены без вопроса, в том числе при активном разговоре.",PASS,PASS,run/summary.json
+REG-18,Числовые и географические условия переживают новый снимок.,PASS,PASS,django.log preferences
+REG-19,Явная отмена городской области сохраняет оставшиеся условия.,PASS,PASS,django.log city preference reset
+REG-20,Километры и минуты представлены разными полями.,PASS,PASS,score8-api.log distance/time
+REG-21,Экспорт содержит семь обязательных полей.,PASS,PASS,run/evaluator.json
+REG-22,Миллисекундный формат без `T` и `Z`.,PASS,PASS,run/evaluator.json UTC format
+REG-23,Browser E2E сформировал строки по обоим заказам на одном аудиоответе.,PASS,PASS,run/commands-audit.json
+REG-24,Дословность живой речи невозможна без исходной записи.,BLOCKED,BLOCKED,Исходное живое аудио отсутствует
+REG-25,"Завершённые сегменты сохранены, точные слова внутри незаконченного сегмента недоступны.",BLOCKED,BLOCKED,Нет достоверного пословного выравнивания MP3
+REG-26,"Проверка числительных и сквозной CSV со ставкой 500, произнесённой словами.",PASS,PASS,run/commands-audit.json spoken bid
+REG-27,Идентификаторы сессий отделяют разные прогоны.,PASS,PASS,ownership-budget-rag.log; reconnect.tap
+REG-28,Браузер проверил имя `LEDOROOB_log.csv`.,PASS,PASS,rehearsal.tap; run/LEDOROOB_log.csv
+REG-29,Проверены поля журнала и доступность записанного потока. Официальная разметка требуется отдельно.,PASS,PASS,run/evaluator.json synthetic labels
+REG-30,"Django, frontend, прежние E2E, голосовая серия и архив.",PASS,PASS,exits.txt

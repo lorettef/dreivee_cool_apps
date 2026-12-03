@@ -1,0 +1,3419 @@
+{
+  "paths": {
+    "prepare": {
+      "n": 1,
+      "p50_ms": 56.075592,
+      "p95_ms": 56.075592,
+      "p99_ms": 56.075592,
+      "max_ms": 56.075592,
+      "status": {
+        "201": 1
+      },
+      "query_profiles": [
+        "{\"INSERT\": 2, \"RELEASE\": 1, \"SAVEPOINT\": 1, \"SELECT\": 2}"
+      ],
+      "phase_p50_ms": {
+        "json_render": 0.062724,
+        "refresh_inclusive": 0.011955,
+        "response_state_inclusive": 1.044894,
+        "transaction_inclusive": 8.387345
+      },
+      "median_sql_ms": 5.157413,
+      "median_body_bytes": 691
+    },
+    "start": {
+      "n": 1,
+      "p50_ms": 8.240042,
+      "p95_ms": 8.240042,
+      "p99_ms": 8.240042,
+      "max_ms": 8.240042,
+      "status": {
+        "200": 1
+      },
+      "query_profiles": [
+        "{\"SELECT\": 1, \"SELECT_FOR_UPDATE\": 1, \"UPDATE\": 1}"
+      ],
+      "phase_p50_ms": {
+        "dataset_inclusive": 1.451297,
+        "json_render": 0.064598,
+        "owner_cookie": 0.191161,
+        "refresh_inclusive": 0.052975,
+        "response_state_inclusive": 1.236571,
+        "transaction_inclusive": 6.702812
+      },
+      "median_sql_ms": 2.474761,
+      "median_body_bytes": 1209
+    },
+    "snapshot": {
+      "n": 32,
+      "p50_ms": 3.050361,
+      "p95_ms": 7.348082,
+      "p99_ms": 51.463133,
+      "max_ms": 51.463133,
+      "status": {
+        "200": 32
+      },
+      "query_profiles": [
+        "{\"SELECT\": 1}"
+      ],
+      "phase_p50_ms": {
+        "dataset_inclusive": 0.003395,
+        "json_render": 0.055407,
+        "owner_cookie": 0.0694475,
+        "refresh_inclusive": 0.046697,
+        "response_state_inclusive": 0.912047
+      },
+      "median_sql_ms": 0.671476,
+      "median_body_bytes": 1209.0
+    },
+    "proposal": {
+      "n": 32,
+      "p50_ms": 4.2424985,
+      "p95_ms": 6.026001,
+      "p99_ms": 9.164931,
+      "max_ms": 9.164931,
+      "status": {
+        "200": 32
+      },
+      "query_profiles": [
+        "{\"SELECT_FOR_UPDATE\": 1}"
+      ],
+      "phase_p50_ms": {
+        "available_filter": 0.0019055,
+        "dataset_inclusive": 0.0034834999999999996,
+        "json_render": 0.037809999999999996,
+        "owner_cookie": 0.081754,
+        "refresh_inclusive": 0.0456395,
+        "score_terms": 0.0043935,
+        "transaction_inclusive": 2.804379
+      },
+      "median_sql_ms": 0.824047,
+      "median_body_bytes": 249.0
+    },
+    "validate": {
+      "n": 32,
+      "p50_ms": 4.231355000000001,
+      "p95_ms": 6.561373,
+      "p99_ms": 6.632859,
+      "max_ms": 6.632859,
+      "status": {
+        "200": 32
+      },
+      "query_profiles": [
+        "{\"SELECT_FOR_UPDATE\": 1}"
+      ],
+      "phase_p50_ms": {
+        "available_filter": 0.001942,
+        "dataset_inclusive": 0.0034695,
+        "json_render": 0.0013679999999999999,
+        "owner_cookie": 0.08032,
+        "refresh_inclusive": 0.0471465,
+        "transaction_inclusive": 2.7431315
+      },
+      "median_sql_ms": 0.7588775000000001,
+      "median_body_bytes": 0.0
+    },
+    "claim": {
+      "n": 33,
+      "p50_ms": 5.387541,
+      "p95_ms": 9.700952,
+      "p99_ms": 11.78683,
+      "max_ms": 11.78683,
+      "status": {
+        "200": 33
+      },
+      "query_profiles": [
+        "{\"SELECT_FOR_UPDATE\": 1, \"UPDATE\": 1}"
+      ],
+      "phase_p50_ms": {
+        "available_filter": 0.00188,
+        "dataset_inclusive": 0.003673,
+        "json_render": 0.031123,
+        "owner_cookie": 0.081226,
+        "refresh_inclusive": 0.046335,
+        "score_terms": 0.004478,
+        "transaction_inclusive": 3.715791
+      },
+      "median_sql_ms": 1.4714779999999998,
+      "median_body_bytes": 48
+    },
+    "release": {
+      "n": 32,
+      "p50_ms": 5.05439,
+      "p95_ms": 8.601691,
+      "p99_ms": 13.721891,
+      "max_ms": 13.721891,
+      "status": {
+        "204": 32
+      },
+      "query_profiles": [
+        "{\"SELECT_FOR_UPDATE\": 1, \"UPDATE\": 1}"
+      ],
+      "phase_p50_ms": {
+        "json_render": 0.0011090000000000002,
+        "owner_cookie": 0.07741300000000001,
+        "transaction_inclusive": 3.595751
+      },
+      "median_sql_ms": 1.4153060000000002,
+      "median_body_bytes": 0.0
+    },
+    "audio_started": {
+      "n": 1,
+      "p50_ms": 4.381473,
+      "p95_ms": 4.381473,
+      "p99_ms": 4.381473,
+      "max_ms": 4.381473,
+      "status": {
+        "204": 1
+      },
+      "query_profiles": [
+        "{\"SELECT_FOR_UPDATE\": 1, \"UPDATE\": 1}"
+      ],
+      "phase_p50_ms": {
+        "json_render": 0.001284,
+        "owner_cookie": 0.055356,
+        "transaction_inclusive": 3.181867
+      },
+      "median_sql_ms": 1.2594720000000001,
+      "median_body_bytes": 0
+    },
+    "release_after_audio": {
+      "n": 1,
+      "p50_ms": 3.966399,
+      "p95_ms": 3.966399,
+      "p99_ms": 3.966399,
+      "max_ms": 3.966399,
+      "status": {
+        "204": 1
+      },
+      "query_profiles": [
+        "{\"SELECT_FOR_UPDATE\": 1}"
+      ],
+      "phase_p50_ms": {
+        "json_render": 0.000958,
+        "owner_cookie": 0.077377,
+        "transaction_inclusive": 2.719064
+      },
+      "median_sql_ms": 0.857352,
+      "median_body_bytes": 0
+    },
+    "after_audio": {
+      "n": 1,
+      "p50_ms": 3.801848,
+      "p95_ms": 3.801848,
+      "p99_ms": 3.801848,
+      "max_ms": 3.801848,
+      "status": {
+        "204": 1
+      },
+      "query_profiles": [
+        "{\"SELECT_FOR_UPDATE\": 1}"
+      ],
+      "phase_p50_ms": {
+        "dataset_inclusive": 0.003206,
+        "json_render": 0.001324,
+        "owner_cookie": 0.071223,
+        "refresh_inclusive": 0.042988,
+        "score_terms": 0.004,
+        "transaction_inclusive": 2.476304
+      },
+      "median_sql_ms": 0.644399,
+      "median_body_bytes": 0
+    },
+    "snapshot_while_locked": {
+      "n": 8,
+      "p50_ms": 4.4665455000000005,
+      "p95_ms": 9.105733,
+      "p99_ms": 9.105733,
+      "max_ms": 9.105733,
+      "status": {
+        "200": 8
+      },
+      "query_profiles": [
+        "{\"SELECT\": 1}"
+      ],
+      "phase_p50_ms": {
+        "dataset_inclusive": 0.0041245,
+        "json_render": 0.06142349999999999,
+        "owner_cookie": 0.07223550000000001,
+        "refresh_inclusive": 0.0463125,
+        "response_state_inclusive": 0.9236935
+      },
+      "median_sql_ms": 2.259731,
+      "median_body_bytes": 1208.5
+    },
+    "proposal_while_locked": {
+      "n": 8,
+      "p50_ms": 49.359128,
+      "p95_ms": 53.283061,
+      "p99_ms": 53.283061,
+      "max_ms": 53.283061,
+      "status": {
+        "204": 8
+      },
+      "query_profiles": [
+        "{\"SELECT_FOR_UPDATE\": 1}"
+      ],
+      "phase_p50_ms": {
+        "dataset_inclusive": 0.005964,
+        "json_render": 0.0020895,
+        "owner_cookie": 0.11457200000000001,
+        "refresh_inclusive": 0.0636695,
+        "score_terms": 0.006196500000000001,
+        "transaction_inclusive": 37.985428
+      },
+      "median_sql_ms": 35.506324000000006,
+      "median_body_bytes": 0.0
+    }
+  },
+  "raw": {
+    "prepare": [
+      {
+        "ms": 56.075592,
+        "status": 201,
+        "phases_ms": {
+          "transaction_inclusive": 8.387345,
+          "refresh_inclusive": 0.011955,
+          "response_state_inclusive": 1.044894,
+          "json_render": 0.062724
+        },
+        "sql": {
+          "SELECT": 2,
+          "SAVEPOINT": 1,
+          "INSERT": 2,
+          "RELEASE": 1
+        },
+        "sql_execution_ms": 5.157413,
+        "bytes": 691
+      }
+    ],
+    "start": [
+      {
+        "ms": 8.240042,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.191161,
+          "dataset_inclusive": 1.451297,
+          "refresh_inclusive": 0.052975,
+          "response_state_inclusive": 1.236571,
+          "transaction_inclusive": 6.702812,
+          "json_render": 0.064598
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "SELECT": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 2.474761,
+        "bytes": 1209
+      }
+    ],
+    "snapshot": [
+      {
+        "ms": 3.886369,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.085543,
+          "dataset_inclusive": 0.00399,
+          "refresh_inclusive": 0.074125,
+          "response_state_inclusive": 1.336117,
+          "json_render": 0.050119
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.862258,
+        "bytes": 1209
+      },
+      {
+        "ms": 3.31431,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.076753,
+          "dataset_inclusive": 0.003516,
+          "refresh_inclusive": 0.050822,
+          "response_state_inclusive": 1.040208,
+          "json_render": 0.064991
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.757744,
+        "bytes": 1208
+      },
+      {
+        "ms": 3.040909,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.074993,
+          "dataset_inclusive": 0.003695,
+          "refresh_inclusive": 0.052164,
+          "response_state_inclusive": 0.930723,
+          "json_render": 0.056665
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.658906,
+        "bytes": 1209
+      },
+      {
+        "ms": 2.619184,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.066561,
+          "dataset_inclusive": 0.002835,
+          "refresh_inclusive": 0.042625,
+          "response_state_inclusive": 0.781859,
+          "json_render": 0.048124
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.562949,
+        "bytes": 1209
+      },
+      {
+        "ms": 4.195714,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.07013,
+          "dataset_inclusive": 0.003469,
+          "refresh_inclusive": 0.049076,
+          "response_state_inclusive": 2.117965,
+          "json_render": 0.058275
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.673182,
+        "bytes": 1209
+      },
+      {
+        "ms": 3.32933,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.338095,
+          "dataset_inclusive": 0.00302,
+          "refresh_inclusive": 0.042876,
+          "response_state_inclusive": 0.950391,
+          "json_render": 0.061271
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.673448,
+        "bytes": 1209
+      },
+      {
+        "ms": 3.296248,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.079179,
+          "dataset_inclusive": 0.004118,
+          "refresh_inclusive": 0.056867,
+          "response_state_inclusive": 0.852806,
+          "json_render": 0.052949
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.897709,
+        "bytes": 1208
+      },
+      {
+        "ms": 2.87777,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.06892,
+          "dataset_inclusive": 0.003524,
+          "refresh_inclusive": 0.04576,
+          "response_state_inclusive": 0.799617,
+          "json_render": 0.054149
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.746384,
+        "bytes": 1207
+      },
+      {
+        "ms": 4.31483,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.079915,
+          "dataset_inclusive": 0.00436,
+          "refresh_inclusive": 0.061998,
+          "response_state_inclusive": 1.502838,
+          "json_render": 0.058289
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.786552,
+        "bytes": 1207
+      },
+      {
+        "ms": 4.417686,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.105932,
+          "dataset_inclusive": 0.004449,
+          "refresh_inclusive": 0.054915,
+          "response_state_inclusive": 1.556521,
+          "json_render": 0.081924
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.756912,
+        "bytes": 1208
+      },
+      {
+        "ms": 3.787745,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.082332,
+          "dataset_inclusive": 0.004747,
+          "refresh_inclusive": 0.073427,
+          "response_state_inclusive": 1.021693,
+          "json_render": 0.06379
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.779504,
+        "bytes": 1208
+      },
+      {
+        "ms": 4.466969,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.21606,
+          "dataset_inclusive": 0.004089,
+          "refresh_inclusive": 0.059351,
+          "response_state_inclusive": 1.216897,
+          "json_render": 0.067755
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.837338,
+        "bytes": 1209
+      },
+      {
+        "ms": 4.639075,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.353419,
+          "dataset_inclusive": 0.004191,
+          "refresh_inclusive": 0.049262,
+          "response_state_inclusive": 0.954334,
+          "json_render": 0.058957
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.790162,
+        "bytes": 1209
+      },
+      {
+        "ms": 51.463133,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.101984,
+          "dataset_inclusive": 0.004324,
+          "refresh_inclusive": 0.050901,
+          "response_state_inclusive": 48.467221,
+          "json_render": 0.066906
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.840593,
+        "bytes": 1208
+      },
+      {
+        "ms": 2.819871,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.065631,
+          "dataset_inclusive": 0.003182,
+          "refresh_inclusive": 0.043106,
+          "response_state_inclusive": 0.77024,
+          "json_render": 0.058011
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.667012,
+        "bytes": 1209
+      },
+      {
+        "ms": 2.485623,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.063039,
+          "dataset_inclusive": 0.003065,
+          "refresh_inclusive": 0.041728,
+          "response_state_inclusive": 0.699684,
+          "json_render": 0.045228
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.603044,
+        "bytes": 1209
+      },
+      {
+        "ms": 3.16731,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.085366,
+          "dataset_inclusive": 0.003479,
+          "refresh_inclusive": 0.047044,
+          "response_state_inclusive": 0.920602,
+          "json_render": 0.058028
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.66977,
+        "bytes": 1209
+      },
+      {
+        "ms": 2.603041,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.063555,
+          "dataset_inclusive": 0.003088,
+          "refresh_inclusive": 0.042773,
+          "response_state_inclusive": 0.680028,
+          "json_render": 0.05054
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.590737,
+        "bytes": 1209
+      },
+      {
+        "ms": 2.823938,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.068187,
+          "dataset_inclusive": 0.002875,
+          "refresh_inclusive": 0.047389,
+          "response_state_inclusive": 0.889858,
+          "json_render": 0.050766
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.657044,
+        "bytes": 1208
+      },
+      {
+        "ms": 3.059813,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.0689,
+          "dataset_inclusive": 0.003157,
+          "refresh_inclusive": 0.052164,
+          "response_state_inclusive": 1.030822,
+          "json_render": 0.051758
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.657591,
+        "bytes": 1208
+      },
+      {
+        "ms": 2.872395,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.063558,
+          "dataset_inclusive": 0.003321,
+          "refresh_inclusive": 0.042028,
+          "response_state_inclusive": 0.872356,
+          "json_render": 0.08683
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.566784,
+        "bytes": 1209
+      },
+      {
+        "ms": 7.348082,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.44641,
+          "dataset_inclusive": 0.005286,
+          "refresh_inclusive": 0.06543,
+          "response_state_inclusive": 2.288762,
+          "json_render": 0.107286
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.950781,
+        "bytes": 1209
+      },
+      {
+        "ms": 2.667902,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.067875,
+          "dataset_inclusive": 0.0027,
+          "refresh_inclusive": 0.040075,
+          "response_state_inclusive": 0.818219,
+          "json_render": 0.050333
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.648366,
+        "bytes": 1209
+      },
+      {
+        "ms": 5.356621,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.103239,
+          "dataset_inclusive": 0.005307,
+          "refresh_inclusive": 0.065218,
+          "response_state_inclusive": 1.381895,
+          "json_render": 0.086294
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 1.135621,
+        "bytes": 1209
+      },
+      {
+        "ms": 2.82194,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.067011,
+          "dataset_inclusive": 0.00288,
+          "refresh_inclusive": 0.043581,
+          "response_state_inclusive": 0.903492,
+          "json_render": 0.04953
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.604352,
+        "bytes": 1209
+      },
+      {
+        "ms": 3.67391,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.054381,
+          "dataset_inclusive": 0.002935,
+          "refresh_inclusive": 0.043052,
+          "response_state_inclusive": 1.992072,
+          "json_render": 0.051921
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.48311,
+        "bytes": 1209
+      },
+      {
+        "ms": 2.78753,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.069975,
+          "dataset_inclusive": 0.002936,
+          "refresh_inclusive": 0.04384,
+          "response_state_inclusive": 0.889208,
+          "json_render": 0.049494
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.643704,
+        "bytes": 1209
+      },
+      {
+        "ms": 2.832946,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.0657,
+          "dataset_inclusive": 0.003763,
+          "refresh_inclusive": 0.04635,
+          "response_state_inclusive": 0.752988,
+          "json_render": 0.058333
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.725485,
+        "bytes": 1209
+      },
+      {
+        "ms": 2.728293,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.068393,
+          "dataset_inclusive": 0.00262,
+          "refresh_inclusive": 0.04155,
+          "response_state_inclusive": 0.695734,
+          "json_render": 0.047883
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.706959,
+        "bytes": 1209
+      },
+      {
+        "ms": 2.319596,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.054794,
+          "dataset_inclusive": 0.002745,
+          "refresh_inclusive": 0.039079,
+          "response_state_inclusive": 0.652739,
+          "json_render": 0.044763
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.448111,
+        "bytes": 1209
+      },
+      {
+        "ms": 2.577906,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.066518,
+          "dataset_inclusive": 0.002473,
+          "refresh_inclusive": 0.041712,
+          "response_state_inclusive": 0.852602,
+          "json_render": 0.049482
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.503075,
+        "bytes": 1209
+      },
+      {
+        "ms": 2.422715,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.064143,
+          "dataset_inclusive": 0.002674,
+          "refresh_inclusive": 0.039819,
+          "response_state_inclusive": 0.715481,
+          "json_render": 0.049796
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.518938,
+        "bytes": 1209
+      }
+    ],
+    "proposal": [
+      {
+        "ms": 5.251035,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.082789,
+          "dataset_inclusive": 0.004798,
+          "refresh_inclusive": 0.079381,
+          "available_filter": 0.003793,
+          "score_terms": 0.009355,
+          "transaction_inclusive": 3.644194,
+          "json_render": 0.046762
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 1.068735,
+        "bytes": 249
+      },
+      {
+        "ms": 4.675569,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.089636,
+          "dataset_inclusive": 0.004006,
+          "refresh_inclusive": 0.051769,
+          "available_filter": 0.002005,
+          "score_terms": 0.004128,
+          "transaction_inclusive": 2.857929,
+          "json_render": 0.038809
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.728546,
+        "bytes": 249
+      },
+      {
+        "ms": 4.050373,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.13137,
+          "dataset_inclusive": 0.003062,
+          "refresh_inclusive": 0.042241,
+          "available_filter": 0.001825,
+          "score_terms": 0.004094,
+          "transaction_inclusive": 2.692002,
+          "json_render": 0.037904
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.730323,
+        "bytes": 249
+      },
+      {
+        "ms": 3.907479,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.07155,
+          "dataset_inclusive": 0.003056,
+          "refresh_inclusive": 0.043902,
+          "available_filter": 0.001942,
+          "score_terms": 0.004177,
+          "transaction_inclusive": 2.602465,
+          "json_render": 0.035055
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.765144,
+        "bytes": 249
+      },
+      {
+        "ms": 3.937447,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.076266,
+          "dataset_inclusive": 0.003115,
+          "refresh_inclusive": 0.043225,
+          "available_filter": 0.001771,
+          "score_terms": 0.004362,
+          "transaction_inclusive": 2.651539,
+          "json_render": 0.035353
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.827009,
+        "bytes": 249
+      },
+      {
+        "ms": 4.856577,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.093589,
+          "dataset_inclusive": 0.003818,
+          "refresh_inclusive": 0.053762,
+          "available_filter": 0.00257,
+          "score_terms": 0.00493,
+          "transaction_inclusive": 3.134812,
+          "json_render": 0.043082
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.984957,
+        "bytes": 249
+      },
+      {
+        "ms": 4.203177,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.084742,
+          "dataset_inclusive": 0.003603,
+          "refresh_inclusive": 0.047715,
+          "available_filter": 0.002026,
+          "score_terms": 0.004463,
+          "transaction_inclusive": 2.779845,
+          "json_render": 0.038276
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.900484,
+        "bytes": 249
+      },
+      {
+        "ms": 4.32122,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.084684,
+          "dataset_inclusive": 0.003786,
+          "refresh_inclusive": 0.04837,
+          "available_filter": 0.001978,
+          "score_terms": 0.004741,
+          "transaction_inclusive": 2.828913,
+          "json_render": 0.035776
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.947241,
+        "bytes": 249
+      },
+      {
+        "ms": 9.164931,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.496367,
+          "dataset_inclusive": 0.005366,
+          "refresh_inclusive": 0.06821,
+          "available_filter": 0.003062,
+          "score_terms": 0.006632,
+          "transaction_inclusive": 6.604217,
+          "json_render": 0.053344
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.939148,
+        "bytes": 249
+      },
+      {
+        "ms": 5.854068,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.123318,
+          "dataset_inclusive": 0.006117,
+          "refresh_inclusive": 0.065978,
+          "available_filter": 0.002467,
+          "score_terms": 0.00607,
+          "transaction_inclusive": 3.862965,
+          "json_render": 0.055282
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 1.088762,
+        "bytes": 249
+      },
+      {
+        "ms": 6.026001,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.115425,
+          "dataset_inclusive": 0.005422,
+          "refresh_inclusive": 0.062022,
+          "available_filter": 0.002735,
+          "score_terms": 0.006396,
+          "transaction_inclusive": 3.908179,
+          "json_render": 0.053285
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 1.084384,
+        "bytes": 249
+      },
+      {
+        "ms": 5.634,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.111872,
+          "dataset_inclusive": 0.005202,
+          "refresh_inclusive": 0.06665,
+          "available_filter": 0.00209,
+          "score_terms": 0.006055,
+          "transaction_inclusive": 3.603344,
+          "json_render": 0.052104
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.932389,
+        "bytes": 249
+      },
+      {
+        "ms": 4.557998,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.093687,
+          "dataset_inclusive": 0.004483,
+          "refresh_inclusive": 0.052904,
+          "available_filter": 0.001996,
+          "score_terms": 0.004839,
+          "transaction_inclusive": 3.12043,
+          "json_render": 0.039316
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.83799,
+        "bytes": 249
+      },
+      {
+        "ms": 5.260186,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.080719,
+          "dataset_inclusive": 0.004943,
+          "refresh_inclusive": 0.05578,
+          "available_filter": 0.001914,
+          "score_terms": 0.005097,
+          "transaction_inclusive": 3.802888,
+          "json_render": 0.039647
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.830037,
+        "bytes": 249
+      },
+      {
+        "ms": 4.28182,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.07786,
+          "dataset_inclusive": 0.004264,
+          "refresh_inclusive": 0.051415,
+          "available_filter": 0.002109,
+          "score_terms": 0.005372,
+          "transaction_inclusive": 2.878669,
+          "json_render": 0.035658
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.869891,
+        "bytes": 249
+      },
+      {
+        "ms": 3.882972,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.070158,
+          "dataset_inclusive": 0.002537,
+          "refresh_inclusive": 0.037507,
+          "available_filter": 0.00198,
+          "score_terms": 0.003926,
+          "transaction_inclusive": 2.454746,
+          "json_render": 0.034832
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.592168,
+        "bytes": 249
+      },
+      {
+        "ms": 3.901541,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.072126,
+          "dataset_inclusive": 0.003062,
+          "refresh_inclusive": 0.039551,
+          "available_filter": 0.001807,
+          "score_terms": 0.004358,
+          "transaction_inclusive": 2.717829,
+          "json_render": 0.033629
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.821085,
+        "bytes": 249
+      },
+      {
+        "ms": 3.894539,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.068177,
+          "dataset_inclusive": 0.00317,
+          "refresh_inclusive": 0.044223,
+          "available_filter": 0.001809,
+          "score_terms": 0.004828,
+          "transaction_inclusive": 2.635629,
+          "json_render": 0.037716
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.706673,
+        "bytes": 249
+      },
+      {
+        "ms": 3.656336,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.06931,
+          "dataset_inclusive": 0.00274,
+          "refresh_inclusive": 0.037913,
+          "available_filter": 0.001654,
+          "score_terms": 0.003866,
+          "transaction_inclusive": 2.35425,
+          "json_render": 0.033808
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.663322,
+        "bytes": 249
+      },
+      {
+        "ms": 3.714643,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.06463,
+          "dataset_inclusive": 0.003283,
+          "refresh_inclusive": 0.045324,
+          "available_filter": 0.00189,
+          "score_terms": 0.004443,
+          "transaction_inclusive": 2.549789,
+          "json_render": 0.030778
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.861318,
+        "bytes": 249
+      },
+      {
+        "ms": 4.952066,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.119462,
+          "dataset_inclusive": 0.003364,
+          "refresh_inclusive": 0.043072,
+          "available_filter": 0.001897,
+          "score_terms": 0.004161,
+          "transaction_inclusive": 3.011828,
+          "json_render": 0.033773
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.961014,
+        "bytes": 249
+      },
+      {
+        "ms": 5.284861,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.098462,
+          "dataset_inclusive": 0.003231,
+          "refresh_inclusive": 0.045955,
+          "available_filter": 0.001774,
+          "score_terms": 0.004277,
+          "transaction_inclusive": 2.960837,
+          "json_render": 0.038307
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.804673,
+        "bytes": 249
+      },
+      {
+        "ms": 3.039558,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.050544,
+          "dataset_inclusive": 0.002116,
+          "refresh_inclusive": 0.031538,
+          "available_filter": 0.001737,
+          "score_terms": 0.003603,
+          "transaction_inclusive": 1.876211,
+          "json_render": 0.023824
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.469156,
+        "bytes": 249
+      },
+      {
+        "ms": 5.266543,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.086238,
+          "dataset_inclusive": 0.004002,
+          "refresh_inclusive": 0.052897,
+          "available_filter": 0.002338,
+          "score_terms": 0.005886,
+          "transaction_inclusive": 3.293628,
+          "json_render": 0.052148
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.859961,
+        "bytes": 249
+      },
+      {
+        "ms": 3.745548,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.138425,
+          "dataset_inclusive": 0.003877,
+          "refresh_inclusive": 0.047836,
+          "available_filter": 0.002213,
+          "score_terms": 0.004425,
+          "transaction_inclusive": 2.578049,
+          "json_render": 0.038003
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.680144,
+        "bytes": 249
+      },
+      {
+        "ms": 3.855087,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.129252,
+          "dataset_inclusive": 0.002987,
+          "refresh_inclusive": 0.043809,
+          "available_filter": 0.001848,
+          "score_terms": 0.00417,
+          "transaction_inclusive": 2.707039,
+          "json_render": 0.035273
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.760986,
+        "bytes": 249
+      },
+      {
+        "ms": 3.575457,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.065358,
+          "dataset_inclusive": 0.002861,
+          "refresh_inclusive": 0.044017,
+          "available_filter": 0.001766,
+          "score_terms": 0.004073,
+          "transaction_inclusive": 2.348564,
+          "json_render": 0.040041
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.658796,
+        "bytes": 249
+      },
+      {
+        "ms": 4.435991,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.075915,
+          "dataset_inclusive": 0.003607,
+          "refresh_inclusive": 0.046211,
+          "available_filter": 0.00183,
+          "score_terms": 0.00465,
+          "transaction_inclusive": 2.921516,
+          "json_render": 0.063761
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 1.091277,
+        "bytes": 249
+      },
+      {
+        "ms": 3.813228,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.070406,
+          "dataset_inclusive": 0.003664,
+          "refresh_inclusive": 0.043826,
+          "available_filter": 0.001797,
+          "score_terms": 0.003845,
+          "transaction_inclusive": 2.440046,
+          "json_render": 0.037159
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.649681,
+        "bytes": 249
+      },
+      {
+        "ms": 4.597707,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.053957,
+          "dataset_inclusive": 0.002766,
+          "refresh_inclusive": 0.039286,
+          "available_filter": 0.001797,
+          "score_terms": 0.004096,
+          "transaction_inclusive": 3.34706,
+          "json_render": 0.037274
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.622468,
+        "bytes": 249
+      },
+      {
+        "ms": 3.204525,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.059559,
+          "dataset_inclusive": 0.00271,
+          "refresh_inclusive": 0.037285,
+          "available_filter": 0.001685,
+          "score_terms": 0.00384,
+          "transaction_inclusive": 2.052606,
+          "json_render": 0.028434
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.60774,
+        "bytes": 249
+      },
+      {
+        "ms": 3.652607,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.067321,
+          "dataset_inclusive": 0.003033,
+          "refresh_inclusive": 0.043347,
+          "available_filter": 0.001851,
+          "score_terms": 0.004187,
+          "transaction_inclusive": 2.368684,
+          "json_render": 0.033409
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.733542,
+        "bytes": 249
+      }
+    ],
+    "validate": [
+      {
+        "ms": 6.561373,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.096071,
+          "dataset_inclusive": 0.003576,
+          "refresh_inclusive": 0.052387,
+          "available_filter": 0.003413,
+          "transaction_inclusive": 3.132334,
+          "json_render": 0.001865
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.900565,
+        "bytes": 0
+      },
+      {
+        "ms": 4.168803,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.079913,
+          "dataset_inclusive": 0.003789,
+          "refresh_inclusive": 0.05121,
+          "available_filter": 0.002392,
+          "transaction_inclusive": 2.712101,
+          "json_render": 0.001228
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.752604,
+        "bytes": 0
+      },
+      {
+        "ms": 4.387263,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.079953,
+          "dataset_inclusive": 0.003106,
+          "refresh_inclusive": 0.045161,
+          "available_filter": 0.002014,
+          "transaction_inclusive": 2.927716,
+          "json_render": 0.001369
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.74445,
+        "bytes": 0
+      },
+      {
+        "ms": 4.031564,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.090148,
+          "dataset_inclusive": 0.003797,
+          "refresh_inclusive": 0.047412,
+          "available_filter": 0.001905,
+          "transaction_inclusive": 2.580778,
+          "json_render": 0.001317
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.75119,
+        "bytes": 0
+      },
+      {
+        "ms": 4.110002,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.070992,
+          "dataset_inclusive": 0.003203,
+          "refresh_inclusive": 0.047465,
+          "available_filter": 0.002391,
+          "transaction_inclusive": 2.727957,
+          "json_render": 0.002228
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.811248,
+        "bytes": 0
+      },
+      {
+        "ms": 4.235158,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.079565,
+          "dataset_inclusive": 0.003479,
+          "refresh_inclusive": 0.042849,
+          "available_filter": 0.001927,
+          "transaction_inclusive": 2.399582,
+          "json_render": 0.001603
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.721692,
+        "bytes": 0
+      },
+      {
+        "ms": 5.127396,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.076907,
+          "dataset_inclusive": 0.003657,
+          "refresh_inclusive": 0.076937,
+          "available_filter": 0.002246,
+          "transaction_inclusive": 3.833944,
+          "json_render": 0.001295
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 1.021992,
+        "bytes": 0
+      },
+      {
+        "ms": 3.720557,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.075566,
+          "dataset_inclusive": 0.003254,
+          "refresh_inclusive": 0.044344,
+          "available_filter": 0.00184,
+          "transaction_inclusive": 2.473112,
+          "json_render": 0.001319
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.704791,
+        "bytes": 0
+      },
+      {
+        "ms": 6.632859,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.123031,
+          "dataset_inclusive": 0.006646,
+          "refresh_inclusive": 0.165214,
+          "available_filter": 0.003452,
+          "transaction_inclusive": 4.642783,
+          "json_render": 0.002359
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 1.37068,
+        "bytes": 0
+      },
+      {
+        "ms": 6.499505,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.121036,
+          "dataset_inclusive": 0.005663,
+          "refresh_inclusive": 0.067363,
+          "available_filter": 0.002609,
+          "transaction_inclusive": 3.957509,
+          "json_render": 0.00205
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 1.022521,
+        "bytes": 0
+      },
+      {
+        "ms": 5.697258,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.105769,
+          "dataset_inclusive": 0.005372,
+          "refresh_inclusive": 0.069013,
+          "available_filter": 0.002236,
+          "transaction_inclusive": 3.825521,
+          "json_render": 0.002432
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 1.111988,
+        "bytes": 0
+      },
+      {
+        "ms": 6.491632,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.130526,
+          "dataset_inclusive": 0.005235,
+          "refresh_inclusive": 0.062694,
+          "available_filter": 0.002302,
+          "transaction_inclusive": 3.904863,
+          "json_render": 0.002391
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 1.025267,
+        "bytes": 0
+      },
+      {
+        "ms": 4.227552,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.084367,
+          "dataset_inclusive": 0.004122,
+          "refresh_inclusive": 0.050058,
+          "available_filter": 0.00204,
+          "transaction_inclusive": 2.725336,
+          "json_render": 0.001787
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.714962,
+        "bytes": 0
+      },
+      {
+        "ms": 4.575441,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.08921,
+          "dataset_inclusive": 0.003695,
+          "refresh_inclusive": 0.047013,
+          "available_filter": 0.001972,
+          "transaction_inclusive": 2.882505,
+          "json_render": 0.001958
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.73062,
+        "bytes": 0
+      },
+      {
+        "ms": 4.263245,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.152425,
+          "dataset_inclusive": 0.004161,
+          "refresh_inclusive": 0.05075,
+          "available_filter": 0.001889,
+          "transaction_inclusive": 2.911301,
+          "json_render": 0.001313
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.78225,
+        "bytes": 0
+      },
+      {
+        "ms": 4.692407,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.090379,
+          "dataset_inclusive": 0.003926,
+          "refresh_inclusive": 0.048715,
+          "available_filter": 0.001871,
+          "transaction_inclusive": 2.892622,
+          "json_render": 0.001367
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.789389,
+        "bytes": 0
+      },
+      {
+        "ms": 3.596185,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.06981,
+          "dataset_inclusive": 0.00286,
+          "refresh_inclusive": 0.039153,
+          "available_filter": 0.001766,
+          "transaction_inclusive": 2.40654,
+          "json_render": 0.001131
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.701101,
+        "bytes": 0
+      },
+      {
+        "ms": 3.950995,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.078887,
+          "dataset_inclusive": 0.00346,
+          "refresh_inclusive": 0.048772,
+          "available_filter": 0.00195,
+          "transaction_inclusive": 2.530783,
+          "json_render": 0.001467
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.665276,
+        "bytes": 0
+      },
+      {
+        "ms": 4.44909,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.081374,
+          "dataset_inclusive": 0.003449,
+          "refresh_inclusive": 0.04584,
+          "available_filter": 0.001832,
+          "transaction_inclusive": 2.790396,
+          "json_render": 0.001353
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.945404,
+        "bytes": 0
+      },
+      {
+        "ms": 3.019633,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.060246,
+          "dataset_inclusive": 0.002794,
+          "refresh_inclusive": 0.036849,
+          "available_filter": 0.001796,
+          "transaction_inclusive": 1.801884,
+          "json_render": 0.00105
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.494059,
+        "bytes": 0
+      },
+      {
+        "ms": 4.537042,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.066632,
+          "dataset_inclusive": 0.004937,
+          "refresh_inclusive": 0.061613,
+          "available_filter": 0.002637,
+          "transaction_inclusive": 3.176989,
+          "json_render": 0.002059
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.888232,
+        "bytes": 0
+      },
+      {
+        "ms": 3.887094,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.077291,
+          "dataset_inclusive": 0.003436,
+          "refresh_inclusive": 0.044652,
+          "available_filter": 0.001915,
+          "transaction_inclusive": 2.651784,
+          "json_render": 0.00153
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.920773,
+        "bytes": 0
+      },
+      {
+        "ms": 4.735391,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.082614,
+          "dataset_inclusive": 0.005156,
+          "refresh_inclusive": 0.067371,
+          "available_filter": 0.002973,
+          "transaction_inclusive": 3.467198,
+          "json_render": 0.002252
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.985124,
+        "bytes": 0
+      },
+      {
+        "ms": 4.114209,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.111341,
+          "dataset_inclusive": 0.002921,
+          "refresh_inclusive": 0.042117,
+          "available_filter": 0.001934,
+          "transaction_inclusive": 2.468526,
+          "json_render": 0.001209
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.690731,
+        "bytes": 0
+      },
+      {
+        "ms": 3.837067,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.087418,
+          "dataset_inclusive": 0.003302,
+          "refresh_inclusive": 0.044751,
+          "available_filter": 0.001914,
+          "transaction_inclusive": 2.521252,
+          "json_render": 0.001222
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.670719,
+        "bytes": 0
+      },
+      {
+        "ms": 4.349234,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.076085,
+          "dataset_inclusive": 0.003324,
+          "refresh_inclusive": 0.045894,
+          "available_filter": 0.001925,
+          "transaction_inclusive": 3.000828,
+          "json_render": 0.001302
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.715381,
+        "bytes": 0
+      },
+      {
+        "ms": 4.016998,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.080687,
+          "dataset_inclusive": 0.002854,
+          "refresh_inclusive": 0.043795,
+          "available_filter": 0.001871,
+          "transaction_inclusive": 2.472936,
+          "json_render": 0.001406
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.765151,
+        "bytes": 0
+      },
+      {
+        "ms": 3.638702,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.065908,
+          "dataset_inclusive": 0.002686,
+          "refresh_inclusive": 0.040732,
+          "available_filter": 0.002098,
+          "transaction_inclusive": 2.413978,
+          "json_render": 0.001286
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.586259,
+        "bytes": 0
+      },
+      {
+        "ms": 4.20237,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.086554,
+          "dataset_inclusive": 0.004278,
+          "refresh_inclusive": 0.04728,
+          "available_filter": 0.001904,
+          "transaction_inclusive": 2.758306,
+          "json_render": 0.001763
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.907368,
+        "bytes": 0
+      },
+      {
+        "ms": 3.601447,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.066367,
+          "dataset_inclusive": 0.002584,
+          "refresh_inclusive": 0.040385,
+          "available_filter": 0.001957,
+          "transaction_inclusive": 2.46318,
+          "json_render": 0.001006
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.708061,
+        "bytes": 0
+      },
+      {
+        "ms": 3.227545,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.066539,
+          "dataset_inclusive": 0.00247,
+          "refresh_inclusive": 0.035924,
+          "available_filter": 0.001827,
+          "transaction_inclusive": 1.985289,
+          "json_render": 0.001187
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.528474,
+        "bytes": 0
+      },
+      {
+        "ms": 4.403064,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.070447,
+          "dataset_inclusive": 0.003001,
+          "refresh_inclusive": 0.045106,
+          "available_filter": 0.001927,
+          "transaction_inclusive": 2.933171,
+          "json_render": 0.00133
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.847716,
+        "bytes": 0
+      }
+    ],
+    "claim": [
+      {
+        "ms": 5.85609,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.075759,
+          "dataset_inclusive": 0.006574,
+          "refresh_inclusive": 0.119751,
+          "available_filter": 0.007829,
+          "score_terms": 0.009412,
+          "transaction_inclusive": 4.500277,
+          "json_render": 0.031421
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.679973,
+        "bytes": 48
+      },
+      {
+        "ms": 5.497648,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.081226,
+          "dataset_inclusive": 0.003734,
+          "refresh_inclusive": 0.052646,
+          "available_filter": 0.002702,
+          "score_terms": 0.005503,
+          "transaction_inclusive": 4.042972,
+          "json_render": 0.031931
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.5853540000000002,
+        "bytes": 48
+      },
+      {
+        "ms": 6.253613,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.107625,
+          "dataset_inclusive": 0.004339,
+          "refresh_inclusive": 0.046895,
+          "available_filter": 0.001846,
+          "score_terms": 0.004594,
+          "transaction_inclusive": 3.970646,
+          "json_render": 0.027954
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.641738,
+        "bytes": 48
+      },
+      {
+        "ms": 5.289966,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.087816,
+          "dataset_inclusive": 0.004076,
+          "refresh_inclusive": 0.046216,
+          "available_filter": 0.001997,
+          "score_terms": 0.00443,
+          "transaction_inclusive": 3.715791,
+          "json_render": 0.031123
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.529694,
+        "bytes": 48
+      },
+      {
+        "ms": 5.486205,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.089783,
+          "dataset_inclusive": 0.003428,
+          "refresh_inclusive": 0.046843,
+          "available_filter": 0.002072,
+          "score_terms": 0.004341,
+          "transaction_inclusive": 3.901527,
+          "json_render": 0.030827
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.5800109999999998,
+        "bytes": 48
+      },
+      {
+        "ms": 5.094672,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.073267,
+          "dataset_inclusive": 0.003861,
+          "refresh_inclusive": 0.046216,
+          "available_filter": 0.001879,
+          "score_terms": 0.004413,
+          "transaction_inclusive": 3.699092,
+          "json_render": 0.032843
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.4714779999999998,
+        "bytes": 48
+      },
+      {
+        "ms": 5.841416,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.083966,
+          "dataset_inclusive": 0.004145,
+          "refresh_inclusive": 0.049162,
+          "available_filter": 0.002062,
+          "score_terms": 0.004713,
+          "transaction_inclusive": 4.290573,
+          "json_render": 0.0325
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.571727,
+        "bytes": 48
+      },
+      {
+        "ms": 5.354226,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.083896,
+          "dataset_inclusive": 0.004053,
+          "refresh_inclusive": 0.050576,
+          "available_filter": 0.00188,
+          "score_terms": 0.004478,
+          "transaction_inclusive": 3.834214,
+          "json_render": 0.031753
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.547131,
+        "bytes": 48
+      },
+      {
+        "ms": 7.304667,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.121743,
+          "dataset_inclusive": 0.005148,
+          "refresh_inclusive": 0.0619,
+          "available_filter": 0.002468,
+          "score_terms": 0.005341,
+          "transaction_inclusive": 4.975141,
+          "json_render": 0.042547
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.8642729999999998,
+        "bytes": 48
+      },
+      {
+        "ms": 9.309625,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.124851,
+          "dataset_inclusive": 0.00543,
+          "refresh_inclusive": 0.070462,
+          "available_filter": 0.003001,
+          "score_terms": 0.006614,
+          "transaction_inclusive": 6.698691,
+          "json_render": 0.044042
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 2.9422260000000002,
+        "bytes": 48
+      },
+      {
+        "ms": 6.545849,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.08786,
+          "dataset_inclusive": 0.004363,
+          "refresh_inclusive": 0.048964,
+          "available_filter": 0.001891,
+          "score_terms": 0.006209,
+          "transaction_inclusive": 4.721044,
+          "json_render": 0.031255
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.8671220000000002,
+        "bytes": 48
+      },
+      {
+        "ms": 8.066221,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.113007,
+          "dataset_inclusive": 0.005836,
+          "refresh_inclusive": 0.070923,
+          "available_filter": 0.002801,
+          "score_terms": 0.007231,
+          "transaction_inclusive": 5.5466,
+          "json_render": 0.045629
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.9863309999999998,
+        "bytes": 48
+      },
+      {
+        "ms": 11.78683,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.117536,
+          "dataset_inclusive": 0.004325,
+          "refresh_inclusive": 0.103629,
+          "available_filter": 0.002015,
+          "score_terms": 0.005435,
+          "transaction_inclusive": 4.871429,
+          "json_render": 0.033959
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.6781700000000002,
+        "bytes": 48
+      },
+      {
+        "ms": 5.392308,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.0812,
+          "dataset_inclusive": 0.003268,
+          "refresh_inclusive": 0.043776,
+          "available_filter": 0.001953,
+          "score_terms": 0.004544,
+          "transaction_inclusive": 3.658199,
+          "json_render": 0.046553
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.2181440000000001,
+        "bytes": 48
+      },
+      {
+        "ms": 5.437958,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.079049,
+          "dataset_inclusive": 0.003673,
+          "refresh_inclusive": 0.048052,
+          "available_filter": 0.002011,
+          "score_terms": 0.00429,
+          "transaction_inclusive": 3.936781,
+          "json_render": 0.030594
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.618511,
+        "bytes": 48
+      },
+      {
+        "ms": 5.387541,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.076947,
+          "dataset_inclusive": 0.003713,
+          "refresh_inclusive": 0.046335,
+          "available_filter": 0.001867,
+          "score_terms": 0.004529,
+          "transaction_inclusive": 4.012391,
+          "json_render": 0.040517
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.470647,
+        "bytes": 48
+      },
+      {
+        "ms": 5.838467,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.159665,
+          "dataset_inclusive": 0.003369,
+          "refresh_inclusive": 0.042448,
+          "available_filter": 0.001657,
+          "score_terms": 0.004167,
+          "transaction_inclusive": 3.490793,
+          "json_render": 0.039328
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.322907,
+        "bytes": 48
+      },
+      {
+        "ms": 5.889525,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.090894,
+          "dataset_inclusive": 0.003821,
+          "refresh_inclusive": 0.059515,
+          "available_filter": 0.001931,
+          "score_terms": 0.004866,
+          "transaction_inclusive": 4.143519,
+          "json_render": 0.029606
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.5561859999999998,
+        "bytes": 48
+      },
+      {
+        "ms": 4.644128,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.066912,
+          "dataset_inclusive": 0.00357,
+          "refresh_inclusive": 0.044776,
+          "available_filter": 0.001828,
+          "score_terms": 0.004486,
+          "transaction_inclusive": 3.399594,
+          "json_render": 0.029694
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.2371240000000001,
+        "bytes": 48
+      },
+      {
+        "ms": 4.071814,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.049754,
+          "dataset_inclusive": 0.002152,
+          "refresh_inclusive": 0.03195,
+          "available_filter": 0.00166,
+          "score_terms": 0.004189,
+          "transaction_inclusive": 2.884578,
+          "json_render": 0.031397
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.068265,
+        "bytes": 48
+      },
+      {
+        "ms": 5.468734,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.081606,
+          "dataset_inclusive": 0.003924,
+          "refresh_inclusive": 0.046409,
+          "available_filter": 0.001835,
+          "score_terms": 0.004518,
+          "transaction_inclusive": 3.951266,
+          "json_render": 0.036185
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.415034,
+        "bytes": 48
+      },
+      {
+        "ms": 4.547953,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.071574,
+          "dataset_inclusive": 0.003021,
+          "refresh_inclusive": 0.044235,
+          "available_filter": 0.001651,
+          "score_terms": 0.004317,
+          "transaction_inclusive": 3.146322,
+          "json_render": 0.030973
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.071196,
+        "bytes": 48
+      },
+      {
+        "ms": 9.700952,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.109999,
+          "dataset_inclusive": 0.005245,
+          "refresh_inclusive": 0.102665,
+          "available_filter": 0.003279,
+          "score_terms": 0.006259,
+          "transaction_inclusive": 5.040802,
+          "json_render": 0.029698
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.977037,
+        "bytes": 48
+      },
+      {
+        "ms": 4.497584,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.074004,
+          "dataset_inclusive": 0.002769,
+          "refresh_inclusive": 0.04405,
+          "available_filter": 0.00187,
+          "score_terms": 0.004358,
+          "transaction_inclusive": 3.048443,
+          "json_render": 0.026499
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.107976,
+        "bytes": 48
+      },
+      {
+        "ms": 4.496523,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.068259,
+          "dataset_inclusive": 0.002261,
+          "refresh_inclusive": 0.038513,
+          "available_filter": 0.001712,
+          "score_terms": 0.004444,
+          "transaction_inclusive": 3.336115,
+          "json_render": 0.026702
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.295442,
+        "bytes": 48
+      },
+      {
+        "ms": 4.924109,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.205753,
+          "dataset_inclusive": 0.002939,
+          "refresh_inclusive": 0.041703,
+          "available_filter": 0.001733,
+          "score_terms": 0.004266,
+          "transaction_inclusive": 3.664919,
+          "json_render": 0.029992
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.325644,
+        "bytes": 48
+      },
+      {
+        "ms": 5.143634,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.091036,
+          "dataset_inclusive": 0.002916,
+          "refresh_inclusive": 0.044695,
+          "available_filter": 0.001915,
+          "score_terms": 0.004803,
+          "transaction_inclusive": 3.539556,
+          "json_render": 0.030852
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.451839,
+        "bytes": 48
+      },
+      {
+        "ms": 4.198507,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.064297,
+          "dataset_inclusive": 0.002895,
+          "refresh_inclusive": 0.038496,
+          "available_filter": 0.001775,
+          "score_terms": 0.004023,
+          "transaction_inclusive": 2.937973,
+          "json_render": 0.046533
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.1150660000000001,
+        "bytes": 48
+      },
+      {
+        "ms": 5.019842,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.073961,
+          "dataset_inclusive": 0.003562,
+          "refresh_inclusive": 0.046734,
+          "available_filter": 0.001862,
+          "score_terms": 0.004465,
+          "transaction_inclusive": 3.636852,
+          "json_render": 0.028615
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.547599,
+        "bytes": 48
+      },
+      {
+        "ms": 4.709383,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.072845,
+          "dataset_inclusive": 0.002929,
+          "refresh_inclusive": 0.042163,
+          "available_filter": 0.001766,
+          "score_terms": 0.004365,
+          "transaction_inclusive": 3.298328,
+          "json_render": 0.027239
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.213467,
+        "bytes": 48
+      },
+      {
+        "ms": 3.842582,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.057525,
+          "dataset_inclusive": 0.002384,
+          "refresh_inclusive": 0.035778,
+          "available_filter": 0.001651,
+          "score_terms": 0.003751,
+          "transaction_inclusive": 2.721949,
+          "json_render": 0.024075
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.068199,
+        "bytes": 48
+      },
+      {
+        "ms": 4.577616,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.073075,
+          "dataset_inclusive": 0.003302,
+          "refresh_inclusive": 0.044306,
+          "available_filter": 0.00191,
+          "score_terms": 0.004194,
+          "transaction_inclusive": 3.197411,
+          "json_render": 0.026523
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.130462,
+        "bytes": 48
+      },
+      {
+        "ms": 3.607904,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.058659,
+          "dataset_inclusive": 0.002534,
+          "refresh_inclusive": 0.038338,
+          "available_filter": 0.001814,
+          "score_terms": 0.004067,
+          "transaction_inclusive": 2.557272,
+          "json_render": 0.019758
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 0.9910669999999999,
+        "bytes": 48
+      }
+    ],
+    "release": [
+      {
+        "ms": 5.055056,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.083129,
+          "transaction_inclusive": 3.62052,
+          "json_render": 0.001278
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.344958,
+        "bytes": 0
+      },
+      {
+        "ms": 5.566357,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.090457,
+          "transaction_inclusive": 4.062873,
+          "json_render": 0.001171
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.559502,
+        "bytes": 0
+      },
+      {
+        "ms": 5.431974,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.082731,
+          "transaction_inclusive": 3.693953,
+          "json_render": 0.001006
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.441826,
+        "bytes": 0
+      },
+      {
+        "ms": 5.109608,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.085006,
+          "transaction_inclusive": 3.570982,
+          "json_render": 0.001119
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.428229,
+        "bytes": 0
+      },
+      {
+        "ms": 5.005234,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.070816,
+          "transaction_inclusive": 3.698547,
+          "json_render": 0.001098
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.4253710000000002,
+        "bytes": 0
+      },
+      {
+        "ms": 5.431956,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.077784,
+          "transaction_inclusive": 3.876499,
+          "json_render": 0.001325
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.5594359999999998,
+        "bytes": 0
+      },
+      {
+        "ms": 5.256229,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.110942,
+          "transaction_inclusive": 3.801186,
+          "json_render": 0.001371
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.431802,
+        "bytes": 0
+      },
+      {
+        "ms": 5.053724,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.076336,
+          "transaction_inclusive": 3.698808,
+          "json_render": 0.001118
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.414149,
+        "bytes": 0
+      },
+      {
+        "ms": 8.275933,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.162341,
+          "transaction_inclusive": 5.277627,
+          "json_render": 0.001957
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 2.08282,
+        "bytes": 0
+      },
+      {
+        "ms": 7.040267,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.125235,
+          "transaction_inclusive": 4.867367,
+          "json_render": 0.001806
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.92723,
+        "bytes": 0
+      },
+      {
+        "ms": 6.623557,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.116616,
+          "transaction_inclusive": 4.547246,
+          "json_render": 0.001621
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.912088,
+        "bytes": 0
+      },
+      {
+        "ms": 8.418986,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.193917,
+          "transaction_inclusive": 5.414025,
+          "json_render": 0.001356
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.846073,
+        "bytes": 0
+      },
+      {
+        "ms": 8.601691,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.089202,
+          "transaction_inclusive": 6.961361,
+          "json_render": 0.001442
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 3.184031,
+        "bytes": 0
+      },
+      {
+        "ms": 5.597426,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.10488,
+          "transaction_inclusive": 3.845752,
+          "json_render": 0.001051
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.416463,
+        "bytes": 0
+      },
+      {
+        "ms": 4.442865,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.074026,
+          "transaction_inclusive": 3.134814,
+          "json_render": 0.001069
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.273759,
+        "bytes": 0
+      },
+      {
+        "ms": 5.210907,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.099338,
+          "transaction_inclusive": 3.474489,
+          "json_render": 0.001092
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.219864,
+        "bytes": 0
+      },
+      {
+        "ms": 4.582968,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.082843,
+          "transaction_inclusive": 2.987732,
+          "json_render": 0.000891
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.1060189999999999,
+        "bytes": 0
+      },
+      {
+        "ms": 4.001846,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.072966,
+          "transaction_inclusive": 2.836577,
+          "json_render": 0.001052
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.05935,
+        "bytes": 0
+      },
+      {
+        "ms": 4.373443,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.077393,
+          "transaction_inclusive": 3.206742,
+          "json_render": 0.0011
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.24873,
+        "bytes": 0
+      },
+      {
+        "ms": 4.483734,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.077191,
+          "transaction_inclusive": 3.115081,
+          "json_render": 0.001018
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.322867,
+        "bytes": 0
+      },
+      {
+        "ms": 13.721891,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.184144,
+          "transaction_inclusive": 5.046458,
+          "json_render": 0.001642
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 2.170953,
+        "bytes": 0
+      },
+      {
+        "ms": 4.574919,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.077433,
+          "transaction_inclusive": 3.394323,
+          "json_render": 0.00113
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.427919,
+        "bytes": 0
+      },
+      {
+        "ms": 5.847952,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.072995,
+          "transaction_inclusive": 4.50856,
+          "json_render": 0.001689
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.788154,
+        "bytes": 0
+      },
+      {
+        "ms": 4.432159,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.075899,
+          "transaction_inclusive": 3.11769,
+          "json_render": 0.001034
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.264541,
+        "bytes": 0
+      },
+      {
+        "ms": 3.553787,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.066374,
+          "transaction_inclusive": 2.404519,
+          "json_render": 0.000773
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 0.8819410000000001,
+        "bytes": 0
+      },
+      {
+        "ms": 4.476588,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.073511,
+          "transaction_inclusive": 3.198609,
+          "json_render": 0.000952
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.208414,
+        "bytes": 0
+      },
+      {
+        "ms": 4.63642,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.074601,
+          "transaction_inclusive": 3.264157,
+          "json_render": 0.0012
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.26715,
+        "bytes": 0
+      },
+      {
+        "ms": 5.15492,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.057493,
+          "transaction_inclusive": 3.899007,
+          "json_render": 0.001168
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.4249459999999998,
+        "bytes": 0
+      },
+      {
+        "ms": 3.835931,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.068775,
+          "transaction_inclusive": 2.713274,
+          "json_render": 0.000998
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 0.9609719999999999,
+        "bytes": 0
+      },
+      {
+        "ms": 4.279822,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.075764,
+          "transaction_inclusive": 3.141305,
+          "json_render": 0.000898
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.227986,
+        "bytes": 0
+      },
+      {
+        "ms": 4.35904,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.068312,
+          "transaction_inclusive": 3.110165,
+          "json_render": 0.000882
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.204846,
+        "bytes": 0
+      },
+      {
+        "ms": 3.880682,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.064209,
+          "transaction_inclusive": 2.683404,
+          "json_render": 0.000782
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 0.790065,
+        "bytes": 0
+      }
+    ],
+    "audio_started": [
+      {
+        "ms": 4.381473,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.055356,
+          "transaction_inclusive": 3.181867,
+          "json_render": 0.001284
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1,
+          "UPDATE": 1
+        },
+        "sql_execution_ms": 1.2594720000000001,
+        "bytes": 0
+      }
+    ],
+    "release_after_audio": [
+      {
+        "ms": 3.966399,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.077377,
+          "transaction_inclusive": 2.719064,
+          "json_render": 0.000958
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.857352,
+        "bytes": 0
+      }
+    ],
+    "after_audio": [
+      {
+        "ms": 3.801848,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.071223,
+          "dataset_inclusive": 0.003206,
+          "refresh_inclusive": 0.042988,
+          "score_terms": 0.004,
+          "transaction_inclusive": 2.476304,
+          "json_render": 0.001324
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 0.644399,
+        "bytes": 0
+      }
+    ],
+    "snapshot_while_locked": [
+      {
+        "ms": 2.839011,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.072279,
+          "dataset_inclusive": 0.003275,
+          "refresh_inclusive": 0.039732,
+          "response_state_inclusive": 0.716624,
+          "json_render": 0.052235
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 0.661457,
+        "bytes": 1209
+      },
+      {
+        "ms": 4.328245,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.066715,
+          "dataset_inclusive": 0.00299,
+          "refresh_inclusive": 0.039602,
+          "response_state_inclusive": 0.638172,
+          "json_render": 0.043867
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 2.421878,
+        "bytes": 1209
+      },
+      {
+        "ms": 4.081766,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.068696,
+          "dataset_inclusive": 0.003424,
+          "refresh_inclusive": 0.044173,
+          "response_state_inclusive": 0.990847,
+          "json_render": 0.045043
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 1.731967,
+        "bytes": 1208
+      },
+      {
+        "ms": 6.204219,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.077732,
+          "dataset_inclusive": 0.005843,
+          "refresh_inclusive": 0.069585,
+          "response_state_inclusive": 1.36516,
+          "json_render": 0.109141
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 2.816633,
+        "bytes": 1208
+      },
+      {
+        "ms": 3.743635,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.070422,
+          "dataset_inclusive": 0.003574,
+          "refresh_inclusive": 0.043284,
+          "response_state_inclusive": 0.69923,
+          "json_render": 0.051078
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 1.63642,
+        "bytes": 1208
+      },
+      {
+        "ms": 9.105733,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.13068,
+          "dataset_inclusive": 0.006311,
+          "refresh_inclusive": 0.074688,
+          "response_state_inclusive": 2.229945,
+          "json_render": 0.070612
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 4.034721,
+        "bytes": 1208
+      },
+      {
+        "ms": 4.604846,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.072192,
+          "dataset_inclusive": 0.004675,
+          "refresh_inclusive": 0.048452,
+          "response_state_inclusive": 0.85654,
+          "json_render": 0.08781
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 2.097584,
+        "bytes": 1209
+      },
+      {
+        "ms": 7.893007,
+        "status": 200,
+        "phases_ms": {
+          "owner_cookie": 0.132895,
+          "dataset_inclusive": 0.010463,
+          "refresh_inclusive": 0.12052,
+          "response_state_inclusive": 1.59435,
+          "json_render": 0.090143
+        },
+        "sql": {
+          "SELECT": 1
+        },
+        "sql_execution_ms": 3.325026,
+        "bytes": 1209
+      }
+    ],
+    "proposal_while_locked": [
+      {
+        "ms": 44.251199,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.112682,
+          "dataset_inclusive": 0.004898,
+          "refresh_inclusive": 0.055265,
+          "score_terms": 0.005268,
+          "transaction_inclusive": 34.024627,
+          "json_render": 0.001413
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 31.860725,
+        "bytes": 0
+      },
+      {
+        "ms": 46.026732,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.097451,
+          "dataset_inclusive": 0.003935,
+          "refresh_inclusive": 0.045095,
+          "score_terms": 0.004603,
+          "transaction_inclusive": 37.302074,
+          "json_render": 0.001427
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 35.388316,
+        "bytes": 0
+      },
+      {
+        "ms": 47.943006,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.087259,
+          "dataset_inclusive": 0.010353,
+          "refresh_inclusive": 0.188287,
+          "score_terms": 0.035039,
+          "transaction_inclusive": 39.066737,
+          "json_render": 0.005263
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 35.711985,
+        "bytes": 0
+      },
+      {
+        "ms": 49.704249,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.116462,
+          "dataset_inclusive": 0.004268,
+          "refresh_inclusive": 0.046248,
+          "score_terms": 0.004674,
+          "transaction_inclusive": 37.429823,
+          "json_render": 0.002075
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 35.158611,
+        "bytes": 0
+      },
+      {
+        "ms": 49.73219,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.098611,
+          "dataset_inclusive": 0.011244,
+          "refresh_inclusive": 0.230712,
+          "score_terms": 0.009456,
+          "transaction_inclusive": 40.692907,
+          "json_render": 0.004127
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 35.624332,
+        "bytes": 0
+      },
+      {
+        "ms": 50.913782,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.133569,
+          "dataset_inclusive": 0.004314,
+          "refresh_inclusive": 0.046491,
+          "score_terms": 0.004924,
+          "transaction_inclusive": 36.580258,
+          "json_render": 0.002104
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 34.129062,
+        "bytes": 0
+      },
+      {
+        "ms": 49.014007,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.184617,
+          "dataset_inclusive": 0.00703,
+          "refresh_inclusive": 0.101727,
+          "score_terms": 0.007125,
+          "transaction_inclusive": 38.541033,
+          "json_render": 0.002326
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 35.72554,
+        "bytes": 0
+      },
+      {
+        "ms": 53.283061,
+        "status": 204,
+        "phases_ms": {
+          "owner_cookie": 0.136273,
+          "dataset_inclusive": 0.007911,
+          "refresh_inclusive": 0.072074,
+          "score_terms": 0.007803,
+          "transaction_inclusive": 39.588353,
+          "json_render": 0.001444
+        },
+        "sql": {
+          "SELECT_FOR_UPDATE": 1
+        },
+        "sql_execution_ms": 35.809312,
+        "bytes": 0
+      }
+    ]
+  },
+  "row_lock_observations": [
+    [
+      "transactionid",
+      1
+    ],
+    [
+      "transactionid",
+      1
+    ],
+    [
+      "transactionid",
+      1
+    ],
+    [
+      "transactionid",
+      1
+    ],
+    [
+      "transactionid",
+      1
+    ],
+    [
+      "transactionid",
+      1
+    ],
+    [
+      "transactionid",
+      1
+    ],
+    [
+      "transactionid",
+      1
+    ]
+  ],
+  "ownership_plan": "Index Scan using voice_demoride_pkey on voice_demoride  (cost=0.28..8.30 rows=1 width=1225) (actual time=0.022..0.023 rows=1 loops=1)\n  Index Cond: (id = 'd42f8ef7-9288-4db5-85bc-bccb5ed7235b'::uuid)\n  Filter: ((state ? 'replay'::text) AND (owner = 'cfaa76c7-1a82-49b3-b87b-7c6f034ed81d'::uuid))\n  Buffers: shared hit=3\nPlanning Time: 0.136 ms\nExecution Time: 0.059 ms",
+  "foreign_owner": 404,
+  "cpu_s": 0.8320615309999999,
+  "peak_rss_kib": 158956
+}

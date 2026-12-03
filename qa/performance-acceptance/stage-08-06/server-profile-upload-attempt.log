@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<stdin>", line 119, in <module>
+  File "<stdin>", line 94, in new_session
+  File "<stdin>", line 89, in capture
+AssertionError: ('prepare', 400, b'["\xd0\x92\xd1\x8b\xd0\xb1\xd0\xb5\xd1\x80\xd0\xb8\xd1\x82\xd0\xb5 \xd0\xbe\xd0\xb4\xd0\xb8\xd0\xbd \xd1\x84\xd0\xb0\xd0\xb9\xd0\xbb feed_snapshots.csv."]')

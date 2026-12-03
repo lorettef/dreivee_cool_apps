@@ -1,0 +1,9 @@
+plain=0
+word=0
+multi=0
+interrupt=0
+storage=0
+data8-browser=0
+lifecycle-browser=0
+reconnect=0
+complete

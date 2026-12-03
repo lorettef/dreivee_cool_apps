@@ -20,6 +20,27 @@ from .rag import embeddings
 
 @patch.dict("os.environ", {"DRIVEE_AI_LIVE_EGRESS": "1", "DRIVEE_AI_BUDGET_REQUIRED": "1"})
 class AIRequestBudgetTests(TransactionTestCase):
+    @patch.dict("os.environ", {"DJANGO_PRODUCTION": "1", "DRIVEE_AI_UNMETERED": "1",
+                               "DRIVEE_AI_BUDGET_RUN": "", "DRIVEE_AI_BUDGET_REQUIRED": "0"})
+    def test_explicit_unmetered_production_keeps_egress_and_destination_checks(self):
+        sent = []
+
+        def respond(request):
+            sent.append(request.url.host)
+            return httpx.Response(200)
+
+        with httpx.Client(transport=httpx.MockTransport(respond), event_hooks=hooks("stt")) as client:
+            self.assertEqual(client.post(transcription.STT_URL).status_code, 200)
+            with self.assertRaises(BudgetDenied):
+                client.get(transcription.MODEL_URL)
+            with self.assertRaises(BudgetDenied):
+                client.post("https://example.com/")
+            for variable, value in (("DRIVEE_AI_LIVE_EGRESS", "0"), ("DJANGO_PRODUCTION", "0"),
+                                    ("DRIVEE_AI_BUDGET_REQUIRED", "1")):
+                with patch.dict("os.environ", {variable: value}), self.assertRaises(BudgetDenied):
+                    client.post(transcription.STT_URL)
+        self.assertEqual(sent, ["api.groq.com"])
+
     def opened(self, maximum, **limits):
         run = AIRequestBudget.objects.create(pk=uuid4(), maximum=maximum, limits=limits)
         env = patch.dict("os.environ", {"DRIVEE_AI_BUDGET_RUN": str(run.pk)})
@@ -146,7 +167,7 @@ class AIRequestBudgetTests(TransactionTestCase):
         self.assertEqual(sent, ["POST"])
         self.assertEqual(run.attempts, {"llm": 1})
 
-    @patch.dict("os.environ", {"DEEPSEEK_API_KEY": "mock", "DEEPSEEK_MODEL": "deepseek-flash"})
+    @patch.dict("os.environ", {"LLM_PROVIDER": "deepseek", "DEEPSEEK_API_KEY": "mock", "DEEPSEEK_MODEL": "deepseek-flash"})
     def test_deepseek_client_consumes_llm_quota_before_dispatch(self):
         run = self.opened(1)
         sent = []
@@ -170,7 +191,8 @@ class AIRequestBudgetTests(TransactionTestCase):
                     llm_service.generate_answer("mock")
                 self.assertIsInstance(error.exception.__cause__.__cause__, BudgetDenied)
             finally:
-                llm_service._client.close()
+                if llm_service._client is not None:
+                    llm_service._client.close()
         run.refresh_from_db()
         self.assertEqual(sent, ["api.deepseek.com"])
         self.assertEqual((run.used, run.attempts), (1, {"llm": 1}))

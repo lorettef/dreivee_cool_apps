@@ -89,7 +89,9 @@ async function setup(t, options = {}) {
       pause() { if (window.playback === this) window.playback = null; }
     };
   }, options);
-  await page.goto(process.env.VOICE_TEST_URL || "http://localhost:3000", { waitUntil: "domcontentloaded" });
+  const demo = new URL(process.env.VOICE_TEST_URL || "http://localhost:3000");
+  if (options.disableEarly) demo.searchParams.set("early_stt", "0");
+  await page.goto(demo.href, { waitUntil: "domcontentloaded" });
   if (options.waitForAvatar) await page.locator(".assistant-entry svg").first().waitFor({ timeout: 30000 });
   else await page.getByRole("article", { name: "Заказ · Анна" }).waitFor();
   await page.route("**/api/voice/answer/**", async route => {
@@ -149,31 +151,43 @@ test("compact avatar holds its thinking hand until the reply starts", async t =>
 test("voice advice waits until the driver ends the conversation and opts in", async t => {
   const page = await setup(t, { startOnMap: true, waitForAvatar: true });
   let polls = 0;
-  let claims = 0;
+  const claims = [];
+  const audible = [];
   await page.route("**/api/demo/recommendation/", route => {
     const data = route.request().postDataJSON();
+    if (data.audio_started) {
+      audible.push(data.audio_started);
+      return route.fulfill({ status: 204 });
+    }
     if (data.candidate) {
-      claims++;
+      claims.push(data.request_id);
       return route.fulfill({ json: { claim: data.request_id } });
     }
     polls++;
     return route.fulfill({ json: { order: "2517", bid: 600, answer: "Можно предложить 600 рублей. Предложить?" } });
   });
   const orb = page.locator(".assistant-entry");
+  await orb.click();
+  await orb.locator('[data-avatar-state="listening"]').waitFor();
+  await page.waitForTimeout(3200);
+  assert.equal(polls, 0);
+  await orb.click();
+  await page.getByRole("button", { name: "Начать голосовой разговор на карте", exact: true }).waitFor();
   await page.getByRole("button", { name: "Настройки", exact: true }).click();
   const preference = page.getByRole("checkbox", { name: "Голосовые советы между разговорами" });
   assert.equal(await preference.isChecked(), false);
   await preference.check();
   await page.getByRole("dialog").getByRole("button", { name: "Закрыть" }).click();
-  await orb.click();
-  await orb.locator('[data-avatar-state="listening"]').waitFor();
-  await page.waitForTimeout(3200); // Two poll intervals of silence inside the same conversation.
-  assert.equal(polls, 0);
-  await orb.click();
-  await page.waitForFunction(() => window.tracks.length >= 2);
+  await page.waitForTimeout(1700);
+  assert.equal(polls, 0, "busy status also blocks an opted-in poll");
+  const acknowledged = page.waitForResponse(response => response.url().endsWith("/api/demo/recommendation/") &&
+    Boolean(response.request().postDataJSON()?.audio_started) && response.status() === 204);
+  await page.getByRole("switch", { name: "Уведомления о новых заказах" }).click();
+  await acknowledged;
   await orb.locator('[data-avatar-state="listening"]').waitFor();
   assert.equal(polls, 1);
-  assert.equal(claims, 1);
+  assert.equal(claims.length, 1);
+  assert.deepEqual(audible, claims);
 });
 
 async function enterAssistant(page) {
@@ -335,8 +349,7 @@ test("after reload the demo avatar appears only when the presentation avatar lan
 test("mobile presentation opens the embedded map without prompting for an unavailable wake service", async t => {
   const page = await setup(t, { startOnMap: true });
   const hint = page.getByText("Скажите «Привет, Драйви»", { exact: true });
-  await page.getByRole("link", { name: "Открыть демо", exact: true }).click();
-  await page.waitForURL("**/#demo");
+  assert.equal(await page.getByRole("link", { name: "Открыть демо", exact: true }).count(), 0);
   await page.locator("#demo .assistant-entry svg").waitFor();
   assert.equal(await hint.count(), 0);
   const phone = await page.locator("#demo .demo-device-screen").boundingBox();
@@ -698,8 +711,8 @@ test("a corrected bid gets a second early upload and dispatches only the complet
   await page.waitForRequest("**/api/voice/answer/**");
   await page.getByText("Слушаю вас", { exact: true }).waitFor();
   assert.equal(await page.evaluate(() => window.earlyFlushes), 2);
-  assert.equal(uploads.length, 2);
-  assert.ok(uploads[1] > uploads[0]);
+  assert.equal(uploads.length, 3);
+  assert.ok(uploads[1] > uploads[0] && uploads[2] >= uploads[1]);
   assert.deepEqual(commands, ["Предложи 500, нет, 550"]);
 });
 
@@ -725,7 +738,7 @@ test("an explicit farewell closes on the short silence window", async t => {
   });
   await page.waitForFunction(() => window.firstStop !== undefined);
   const silence = await page.evaluate(() => window.firstStop - window.silenceBegan);
-  assert.ok(silence >= 600 && silence < 950, `Recorder stopped after ${silence} ms`);
+  assert.ok(silence >= 400 && silence < 750, `Recorder stopped after ${silence} ms`);
   await page.getByRole("button", { name: "Начать голосовой разговор на карте", exact: true }).waitFor();
 });
 
@@ -768,7 +781,7 @@ test("one microphone session recommends, accepts, drives and skips the rating", 
     contentType: "audio/mpeg", path: require("node:path").join(__dirname, "../public/voice/006c839cb1aefe74cc9acf29.mp3"),
   }));
   await page.route("**/api/voice/transcribe/**", route => route.fulfill({
-    json: { transcript: phrases.shift(), model: "test", stt_latency_ms: 1 },
+    json: { transcript: phrases[0], model: "test", stt_latency_ms: 1 },
   }));
   await startOnMap(page);
   const stages = [
@@ -794,6 +807,8 @@ test("one microphone session recommends, accepts, drives and skips the rating", 
     });
     assert.match(result.headers()["content-type"], /text\/event-stream/);
     const phrase = result.request().postDataJSON().transcript;
+    assert.equal(phrase, expectedPhrase);
+    phrases.shift();
     await page.waitForFunction(({ count, phrase, pattern }) => {
       const log = JSON.parse(sessionStorage.getItem("drive-demo-log"));
       const entry = log?.entries.find(entry => entry.driver?.text === phrase && new RegExp(pattern).test(entry.assistant?.text));
@@ -896,7 +911,7 @@ test("mobile replies release the microphone and automatically listen for the nex
 });
 
 test("processing and spoken replies keep one device and one microphone setting", async t => {
-  const page = await setup(t, { holdSpeech: true });
+  const page = await setup(t, { holdSpeech: true, disableEarly: true });
   let release;
   let count = 0;
   await page.route("**/api/voice/transcribe/**", async route => {
@@ -1074,33 +1089,47 @@ test("order cards fit the viewport, decline by command, and restart creates a fr
     const prepared = shiftResponse();
     await page.goto(new URL("/replay/?shift=65266", page.url()).href);
     const first = await (await prepared).json();
-    await page.getByRole("button", { name: "Запустить смену" }).click();
+    assert.equal(typeof first.state.replay.started_at, "number");
     const restarted = shiftResponse();
     await page.getByRole("button", { name: "Начать заново" }).click();
     const second = await (await restarted).json();
     assert.notEqual(second.session, first.session);
     assert.equal(second.state.replay.shift_id, first.state.replay.shift_id);
-    assert.equal(second.state.replay.started_at, null);
-    await page.getByRole("button", { name: "Запустить смену" }).waitFor();
+    assert.equal(typeof second.state.replay.started_at, "number");
   }
 });
 
 test("driver can postpone a break or pause the shift after reporting fatigue", async t => {
-  const page = await setup(t, { startOnMap: true, waitForAvatar: true, realCommands: true });
-  const reminder = page.getByRole("region", { name: "Перерыв" });
-  for (const choice of ["Через 30 минут", "На паузу"]) {
-    await enterAssistant(page);
-    const message = page.getByRole("textbox", { name: "Сообщение водителя" });
-    await message.fill("Я устала");
-    await message.press("Enter");
-    await page.getByRole("log").getByText("Лучше остановиться в безопасном месте и сделать перерыв.").last().waitFor();
+  for (const [command, expected] of [["Напомни через 30 минут", "Напомню через полчаса"], ["Поставь смену на паузу", "Смена на паузе"]]) {
+    const page = await setup(t, { startOnMap: true, realCommands: true });
+    const origin = new URL(page.url()).origin;
+    const session = await page.evaluate(() => sessionStorage.getItem("drive-demo-ride"));
+    assert.ok(session);
+    const feed = origin + "/api/demo/feed/" + session + "/";
+    const open = async () => {
+      const response = await page.request.put(feed);
+      assert.ok(response.ok());
+      return (await response.json()).state;
+    };
+    const turn = async (transcript, revision) => {
+      const response = await page.request.post(origin + "/api/voice/answer/", {data: {
+        transcript, demo: { session, revision, request_id: require("node:crypto").randomUUID() },
+      }});
+      assert.ok(response.ok());
+      return response.json();
+    };
+    const advised = await turn("Я устала", (await open()).revision);
+    assert.match(advised.answer, /сделать перерыв/u);
     await page.reload({ waitUntil: "domcontentloaded" });
-    await reminder.getByRole("button", { name: choice }).click();
-    await reminder.waitFor({ state: "hidden" });
-    await page.getByRole("status").filter({ hasText: choice === "На паузу" ? "Смена на паузе" : "Напомню через полчаса" }).waitFor();
+    assert.equal(await page.evaluate(() => sessionStorage.getItem("drive-demo-ride")), session);
+    const reopened = await open();
+    assert.equal(reopened.revision, advised.state.revision);
+    const answer = await turn(command, reopened.revision);
+    assert.ok(answer.answer.includes(expected), answer.answer);
+    if (command.includes("паузу")) assert.equal((await open()).work_state, "paused");
+    else assert.equal((await open()).break_due, false);
   }
 });
-
 test("district drive hides the header, filters and bottom navigation until the driver cancels the route", async t => {
   const page = await setup(t, { startOnMap: true, waitForAvatar: true });
   const nav = page.getByRole("navigation", { name: "Разделы приложения" });
@@ -1129,7 +1158,13 @@ test("district drive uses the full smart notice while busy and continues after a
   await notice.locator(".demo-order-sheet-map").waitFor();
   await notice.getByRole("button", { name: "Голосовой помощник" }).waitFor();
   assert.equal(await notice.locator(".demo-order-countdown").count(), 1);
-  assert.equal(await notice.getByRole("group", { name: "Предложить свою цену" }).getByRole("button").count(), 3);
+  const accept = notice.getByRole("button", { name: /^Принять за/ });
+  const passengerFare = Number((await accept.innerText()).match(/\d+/)[0]);
+  const fareOptions = notice.getByRole("group", { name: "Предложить свою цену" });
+  assert.equal(await fareOptions.getByRole("button", { name: "Ввести свою сумму" }).count(), 1);
+  for (const label of await fareOptions.getByRole("button", { name: /^\d+ ₽$/ }).allTextContents()) {
+    assert.ok(parseInt(label, 10) > passengerFare);
+  }
   await notice.getByRole("button", { name: "Пропустить" }).click();
   await notice.waitFor({ state: "hidden" });
   await page.getByRole("button", { name: "Отменить маршрут" }).waitFor();
@@ -1175,36 +1210,53 @@ test("driver confirms the trip and rates the order from the feed", async t => {
   await rating.getByRole("button", { name: "5 из 5" }).click();
   await page.getByText("Спасибо за оценку", { exact: true }).waitFor();
   await page.locator('.ride-workspace[data-stage="offer"]').waitFor();
-  const advice = page.getByRole("region", { name: "Совет Драйви после высадки" });
-  await advice.getByText("Лучше остаться здесь").waitFor();
-  await advice.getByRole("button", { name: "Понятно" }).click();
-  await advice.waitFor({ state: "hidden" });
+  await page.getByRole("article", {name: "Заказ · Иван"}).waitFor();
+  assert.equal(await rating.count(), 0);
 });
-
-async function checkParkRelocation(t, confirmation) {
-  const page = await setup(t, { startOnMap: true, waitForAvatar: true, realCommands: true });
-  const button = name => page.getByRole("button", { name, exact: true });
-  await button("Настройки").click();
+async function optInToVoiceAdvice(page) {
+  const availability = page.getByRole("switch", { name: "Уведомления о новых заказах" });
+  if (await availability.getAttribute("aria-checked") === "false") await availability.click();
+  await page.waitForFunction(() => document.querySelector(".demo-driver-status")?.getAttribute("aria-checked") === "true");
+  await page.getByRole("button", { name: "Настройки", exact: true }).click();
   await page.getByRole("checkbox", { name: "Голосовые советы между разговорами" }).check();
   await page.getByRole("dialog").getByRole("button", { name: "Закрыть" }).click();
+}
+async function assertEventually(check, timeout = 10000) {
+  const end = Date.now() + timeout;
+  do {
+    if (check()) return;
+    await new Promise(resolve => setTimeout(resolve, 100));
+  } while (Date.now() < end);
+  assert.fail("Expected relocation speech after voice advice was explicitly enabled");
+}
+async function checkParkRelocation(t, confirmation) {
+  const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
+  t.after(() => page.close());
+  await page.goto(new URL("/#demo", process.env.VOICE_TEST_URL || "http://localhost:3000").href);
+  await page.route("**/api/voice/synthesize/**", route => route.fulfill({
+    contentType: "audio/mpeg",
+    path: require("node:path").join(__dirname, "../public/voice/006c839cb1aefe74cc9acf29.mp3"),
+  }));
+  const button = name => page.getByRole("button", { name, exact: true });
+
   await page.getByRole("article", { name: "Заказ · Павел", exact: true }).getByRole("button").click();
   await page.getByRole("dialog").getByRole("button", { name: /^Принять за/ }).click();
   await button("Я на месте").click();
   await button("Начать поездку").click();
   await button("Завершить поездку").click();
   await page.getByRole("dialog", { name: "Вы выполнили заказ?" }).getByRole("button", { name: "Да", exact: true }).click();
-  const speech = page.waitForRequest(req => req.url().includes("/synthesize/") && req.postDataJSON()?.text?.includes("Выше спрос"));
+  const adviceRequests = [];
+  page.on("request", req => {
+    if (req.url().includes("/synthesize/")) adviceRequests.push(req.postDataJSON()?.text ?? "");
+  });
   await page.getByRole("dialog", { name: "Оцените заказ" }).getByRole("button", { name: "Пропустить" }).click();
-  const advice = page.getByRole("region", { name: "Совет Драйви после высадки" });
-  await advice.getByText("Лучше в район «Центр»").waitFor();
-  assert.match(await advice.innerText(), /Дорога — \d+ мин/);
-  await speech;
-  assert.equal(await button("Отменить маршрут").count(), 0);
-  // A new smart offer can arrive as soon as the route starts and obscure the map.
   const smartOffer = page.getByRole("dialog", { name: "Новый заказ", exact: true });
   await page.addLocatorHandler(smartOffer, async dialog => {
     await dialog.getByRole("button", { name: "Пропустить", exact: true }).click();
   });
+  await optInToVoiceAdvice(page);
+  await assertEventually(() => adviceRequests.some(value => value.includes("Выше спрос в районе «Центр»")));
+  assert.equal(await button("Отменить маршрут").count(), 0);
   if (confirmation === "Поехать") {
     const tracePath = process.env.VOICE_QA_RELOCATION_TRACE;
     const responses = [];
@@ -1225,8 +1277,11 @@ async function checkParkRelocation(t, confirmation) {
       page.on("response", observe);
     }
     try {
-      await advice.getByRole("button", { name: confirmation }).click();
-      await button("Отменить маршрут").waitFor();
+      await button("Заказы по пути").click();
+      const route = page.getByRole("dialog", { name: "Заказы по пути" });
+      await route.getByRole("textbox", { name: "Адрес назначения" }).fill("Центр");
+      await route.getByRole("button", { name: confirmation }).click();
+      await button("Выключить заказы по пути").waitFor();
       if (tracePath) await page.context().tracing.stop();
     } catch (error) {
       if (tracePath) {
@@ -1244,8 +1299,11 @@ async function checkParkRelocation(t, confirmation) {
     await input.press("Enter");
     await button("Отменить маршрут").waitFor();
   }
-  await page.getByText("В район «Центр»", { exact: true }).waitFor();
-  await advice.waitFor({ state: "hidden" });
+  if (confirmation === "Поехать") {
+    await page.locator(".enroute-control").getByText("Центр", { exact: true }).waitFor();
+  } else {
+    await page.getByText("В район «Центр»", { exact: true }).waitFor();
+  }
 }
 
 test("after a park dropoff the driver can take the suggested route by button", t => checkParkRelocation(t, "Поехать"));
@@ -1256,8 +1314,8 @@ for (const [order, title, voice] of [["54077", "Лучше переехать в
   test(`CSV shift 65266 gives relocation advice after order ${order}${voice ? " by voice" : ""}`, { skip: !process.env.DRIVEE_TEST_ARCHIVE }, async t => {
     const page = await setup(t, { startOnMap: true, waitForAvatar: true, realCommands: true });
     await page.goto(new URL("/replay/?shift=65266", page.url()).href);
-    await page.getByRole("button", { name: "Запустить смену" }).click();
     const button = name => page.getByRole("button", { name, exact: true });
+
     await page.getByRole("article", { name: `Заказ · Заказ №${order}`, exact: true }).getByRole("button").click();
     await page.getByRole("dialog").getByRole("button", { name: /^Принять за/ }).click();
     await button("Я на месте").click();
@@ -1265,37 +1323,32 @@ for (const [order, title, voice] of [["54077", "Лучше переехать в
     await button("Завершить поездку").click();
     await page.getByRole("dialog", { name: "Вы выполнили заказ?" }).getByRole("button", { name: "Да", exact: true }).click();
     const rating = page.getByRole("dialog", { name: "Оцените заказ" });
+    const spoken = order === "54077" ? "Рекомендую зону 12" : "Останься в зоне 14";
+    const speech = page.waitForRequest(req => req.url().includes("/synthesize/") &&
+      req.postDataJSON()?.text?.includes(spoken));
     await rating.getByRole("button", { name: order === "54077" ? "Пропустить" : "5 из 5" }).click();
-    const advice = page.getByRole("region", { name: "Совет Драйви после высадки" });
-    await advice.getByText(title, { exact: true }).waitFor();
+    await optInToVoiceAdvice(page);
+    await speech;
     if (order === "54077") {
-      assert.match(await advice.innerText(), /15 мин.*ехать 4 мин.*около 5 мин/s);
-      await button("Настройки").click();
-      await page.getByRole("checkbox", { name: "Голосовые советы между разговорами" }).check();
-      const speech = page.waitForRequest(req => req.url().includes("/synthesize/") &&
-        req.postDataJSON()?.text?.includes("Рекомендую зону 12"));
-      await page.getByRole("dialog").getByRole("button", { name: "Закрыть" }).click();
-      await speech;
       if (voice) {
         await enterAssistant(page);
         const input = page.getByRole("textbox", { name: "Сообщение водителя" });
         await input.fill("Поехали туда");
         await input.press("Enter");
       } else {
-        await advice.getByRole("button", { name: "Искать заказы по пути" }).click();
+        await button("Заказы по пути").click();
+        const route = page.getByRole("dialog", { name: "Заказы по пути" });
+        await route.getByRole("textbox", { name: "Зона назначения" }).fill("12");
+        await route.getByRole("button", { name: "Поехать" }).click();
       }
       await page.locator(".enroute-control").getByText("Зона 12", { exact: true }).waitFor();
-    } else {
-      await advice.getByRole("button", { name: "Понятно" }).click();
     }
-    await advice.waitFor({ state: "hidden" });
   });
 }
 
 test("CSV demand question opens zone demand and searches the suggested zone", { skip: !process.env.DRIVEE_TEST_ARCHIVE }, async t => {
   const page = await setup(t, { startOnMap: true, waitForAvatar: true, realCommands: true });
   await page.goto(new URL("/replay/?shift=65266", page.url()).href);
-  await page.getByRole("button", { name: "Запустить смену" }).click();
   await enterAssistant(page);
   const input = page.getByRole("textbox", { name: "Сообщение водителя" });
   await input.fill("Где сейчас больше заказов?");

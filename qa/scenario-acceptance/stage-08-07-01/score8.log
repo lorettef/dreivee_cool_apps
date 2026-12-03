@@ -1,0 +1,292 @@
+voice_route request_id=6e9e186b-b3ab-4c20-afd3-ce359d769415 path=recommend
+{
+  "checks": {
+    "rounded_formula_threshold_stable_ties_and_independent_pickup_limits": true,
+    "unheard_claim_recovers_after_tab_loss": true,
+    "unchanged_advice_remains_suppressed": true,
+    "same_appearance_material_pickup_change_requalifies": true,
+    "new_eligible_appearance": true,
+    "after_cutoff": true,
+    "paused_no_advice": true,
+    "resume_restores_advice": true,
+    "already_heard_claim_is_not_released_for_repeat": true,
+    "explicit_recommendation_can_repeat_heard_order": true,
+    "obsolete_version_rejected_before_claim": true,
+    "no_new_advice_while_pickup_waiting_trip_rating_or_pending": true,
+    "advice_after_rating_and_next_opportunity": true
+  },
+  "diagnostics": [
+    {
+      "session": "2a38d291-88bc-4846-998c-04d741137998",
+      "offset": 0.0,
+      "order": "190840000000",
+      "status": 200,
+      "source": "feed",
+      "version": "020697137fb972080f046493",
+      "hourly": 5000.0,
+      "revision": 1,
+      "restrictions": {
+        "min_fare": null,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "city_only": false
+      },
+      "mode": "proposal",
+      "elapsed_ms": 5.634835
+    },
+    {
+      "session": "2a38d291-88bc-4846-998c-04d741137998",
+      "offset": 0.0,
+      "order": "190840000000",
+      "status": 200,
+      "source": "feed",
+      "version": "020697137fb972080f046493",
+      "hourly": 5000.0,
+      "revision": 1,
+      "restrictions": {
+        "min_fare": null,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "city_only": false
+      },
+      "mode": "claim",
+      "elapsed_ms": 5.39522
+    },
+    {
+      "session": "2a38d291-88bc-4846-998c-04d741137998",
+      "offset": 9.0,
+      "order": "190840000000",
+      "status": 200,
+      "source": "feed",
+      "version": "020697137fb972080f046493",
+      "hourly": 5000.0,
+      "revision": 1,
+      "restrictions": {
+        "min_fare": null,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "city_only": false
+      },
+      "mode": "proposal",
+      "elapsed_ms": 5.217
+    },
+    {
+      "session": "a7c83107-2930-4215-862b-db059c23a618",
+      "offset": 0.0,
+      "order": "190840000000",
+      "status": 200,
+      "source": "feed",
+      "version": "020697137fb972080f046493",
+      "hourly": 5000.0,
+      "revision": 1,
+      "restrictions": {
+        "min_fare": null,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "city_only": false
+      },
+      "mode": "proposal",
+      "elapsed_ms": 4.512042
+    },
+    {
+      "session": "a7c83107-2930-4215-862b-db059c23a618",
+      "offset": 0.0,
+      "order": "190840000000",
+      "status": 200,
+      "source": "feed",
+      "version": "020697137fb972080f046493",
+      "hourly": 5000.0,
+      "revision": 1,
+      "restrictions": {
+        "min_fare": null,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "city_only": false
+      },
+      "mode": "claim",
+      "elapsed_ms": 4.490214
+    },
+    {
+      "session": "a7c83107-2930-4215-862b-db059c23a618",
+      "offset": 18.0,
+      "order": "190840000000",
+      "status": 200,
+      "source": "feed",
+      "version": "7fa2de2a250d3b4a8b09667d",
+      "hourly": 6000.0,
+      "revision": 1,
+      "restrictions": {
+        "min_fare": null,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "city_only": false
+      },
+      "mode": "proposal",
+      "elapsed_ms": 3.666466
+    },
+    {
+      "session": "a7c83107-2930-4215-862b-db059c23a618",
+      "offset": 65.0,
+      "order": "190840000002",
+      "status": 200,
+      "source": "feed",
+      "version": "576e51fea92f3da868ec08b1",
+      "hourly": 5250.0,
+      "revision": 1,
+      "restrictions": {
+        "min_fare": null,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "city_only": false
+      },
+      "mode": "proposal",
+      "elapsed_ms": 3.504579
+    },
+    {
+      "session": "5bd41fcd-ab77-48a0-b0eb-03219810f735",
+      "offset": 0.0,
+      "order": "190840000000",
+      "status": 200,
+      "source": "feed",
+      "version": "020697137fb972080f046493",
+      "hourly": 5000.0,
+      "revision": 3,
+      "restrictions": {
+        "min_fare": null,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "city_only": false
+      },
+      "mode": "proposal",
+      "elapsed_ms": 4.305199
+    },
+    {
+      "session": "b9611eb4-3d1a-4a47-98ef-9dc10dbf554c",
+      "offset": 0.0,
+      "order": "190840000000",
+      "status": 200,
+      "source": "feed",
+      "version": "020697137fb972080f046493",
+      "hourly": 5000.0,
+      "revision": 1,
+      "restrictions": {
+        "min_fare": null,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "city_only": false
+      },
+      "mode": "proposal",
+      "elapsed_ms": 4.118729
+    },
+    {
+      "session": "b9611eb4-3d1a-4a47-98ef-9dc10dbf554c",
+      "offset": 0.0,
+      "order": "190840000000",
+      "status": 200,
+      "source": "feed",
+      "version": "020697137fb972080f046493",
+      "hourly": 5000.0,
+      "revision": 1,
+      "restrictions": {
+        "min_fare": null,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "city_only": false
+      },
+      "mode": "claim",
+      "elapsed_ms": 4.772479
+    },
+    {
+      "session": "b9611eb4-3d1a-4a47-98ef-9dc10dbf554c",
+      "offset": 0.0,
+      "order": "190840000000",
+      "status": 204,
+      "source": "feed",
+      "version": "020697137fb972080f046493",
+      "hourly": 5000.0,
+      "revision": 1,
+      "restrictions": {
+        "min_fare": null,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "city_only": false
+      },
+      "mode": "claim",
+      "elapsed_ms": 6.101946
+    },
+    {
+      "session": "21e21ea3-8fa8-4922-84f3-40482841a9d8",
+      "offset": 0.0,
+      "order": "190840000000",
+      "status": 200,
+      "source": "feed",
+      "version": "020697137fb972080f046493",
+      "hourly": 5000.0,
+      "revision": 1,
+      "restrictions": {
+        "min_fare": null,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "city_only": false
+      },
+      "mode": "proposal",
+      "elapsed_ms": 3.952298
+    },
+    {
+      "session": "21e21ea3-8fa8-4922-84f3-40482841a9d8",
+      "offset": 18.0,
+      "order": "190840000000",
+      "status": 204,
+      "source": "feed",
+      "version": "020697137fb972080f046493",
+      "hourly": 6000.0,
+      "revision": 1,
+      "restrictions": {
+        "min_fare": null,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "city_only": false
+      },
+      "mode": "claim",
+      "elapsed_ms": 3.81778
+    },
+    {
+      "session": "21e21ea3-8fa8-4922-84f3-40482841a9d8",
+      "offset": 65.0,
+      "order": "190840000002",
+      "status": 200,
+      "source": "feed",
+      "version": "576e51fea92f3da868ec08b1",
+      "hourly": 5250.0,
+      "revision": 7,
+      "restrictions": {
+        "min_fare": null,
+        "max_pickup": null,
+        "max_pickup_m": null,
+        "city_only": false
+      },
+      "mode": "proposal",
+      "elapsed_ms": 4.508694
+    }
+  ],
+  "boundary_formula": [
+    [
+      599,
+      null
+    ],
+    [
+      600,
+      [
+        600.0,
+        600
+      ]
+    ],
+    [
+      601,
+      [
+        601.0,
+        601
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,26 @@
+Baseline
+247f67f07859fb2e193a5f85d6342238b05d33ae
+Container images
+/driveassist-shift-qa-backend-1 sha256:0185d07038dfdaa305779d2508b47e72fa18420c7f8675aef33fcf8e10fcd457
+/driveassist-shift-qa-frontend-1 sha256:353f9a2266917c07fd49915ae94d7353ad452f8b65597e89fd481bbab0ce8efe
+/driveassist-shift-qa-postgres-1 sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+/driveassist-shift-qa-redis-1 sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+Installed QA runtime
+Python 3.12.16
+v22.23.5
+Provider presence checks
+{'GROQ_API_KEY': False, 'OPENAI_API_KEY': False, 'DEEPSEEK_API_KEY': False, 'FISH_AUDIO_API_KEY': False}
+live_egress=0
+Archive mounts
+/srv/uploads true
+/srv/drivee-data/processed/feed_snapshots false
+/srv/drivee-data/experiments/out/read_speed false
+
+Candidate file digests
+8800b2e3df3f987fcb474e2d5c1477ff0c04ea69110ab250372187d60eba1c67  /app/voice/demo_api.py
+bd3567ebde1b9e2045bddabb92e4fe7db0c1172f11534aa98621f65b73404530  /app/voice/demo_intent.py
+072cf40d1e26b0da151a29740d48158f65629696faea122a2839843f1e78c4ff  /app/voice/test_scenarios.py
+8800B2E3DF3F987FCB474E2D5C1477FF0C04EA69110AB250372187D60EBA1C67 demo_api.py
+BD3567EBDE1B9E2045BDDABB92E4FE7DB0C1172F11534AA98621F65B73404530 demo_intent.py
+072CF40D1E26B0DA151A29740D48158F65629696FAEA122A2839843F1E78C4FF test_scenarios.py
+C9D5BB024EF9780B4A32E8FD04F7B9146683004356B558045A11CB55269F5C68 voice-recorder.tsx

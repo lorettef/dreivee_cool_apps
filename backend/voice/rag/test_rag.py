@@ -1,3 +1,4 @@
+from contextlib import contextmanager
 from types import SimpleNamespace
 from unittest import TestCase
 
@@ -27,6 +28,13 @@ class FakeRedis:
     def memory_usage(self, key):
         value = self.data[key]
         return len(value) if isinstance(value, bytes) else len(str(value).encode())
+
+    @contextmanager
+    def pipeline(self, *, transaction):
+        assert not transaction
+        keys = []
+        yield SimpleNamespace(memory_usage=keys.append,
+                              execute=lambda: [self.memory_usage(key) for key in keys])
 
     def eval(self, script, count, key, token):
         if self.data.get(key) == token:
@@ -76,6 +84,15 @@ class RagCoreTests(TestCase):
 
 
 class RagCacheTests(TestCase):
+    def test_pipelined_usage_retains_the_existing_byte_budget(self):
+        redis = FakeRedis()
+        cache = RagCache(redis, CacheLimits(max_keys=3, max_value_bytes=32, budget_bytes=64))
+        self.assertTrue(cache.set_json("retrieval", "one", "a" * 24))
+        self.assertTrue(cache.set_json("retrieval", "two", "b" * 24))
+        self.assertFalse(cache.set_json("retrieval", "three", "c" * 12))
+        self.assertTrue(cache.set_json("retrieval", "three", "c" * 10))
+        self.assertEqual(cache.get_json("retrieval", "three"), "c" * 10)
+
     def test_cache_budget_namespace_and_token_release(self):
         redis = FakeRedis()
         cache = RagCache(redis, CacheLimits(max_keys=1, max_value_bytes=32, budget_bytes=64))

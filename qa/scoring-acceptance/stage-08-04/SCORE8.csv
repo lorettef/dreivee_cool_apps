@@ -1,0 +1,31 @@
+id,status,evidence
+SCORE8-01,PASS,probe-extended.log: source fare and bounded rounded unit calculation
+SCORE8-02,PASS,probe-extended.log: 599 rejected and 600/601 retained
+SCORE8-03,PASS,probe-extended.log: 333 m/min; zero pickup; minutes and meters independent
+SCORE8-04,PASS,probe-extended.log: suggested fare distinct from economic numerator
+SCORE8-05,PASS,data-prefix.log: separate 230 RUB/250 m feed and 480 RUB/620 m notice
+SCORE8-06,PASS,probe-extended.log: equal scores preserve deterministic input order
+SCORE8-07,PASS,probe-extended.log and lifecycle-probe.log: distance limits and city preference
+SCORE8-08,PASS,policy-comparison.json: A versus E under fixed known constraints
+SCORE8-09,PASS,regression-final.log: Django session-local geography; data-prefix.log: 57-zone directional matrix
+SCORE8-10,PASS,data-prefix.log: full vs temporal prefix and historical fields equality
+SCORE8-11,PASS,probe-extended.log: first unsolicited API proposal
+SCORE8-12,PASS,probe-extended.log: new opportunity after former frame leaves
+SCORE8-13,PASS,wall-commands/diagnostics.json: further advice after completed mock turns
+SCORE8-14,PASS,probe-extended.log: no proposal on pause and resumed first proposal
+SCORE8-15,PASS,probe-extended.log: advice after rating and new opportunity
+SCORE8-16,PASS,edge formula and low-fare cases; policy-comparison.json: E observes all test limits
+SCORE8-17,PASS,probe-extended.log: held claim suppresses competitors and confirmed release cannot repeat; reconnect.tap
+SCORE8-18,PASS,probe-before.log and probe-extended.log: material same-source pickup change
+SCORE8-19,PASS,regression-final.log: final decline scoped to occurrence and reappearance
+SCORE8-20,PASS,probe-extended.log: explicit request can repeat already heard order
+SCORE8-21,PASS,probe-extended.log: obsolete version rejected before claim
+SCORE8-22,PASS,wall-commands/LEDOROOB_log.csv and 9 audio acknowledgements; competition API context tests
+SCORE8-23,PASS,lifecycle-probe.log: voice and manual next order during trip
+SCORE8-24,PASS,lifecycle-probe.log: established next remains until rating or cancellation
+SCORE8-25,PASS,probe-extended.log: no new advice at 600 s
+SCORE8-26,PASS,backtesting.json and policy-comparison.json: bounded historical windows
+SCORE8-27,PASS,policy-comparison.json: five policies across temporal cohorts
+SCORE8-28,PASS,evaluator-tests.log: 35 tests; historical P/R/F1 NOT_EVALUABLE
+SCORE8-29,PASS,wall-commands/summary.json and wall-silent/summary.json: separate 600-second runs
+SCORE8-30,PASS,regression-final.log; voice-isolated.tap; owner-quota.log; service-exits.json; browser-exits.json

@@ -1,0 +1,28 @@
+HEAD
+e9e01b7021b2d18db8aee87a233e3bfd3e67be93
+Worktree at freeze
+## codex/driveassist-final...origin/codex/driveassist-final
+Backend, frontend, PostgreSQL and Redis images
+/driveassist-shift-qa-backend-1 sha256:0185d07038dfdaa305779d2508b47e72fa18420c7f8675aef33fcf8e10fcd457
+/driveassist-shift-qa-frontend-1 sha256:10c451576810b5c94283774a4af7649c844107e8a3747d451fbf9ff42f848075
+/driveassist-shift-qa-postgres-1 sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+/driveassist-shift-qa-redis-1 sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+Archive mounts
+/srv/uploads true
+/srv/drivee-data/processed/feed_snapshots false
+/srv/drivee-data/experiments/out/read_speed false
+
+Runtime versions
+Python 3.12.16
+v22.23.5
+postgres (PostgreSQL) 17.12
+Redis server v=7.4.12 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=97c9b7ac751c8f00
+Feature flags
+{'GROQ_API_KEY': False, 'OPENAI_API_KEY': False, 'DEEPSEEK_API_KEY': False, 'FISH_AUDIO_API_KEY': False}
+{'DRIVEE_AI_LIVE_EGRESS': '0', 'DRIVEE_RAG_ENABLED': '0', 'DRIVEE_AI_BUDGET_REQUIRED': '0', 'WAKE_LOCAL_DEMO': '0', 'DRIVEE_QA_MANUAL_VOICE': '0'}
+Mock routes
+Edge microphone tone; fixture STT transcript; fixture MP3; no live embeddings or LLM
+File fingerprints
+c62d3211c585db7a4f3ea754aaeb2367cc8fbee9
+b6e4db3675c4f97b26e175a3d5e3f94800ad632f
+2c1e26958658b6764b1d725da78a841c2638e6f6

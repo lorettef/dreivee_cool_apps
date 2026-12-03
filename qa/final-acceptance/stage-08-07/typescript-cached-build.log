@@ -1,0 +1,52 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 707B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22-bookworm-slim
+#2 DONE 0.2s
+
+#3 [development 1/4] FROM docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+#3 resolve docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb 0.0s done
+#3 DONE 0.0s
+
+#4 [development 2/4] WORKDIR /app
+#4 CACHED
+
+#5 [development 3/4] COPY package.json package-lock.json ./
+#5 CACHED
+
+#6 [internal] load .dockerignore
+#6 transferring context: 68B done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 29.32kB 0.0s done
+#7 DONE 0.1s
+
+#8 [build 1/2] COPY . .
+#8 CACHED
+
+#9 [development 4/4] RUN npm ci --no-audit --no-fund
+#9 CACHED
+
+#10 [development 3/4] COPY package.json package-lock.json ./
+#10 CACHED
+
+#11 [build 2/2] RUN npm run build
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 10.5s done
+#12 exporting manifest sha256:563f1321618326d18af330c5561c5f9db6f016176f618efb2703e584c75b3ed3 0.0s done
+#12 exporting config sha256:5f01460e8dc7570dc35258c7ac5d993df38fc357ac5a086b523bef4adbd0054e done
+#12 exporting attestation manifest sha256:ffed0a30a1e545924dc6e03c7789fa1c006dd7313b518b7644ebf79bf986777e 0.0s done
+#12 exporting manifest list sha256:166afcf878d8010cfabc2a6a1ff6727bceb99c546f31b3c755d272f56771adc3 0.0s done
+#12 naming to docker.io/library/driveassist-stage087-typecheck-cached:latest done
+#12 unpacking to docker.io/library/driveassist-stage087-typecheck-cached:latest
+#12 unpacking to docker.io/library/driveassist-stage087-typecheck-cached:latest 34.7s done
+#12 DONE 45.5s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/l511xijs9qzh1t7m1958811ul

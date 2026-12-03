@@ -77,10 +77,10 @@ def _decode_cached(items):
 
 def _filters_for(text, now):
     """Only explicit calendar facts become SQL filters; no guessed date/time."""
-    match = re.search(r"\b(\d{1,2})\s+декабр[яь]\b", text.lower())
+    match = re.search(r"\b(\d{1,2})\s+декабр[яь]\b(?:\s+(\d{4})\b)?", text.lower())
     local_now = now.astimezone(YAKUTSK)
     if match:
-        date = datetime(local_now.year, 12, int(match.group(1)), tzinfo=YAKUTSK)
+        date = datetime(int(match.group(2) or local_now.year), 12, int(match.group(1)), tzinfo=YAKUTSK)
     elif re.search(r"\bсегодня\b", text.lower()):
         date = local_now.replace(hour=0, minute=0, second=0, microsecond=0)
     else:

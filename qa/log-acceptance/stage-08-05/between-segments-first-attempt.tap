@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: barge-in after the completed price omits the held continuation
+not ok 1 - barge-in after the completed price omits the held continuation
+  ---
+  duration_ms: 3942.6561
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.stage-08-01\\qa\\log-acceptance\\stage-08-05\\between-segments.e2e.cjs:12:1'
+  failureType: 'unhandledRejection'
+  error: 'page.waitForRequest: Target page, context or browser has been closed'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-08-01\qa\log-acceptance\stage-08-05\between-segments.e2e.cjs:65:24)
+  ...
+# Subtest: failed TTS before playback leaves no recommendation text in the journal
+ok 2 - failed TTS before playback leaves no recommendation text in the journal
+  ---
+  duration_ms: 3411.5187
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7696.6732

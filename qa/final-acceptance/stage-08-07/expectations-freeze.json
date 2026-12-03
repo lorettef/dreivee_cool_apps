@@ -1,0 +1,12 @@
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "2942ECB365E15A8CD4FB5CF7385C20D8736616000E03FD52E7C5C65E579E001D",
+    "Path": "C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.stage-08-01\\qa\\final-acceptance\\stage-08-07\\expected.json"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "E22A70B6B5CA225F703A9AD6B84C1D712453A40A13E52FA946E3C923C0DE1CC0",
+    "Path": "C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.stage-08-01\\qa\\final-acceptance\\stage-08-07\\synthetic-labels.csv"
+  }
+]

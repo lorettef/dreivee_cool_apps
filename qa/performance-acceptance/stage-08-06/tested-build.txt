@@ -1,0 +1,14 @@
+HEAD
+0e1f323c9bfaad7808a3464686bd207dd1e8a245
+product Git blobs
+c62d3211c585db7a4f3ea754aaeb2367cc8fbee9
+d678406c012f875c1dcfae133292190f29a13f0d
+backend and frontend images
+/driveassist-shift-qa-backend-1 sha256:0185d07038dfdaa305779d2508b47e72fa18420c7f8675aef33fcf8e10fcd457
+/driveassist-shift-qa-frontend-1 sha256:10c451576810b5c94283774a4af7649c844107e8a3747d451fbf9ff42f848075
+backend runtime
+Python 3.12.16
+v22.23.5
+provider flags
+{'GROQ_API_KEY': False, 'OPENAI_API_KEY': False, 'DEEPSEEK_API_KEY': False, 'FISH_AUDIO_API_KEY': False}
+egress=0

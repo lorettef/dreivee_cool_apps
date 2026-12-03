@@ -1,0 +1,173 @@
+TAP version 13
+# Subtest: voice advice waits until the driver ends the conversation and opts in
+ok 1 - voice advice waits until the driver ends the conversation and opts in
+  ---
+  duration_ms: 9420.9174
+  type: 'test'
+  ...
+# Subtest: mobile presentation opens the embedded map without prompting for an unavailable wake service
+ok 2 - mobile presentation opens the embedded map without prompting for an unavailable wake service
+  ---
+  duration_ms: 845.3
+  type: 'test'
+  ...
+# Subtest: a corrected bid gets a second early upload and dispatches only the complete command
+ok 3 - a corrected bid gets a second early upload and dispatches only the complete command
+  ---
+  duration_ms: 3843.073
+  type: 'test'
+  ...
+# Subtest: an explicit farewell closes on the short silence window
+ok 4 - an explicit farewell closes on the short silence window
+  ---
+  duration_ms: 1980.3345
+  type: 'test'
+  ...
+# Subtest: one microphone session recommends, accepts, drives and skips the rating
+not ok 5 - one microphone session recommends, accepts, drives and skips the rating
+  ---
+  duration_ms: 11038.2867
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.master-merge\\frontend\\tests\\voice-session.test.cjs:774:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /text\/event-stream/. Input:
+
+    'application/json'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'application/json'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.master-merge\frontend\tests\voice-session.test.cjs:808:12)
+    runNextTicks (node:internal/process/task_queues:65:5)
+    process.processImmediate (node:internal/timers:453:9)
+    process.callbackTrampoline (node:internal/async_hooks:130:17)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: processing and spoken replies keep one device and one microphone setting
+ok 6 - processing and spoken replies keep one device and one microphone setting
+  ---
+  duration_ms: 8414.8736
+  type: 'test'
+  ...
+# Subtest: order cards fit the viewport, decline by command, and restart creates a fresh shift
+ok 7 - order cards fit the viewport, decline by command, and restart creates a fresh shift
+  ---
+  duration_ms: 7458.3705
+  type: 'test'
+  ...
+# Subtest: driver can postpone a break or pause the shift after reporting fatigue
+not ok 8 - driver can postpone a break or pause the shift after reporting fatigue
+  ---
+  duration_ms: 7826.6866
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.master-merge\\frontend\\tests\\voice-session.test.cjs:1102:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    locator.click: Timeout 6000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('button', { name: 'Открыть чат', exact: true })[22m
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    enterAssistant (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.master-merge\frontend\tests\voice-session.test.cjs:195:72)
+    async TestContext.<anonymous> (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.master-merge\frontend\tests\voice-session.test.cjs:1105:5)
+  ...
+# Subtest: driver confirms the trip and rates the order from the feed
+not ok 9 - driver confirms the trip and rates the order from the feed
+  ---
+  duration_ms: 11536.8881
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.master-merge\\frontend\\tests\\voice-session.test.cjs:1157:1'
+  failureType: 'testCodeFailure'
+  error: 'page.waitForRequest: Timeout 6000ms exceeded while waiting for event "request"'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.master-merge\frontend\tests\voice-session.test.cjs:1194:23)
+  ...
+# Subtest: after a park dropoff the driver can take the suggested route by button
+not ok 10 - after a park dropoff the driver can take the suggested route by button
+  ---
+  duration_ms: 10822.2751
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.master-merge\\frontend\\tests\\voice-session.test.cjs:1270:1'
+  failureType: 'testCodeFailure'
+  error: 'page.waitForRequest: Timeout 6000ms exceeded while waiting for event "request"'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    checkParkRelocation (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.master-merge\frontend\tests\voice-session.test.cjs:1212:23)
+  ...
+# Subtest: after a park dropoff the assistant understands Поехали туда
+not ok 11 - after a park dropoff the assistant understands Поехали туда
+  ---
+  duration_ms: 11025.8163
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.master-merge\\frontend\\tests\\voice-session.test.cjs:1271:1'
+  failureType: 'testCodeFailure'
+  error: 'page.waitForRequest: Timeout 6000ms exceeded while waiting for event "request"'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    checkParkRelocation (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.master-merge\frontend\tests\voice-session.test.cjs:1212:23)
+  ...
+# Subtest: CSV shift 65266 gives relocation advice after order 54077
+not ok 12 - CSV shift 65266 gives relocation advice after order 54077
+  ---
+  duration_ms: 10502.8652
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.master-merge\\frontend\\tests\\voice-session.test.cjs:1275:3'
+  failureType: 'testCodeFailure'
+  error: 'page.waitForRequest: Timeout 6000ms exceeded while waiting for event "request"'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.master-merge\frontend\tests\voice-session.test.cjs:1288:25)
+  ...
+# Subtest: CSV shift 65266 gives relocation advice after order 54077 by voice
+not ok 13 - CSV shift 65266 gives relocation advice after order 54077 by voice
+  ---
+  duration_ms: 10500.0341
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.master-merge\\frontend\\tests\\voice-session.test.cjs:1275:3'
+  failureType: 'testCodeFailure'
+  error: 'page.waitForRequest: Timeout 6000ms exceeded while waiting for event "request"'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.master-merge\frontend\tests\voice-session.test.cjs:1288:25)
+  ...
+# Subtest: CSV shift 65266 gives relocation advice after order 411236
+not ok 14 - CSV shift 65266 gives relocation advice after order 411236
+  ---
+  duration_ms: 10623.4398
+  type: 'test'
+  location: 'C:\\Users\\admin\\Desktop\\проекты\\dreivee_cool_apps\\.master-merge\\frontend\\tests\\voice-session.test.cjs:1275:3'
+  failureType: 'testCodeFailure'
+  error: 'page.waitForRequest: Timeout 6000ms exceeded while waiting for event "request"'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.master-merge\frontend\tests\voice-session.test.cjs:1288:25)
+  ...
+# Subtest: CSV demand question opens zone demand and searches the suggested zone
+ok 15 - CSV demand question opens zone demand and searches the suggested zone
+  ---
+  duration_ms: 1460.7141
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 7
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 118343.2642

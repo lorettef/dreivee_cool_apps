@@ -28,6 +28,10 @@ export type LogEntry = {
     outcome: string;
     http_status?: number;
     capture_ms: number;
+    silence_ms?: number;
+    recorder_ms?: number;
+    file_prepare_ms?: number;
+    early_stt?: boolean;
     elapsed_ms: number;
     stt_ms?: number;
     provider_stt_ms?: number;
@@ -56,26 +60,34 @@ export function readShiftLog(session: string) {
   return readDemoLog(`${storageKey}-${session}`);
 }
 
+function readStoredEntries(storage: Storage, prefix: string, entries: Map<string, LogEntry>) {
+  for (let i = 0; i < storage.length; i++) {
+    const key = storage.key(i);
+    if (!key?.startsWith(prefix)) continue;
+    const value = storage.getItem(key);
+    if (value) {
+      const entry: LogEntry = JSON.parse(value);
+      entries.set(entry.id, entry);
+    }
+  }
+}
+
 export function readDemoLog(key = logKey()): DemoLog | undefined {
-  const log = readTabLog(key);
-  if (!key.startsWith(storageKey + "-")) return log;
+  let header = readTabLog(key);
+  if (!key.startsWith(storageKey + "-")) return header;
+  const entries = new Map((header?.entries ?? []).map(entry => [entry.id, entry]));
+  const prefix = key + ":";
   try {
     const shared = localStorage.getItem(key);
-    if (!shared) return log;
-    const header: DemoLog = JSON.parse(shared);
-    const entries = new Map((log?.entries ?? []).map(entry => [entry.id, entry]));
-    const prefix = key + ":";
-    for (let i = 0; i < localStorage.length; i++) {
-      const entryKey = localStorage.key(i);
-      if (!entryKey?.startsWith(prefix)) continue;
-      const value = localStorage.getItem(entryKey);
-      if (value) {
-        const entry: LogEntry = JSON.parse(value);
-        entries.set(entry.id, entry);
-      }
+    if (shared) {
+      header = JSON.parse(shared);
+      readStoredEntries(localStorage, prefix, entries);
     }
-    return { ...header, entries: [...entries.values()] };
-  } catch { return log; }
+  } catch { /* Continue with the entries available in this tab. */ }
+  try {
+    readStoredEntries(sessionStorage, prefix, entries);
+  } catch { /* Tab storage may be disabled. */ }
+  return header && { ...header, entries: [...entries.values()] };
 }
 
 export function startDemoLog(replay?: { session: string; start: string; started_at: number; end?: string; endedAt?: number; competition?: boolean }) {
@@ -136,14 +148,28 @@ export function createLogEntry(id: string, speechEnd?: number, details: LogDetai
   const competition = Boolean(readTabLog(key)?.competition);
   function save() {
     if (key.startsWith(storageKey + "-")) {
+      const entryKey = `${key}:${id}`;
+      const serialized = JSON.stringify(entry);
+      let storedShared = false;
       try {
         if (localStorage.getItem(key)) {
           // One key per interaction prevents simultaneous tabs from replacing each other's log.
-          localStorage.setItem(`${key}:${id}`, JSON.stringify(entry));
+          localStorage.setItem(entryKey, serialized);
+          storedShared = true;
+        }
+      } catch { /* Retry this interaction in tab storage. */ }
+      if (storedShared) {
+        try { sessionStorage.removeItem(entryKey); } catch { /* Tab storage may be disabled. */ }
+        notifyLogChange(key);
+        return;
+      }
+      if (readTabLog(key)) {
+        try {
+          sessionStorage.setItem(entryKey, serialized);
           notifyLogChange(key);
           return;
-        }
-      } catch { /* Keep recording in the tab if shared storage is full or disabled. */ }
+        } catch { /* The tab may have reached its quota too. */ }
+      }
     }
     const log = readDemoLog(key) ?? { start: speechEnd ?? Date.now(), entries: [] };
     log.entries = [...log.entries.filter(item => item.id !== id), entry];
@@ -212,7 +238,8 @@ export function logCsv(log: DemoLog) {
   const limit = log.competition && log.shiftStart && log.shiftEnd
     ? log.start + Date.parse(log.shiftEnd.replace(" ", "T") + "Z") - Date.parse(log.shiftStart.replace(" ", "T") + "Z")
     : Infinity;
-  const rows = logRows(log).filter(event => event.real < limit).flatMap(({ ts, speaker, order_id, order_ids, action, bid, verifiedBid, text, real_ts }) => {
+  const firstAllowed = log.competition ? log.start : -Infinity;
+  const rows = logRows(log).filter(event => event.real >= firstAllowed && event.real < limit).flatMap(({ ts, speaker, order_id, order_ids, action, bid, verifiedBid, text, real_ts }) => {
     // Export only tariffs evidenced by the recorded phrase, never a calculated fallback.
     const amount = bid === undefined ? undefined : `(?<![\\d.,])${bid}(?![\\d.,]\\d|\\d)`;
     const monetary = amount && new RegExp(

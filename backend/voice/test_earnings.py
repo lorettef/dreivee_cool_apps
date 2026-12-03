@@ -57,6 +57,30 @@ class EarningsDemoTests(TestCase):
         self.assertIsNone(self.turn(action="earnings_step", order="theatre")["state"]["earnings"]["offer"])
         self.assertEqual(self.turn(action="earnings_step")["state"]["earnings"]["offer"]["order"], "market")
 
+    def test_voice_can_clear_saved_price_floor_without_changing_other_preferences(self):
+        profile = uuid4()
+
+        def open_shift(session):
+            return self.client.put(f"/api/demo/feed/{session}/?preference_profile={profile}").json()["state"]
+
+        self.revision = open_shift(self.session)["revision"]
+        self.turn("Включи автоотклик, от 700 рублей и не дальше 3 км")
+        cleared = self.turn("Убери ограничение по цене")
+        self.assertEqual(cleared["answer"], "Минимум по цене снят.")
+        mode = cleared["state"]["earnings"]
+        self.assertTrue(mode["enabled"])
+        self.assertIsNone(mode["min_fare"])
+        self.assertEqual(mode["max_pickup_m"], 3000)
+        self.assertEqual(self.turn(action="earnings_step")["state"]["earnings"]["offer"]["price"], 500)
+
+        restored = open_shift(uuid4())["earnings"]
+        self.assertIsNone(restored["min_fare"])
+        self.assertEqual(restored["max_pickup_m"], 3000)
+        self.turn("Отключи автоотклики")
+        stopped = self.turn("Можешь снять ограничение по цене?")["state"]["earnings"]
+        self.assertFalse(stopped["enabled"])
+        self.assertFalse(stopped["configuring"])
+
     def test_counter_and_passenger_confirmation_are_separate(self):
         mode = self.turn("Включи режим заработка")["state"]["earnings"]
         self.assertTrue(mode["configuring"])
@@ -89,6 +113,7 @@ class EarningsDemoTests(TestCase):
         self.assertIn("audio_url", started)
         self.assertTrue(started["smart_enabled"])
         self.assertFalse(started["state"]["earnings"]["enabled"])
+        self.assertFalse(started["state"]["earnings"]["configuring"])
         self.assertIsNone(self.turn(action="earnings_step")["state"]["earnings"]["offer"])
         configured = self.turn("Драйви, откликайся сама от 600 рублей")
         self.assertEqual(configured["answer"], "Буду откликаться сама. От 600 рублей.")
@@ -100,6 +125,26 @@ class EarningsDemoTests(TestCase):
         self.assertIsNone(self.turn(action="earnings_step")["state"]["earnings"]["offer"])
         self.assertEqual(self.turn(action="earnings_status")["answer"], "Отклики приостановлены. Ваши условия сохранены.")
         self.assertFalse(self.turn("Не откликайся сама")["state"]["earnings"]["enabled"])
+
+    def test_shift_start_with_saved_minimum_waits_for_explicit_earnings_confirmation(self):
+        state = initial_state()
+        state["earnings"]["min_fare"] = 500
+        DemoRide.objects.create(pk=self.session, state=state)
+
+        started = self.turn("Начнём смену")
+        self.assertTrue(started["smart_enabled"])
+        mode = started["state"]["earnings"]
+        self.assertEqual(mode["min_fare"], 500)
+        self.assertFalse(mode["enabled"])
+        self.assertFalse(mode["configuring"])
+        self.assertIsNone(self.turn(action="earnings_step")["state"]["earnings"]["offer"])
+
+        setup = self.turn("Откликайся сама")
+        self.assertIn("прежний минимум 500 рублей", setup["answer"])
+        self.assertTrue(setup["state"]["earnings"]["configuring"])
+        self.assertIsNone(self.turn(action="earnings_step")["state"]["earnings"]["offer"])
+        self.assertTrue(self.turn("Да")["state"]["earnings"]["enabled"])
+        self.assertIsNotNone(self.turn(action="earnings_step")["state"]["earnings"]["offer"])
 
     def test_spoken_questions_distinguish_capability_from_request(self):
         info = self.turn("У тебя есть режим заработка?")

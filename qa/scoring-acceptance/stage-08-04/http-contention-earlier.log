@@ -1,0 +1,4 @@
+TypeError: Cannot read properties of undefined (reading 'earnings')
+    at trial (C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-08-01\qa\scoring-acceptance\stage-08-04\http-contention.cjs:47:25)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async C:\Users\admin\Desktop\проекты\dreivee_cool_apps\.stage-08-01\qa\scoring-acceptance\stage-08-04\http-contention.cjs:57:5

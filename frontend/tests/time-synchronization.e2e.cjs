@@ -22,12 +22,13 @@ test("replay clock survives skew, delayed polling and reload", { timeout: 35000 
       if (route.request().method() === "GET") await new Promise(resolve => setTimeout(resolve, 220));
       try { await route.continue(); } catch { /* Reload may cancel a request. */ }
     });
+    const response = page.waitForResponse(item => item.request().method() === "POST" &&
+      new URL(item.url()).pathname === "/api/demo/replay/");
     await page.goto(`${origin}/replay/?shift=70736`);
-    const start = page.getByRole("button", { name: "Запустить смену" });
-    const response = page.waitForResponse(item => item.request().method() === "PATCH");
-    await start.click();
-    const snapshot = (await (await response).json()).state;
-    await start.waitFor({ state: "hidden" });
+    const opened = await response;
+    assert.ok(opened.ok());
+    const snapshot = (await opened.json()).state;
+    assert.equal(typeof snapshot.replay.started_at, "number");
     const display = page.locator(".case-playbar .case-clock strong");
     const originTime = Date.parse(snapshot.replay.start.replace(" ", "T") + "Z");
     const elapsed = async () => Date.parse(snapshot.replay.start.slice(0, 10) + "T" + await display.innerText() + "Z") - originTime;
@@ -38,9 +39,13 @@ test("replay clock survives skew, delayed polling and reload", { timeout: 35000 
       const delta = Date.parse(date + "T" + displayed + "Z") - originTime;
       return delta >= 1000 && delta < 6500;
     }, { originTime, date: snapshot.replay.start.slice(0, 10) }, { timeout: 6500 });
+    const reopened = page.waitForResponse(item => item.request().method() === "POST" &&
+      new URL(item.url()).pathname === "/api/demo/replay/");
     await page.reload();
+    const newState = (await (await reopened).json()).state;
+    assert.ok(newState.replay.started_at >= snapshot.replay.started_at);
     await display.waitFor();
-    assert.ok(await elapsed() >= 1000 && await elapsed() < 8000);
+    assert.ok(await elapsed() >= 0 && await elapsed() < 5000);
   } finally {
     await browser.close();
   }

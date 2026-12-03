@@ -1,0 +1,22 @@
+{
+  "origin": "synthetic_fixture",
+  "run_type": "synthetic",
+  "session_id": "a4e16d74-7d7f-4b85-a8ad-3dbf362e918a",
+  "run_id": "a4e16d74-7d7f-4b85-a8ad-3dbf362e918a",
+  "app_version": "247f67f07859fb2e193a5f85d6342238b05d33ae",
+  "shift_start": "2026-12-06 09:00:00",
+  "shift_end": "2026-12-06 09:10:00",
+  "real_start": "2026-12-03T21:22:23.608",
+  "package_sha256": {
+    "orders.csv": "e1e0dd60944276c335e62bc53d6b9c66adf986a529dd50b3d19626d754920518",
+    "feed_snapshots.csv": "fae764da476b5d559fcd9a7e6b910a3d3dc47eb5f01ae5f2a02fe0542440f479",
+    "smart_notifications.csv": "96f4f1fed65d3ac87584728721ad398127d08a0a6e8003782bf82960b9af891a",
+    "zone_distances.csv": "db26ed82974e8a38cabba2dfa838995e2923cd46df57984f7c9bfedddd796f74"
+  },
+  "log_sha256": "4ad12622601dcae34280a174a90b9f1bf75bbc49e2763af98d1a5f12d43f9488",
+  "providers": {
+    "stt": "fixture",
+    "tts": "fixture MP3",
+    "llm": "disabled"
+  }
+}

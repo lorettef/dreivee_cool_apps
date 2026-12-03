@@ -50,6 +50,7 @@ class HarnessTests(TestCase):
         self.assertEqual(advertised, {
             "orders_recommend", "orders_accept", "orders_decline", "orders_bid",
             "conversation_end", "conversation_break_advice",
+            "availability_smart_enable", "availability_smart_disable", "availability_read_status",
             "trip_arrive", "trip_start", "trip_finish", "trip_rate", "trip_skip_rating",
             "trip_meeting", "trip_destination", "trip_request_cancel", "messages_draft_passenger", "messages_draft_support",
             "messages_confirm", "messages_cancel",
@@ -57,6 +58,74 @@ class HarnessTests(TestCase):
             "demand_forecast", "demand_plan", "demand_events", "demand_show", "demand_depart", "demand_cancel_route",
         })
         create.assert_called_once()
+
+    def test_driver_status_dialogue_preserves_auto_reply_and_reads_saved_state(self, openai):
+        def turn(text):
+            result = run_demo(self.context, transcript=text)
+            self.context.update(request_id=uuid4(), revision=result["state"]["revision"])
+            return result
+
+        start = turn("Откликайся сама от 600 рублей")
+        mode = start["state"]["earnings"]
+        self.assertTrue(mode["enabled"])
+        self.context["smart_enabled"] = False
+        self.assertIn("Занят", turn("Какой у меня сейчас статус?")["answer"])
+        self.assertIn("Какой статус поставить", turn("Драйви, переключи мне статус")["answer"])
+        self.assertIn("Какой статус поставить", turn("Да")["answer"])
+        self.assertTrue(turn("На свободен")["smart_enabled"])
+        for text in ("Я сейчас занят?", "Не меняй статус на занят", "Как изменить статус на занят?"):
+            with self.subTest(text=text):
+                result = turn(text)
+                self.assertNotIn("smart_enabled", result)
+                self.assertTrue(result["state"]["smart_enabled"])
+        self.assertIn("Свободен", turn("Какой мой статус?")["answer"])
+        self.assertFalse(turn("А можешь перевести меня в статус «Занят», пожалуйста?")["smart_enabled"])
+        self.assertTrue(turn("Я уже свободна")["smart_enabled"])
+        result = turn("Нет, то, что сейчас указано, что я свободен, поменяю, что я занят.")
+        self.assertFalse(result["smart_enabled"])
+        self.assertEqual(result["state"]["earnings"], mode)
+        openai.assert_not_called()
+
+    def test_conversational_status_request_uses_server_action(self, openai):
+        openai.return_value.responses.create.return_value = tool_call("availability_smart_disable")
+        result = run_demo(self.context, transcript="Отметь в приложении, что пока я занят.")
+        self.assertFalse(result["smart_enabled"])
+        self.assertFalse(result["state"]["smart_enabled"])
+        self.assertIn("Занят", result["answer"])
+
+    def test_shift_journal_repeated_status_compound_request_and_subtitles(self, openai):
+        def turn(text):
+            result = run_demo(self.context, transcript=text)
+            self.context.update(request_id=uuid4(), revision=result["state"]["revision"])
+            return result
+
+        for text in ("Можешь поменять статус на свободен? Поменять статус на свободен.",
+                     "В ней статус на свободен."):
+            turn("Я занят")
+            result = turn(text)
+            self.assertTrue(result["smart_enabled"])
+            self.assertFalse(result["state"]["earnings"]["configuring"])
+            self.assertFalse(result["state"]["earnings"]["enabled"])
+        turn("Откликайся сама от 500 рублей")
+        turn("Я занят")
+        result = turn("Нет, мне не нужно, чтобы ты откликалась. Мне нужно, чтобы ты поменяла статус на свободен.")
+        self.assertTrue(result["state"]["smart_enabled"])
+        self.assertFalse(result["state"]["earnings"]["enabled"])
+        self.assertEqual(result["state"]["earnings"]["min_fare"], 500)
+        self.assertIn("Автоотклики выключены", result["answer"])
+        ignored = turn("Субтитры создавал DimaTorzok")
+        self.assertEqual(ignored["answer"], "")
+        self.assertEqual(ignored["state"]["revision"], result["state"]["revision"])
+        self.assertEqual(ignored["state"]["earnings"], result["state"]["earnings"])
+        openai.assert_not_called()
+
+    def test_model_cannot_enable_auto_replies_for_unrecognized_driver_status(self, openai):
+        openai.return_value.responses.create.return_value = tool_call("earnings_configure",
+            '{"min_fare":500,"max_pickup":null,"max_pickup_m":null,"work_area":null,"home_direction":null,"city_only":null}')
+        result = run_demo(self.context, transcript="Там в приложении статус как-то переключается?")
+        self.assertIn("Какой статус поставить", result["answer"])
+        self.assertFalse(result["state"]["earnings"]["enabled"])
+        self.assertFalse(result["state"]["earnings"]["configuring"])
 
     def test_conversational_fatigue_replies_without_pausing_or_repeating(self, openai):
         create = openai.return_value.responses.create
@@ -182,7 +251,7 @@ class HarnessTests(TestCase):
         for phrase in ("Не, дорого, скинь полтинник", "Что по заказам вокруг?"):
             result = run_demo(self.context, transcript=phrase)
             args = create.call_args.kwargs
-            self.assertEqual(len(args["tools"]), 28)
+            self.assertEqual(len(args["tools"]), 31)
             self.assertNotIn('"visible"', args["instructions"])
             payload = json.loads(args["input"][-1]["content"])
             self.assertEqual(payload["request"], phrase)
@@ -220,10 +289,10 @@ class HarnessTests(TestCase):
             self.assertIn(pickup, result["answer"])
             self.assertEqual(result["log_details"], {"action": "recommend", "order_id": order, "bid": bid})
             self.context.update(revision=result["state"]["revision"], request_id=uuid4())
-        result = run_demo(self.context, transcript="Ставь 500")
-        self.assertEqual(result["log_details"], {"action": "info", "order_id": "theatre", "bid": 500})
+        result = run_demo(self.context, transcript="Ставь 620")
+        self.assertEqual(result["log_details"], {"action": "info", "order_id": "theatre", "bid": 620})
         state = result["state"]
-        self.assertEqual((state["order"], state["price"]), ("theatre", 500))
+        self.assertEqual((state["order"], state["price"]), ("theatre", 620))
         openai.assert_not_called()
 
     def test_complex_recommendation_sends_filtered_orders_and_conditions_once(self, openai):
@@ -339,12 +408,12 @@ class HarnessTests(TestCase):
         openai.assert_not_called()
 
     def test_combined_bid_clarifies_order_without_calling_model(self, openai):
-        first = run_demo(self.context, transcript="Возми заказ и поставь пятьсот рублей")
+        first = run_demo(self.context, transcript="Возми заказ и поставь шестьсот двадцать рублей")
         self.assertIn("Какой заказ", first["answer"])
         self.assertEqual(first["state"]["stage"], "offer")
         self.context.update(revision=first["state"]["revision"], request_id=uuid4())
         bid = run_demo(self.context, transcript="У театра")
-        self.assertEqual((bid["state"]["order"], bid["state"]["price"]), ("theatre", 500))
+        self.assertEqual((bid["state"]["order"], bid["state"]["price"]), ("theatre", 620))
         openai.assert_not_called()
 
     def test_local_bid_correction_requires_a_complete_absolute_amount(self, openai):
@@ -378,9 +447,9 @@ class HarnessTests(TestCase):
         self.assertTrue(result.get("audio_url"))
         openai.assert_not_called()
 
-    def test_short_end_is_limited_to_complete_lookups(self, openai):
-        for phrase in ("Какой заказ лучше?", "Где больше заказов?", "Покажи Сайсары"):
+    def test_short_end_is_limited_to_complete_supported_phrases(self, openai):
+        for phrase in ("Какой заказ лучше?", "Где больше заказов?", "Покажи Сайсары", "Я на месте"):
             self.assertTrue(can_confirm_early(phrase), phrase)
-        for phrase in ("Предложи", "Предложи 500", "Прими заказ за 500", "Я на месте",
+        for phrase in ("Предложи", "Предложи 500", "Прими заказ за 500", "Я на месте, но пассажира нет",
                        "Заверши поездку", "Поехали туда", "Найди заказ и возьми его"):
             self.assertFalse(can_confirm_early(phrase), phrase)

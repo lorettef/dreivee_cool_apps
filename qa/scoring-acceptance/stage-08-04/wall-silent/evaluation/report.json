@@ -1,0 +1,157 @@
+{
+  "version": "2026-12-03",
+  "origin": "synthetic_fixture",
+  "session_id": "6b5d8176-e73c-4b01-a7a7-d41e8b231a90",
+  "mode": "evaluate",
+  "log_sha256": "17af8656ba1de3c3fe00899d09fb7b884bb589b4d5c479aaa5f414305d5cbbb2",
+  "validation": "PASS",
+  "issues": [],
+  "unique_rows": 22,
+  "phrases": 22,
+  "journal_assessment": {
+    "structure": "PASS",
+    "semantics": "PASS",
+    "spoken_verification": "NOT_EVALUABLE"
+  },
+  "recommendation_rows": [
+    {
+      "line": 2,
+      "order_id": "190840000000",
+      "available": true,
+      "eligible": true
+    },
+    {
+      "line": 4,
+      "order_id": "190840000000",
+      "available": true,
+      "eligible": true
+    },
+    {
+      "line": 6,
+      "order_id": "190840000002",
+      "available": true,
+      "eligible": true
+    },
+    {
+      "line": 8,
+      "order_id": "190840000004",
+      "available": true,
+      "eligible": true
+    },
+    {
+      "line": 10,
+      "order_id": "190840000006",
+      "available": true,
+      "eligible": true
+    },
+    {
+      "line": 12,
+      "order_id": "190840000006",
+      "available": true,
+      "eligible": true
+    },
+    {
+      "line": 14,
+      "order_id": "190840000008",
+      "available": true,
+      "eligible": true
+    },
+    {
+      "line": 16,
+      "order_id": "190840000010",
+      "available": true,
+      "eligible": true
+    },
+    {
+      "line": 18,
+      "order_id": "190840000012",
+      "available": true,
+      "eligible": true
+    },
+    {
+      "line": 20,
+      "order_id": "190840000014",
+      "available": true,
+      "eligible": true
+    },
+    {
+      "line": 22,
+      "order_id": "190840000016",
+      "available": true,
+      "eligible": true
+    }
+  ],
+  "accuracy": {
+    "status": "NOT_EVALUABLE",
+    "eligible": 18,
+    "valid_recommendations": 9,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "score": null,
+    "tp": null,
+    "fp": null,
+    "fn": null,
+    "missing_labels": null
+  },
+  "accuracy_longest_occurrence": {
+    "status": "NOT_EVALUABLE",
+    "eligible": 18,
+    "valid_recommendations": 9,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "score": null,
+    "tp": null,
+    "fp": null,
+    "fn": null,
+    "missing_labels": null
+  },
+  "understanding": {
+    "score": null,
+    "first_attempt_success_rate": null,
+    "causal_latency": {
+      "n": 0,
+      "median_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "max_ms": null
+    }
+  },
+  "speed": {
+    "score": null,
+    "base": null,
+    "pairs": [],
+    "shared_next_assistant_lines": [],
+    "n": 0,
+    "median_ms": null,
+    "p50_ms": null,
+    "p95_ms": null,
+    "p99_ms": null,
+    "max_ms": null
+  },
+  "intrusiveness": {
+    "count": 9,
+    "phrases": 11,
+    "avg_words": 4.0,
+    "word_penalty": 0,
+    "score": null,
+    "first_expired": [],
+    "first_unavailable_other": [],
+    "speed_penalty": 0
+  },
+  "total": null,
+  "resources": {
+    "read_s": 0.07778935199894477,
+    "timeline_s": 0.00018108999938704073,
+    "metrics_s": 0.0002781229995889589,
+    "wall_s": 0.07824886399976094,
+    "cpu_s": 0.03164574200000003,
+    "peak_rss_bytes": 27066368
+  },
+  "evidence_limits": [
+    "CSV cannot establish actual spoken words or reconstruct interrupted audio",
+    "Unmarked prosody, barge-in and waiting cues require independent evidence"
+  ]
+}

@@ -1,0 +1,1 @@
+wall_exit=0

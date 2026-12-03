@@ -13,7 +13,7 @@ from pathlib import Path
 from statistics import median
 
 from legacy.evaluator import digest, peak_rss, read_csv as read_quoted_csv
-from timeline import Timeline, integer, order_id, read_package, rows, stamp
+from timeline import Timeline, integer, order_id, read_package, rows, stamp, window_duration
 
 VERSION = "2026-12-03"
 COLUMNS = ("ts", "speaker", "order_id", "action", "bid", "text", "real_ts")
@@ -159,9 +159,14 @@ def group(events, issue):
 
 
 def clock_diagnostics(events, manifest, timeline, issue):
-    if events:
+    duration = None
+    if timeline is not None:
+        duration = window_duration(timeline.start, timeline.end)
+    elif manifest.get("shift_start") and manifest.get("shift_end"):
+        duration = window_duration(stamp(manifest["shift_start"]), stamp(manifest["shift_end"]))
+    if events and duration is not None:
         first, last = events[0], events[-1]
-        if (last.real - first.real).total_seconds() >= 600:
+        if last.real - first.real >= duration:
             issue("ERROR", "MULTIPLE_RUNS_OR_OVERRUN", last.line)
     if timeline is not None:
         for event in events:
@@ -177,8 +182,9 @@ def clock_diagnostics(events, manifest, timeline, issue):
         start = datetime.fromisoformat(manifest["real_start"])
         if start.tzinfo is not None:
             raise ValueError("real_start must use the same naive UTC convention as real_ts")
+        end = start + duration if duration is not None else None
         for event in events:
-            if not 0 <= (event.real - start).total_seconds() < 600:
+            if event.real < start or (end is not None and event.real >= end):
                 issue("ERROR", "OUTSIDE_REAL_RUN", event.line)
 
 

@@ -1,0 +1,213 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.51kB 0.0s done
+#1 DONE 0.0s
+
+#2 [frontend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 707B 0.0s done
+#2 DONE 0.0s
+
+#3 [backend internal] load build definition from Dockerfile
+#3 transferring dockerfile: 2.15kB 0.0s done
+#3 DONE 0.0s
+
+#4 [backend context shift_data] load .dockerignore
+#4 transferring shift_data: 2B done
+#4 DONE 0.0s
+
+#5 [backend context drivee_reader] load .dockerignore
+#5 transferring drivee_reader: 70B done
+#5 DONE 0.0s
+
+#6 [backend internal] load metadata for docker.io/library/python:3.12-slim
+#6 ...
+
+#7 [frontend internal] load metadata for docker.io/library/node:22-bookworm-slim
+#7 DONE 0.2s
+
+#8 [frontend internal] load .dockerignore
+#8 transferring context: 68B 0.0s done
+#8 DONE 0.0s
+
+#9 [frontend internal] load build context
+#9 DONE 0.0s
+
+#10 [frontend development 1/4] FROM docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+#10 resolve docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb 0.0s done
+#10 DONE 0.0s
+
+#9 [frontend internal] load build context
+#9 transferring context: 17.14kB 0.0s done
+#9 DONE 0.0s
+
+#11 [frontend development 3/4] COPY package.json package-lock.json ./
+#11 CACHED
+
+#12 [frontend stage-2 3/5] COPY --from=build --chown=node:node /app/.next/standalone ./
+#12 CACHED
+
+#13 [frontend build 1/2] COPY . .
+#13 CACHED
+
+#14 [frontend build 2/2] RUN npm run build
+#14 CACHED
+
+#15 [frontend stage-2 4/5] COPY --from=build --chown=node:node /app/.next/static ./.next/static
+#15 CACHED
+
+#16 [frontend development 2/4] WORKDIR /app
+#16 CACHED
+
+#17 [frontend development 4/4] RUN npm ci --no-audit --no-fund
+#17 CACHED
+
+#18 [frontend stage-2 5/5] COPY --from=build --chown=node:node /app/public ./public
+#18 CACHED
+
+#19 [frontend] exporting to image
+#19 exporting layers done
+#19 exporting manifest sha256:581624c8a6749b297987b0857843fa0385d875e38a2797c83c7f0ad82b92ec2a done
+#19 exporting config sha256:a68c32c7d9f46aeae14411944a4dcfd97cae54c4b290c91be7911a9474c9f182 done
+#19 exporting attestation manifest sha256:9afd0df7771f7d2965c4eb37974164b8f7fc01d968462bcd810fb820c61c9b5d 0.0s done
+#19 exporting manifest list sha256:dc6a3231cfea7b6e77d70ac39eb17774425c7fb9c5ea9bc70bf9eba265399673 0.0s done
+#19 naming to docker.io/library/driveassist-shift-qa-frontend:latest done
+#19 unpacking to docker.io/library/driveassist-shift-qa-frontend:latest 0.0s done
+#19 DONE 0.1s
+
+#20 [frontend] resolving provenance for metadata file
+#20 DONE 0.0s
+
+#6 [backend internal] load metadata for docker.io/library/python:3.12-slim
+#6 DONE 4.4s
+
+#21 [backend internal] load .dockerignore
+#21 transferring context: 2B done
+#21 DONE 0.0s
+
+#22 [backend base  7/12] ADD --checksum=sha256:24615ee884c897d9d2ba09bb4d30da6bb1b15e685065962db5b02e76e4996488 https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-segmentation-models/sherpa-onnx-pyannote-segmentation-3-0.tar.bz2 /tmp/segmentation.tar.bz2
+#22 DONE 0.0s
+
+#23 [backend local 2/3] ADD --checksum=sha256:961d5ff98a17f4aa6de69864d0aa71fa5bac682301d2b5d17a3f24c5c99a46d4 https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip /tmp/vosk-model.zip
+#23 DONE 0.0s
+
+#24 [backend base  6/12] ADD --checksum=sha256:9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6 --chmod=0444 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx /opt/voice-models/silero_vad.onnx
+#24 DONE 0.0s
+
+#25 [backend base  5/12] ADD --checksum=sha256:98daf9bcf1c8abf3db374fec4c27a5eda7c58705bb3f180d057b085a72a88bb5 --chmod=0444 https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_en_voxceleb_16k.onnx /opt/voice-models/campplus.onnx
+#25 DONE 0.0s
+
+#26 [backend base  1/12] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#26 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#26 DONE 0.0s
+
+#27 [backend context drivee_reader] load from client
+#27 transferring drivee_reader: 47B done
+#27 DONE 0.0s
+
+#28 [backend context shift_data] load from client
+#28 transferring shift_data: 161B done
+#28 DONE 0.0s
+
+#29 [backend internal] load build context
+#29 transferring context: 15.22kB 0.0s done
+#29 DONE 0.0s
+
+#23 [backend local 2/3] ADD --checksum=sha256:961d5ff98a17f4aa6de69864d0aa71fa5bac682301d2b5d17a3f24c5c99a46d4 https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip /tmp/vosk-model.zip
+#23 CACHED
+
+#30 [backend base  3/12] COPY requirements.txt .
+#30 CACHED
+
+#31 [backend base  5/12] ADD --checksum=sha256:98daf9bcf1c8abf3db374fec4c27a5eda7c58705bb3f180d057b085a72a88bb5 --chmod=0444 https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_en_voxceleb_16k.onnx /opt/voice-models/campplus.onnx
+#31 CACHED
+
+#32 [backend base  6/12] ADD --checksum=sha256:9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6 --chmod=0444 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx /opt/voice-models/silero_vad.onnx
+#32 CACHED
+
+#33 [backend base  4/12] RUN pip install --no-cache-dir -r requirements.txt
+#33 CACHED
+
+#34 [backend base  2/12] WORKDIR /app
+#34 CACHED
+
+#35 [backend base  7/12] ADD --checksum=sha256:24615ee884c897d9d2ba09bb4d30da6bb1b15e685065962db5b02e76e4996488 https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-segmentation-models/sherpa-onnx-pyannote-segmentation-3-0.tar.bz2 /tmp/segmentation.tar.bz2
+#35 CACHED
+
+#36 [backend base  8/12] RUN python -m tarfile -e /tmp/segmentation.tar.bz2 /tmp/segmentation     && cp /tmp/segmentation/sherpa-onnx-pyannote-segmentation-3-0/model.onnx /opt/voice-models/     && cp /tmp/segmentation/sherpa-onnx-pyannote-segmentation-3-0/LICENSE /opt/voice-models/pyannote-LICENSE     && rm -r /tmp/segmentation /tmp/segmentation.tar.bz2     && chmod 0555 /opt/voice-models && useradd --create-home app && install -d -o app -g app /srv/uploads
+#36 CACHED
+
+#37 [backend base  9/12] COPY config ./config
+#37 CACHED
+
+#38 [backend base 10/12] COPY voice ./voice
+#38 DONE 0.1s
+
+#39 [backend base 11/12] COPY --from=shift_data *.json /frontend/app/shift/data/
+#39 DONE 0.0s
+
+#40 [backend base 12/12] COPY --from=drivee_reader feed_snapshots_reader.py /app/drivee_reader/feed_snapshots_reader.py
+#40 DONE 0.0s
+
+#41 [backend local 1/3] RUN pip install --no-cache-dir vosk==0.3.45
+#41 3.533 Collecting vosk==0.3.45
+#41 5.247   Downloading vosk-0.3.45-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.whl.metadata (1.8 kB)
+#41 6.112 Collecting cffi>=1.0 (from vosk==0.3.45)
+#41 6.317   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+#41 6.325 Requirement already satisfied: requests in /usr/local/lib/python3.12/site-packages (from vosk==0.3.45) (2.34.2)
+#41 6.577 Collecting tqdm (from vosk==0.3.45)
+#41 6.783   Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+#41 7.305 Collecting srt (from vosk==0.3.45)
+#41 7.514   Downloading srt-3.5.3.tar.gz (28 kB)
+#41 7.590   Installing build dependencies: started
+#41 14.45   Installing build dependencies: finished with status 'done'
+#41 14.45   Getting requirements to build wheel: started
+#41 14.90   Getting requirements to build wheel: finished with status 'done'
+#41 14.90   Preparing metadata (pyproject.toml): started
+#41 15.35   Preparing metadata (pyproject.toml): finished with status 'done'
+#41 15.36 Requirement already satisfied: websockets in /usr/local/lib/python3.12/site-packages (from vosk==0.3.45) (17.4)
+#41 15.57 Collecting pycparser (from cffi>=1.0->vosk==0.3.45)
+#41 15.77   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#41 15.79 Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.12/site-packages (from requests->vosk==0.3.45) (3.5.3)
+#41 15.79 Requirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.12/site-packages (from requests->vosk==0.3.45) (3.20)
+#41 15.79 Requirement already satisfied: urllib3<3,>=1.26 in /usr/local/lib/python3.12/site-packages (from requests->vosk==0.3.45) (2.8.0)
+#41 15.79 Requirement already satisfied: certifi>=2023.5.7 in /usr/local/lib/python3.12/site-packages (from requests->vosk==0.3.45) (2026.11.20)
+#41 16.01 Downloading vosk-0.3.45-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (7.2 MB)
+#41 17.53    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.2/7.2 MB 6.6 MB/s eta 0:00:00
+#41 17.73 Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+#41 17.95 Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+#41 18.16 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#41 18.18 Building wheels for collected packages: srt
+#41 18.18   Building wheel for srt (pyproject.toml): started
+#41 18.82   Building wheel for srt (pyproject.toml): finished with status 'done'
+#41 18.82   Created wheel for srt: filename=srt-3.5.3-py3-none-any.whl size=22513 sha256=e653e51db2f27fc284e6f12d6252b717a71592de0ba3c6f6980df4897ee7cff6
+#41 18.82   Stored in directory: /tmp/pip-ephem-wheel-cache-y0mae05w/wheels/7e/75/5b/e1d5c3756631e4bda806f6cc9640153b39484bb6f7b0b8def3
+#41 18.82 Successfully built srt
+#41 18.90 Installing collected packages: tqdm, srt, pycparser, cffi, vosk
+#41 19.21 Successfully installed cffi-2.1.1 pycparser-3.12 srt-3.5.3 tqdm-4.70.1 vosk-0.3.45
+#41 19.21 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#41 21.05
+#41 21.05 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#41 21.05 [notice] To update, run: pip install --upgrade pip
+#41 DONE 21.2s
+
+#42 [backend local 2/3] ADD --checksum=sha256:961d5ff98a17f4aa6de69864d0aa71fa5bac682301d2b5d17a3f24c5c99a46d4 https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip /tmp/vosk-model.zip
+#42 DONE 0.8s
+
+#43 [backend local 3/3] RUN python -m zipfile -e /tmp/vosk-model.zip /opt/voice-models && rm /tmp/vosk-model.zip
+#43 DONE 1.1s
+
+#44 [backend] exporting to image
+#44 exporting layers
+#44 exporting layers 2.8s done
+#44 exporting manifest sha256:085ed83519c62066cdfe48535118f5d92c18c492e61e7754d77f14ef6051cb3b 0.0s done
+#44 exporting config sha256:714b07277299b28f2e78c889b2b75d16135e3814a362063ad3fe304cb826c117 0.0s done
+#44 exporting attestation manifest sha256:95162c540ca5adc53cc4758230fd243bf1c2d8b0bc36644e61b4ef3b02d6f45c 0.0s done
+#44 exporting manifest list sha256:0185d07038dfdaa305779d2508b47e72fa18420c7f8675aef33fcf8e10fcd457 0.0s done
+#44 naming to docker.io/library/driveassist-shift-qa-backend:latest done
+#44 unpacking to docker.io/library/driveassist-shift-qa-backend:latest
+#44 unpacking to docker.io/library/driveassist-shift-qa-backend:latest 1.8s done
+#44 DONE 4.8s
+
+#45 [backend] resolving provenance for metadata file
+#45 DONE 0.0s
+ driveassist-shift-qa-backend  Built
+ driveassist-shift-qa-frontend  Built

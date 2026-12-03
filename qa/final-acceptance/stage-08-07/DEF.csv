@@ -1,0 +1,9 @@
+id,status,criterion,evidence
+DEF-01,PASS,Четыре файла и матрица,data8.tap; data8-browser.tap
+DEF-02,PASS,real_ts до миллисекунд,run/evaluator.json; run/LEDOROOB_log.csv
+DEF-03,PASS,Ставка только в относимой реплике,run/commands-audit.json
+DEF-04,PASS,Имя конкурсного журнала,rehearsal.tap; run/LEDOROOB_log.csv
+DEF-05,PASS,Инициатива и восстановление резерва,run/summary.json; reconnect.tap
+DEF-06,PASS,Повтор при изменении или новом появлении,run/summary.json; score8-api.log
+DEF-07,BLOCKED,Объединение с актуальным master,final-git-refs.txt; проверка и слияние в 8.8
+DEF-08,PASS,Актуальность ставок и следующий заказ,life8-api.log; score8-api.log

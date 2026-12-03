@@ -1,0 +1,1249 @@
+{
+  "speech": [],
+  "commands": [],
+  "rated": {
+    "zone_advice": {
+      "title": "Лучше переехать в зону 12",
+      "detail": "В зоне 8 до новой заявки около 15 мин. До зоны 12 ехать 4 мин, там ожидание около 5 мин.",
+      "speech": "Рекомендую зону 12. С учётом дороги следующая заявка ожидается раньше.",
+      "zone": 12
+    },
+    "revision": 7,
+    "snapshot_at_ms": 1796335567857.769,
+    "stage": "offer",
+    "stage_started_at_ms": 1796335567860,
+    "visible": [
+      "411236",
+      "1612724",
+      "700785",
+      "1392803",
+      "141721",
+      "274176",
+      "2095563",
+      "774247",
+      "2088204",
+      "1458057",
+      "918300",
+      "879516",
+      "844656",
+      "1478767",
+      "635950",
+      "560513",
+      "1258699",
+      "1460375",
+      "1946505"
+    ],
+    "order": null,
+    "price": 0,
+    "ratings": {},
+    "completed_fares": {
+      "54077": 350
+    },
+    "completed_trips": {
+      "54077": {
+        "pickup": "Зона 52",
+        "destination": "Зона 8",
+        "completed_at": 1796335567724
+      }
+    },
+    "messages": [],
+    "draft": null,
+    "earnings": {
+      "city_only": false,
+      "work_area": null,
+      "home_direction": null,
+      "enabled": false,
+      "configuring": false,
+      "suggested_fare": null,
+      "min_fare": null,
+      "max_pickup": null,
+      "max_pickup_m": null,
+      "offer": null
+    },
+    "orders": {
+      "54077": {
+        "id": "54077",
+        "fare": 350,
+        "pickup": "Зона 52",
+        "meeting": "Подача в зоне 52",
+        "pickup_m": 374,
+        "passenger": "Заказ №54077",
+        "destination": "Зона 8",
+        "pickup_area": "52",
+        "dropoff_area": "8",
+        "on_way_zones": [],
+        "pickup_point": null,
+        "trip_minutes": 17,
+        "counter_limit": 402,
+        "dropoff_point": null,
+        "created_offset": -222,
+        "pickup_minutes": 2,
+        "suggested_fare": 540
+      },
+      "141721": {
+        "id": "141721",
+        "passenger": "Заказ №141721",
+        "pickup": "Зона 52",
+        "destination": "Зона 37",
+        "meeting": "Подача в зоне 52",
+        "pickup_area": "52",
+        "dropoff_area": "37",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 400,
+        "suggested_fare": 400,
+        "counter_limit": 460,
+        "trip_minutes": 16,
+        "pickup_m": 484,
+        "pickup_minutes": 2,
+        "created_offset": -126,
+        "on_way_zones": [
+          1,
+          11,
+          33,
+          37,
+          48,
+          53
+        ]
+      },
+      "274176": {
+        "id": "274176",
+        "passenger": "Заказ №274176",
+        "pickup": "Зона 52",
+        "destination": "Зона 27",
+        "meeting": "Подача в зоне 52",
+        "pickup_area": "52",
+        "dropoff_area": "27",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 290,
+        "suggested_fare": 290,
+        "counter_limit": 333,
+        "trip_minutes": 9,
+        "pickup_m": 481,
+        "pickup_minutes": 2,
+        "created_offset": -186,
+        "on_way_zones": []
+      },
+      "411236": {
+        "id": "411236",
+        "passenger": "Заказ №411236",
+        "pickup": "Зона 52",
+        "destination": "Зона 14",
+        "meeting": "Подача в зоне 52",
+        "pickup_area": "52",
+        "dropoff_area": "14",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 610,
+        "suggested_fare": 1020,
+        "counter_limit": 701,
+        "trip_minutes": 34,
+        "pickup_m": 187,
+        "pickup_minutes": 1,
+        "created_offset": -14,
+        "on_way_zones": []
+      },
+      "560513": {
+        "id": "560513",
+        "passenger": "Заказ №560513",
+        "pickup": "Зона 52",
+        "destination": "Зона 49",
+        "meeting": "Подача в зоне 52",
+        "pickup_area": "52",
+        "dropoff_area": "49",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 580,
+        "suggested_fare": 970,
+        "counter_limit": 667,
+        "trip_minutes": 33,
+        "pickup_m": 1457,
+        "pickup_minutes": 5,
+        "created_offset": -188,
+        "on_way_zones": []
+      },
+      "635950": {
+        "id": "635950",
+        "passenger": "Заказ №635950",
+        "pickup": "Зона 27",
+        "destination": "Зона 37",
+        "meeting": "Подача в зоне 27",
+        "pickup_area": "27",
+        "dropoff_area": "37",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 360,
+        "suggested_fare": 360,
+        "counter_limit": 414,
+        "trip_minutes": 15,
+        "pickup_m": 1365,
+        "pickup_minutes": 5,
+        "created_offset": -80,
+        "on_way_zones": [
+          1,
+          11,
+          18,
+          21,
+          33,
+          37,
+          42,
+          48,
+          53
+        ]
+      },
+      "700785": {
+        "id": "700785",
+        "passenger": "Заказ №700785",
+        "pickup": "Зона 52",
+        "destination": "Зона 5",
+        "meeting": "Подача в зоне 52",
+        "pickup_area": "52",
+        "dropoff_area": "5",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 510,
+        "suggested_fare": 560,
+        "counter_limit": 560,
+        "trip_minutes": 28,
+        "pickup_m": 399,
+        "pickup_minutes": 2,
+        "created_offset": -86,
+        "on_way_zones": []
+      },
+      "774247": {
+        "id": "774247",
+        "passenger": "Заказ №774247",
+        "pickup": "Зона 52",
+        "destination": "Зона 37",
+        "meeting": "Подача в зоне 52",
+        "pickup_area": "52",
+        "dropoff_area": "37",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 290,
+        "suggested_fare": 290,
+        "counter_limit": 333,
+        "trip_minutes": 13,
+        "pickup_m": 516,
+        "pickup_minutes": 2,
+        "created_offset": -146,
+        "on_way_zones": [
+          1,
+          11,
+          33,
+          37,
+          48,
+          53
+        ]
+      },
+      "844656": {
+        "id": "844656",
+        "passenger": "Заказ №844656",
+        "pickup": "Зона 52",
+        "destination": "Зона 5",
+        "meeting": "Подача в зоне 52",
+        "pickup_area": "52",
+        "dropoff_area": "5",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 400,
+        "suggested_fare": 600,
+        "counter_limit": 460,
+        "trip_minutes": 28,
+        "pickup_m": 777,
+        "pickup_minutes": 3,
+        "created_offset": -31,
+        "on_way_zones": []
+      },
+      "879516": {
+        "id": "879516",
+        "passenger": "Заказ №879516",
+        "pickup": "Зона 27",
+        "destination": "Зона 52",
+        "meeting": "Подача в зоне 27",
+        "pickup_area": "27",
+        "dropoff_area": "52",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 240,
+        "suggested_fare": 290,
+        "counter_limit": 276,
+        "trip_minutes": 9,
+        "pickup_m": 708,
+        "pickup_minutes": 3,
+        "created_offset": -10,
+        "on_way_zones": [
+          52
+        ]
+      },
+      "918300": {
+        "id": "918300",
+        "passenger": "Заказ №918300",
+        "pickup": "Зона 52",
+        "destination": "Зона 37",
+        "meeting": "Подача в зоне 52",
+        "pickup_area": "52",
+        "dropoff_area": "37",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 310,
+        "suggested_fare": 360,
+        "counter_limit": 356,
+        "trip_minutes": 19,
+        "pickup_m": 510,
+        "pickup_minutes": 2,
+        "created_offset": -363,
+        "on_way_zones": [
+          1,
+          11,
+          33,
+          37,
+          48,
+          53
+        ]
+      },
+      "1258699": {
+        "id": "1258699",
+        "passenger": "Заказ №1258699",
+        "pickup": "Зона 15",
+        "destination": "Зона 15",
+        "meeting": "Подача в зоне 15",
+        "pickup_area": "15",
+        "dropoff_area": "15",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 200,
+        "suggested_fare": 200,
+        "counter_limit": 230,
+        "trip_minutes": 2,
+        "pickup_m": 1567,
+        "pickup_minutes": 5,
+        "created_offset": -12,
+        "on_way_zones": []
+      },
+      "1392803": {
+        "id": "1392803",
+        "passenger": "Заказ №1392803",
+        "pickup": "Зона 52",
+        "destination": "Зона 37",
+        "meeting": "Подача в зоне 52",
+        "pickup_area": "52",
+        "dropoff_area": "37",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 350,
+        "suggested_fare": 400,
+        "counter_limit": 400,
+        "trip_minutes": 19,
+        "pickup_m": 471,
+        "pickup_minutes": 2,
+        "created_offset": -243,
+        "on_way_zones": [
+          1,
+          11,
+          33,
+          37,
+          48,
+          53
+        ]
+      },
+      "1458057": {
+        "id": "1458057",
+        "passenger": "Заказ №1458057",
+        "pickup": "Зона 52",
+        "destination": "Зона 37",
+        "meeting": "Подача в зоне 52",
+        "pickup_area": "52",
+        "dropoff_area": "37",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 410,
+        "suggested_fare": 410,
+        "counter_limit": 471,
+        "trip_minutes": 16,
+        "pickup_m": 497,
+        "pickup_minutes": 2,
+        "created_offset": -7,
+        "on_way_zones": [
+          1,
+          11,
+          33,
+          37,
+          48,
+          53
+        ]
+      },
+      "1460375": {
+        "id": "1460375",
+        "passenger": "Заказ №1460375",
+        "pickup": "Зона 15",
+        "destination": "Зона 27",
+        "meeting": "Подача в зоне 15",
+        "pickup_area": "15",
+        "dropoff_area": "27",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 210,
+        "suggested_fare": 260,
+        "counter_limit": 241,
+        "trip_minutes": 8,
+        "pickup_m": 1559,
+        "pickup_minutes": 5,
+        "created_offset": -128,
+        "on_way_zones": []
+      },
+      "1478767": {
+        "id": "1478767",
+        "passenger": "Заказ №1478767",
+        "pickup": "Зона 27",
+        "destination": "Зона 37",
+        "meeting": "Подача в зоне 27",
+        "pickup_area": "27",
+        "dropoff_area": "37",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 1090,
+        "suggested_fare": 1090,
+        "counter_limit": 1253,
+        "trip_minutes": 42,
+        "pickup_m": 1282,
+        "pickup_minutes": 4,
+        "created_offset": -10,
+        "on_way_zones": [
+          1,
+          11,
+          18,
+          21,
+          33,
+          37,
+          42,
+          48,
+          53
+        ]
+      },
+      "1612724": {
+        "id": "1612724",
+        "passenger": "Заказ №1612724",
+        "pickup": "Зона 52",
+        "destination": "Зона 53",
+        "meeting": "Подача в зоне 52",
+        "pickup_area": "52",
+        "dropoff_area": "53",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 360,
+        "suggested_fare": 520,
+        "counter_limit": 414,
+        "trip_minutes": 23,
+        "pickup_m": 256,
+        "pickup_minutes": 1,
+        "created_offset": -42,
+        "on_way_zones": [
+          11,
+          33,
+          53
+        ]
+      },
+      "1946505": {
+        "id": "1946505",
+        "passenger": "Заказ №1946505",
+        "pickup": "Зона 15",
+        "destination": "Зона 1",
+        "meeting": "Подача в зоне 15",
+        "pickup_area": "15",
+        "dropoff_area": "1",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 300,
+        "suggested_fare": 350,
+        "counter_limit": 345,
+        "trip_minutes": 15,
+        "pickup_m": 1606,
+        "pickup_minutes": 5,
+        "created_offset": -59,
+        "on_way_zones": [
+          1,
+          33
+        ]
+      },
+      "2088204": {
+        "id": "2088204",
+        "passenger": "Заказ №2088204",
+        "pickup": "Зона 52",
+        "destination": "Зона 37",
+        "meeting": "Подача в зоне 52",
+        "pickup_area": "52",
+        "dropoff_area": "37",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 310,
+        "suggested_fare": 420,
+        "counter_limit": 356,
+        "trip_minutes": 18,
+        "pickup_m": 499,
+        "pickup_minutes": 2,
+        "created_offset": -67,
+        "on_way_zones": [
+          1,
+          11,
+          33,
+          37,
+          48,
+          53
+        ]
+      },
+      "2095563": {
+        "id": "2095563",
+        "passenger": "Заказ №2095563",
+        "pickup": "Зона 52",
+        "destination": "Зона 37",
+        "meeting": "Подача в зоне 52",
+        "pickup_area": "52",
+        "dropoff_area": "37",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 300,
+        "suggested_fare": 350,
+        "counter_limit": 345,
+        "trip_minutes": 12,
+        "pickup_m": 487,
+        "pickup_minutes": 2,
+        "created_offset": -64,
+        "on_way_zones": [
+          1,
+          11,
+          33,
+          37,
+          48,
+          53
+        ]
+      }
+    },
+    "notification_ids": [],
+    "smart_order_ids": [],
+    "feed_ids": [
+      "411236",
+      "1612724",
+      "700785",
+      "1392803",
+      "141721",
+      "274176",
+      "2095563",
+      "774247",
+      "2088204",
+      "1458057",
+      "918300",
+      "879516",
+      "844656",
+      "1478767",
+      "635950",
+      "560513",
+      "1258699",
+      "1460375",
+      "1946505"
+    ],
+    "replay": {
+      "shift_id": 65266,
+      "start": "2025-12-01 08:30:03",
+      "end": "2025-12-01 08:40:03",
+      "started_at": 1796335563.698533
+    },
+    "replay_ended": false,
+    "break_due": false
+  },
+  "browser": {
+    "ready": true,
+    "rects": 1,
+    "hidden": false,
+    "ride": {
+      "relocation": {
+        "title": "Лучше переехать в зону 12",
+        "detail": "В зоне 8 до новой заявки около 15 мин. До зоны 12 ехать 4 мин, там ожидание около 5 мин.",
+        "speech": "Рекомендую зону 12. С учётом дороги следующая заявка ожидается раньше.",
+        "zone": 12
+      },
+      "breakDue": false,
+      "replayEnded": false,
+      "stage": "offer"
+    },
+    "flags": [
+      [
+        3,
+        false
+      ],
+      [
+        5,
+        false
+      ],
+      [
+        6,
+        false
+      ],
+      [
+        9,
+        false
+      ],
+      [
+        11,
+        false
+      ],
+      [
+        12,
+        false
+      ],
+      [
+        13,
+        false
+      ],
+      [
+        14,
+        false
+      ],
+      [
+        15,
+        false
+      ],
+      [
+        16,
+        true
+      ],
+      [
+        18,
+        false
+      ],
+      [
+        19,
+        false
+      ],
+      [
+        20,
+        false
+      ],
+      [
+        27,
+        false
+      ],
+      [
+        30,
+        true
+      ],
+      [
+        31,
+        false
+      ],
+      [
+        36,
+        false
+      ],
+      [
+        55,
+        false
+      ],
+      [
+        88,
+        false
+      ],
+      [
+        89,
+        false
+      ],
+      [
+        103,
+        false
+      ],
+      [
+        104,
+        false
+      ],
+      [
+        111,
+        false
+      ],
+      [
+        112,
+        false
+      ],
+      [
+        114,
+        true
+      ],
+      [
+        121,
+        false
+      ],
+      [
+        141,
+        false
+      ],
+      [
+        142,
+        true
+      ]
+    ],
+    "alternateFlags": [
+      [
+        3,
+        false
+      ],
+      [
+        5,
+        false
+      ],
+      [
+        6,
+        false
+      ],
+      [
+        9,
+        false
+      ],
+      [
+        11,
+        false
+      ],
+      [
+        12,
+        false
+      ],
+      [
+        13,
+        false
+      ],
+      [
+        14,
+        false
+      ],
+      [
+        15,
+        false
+      ],
+      [
+        16,
+        true
+      ],
+      [
+        18,
+        false
+      ],
+      [
+        19,
+        false
+      ],
+      [
+        20,
+        false
+      ],
+      [
+        27,
+        false
+      ],
+      [
+        30,
+        true
+      ],
+      [
+        31,
+        false
+      ],
+      [
+        36,
+        false
+      ],
+      [
+        55,
+        false
+      ],
+      [
+        88,
+        false
+      ],
+      [
+        89,
+        false
+      ],
+      [
+        103,
+        false
+      ],
+      [
+        104,
+        false
+      ],
+      [
+        111,
+        false
+      ],
+      [
+        112,
+        false
+      ],
+      [
+        114,
+        true
+      ],
+      [
+        121,
+        false
+      ],
+      [
+        141,
+        false
+      ],
+      [
+        142,
+        true
+      ]
+    ],
+    "openDialogs": []
+  },
+  "snapshot": {
+    "zone_advice": {
+      "title": "Лучше переехать в зону 12",
+      "detail": "В зоне 8 до новой заявки около 15 мин. До зоны 12 ехать 4 мин, там ожидание около 5 мин.",
+      "speech": "Рекомендую зону 12. С учётом дороги следующая заявка ожидается раньше.",
+      "zone": 12
+    },
+    "revision": 8,
+    "snapshot_at_ms": 1796335571313.446,
+    "stage": "offer",
+    "stage_started_at_ms": 1796335567860,
+    "visible": [
+      "411236",
+      "1612724",
+      "330864",
+      "700785",
+      "1392803",
+      "141721",
+      "2095563",
+      "774247",
+      "2088204",
+      "1458057",
+      "918300",
+      "221895",
+      "879516",
+      "844656",
+      "1478767"
+    ],
+    "order": null,
+    "price": 0,
+    "ratings": {},
+    "completed_fares": {
+      "54077": 350
+    },
+    "completed_trips": {
+      "54077": {
+        "pickup": "Зона 52",
+        "destination": "Зона 8",
+        "completed_at": 1796335567724
+      }
+    },
+    "messages": [],
+    "draft": null,
+    "earnings": {
+      "city_only": false,
+      "work_area": null,
+      "home_direction": null,
+      "enabled": false,
+      "configuring": false,
+      "suggested_fare": null,
+      "min_fare": null,
+      "max_pickup": null,
+      "max_pickup_m": null,
+      "offer": null
+    },
+    "orders": {
+      "141721": {
+        "id": "141721",
+        "passenger": "Заказ №141721",
+        "pickup": "Зона 52",
+        "destination": "Зона 37",
+        "meeting": "Подача в зоне 52",
+        "pickup_area": "52",
+        "dropoff_area": "37",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 400,
+        "suggested_fare": 400,
+        "counter_limit": 460,
+        "trip_minutes": 16,
+        "pickup_m": 484,
+        "pickup_minutes": 2,
+        "created_offset": -126,
+        "on_way_zones": [
+          1,
+          11,
+          33,
+          37,
+          48,
+          53
+        ]
+      },
+      "221895": {
+        "id": "221895",
+        "passenger": "Заказ №221895",
+        "pickup": "Зона 52",
+        "destination": "Зона 15",
+        "meeting": "Подача в зоне 52",
+        "pickup_area": "52",
+        "dropoff_area": "15",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 240,
+        "suggested_fare": 340,
+        "counter_limit": 276,
+        "trip_minutes": 9,
+        "pickup_m": 542,
+        "pickup_minutes": 2,
+        "created_offset": -5,
+        "on_way_zones": [
+          1,
+          11,
+          15,
+          33,
+          53
+        ]
+      },
+      "330864": {
+        "id": "330864",
+        "passenger": "Заказ №330864",
+        "pickup": "Зона 52",
+        "destination": "Зона 37",
+        "meeting": "Подача в зоне 52",
+        "pickup_area": "52",
+        "dropoff_area": "37",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 290,
+        "suggested_fare": 440,
+        "counter_limit": 333,
+        "trip_minutes": 18,
+        "pickup_m": 371,
+        "pickup_minutes": 2,
+        "created_offset": -4,
+        "on_way_zones": [
+          1,
+          11,
+          33,
+          37,
+          48,
+          53
+        ]
+      },
+      "411236": {
+        "id": "411236",
+        "passenger": "Заказ №411236",
+        "pickup": "Зона 52",
+        "destination": "Зона 14",
+        "meeting": "Подача в зоне 52",
+        "pickup_area": "52",
+        "dropoff_area": "14",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 610,
+        "suggested_fare": 1020,
+        "counter_limit": 701,
+        "trip_minutes": 34,
+        "pickup_m": 187,
+        "pickup_minutes": 1,
+        "created_offset": -14,
+        "on_way_zones": []
+      },
+      "700785": {
+        "id": "700785",
+        "passenger": "Заказ №700785",
+        "pickup": "Зона 52",
+        "destination": "Зона 5",
+        "meeting": "Подача в зоне 52",
+        "pickup_area": "52",
+        "dropoff_area": "5",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 510,
+        "suggested_fare": 560,
+        "counter_limit": 560,
+        "trip_minutes": 28,
+        "pickup_m": 399,
+        "pickup_minutes": 2,
+        "created_offset": -86,
+        "on_way_zones": []
+      },
+      "774247": {
+        "id": "774247",
+        "passenger": "Заказ №774247",
+        "pickup": "Зона 52",
+        "destination": "Зона 37",
+        "meeting": "Подача в зоне 52",
+        "pickup_area": "52",
+        "dropoff_area": "37",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 290,
+        "suggested_fare": 290,
+        "counter_limit": 333,
+        "trip_minutes": 13,
+        "pickup_m": 516,
+        "pickup_minutes": 2,
+        "created_offset": -146,
+        "on_way_zones": [
+          1,
+          11,
+          33,
+          37,
+          48,
+          53
+        ]
+      },
+      "844656": {
+        "id": "844656",
+        "passenger": "Заказ №844656",
+        "pickup": "Зона 52",
+        "destination": "Зона 5",
+        "meeting": "Подача в зоне 52",
+        "pickup_area": "52",
+        "dropoff_area": "5",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 400,
+        "suggested_fare": 600,
+        "counter_limit": 460,
+        "trip_minutes": 28,
+        "pickup_m": 777,
+        "pickup_minutes": 3,
+        "created_offset": -31,
+        "on_way_zones": []
+      },
+      "879516": {
+        "id": "879516",
+        "passenger": "Заказ №879516",
+        "pickup": "Зона 27",
+        "destination": "Зона 52",
+        "meeting": "Подача в зоне 27",
+        "pickup_area": "27",
+        "dropoff_area": "52",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 240,
+        "suggested_fare": 290,
+        "counter_limit": 276,
+        "trip_minutes": 9,
+        "pickup_m": 708,
+        "pickup_minutes": 3,
+        "created_offset": -10,
+        "on_way_zones": [
+          52
+        ]
+      },
+      "918300": {
+        "id": "918300",
+        "passenger": "Заказ №918300",
+        "pickup": "Зона 52",
+        "destination": "Зона 37",
+        "meeting": "Подача в зоне 52",
+        "pickup_area": "52",
+        "dropoff_area": "37",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 310,
+        "suggested_fare": 360,
+        "counter_limit": 356,
+        "trip_minutes": 19,
+        "pickup_m": 510,
+        "pickup_minutes": 2,
+        "created_offset": -363,
+        "on_way_zones": [
+          1,
+          11,
+          33,
+          37,
+          48,
+          53
+        ]
+      },
+      "1392803": {
+        "id": "1392803",
+        "passenger": "Заказ №1392803",
+        "pickup": "Зона 52",
+        "destination": "Зона 37",
+        "meeting": "Подача в зоне 52",
+        "pickup_area": "52",
+        "dropoff_area": "37",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 350,
+        "suggested_fare": 400,
+        "counter_limit": 400,
+        "trip_minutes": 19,
+        "pickup_m": 471,
+        "pickup_minutes": 2,
+        "created_offset": -243,
+        "on_way_zones": [
+          1,
+          11,
+          33,
+          37,
+          48,
+          53
+        ]
+      },
+      "1458057": {
+        "id": "1458057",
+        "passenger": "Заказ №1458057",
+        "pickup": "Зона 52",
+        "destination": "Зона 37",
+        "meeting": "Подача в зоне 52",
+        "pickup_area": "52",
+        "dropoff_area": "37",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 410,
+        "suggested_fare": 410,
+        "counter_limit": 471,
+        "trip_minutes": 16,
+        "pickup_m": 497,
+        "pickup_minutes": 2,
+        "created_offset": -7,
+        "on_way_zones": [
+          1,
+          11,
+          33,
+          37,
+          48,
+          53
+        ]
+      },
+      "1478767": {
+        "id": "1478767",
+        "passenger": "Заказ №1478767",
+        "pickup": "Зона 27",
+        "destination": "Зона 37",
+        "meeting": "Подача в зоне 27",
+        "pickup_area": "27",
+        "dropoff_area": "37",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 1090,
+        "suggested_fare": 1090,
+        "counter_limit": 1253,
+        "trip_minutes": 42,
+        "pickup_m": 1282,
+        "pickup_minutes": 4,
+        "created_offset": -10,
+        "on_way_zones": [
+          1,
+          11,
+          18,
+          21,
+          33,
+          37,
+          42,
+          48,
+          53
+        ]
+      },
+      "1612724": {
+        "id": "1612724",
+        "passenger": "Заказ №1612724",
+        "pickup": "Зона 52",
+        "destination": "Зона 53",
+        "meeting": "Подача в зоне 52",
+        "pickup_area": "52",
+        "dropoff_area": "53",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 360,
+        "suggested_fare": 520,
+        "counter_limit": 414,
+        "trip_minutes": 23,
+        "pickup_m": 256,
+        "pickup_minutes": 1,
+        "created_offset": -42,
+        "on_way_zones": [
+          11,
+          33,
+          53
+        ]
+      },
+      "2088204": {
+        "id": "2088204",
+        "passenger": "Заказ №2088204",
+        "pickup": "Зона 52",
+        "destination": "Зона 37",
+        "meeting": "Подача в зоне 52",
+        "pickup_area": "52",
+        "dropoff_area": "37",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 310,
+        "suggested_fare": 420,
+        "counter_limit": 356,
+        "trip_minutes": 18,
+        "pickup_m": 499,
+        "pickup_minutes": 2,
+        "created_offset": -67,
+        "on_way_zones": [
+          1,
+          11,
+          33,
+          37,
+          48,
+          53
+        ]
+      },
+      "2095563": {
+        "id": "2095563",
+        "passenger": "Заказ №2095563",
+        "pickup": "Зона 52",
+        "destination": "Зона 37",
+        "meeting": "Подача в зоне 52",
+        "pickup_area": "52",
+        "dropoff_area": "37",
+        "pickup_point": null,
+        "dropoff_point": null,
+        "fare": 300,
+        "suggested_fare": 350,
+        "counter_limit": 345,
+        "trip_minutes": 12,
+        "pickup_m": 487,
+        "pickup_minutes": 2,
+        "created_offset": -64,
+        "on_way_zones": [
+          1,
+          11,
+          33,
+          37,
+          48,
+          53
+        ]
+      }
+    },
+    "notification_ids": [],
+    "smart_order_ids": [],
+    "feed_ids": [
+      "411236",
+      "1612724",
+      "330864",
+      "700785",
+      "1392803",
+      "141721",
+      "2095563",
+      "774247",
+      "2088204",
+      "1458057",
+      "918300",
+      "221895",
+      "879516",
+      "844656",
+      "1478767"
+    ],
+    "replay": {
+      "shift_id": 65266,
+      "start": "2025-12-01 08:30:03",
+      "end": "2025-12-01 08:40:03",
+      "started_at": 1796335563.698533
+    },
+    "replay_ended": false,
+    "smart_enabled": true,
+    "break_due": false
+  }
+}

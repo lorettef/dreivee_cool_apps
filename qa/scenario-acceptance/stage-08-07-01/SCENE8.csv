@@ -1,0 +1,26 @@
+id,status,scenario,evidence
+SCENE8-01,PASS,Благодарность после оценки,"trace.json, Спасибо; django.log, test_thanks_cannot_close_a_dialogue"
+SCENE8-02,PASS,Явное завершение диалога,"voice.tap, explicit farewell; trace.json"
+SCENE8-03,PASS,Просьба соблюдать тишину,"trace.json, quiet; 4,5 с без опроса после Помолчи"
+SCENE8-04,PASS,Возобновление помощника,"trace.json, resumed; запрос заработка после открытия голосового режима"
+SCENE8-05,PASS,Контекст текущего заказа,"trace.json, вопрос подачи и переходы по одному заказу"
+SCENE8-06,PASS,Контекст следующего заказа,"life8.log и lifecycle-browser.tap, раздельные заказы; intent-contract.log, точная фраза без локального действия"
+SCENE8-07,PASS,Контекст завершённого заказа,"scenario/LEDOROOB_log.csv, ID в строке оценки; trace.json"
+SCENE8-08,PASS,Ответ Да в разных состояниях,trace.json подтверждает trip; voice.tap проверяет подтверждение сообщения
+SCENE8-09,PASS,Ответ Нет в разных состояниях,trace.json отменяет подтверждение завершения; django.log сценарии отказа
+SCENE8-10,PASS,Пропуск рекомендации,"django.log, test_proactive_smart_then_feed_recommends_once_and_waits_for_a_command; voice.tap, skip"
+SCENE8-11,PASS,Отклонение заказа,"django.log, test_final_decline_and_recommendation_are_scoped_to_the_effective_feed_occurrence; voice.tap карточки"
+SCENE8-12,PASS,Пропуск оценки,"voice.tap, one microphone session recommends accepts drives and skips the rating"
+SCENE8-13,PASS,Завершение и начисление,"trace.json, 480 ₽ один раз; life8.log и django.log, повтор"
+SCENE8-14,PASS,Переход от оценки к поиску,"trace.json, offer после оценки и отдельный новый совет"
+SCENE8-15,PASS,Новый заказ во время разговора,"django.log, test_background_advice_waits_for_order_disambiguation; score8.log"
+SCENE8-16,PASS,Устаревший HTTP-ответ,"voice.tap, interrupted late reply; between-segments.tap, задержанный TTS и смена хода"
+SCENE8-17,PASS,Последовательность аудиосегментов,"between-segments.tap; voice.tap, starts on the first SSE phrase"
+SCENE8-18,PASS,Конкуренция уведомлений и ответов,"trace.json, peakPlaying; between-segments.tap, прерывание совета"
+SCENE8-19,PASS,Потеря сети и восстановление,"voice.tap, lost transcription upload и voice bid outage; reconnect.tap"
+SCENE8-20,PASS,Две вкладки,"two-tabs.json и reconnect.tap, общий UUID и один резерв"
+SCENE8-21,PASS,Актуальность перед озвучиванием,"django.log, test_proactive_revalidates_before_speech_and_before_bid; score8.log; between-segments.tap"
+SCENE8-22,PASS,Согласованность интерфейса и CSV,"оригинальный QA CSV, trace.json и between-segments.tap; ручной поздний интерфейс ограничен источником"
+SCENE8-23,PASS,Сохранение инициативных рекомендаций,"trace.json, два различных совета; score8.log"
+SCENE8-24,PASS,Полный пользовательский сценарий,"scenario.tap, вариант с детерминированным Бери; scenario-first.tap сохраняет первую попытку"
+SCENE8-25,PASS,Регрессия предыдущих этапов,exits.txt и логи повторной регрессии

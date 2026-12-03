@@ -1,0 +1,12 @@
+Found 18 test(s).
+Creating test database for alias 'default'...
+System check identified no issues (0 silenced).
+armed=1 (one manual STT upload)
+used=0 total=3 limits={} attempts={} closed=False
+used=0 total=5 limits={} attempts={} closed=True
+..................
+----------------------------------------------------------------------
+Ran 18 tests in 1.053s
+
+OK
+Destroying test database for alias 'default'...

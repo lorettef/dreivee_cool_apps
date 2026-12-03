@@ -1,0 +1,37 @@
+Branch
+codex/driveassist-final
+HEAD
+e9e01b7021b2d18db8aee87a233e3bfd3e67be93
+origin/master
+1643a37665949c0e2daaaa265adbe72e4aaf9f6f
+HEAD...origin/master
+3	7
+Incoming
+1643a37 feat(ops): allow unmetered production voice requests
+b759ba9 Merge pull request #36 from NocarDvanSiegfried/codex/driver-voice-shift-controls
+4af4dea fix: make driver voice commands update shift state
+3dbea61 fix(ci): apply the existing production voice budget
+444d54a ci: add manual production voice budget workflow
+b3d7c13 merge: integrate Driveassist into master
+56c3ac9 fix(voice): restore Groq and OpenAI defaults
+Incoming paths
+M	.github/workflows/production.yml
+A	.github/workflows/voice-budget.yml
+M	backend/voice/ai_budget.py
+M	backend/voice/demo_api.py
+M	backend/voice/demo_intent.py
+M	backend/voice/llm_service.py
+M	backend/voice/shift_summary.py
+M	backend/voice/test_ai_budget.py
+M	backend/voice/test_harness.py
+M	backend/voice/test_replay.py
+M	backend/voice/test_shift_summary.py
+M	backend/voice/tests.py
+M	compose.production.yaml
+M	compose.yaml
+M	docs/api-integration.md
+M	docs/production-deploy.md
+M	docs/project-context.md
+M	frontend/app/demo-order.tsx
+M	frontend/app/globals.css
+M	qa/release-integration/stage-06-02-01/ai-budget-operator.md

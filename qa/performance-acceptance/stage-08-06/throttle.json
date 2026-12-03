@@ -1,0 +1,11 @@
+{
+  "status": {
+    "200": 120,
+    "429": 1
+  },
+  "retryAfter": "44",
+  "wall_ms": 16844.3522,
+  "configured": "120/min",
+  "path": "GET /api/demo/replay/",
+  "limited": true
+}

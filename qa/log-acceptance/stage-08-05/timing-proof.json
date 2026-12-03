@@ -1,0 +1,9 @@
+{
+  "session": "25cc390f-bd9d-4512-b8be-b1f79bfa34cc",
+  "driver_entries": 10,
+  "vad_matches": 10,
+  "paired_response_entries": 10,
+  "max_response_interval_error_ms": 0.5,
+  "partial_offset_ms": 122526,
+  "observed_server_end_lag_ms": 70.861328125
+}

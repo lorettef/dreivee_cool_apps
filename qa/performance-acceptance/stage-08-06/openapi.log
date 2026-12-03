@@ -1,0 +1,2 @@
+Django spectacular --validate --fail-on-warn
+openapi=0
