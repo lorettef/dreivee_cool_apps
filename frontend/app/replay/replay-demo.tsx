@@ -77,6 +77,7 @@ function ShiftSearch({ apiOrigin }: { apiOrigin: string }) {
         <h3>Смена №{match.shift_id}</h3>
         <p>{shiftTime(match)}</p>
         {match.driver_id !== undefined && <p>Водитель №{match.driver_id} · Поездок за смену: {match.rides} · Заработок: {match.earnings?.toLocaleString("ru-RU")} ₽</p>}
+        {match.driver_id === undefined && match.earnings !== undefined && <p>Заработок за смену: {match.earnings.toLocaleString("ru-RU")} ₽</p>}
         <Link className="docs-link" href={`/replay/?shift=${match.shift_id}`}>Открыть фрагмент {match.preview_start.slice(11, 19)}–{match.preview_end.slice(11, 19)}</Link>
       </article>}
     </div>
@@ -115,8 +116,18 @@ export default function ReplayDemo({ apiOrigin, shift }: { apiOrigin: string; sh
           session = sessionStorage.getItem(key) || session;
           sessionStorage.setItem(key, session);
         } catch { /* Session can still run without browser storage. */ }
-        const response = await fetch(withPreferenceProfile(url), { method: "POST", headers: { "Content-Type": "application/json" },
-          signal: controller.signal, body: JSON.stringify({ shift_id: shift, session, manual_feed: false }) });
+        const openSession = (id: string) => fetch(withPreferenceProfile(url), {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          signal: controller.signal, body: JSON.stringify({ shift_id: shift, session: id, manual_feed: false }),
+        });
+        let response = await openSession(session);
+        if (response.status === 409) {
+          session = crypto.randomUUID();
+          response = await openSession(session);
+          if (response.ok) {
+            try { sessionStorage.setItem(key, session); } catch { /* Browser storage is optional. */ }
+          }
+        }
         if (!response.ok) throw new Error(response.status === 404 ? "Смена не найдена." : "Не удалось открыть смену.");
         const result: ReplaySession = await response.json();
         if (!controller.signal.aborted) setReplay(result);

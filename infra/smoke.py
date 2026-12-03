@@ -7,6 +7,7 @@ from uuid import uuid4
 import json
 import os
 import ssl
+from pathlib import Path
 
 from websockets.asyncio.client import connect
 from websockets.exceptions import InvalidStatus
@@ -129,6 +130,28 @@ def check_public_demo_scope():
         assert state["demand"]["action"] == action, action
     status, _, body = command(session, "shift_income", state["revision"])
     assert status == 200 and "850" in json.loads(body)["answer"], "synthetic archive earnings"
+
+    fixture = Path(__file__).parent / "voice" / "shift_samples" / "synthetic-archive"
+    if not fixture.is_dir():
+        fixture = Path.cwd() / "voice" / "shift_samples" / "synthetic-archive"
+    boundary = uuid4().hex
+    upload = b"".join(
+        (f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"; filename="{name}.csv"\r\n'
+         "Content-Type: text/csv\r\n\r\n").encode() + (fixture / f"{name}.csv").read_bytes() + b"\r\n"
+        for name in ("orders", "feed_snapshots", "smart_notifications")
+    ) + f"--{boundary}--\r\n".encode()
+    upload_headers = {"Content-Type": f"multipart/form-data; boundary={boundary}"}
+    for public in (False, True):
+        status, _, body = request(API, "/api/demo/replay/final/", method="POST",
+                                  headers={**upload_headers, **(headers if public else {})}, body=upload)
+        assert status == 201, "CSV upload"
+        sample = json.loads(body)
+        status, _, _ = request(API, f'/api/demo/replay/{sample["session"]}/', headers=headers)
+        assert status == (200 if public else 404), "CSV visibility"
+        status, _, body = command(sample["session"], "demand_plan", sample["state"]["revision"])
+        assert status == (200 if public else 404), "CSV map visibility"
+        if public:
+            assert json.loads(body)["state"]["demand"]["action"] == "demand_plan"
 
     for action in ("bid", "accept"):
         session = str(uuid4())

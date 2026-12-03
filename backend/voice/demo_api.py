@@ -857,6 +857,8 @@ def upload_final_replay(request):
     state = new_shift_state(request)
     state["completed_fares"] = {}
     state["replay"] = {**timeline[0], "final_session": str(session), "started_at": time.time()}
+    if request.headers.get("X-Drivee-Public-Demo") == "1":
+        state["replay"]["public_demo"] = True
     with transaction.atomic():
         ride = DemoRide.objects.create(pk=session, state=state)
         FinalReplay.objects.create(ride=ride, timeline=timeline)
@@ -891,7 +893,7 @@ def open_demo_feed(request, session):
 
 def is_public_replay(shift):
     return not shift.get("archive") and (
-        shift.get("public_demo") or shift.get("shift_id") == 0 or shift.get("final_session")
+        shift.get("public_demo") or shift.get("shift_id") == 0
     )
 
 
