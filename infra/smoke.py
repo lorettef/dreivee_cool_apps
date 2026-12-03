@@ -141,6 +141,15 @@ def check_public_demo_scope():
         assert state["stage"] == "completed" and order in state["completed_trips"]
         assert state["completed_fares"][order] == terms.get("value", price)
 
+        rating = {"value": 5} if action == "bid" else {}
+        status, _, body = command(session, "rate" if rating else "skip_rating",
+                                  state["revision"], order=order, **rating)
+        assert status == 200
+        state = json.loads(body)["state"]
+        assert state["stage"] == "offer" and state["order"] is None
+        assert state["ratings"].get(order) == (5 if rating else None)
+        assert state["completed_fares"][order] == terms.get("value", price)
+
 
 async def check_websocket():
     url = f"wss://{API}/ws/health/"

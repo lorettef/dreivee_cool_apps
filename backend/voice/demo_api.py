@@ -718,6 +718,7 @@ def demo_command(request):
     if data["action"] not in (
         "bid", "accept", "earnings_step",
         "arrive", "start", "request_finish", "dismiss_trip_prompt", "finish",
+        "rate", "skip_rating",
     ):
         return Response({"detail": "Эта команда недоступна в публичном демо."}, status=403)
     with transaction.atomic():
