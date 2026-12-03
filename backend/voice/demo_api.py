@@ -720,12 +720,17 @@ def demo_command(request):
 @throttle_classes([DemoThrottle])
 def start_replay(request):
     catalog = replay.shift_catalog()
+    public_demo = request.headers.get("X-Drivee-Public-Demo") == "1"
     id_field = serializers.IntegerField(min_value=1, max_value=2147483647)
     if request.method == "GET":
         if "shift_id" not in request.query_params:
             return Response(sorted((meta for _, meta in catalog.values()), key=lambda row: row["start"]))
         shift_id = id_field.run_validation(request.query_params["shift_id"])
         sample = catalog[shift_id][1] if shift_id in catalog else None
+        if public_demo:
+            if sample:
+                return Response({**sample, "preview_start": sample["start"], "preview_end": sample["end"]})
+            return Response({"detail": "Смена не найдена."}, status=404)
         try:
             metadata = replay.archive_shift(shift_id)
         except replay.ArchiveUnavailable:
@@ -740,6 +745,8 @@ def start_replay(request):
         return Response({"detail": "Смена не найдена."}, status=404)
     shift_id = id_field.run_validation(request.data.get("shift_id", 70736))
     archived = shift_id not in catalog
+    if public_demo and archived:
+        return Response({"detail": "Смена не найдена."}, status=404)
     metadata = replay.archive_shift(shift_id) if archived else catalog[shift_id][1]
     if metadata is None:
         return Response({"detail": "Смена не найдена."}, status=404)
@@ -891,6 +898,8 @@ def replay_snapshot(request, session):
     if ride is None:
         return Response({"detail": "Смена не найдена."}, status=404)
     shift = ride.state["replay"]
+    if shift.get("archive") and request.headers.get("X-Drivee-Public-Demo") == "1":
+        return Response({"detail": "Смена не найдена."}, status=404)
     if shift["shift_id"] and not shift.get("archive") and not shift.get("final_session"):
         if not replay.configured_slice(shift["shift_id"]):
             return Response({"detail": "Смена не найдена."}, status=404)

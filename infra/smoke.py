@@ -17,13 +17,13 @@ API_DOCS = f"https://{API}/api/docs/"
 TLS_CONTEXT = ssl.create_default_context(cafile=os.environ.get("SMOKE_CA_FILE"))
 
 
-def request(host, path, *, method="GET", headers=None, https=True):
+def request(host, path, *, method="GET", headers=None, https=True, body=None):
     connection = (
         http.client.HTTPSConnection(host, timeout=10, context=TLS_CONTEXT)
         if https else http.client.HTTPConnection(host, timeout=10)
     )
     with contextlib.closing(connection):
-        connection.request(method, path, headers=headers or {})
+        connection.request(method, path, body=body, headers=headers or {})
         response = connection.getresponse()
         return response.status, response.headers, response.read()
 
@@ -80,6 +80,20 @@ def check_http():
     print("HTTPS, www redirect, API readiness, CORS and health HTTP methods OK")
 
 
+
+def check_public_demo_scope():
+    headers = {"X-Drivee-Public-Demo": "1"}
+    status, _, body = request(API, "/api/demo/replay/", headers=headers)
+    assert status == 200 and json.loads(body), "public demo catalog"
+    status, _, _ = request(API, "/api/demo/replay/?shift_id=9999999", headers=headers)
+    assert status == 404, "public demo archive lookup"
+    status, _, _ = request(
+        API, "/api/demo/replay/", method="POST",
+        headers={**headers, "Content-Type": "application/json"},
+        body=b'{"shift_id":9999999}',
+    )
+    assert status == 404, "public demo archive start"
+
 async def check_websocket():
     url = f"wss://{API}/ws/health/"
     async with connect(url, ssl=TLS_CONTEXT, origin=FRONTEND_ORIGIN, proxy=None) as socket:
@@ -130,6 +144,7 @@ async def check_guest_wake():
 if __name__ == "__main__":
     check_voice_environment()
     check_http()
+    check_public_demo_scope()
     asyncio.run(check_websocket())
     if os.environ.get("WAKE_JWT_SECRET"):
         asyncio.run(check_guest_wake())
