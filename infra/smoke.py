@@ -50,6 +50,8 @@ def check_http():
         status, _, body = request(FRONTEND, "/", headers={"X-Drivee-Public-Host": public_frontend})
         assert status == 200 and f"https://{public_api}".encode() in body
         assert b"https://api.drive-assist.ru" not in body, "public frontend must not use Production 1 API"
+        assert f'href="https://{public_frontend}/"'.encode() in body, "public phone link"
+        assert f"/drive-assist-{public_frontend.split('.', 1)[0]}-qr.png".encode() in body, "public phone QR code"
 
     status, headers, _ = request(FRONTEND, "/", https=False)
     assert status in (301, 307, 308) and headers["Location"] == f"{FRONTEND_ORIGIN}/", (

@@ -6,7 +6,7 @@ import { AssistantAvatar } from "../assistant-avatar";
 import { useAvatarArrival } from "./presentation-avatar";
 import styles from "./scenarios.module.css";
 
-export function AssistantIntro() {
+export function AssistantIntro({ homeUrl, qrSrc }: { homeUrl: string; qrSrc: string }) {
   const orb = useRef<HTMLSpanElement>(null);
   const { landed, land } = useAvatarArrival();
   const arrive = useEffectEvent(land);
@@ -64,9 +64,9 @@ export function AssistantIntro() {
     <div className={styles.assistantIntroCopy}>
       <h2 id="assistant-intro-title">Знакомьтесь, Драйви</h2>
       <p>Подбирает заказы, принимает голосовые команды и помогает до конца смены.</p>
-      <a className={styles.introQr} href="https://drive-assist.ru/" target="_blank" rel="noopener noreferrer" aria-label="Попробуйте на телефоне — открыть сайт Драйви">
+      <a className={styles.introQr} href={homeUrl} target="_blank" rel="noopener noreferrer" aria-label="Попробуйте на телефоне — открыть сайт Драйви">
         <span>Попробуйте на телефоне</span>
-        <Image src="/drive-assist-qr.png" width={165} height={165} unoptimized alt="" />
+        <Image src={qrSrc} width={165} height={165} unoptimized alt="" />
       </a>
       <a className={`${styles.next} ${styles.mobileDemoLink}`} href="#demo">Открыть демо</a>
     </div>

@@ -1,6 +1,6 @@
 import { ArrowUpRight, CalendarDays, Database, GitBranch, Layers, Server, Upload, Workflow } from "lucide-react";
 import { NextSection } from "./next-section";
-import { getApiOrigin } from "../api-origin";
+import { getFrontendRouting } from "../api-origin";
 import { IntroVideo } from "./intro-video";
 import { AssistantIntro } from "./assistant-intro";
 import { PresentationPhone } from "./presentation-phone";
@@ -79,14 +79,14 @@ const sections: { id: string; title: string; features: Feature[] }[] = [
 ];
 
 export default async function Presentation() {
-  const apiOrigin = await getApiOrigin();
+  const { apiOrigin, homeUrl, qrSrc } = await getFrontendRouting();
   return <main className={styles.page}>
     <div className={styles.intro}>
       <h1 className="sr-only">Что умеет Драйви</h1>
       <IntroVideo nextSectionId="assistant-intro" />
     </div>
     <PresentationAvatar><div className={styles.wrap}>
-      <AssistantIntro />
+      <AssistantIntro homeUrl={homeUrl} qrSrc={qrSrc} />
       <PresentationPhone apiOrigin={apiOrigin} />
       <div className={styles.presentation}>
       {sections.map((section, index) => {
