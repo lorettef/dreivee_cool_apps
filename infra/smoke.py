@@ -150,14 +150,14 @@ def check_public_demo_scope():
     upload = b"".join(
         (f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"; filename="{name}.csv"\r\n'
          "Content-Type: text/csv\r\n\r\n").encode() + (fixture / f"{name}.csv").read_bytes() + b"\r\n"
-        for name in ("orders", "feed_snapshots", "smart_notifications")
+        for name in ("orders", "feed_snapshots", "smart_notifications", "zone_distances")
     ) + f"--{boundary}--\r\n".encode()
     upload = upload.replace(f"--{boundary}--".encode(), (f'--{boundary}\r\nContent-Disposition: form-data; name="defer_start"\r\n\r\nfalse\r\n--{boundary}--').encode())
     upload_headers = {"Content-Type": f"multipart/form-data; boundary={boundary}"}
     for public in (False, True):
         status, _, body = request(API, "/api/demo/replay/final/", method="POST",
                                   headers={**upload_headers, **(headers if public else {})}, body=upload)
-        assert status == 201, "CSV upload"
+        assert status == 201, ("CSV upload", status, body)
         sample = json.loads(body)
         status, _, _ = request(API, f'/api/demo/replay/{sample["session"]}/', headers=headers)
         assert status == (200 if public else 404), "CSV visibility"
