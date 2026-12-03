@@ -90,12 +90,7 @@ def hooks(kind):
             raise BudgetDenied("External AI requests are disabled.", request=request)
         if not allowed_destination(kind, request.url):
             raise BudgetDenied("AI destination is outside the allowed provider.", request=request)
-        unlimited = (
-            os.getenv("DRIVEE_AI_UNMETERED") != "1"
-            and os.getenv("DRIVEE_AI_BUDGET_REQUIRED") == "0"
-            and not os.getenv("DRIVEE_AI_BUDGET_RUN")
-        )
-        if not unlimited and (category not in VOICE_KINDS or not unmetered()):
+        if category not in VOICE_KINDS or not unmetered():
             reserve(category, request)
 
     return {"request": [before_request]}

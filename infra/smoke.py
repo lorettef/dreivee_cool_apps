@@ -184,7 +184,7 @@ def check_public_demo_scope():
         assert status == 200 and json.loads(body)["smart_enabled"]
         state = json.loads(body)["state"]
         assert not state.get("work_state")
-        terms = {"value": price - 10} if action == "bid" else {"expected_fare": price}
+        terms = {"value": price + 10} if action == "bid" else {"expected_fare": price}
         status, _, body = command(session, action, state["revision"], order=order, from_feed=True, **terms)
         assert status == 200
         state = json.loads(body)["state"]
