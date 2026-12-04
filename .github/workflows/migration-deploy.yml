@@ -7,6 +7,10 @@ on:
         description: Deploy the verified images to Production 2
         type: boolean
         default: false
+      skip_tests:
+        description: Skip tests for an explicitly requested urgent deployment
+        type: boolean
+        default: false
 
 concurrency:
   group: production-2
@@ -29,13 +33,17 @@ jobs:
           persist-credentials: false
 
       - name: Test deployment disk checks and image retention
+        if: ${{ !inputs.skip_tests }}
         run: bash infra/test-deploy.sh
 
       - name: Audit npm dependencies
+        if: ${{ !inputs.skip_tests }}
         run: docker run --rm -v "$PWD/frontend:/app:ro" -w /app node:22-bookworm-slim npm audit
 
-      - name: Build and smoke-test production images
+      - name: Build production images and optionally smoke-test
         shell: bash
+        env:
+          SKIP_TESTS: ${{ inputs.skip_tests }}
         run: |
           export IMAGE_PREFIX="ghcr.io/${GITHUB_REPOSITORY,,}"
           export IMAGE_TAG="$GITHUB_SHA"
@@ -85,6 +93,7 @@ jobs:
 
           "${compose[@]}" config --quiet
           "${compose[@]}" build --pull frontend backend
+          if [[ $SKIP_TESTS == true ]]; then exit 0; fi
           "${compose[@]}" up -d --no-build --wait --wait-timeout 180
           "${compose[@]}" exec -T -e CADDY_TLS_MODE=automatic caddy \
             caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
