@@ -24,12 +24,19 @@ class ScenarioTests(TestCase):
     def test_pickup_question_uses_current_order_without_model(self, interpret):
         phrase = "А сколько до подачи?"
         self.assertEqual(self.turn(phrase)["answer"], "По какому заказу уточнить время подачи?")
-        self.ride.state.update(stage="pickup", order="market", focus="theatre")
+        self.ride.state.update(stage="pickup", order="market", focus="theatre", stage_started_at_ms=1_000_000)
         self.ride.save(update_fields=["state"])
-        answer = self.turn(phrase)
-        self.assertEqual(answer["answer"], "До пассажира примерно 4 минуты.")
+        with patch("voice.demo_api.time.time", return_value=1090):
+            answer = self.turn(phrase)
+        self.assertEqual(answer["answer"], "До пассажира примерно 3 минуты.")
         self.assertEqual(answer["log_details"], {"action": "info", "order_id": "market"})
         self.assertEqual(answer["state"]["stage"], "pickup")
+        with patch("voice.demo_api.time.time", return_value=1239.25):
+            self.assertEqual(self.turn(phrase)["answer"], "До пассажира меньше минуты.")
+        with patch("voice.demo_api.time.time", return_value=1240):
+            expired = self.turn(phrase)
+        self.assertEqual(expired["answer"], "Расчётное время подачи истекло.")
+        self.assertEqual(expired["state"]["stage"], "pickup")
         self.ride.state["stage"] = "waiting"
         self.ride.save(update_fields=["state"])
         self.assertEqual(self.turn(phrase)["answer"], "Вы уже на месте. Ждём пассажира.")

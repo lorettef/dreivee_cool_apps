@@ -276,9 +276,19 @@ def pickup_answer(ride, context):
     minutes = order_book(state).get(key, {}).get("pickup_minutes")
     if minutes is None:
         return result(ride, "Время подачи пока неизвестно.")
+    log_details = {"action": "info", "order_id": key}
+    if stage == "pickup":
+        started = state.get("stage_started_at_ms")
+        if started is None:
+            return result(ride, "Оставшееся время подачи пока неизвестно.", log_details=log_details)
+        remaining = minutes * 60 - max(0, time.time() - started / 1000)
+        if remaining <= 0:
+            return result(ride, "Расчётное время подачи истекло.", log_details=log_details)
+        if remaining < 60:
+            return result(ride, "До пассажира меньше минуты.", log_details=log_details)
+        minutes = int((remaining + 30) // 60)
     unit = plural(minutes, ("минута", "минуты", "минут"))
-    return result(ride, f"До пассажира примерно {minutes} {unit}.",
-                  log_details={"action": "info", "order_id": key})
+    return result(ride, f"До пассажира примерно {minutes} {unit}.", log_details=log_details)
 
 
 def demo_events(context, cmd=None, transcript=None, history=(), *, streaming=True):

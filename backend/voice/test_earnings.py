@@ -81,6 +81,21 @@ class EarningsDemoTests(TestCase):
         self.assertFalse(stopped["enabled"])
         self.assertFalse(stopped["configuring"])
 
+    def test_driver_can_remove_previous_minimum_while_it_is_being_confirmed(self):
+        state = initial_state()
+        state["earnings"].update(min_fare=600, max_pickup_m=3000)
+        DemoRide.objects.create(pk=self.session, state=state)
+        confirmation = self.turn("Откликайся сама")
+        self.assertIn("прежний минимум 600 рублей", confirmation["answer"])
+
+        reply = self.turn("Убери ограничения по цене.")
+        mode = reply["state"]["earnings"]
+        self.assertEqual(reply["answer"], "Минимум по цене снят.")
+        self.assertIsNone(mode["min_fare"])
+        self.assertIsNone(mode["suggested_fare"])
+        self.assertFalse(mode["enabled"])
+        self.assertEqual(mode["max_pickup_m"], 3000)
+
     def test_counter_and_passenger_confirmation_are_separate(self):
         mode = self.turn("Включи режим заработка")["state"]["earnings"]
         self.assertTrue(mode["configuring"])
