@@ -137,7 +137,8 @@ def apply_command(state, cmd, *, on_district_route=False, enroute_order=None, ne
     if action == "earnings_step":
         if not mode["offer"] and (not smart_enabled or not state.get("driver_free", True)):
             return ""
-        return earnings.advance(state, orders, cmd.get("order"), origin, destination_zone)
+        return earnings.advance(state, orders, cmd.get("order"), origin, destination_zone,
+                                cmd.get("shown_notice"), cmd.get("shown_notice_deadline"))
     if action in ("earnings_configure", "earnings_clarify", "earnings_stop"):
         reply = earnings.configure(mode, cmd, (orders[key] for key in visible if key != current), origin)
         if action == "earnings_configure" and work_area.has_incompatible_area(

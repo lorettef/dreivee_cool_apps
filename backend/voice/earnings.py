@@ -182,12 +182,13 @@ def configure(mode, cmd, available, origin):
     return ("Буду откликаться сама. " + ", ".join(summary).capitalize() + ". " + location).strip()
 
 
-def advance(state, orders, order_id=None, origin=work_area.DRIVER_START, destination_zone=None):
+def advance(state, orders, order_id=None, origin=work_area.DRIVER_START, destination_zone=None,
+            shown_notice=None, shown_deadline=None):
     mode = state["earnings"]
     visible = state["visible"]
     offer = mode["offer"]
     on_trip = state["stage"] == "trip"
-    if state["stage"] != "offer" and not (on_trip and offer and not offer.get("confirmed")):
+    if state["stage"] not in ("offer", "trip") or (on_trip and offer and offer.get("confirmed")):
         return ""
     if offer:
         # A submitted reply gets a separate simulated passenger confirmation.
@@ -212,20 +213,22 @@ def advance(state, orders, order_id=None, origin=work_area.DRIVER_START, destina
             return "Следующий заказ подтверждён."
         state.update(stage="pickup", order=target, focus=target, pending=None, draft=None, price=price, messages=[])
         return f'Пассажир подтвердил. Подача — {orders[target]["pickup"]}.'
-    if state.get("work_state") or not mode["enabled"] or not visible or (order_id and order_id not in visible):
+    if state.get("work_state") or state.get("replay_ended") or not mode["enabled"] or not visible:
         return ""
     candidates = order_scoring.available_order_ids(state, order_id)
-    ranked = order_scoring.ranked_offers(candidates, orders, mode, origin, destination_zone)
-    overlapping = {key: order_scoring.notification_order(orders[key]) for key in candidates
-                   if orders[key].get("notification_terms") and key in state.get("notification_ids", ())
-                   and state.get("dismissed_notices", {}).get(key) != orders[key]["notification_expires_at_ms"]}
-    smart = order_scoring.ranked_offers(overlapping, overlapping, mode, origin, destination_zone)
-    if smart and (not ranked or smart[0][1] > ranked[0][1]):
-        ranked = smart
-        key = smart[0][0]
-        orders[key] = overlapping[key]
-    if not ranked:
+    notices = {key: order_scoring.notification_order(orders[key]) for key in candidates
+               if key in state.get("notification_ids", ()) and key != state.get("order")
+               and state.get("dismissed_notices", {}).get(key) != orders[key]["notification_expires_at_ms"]}
+    smart = order_scoring.ranked_offers(notices, notices, mode, origin, destination_zone)
+    preferred = next((candidate for candidate in smart if candidate[0] == shown_notice
+                      and notices[shown_notice]["notification_expires_at_ms"] == shown_deadline), None)
+    feed = [] if on_trip else order_scoring.ranked_offers(candidates, orders, mode, origin, destination_zone)
+    if preferred or (smart and (not feed or smart[0][1] > feed[0][1])):
+        target, _, price = preferred or smart[0]
+        orders[target] = notices[target]
+    elif feed:
+        target, _, price = feed[0]
+    else:
         return ""
-    target, _, price = ranked[0]
     mode["offer"] = {"order": target, "price": price}
     return OFFER_SENT

@@ -320,6 +320,9 @@ def local_intent(text, state):
     if SHIFT_INCOME.fullmatch(request):
         return {"action": "shift_income"}
     if not state["draft"]:
+        if stage in ("offer", "trip") and state.get("shown_notice") and request in {
+                "прими", "принять", "прими заказ", "принять заказ"}:
+            return {"action": "accept", "order": state["shown_notice"]}
         if stage == "offer" and state.get("proactive_offer") and "?" not in text:
             if request in {"ставь", "поставь", "ставь эту ставку", "поставь эту ставку"}:
                 return {"action": "proactive_bid"}

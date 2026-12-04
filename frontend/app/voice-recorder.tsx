@@ -278,11 +278,13 @@ export function VoiceRecorder({ apiOrigin, replaySession, shiftPanel, startFree 
   const panelOpen = active || assistantOpen;
   const offeredOnWay = ride.drive?.phase === "offered" ? ride.drive.orderId : undefined;
   const resolvingReplayOffer = Boolean(ride.replay && mode?.offer);
-  const stepBlocked = stopPending || ((processing || speaking) && !resolvingReplayOffer);
+  const hasSmartCandidate = ride.smartOrderIds.some(id => ride.stage !== "trip" || id !== ride.order.id);
+  const automaticReady = free && mode?.enabled && !stopRequested && !statusPending && !shiftChoice &&
+    !ride.workState && !ride.replayEnded && (!ride.drive || offeredOnWay);
+  const stepBlocked = stopPending || ((processing || (speaking && !hasSmartCandidate)) && !resolvingReplayOffer);
   const canAdvance = (ride.stage === "trip" && Boolean(mode?.offer && !mode.offer.confirmed)) ||
-    (ride.stage === "offer" && Boolean(mode?.offer ||
-    (free && mode?.enabled && !stopRequested && !statusPending && !shiftChoice && !ride.workState &&
-      ride.visibleOrders.length && (!ride.drive || offeredOnWay))));
+    (ride.stage === "offer" && Boolean(mode?.offer || (automaticReady && ride.visibleOrders.length))) ||
+    (ride.stage === "trip" && automaticReady && !mode?.offer && hasSmartCandidate);
   const runStep = useEffectEvent(async () => {
     if (!canAdvance || stepBlocked || stopping.current || stepPending.current) return;
     stepPending.current = true;

@@ -373,7 +373,8 @@ def demo_events(context, cmd=None, transcript=None, history=(), *, streaming=Tru
                           "driver_position": context.get("driver_position", work_area.DRIVER_START),
                           "enroute_order": context.get("enroute_order"),
                           "destination_zone": context.get("destination_zone"),
-                          "spoken_order": context.get("spoken_order")}
+                          "spoken_order": context.get("spoken_order"),
+                          "shown_notice": context.get("shown_notice") if context.get("shown_notice_deadline") else None}
             if "feed_order_ids" in context:
                 turn_state["feed_order_ids"] = context["feed_order_ids"]
             cmd, model_reply = yield from interpret(
@@ -903,6 +904,8 @@ def commit_demo(ride, context, cmd, reply, speech, transcript=None):
                 "fare_paused_at_ms" in saved["item"] for saved in ride.state.get("fare_reservations", {}).values()
             ):
                 return result(ride, "")
+            if cmd["action"] == "earnings_step" and context.get("shown_notice_deadline"):
+                cmd = {**cmd, "shown_notice": context.get("shown_notice"), "shown_notice_deadline": context["shown_notice_deadline"]}
             reply = apply_command(ride.state, cmd, next_notice=bool(context.get("notification_expires_at_ms")),
                                   on_district_route=context.get("district_drive", False),
                                   enroute_order=context.get("enroute_order"),

@@ -688,6 +688,53 @@ class ReplayTests(TestCase):
                 self.assertEqual(state["stage"], "offer")
                 self.assertNotIn("102", state["completed_fares"])
 
+    def test_auto_reply_queues_an_eligible_notice_during_trip(self):
+        with TemporaryDirectory() as folder, patch.dict("os.environ", {"DRIVEE_REPLAY_DIR": folder}), \
+                patch("voice.demo_api.time.time", return_value=10000):
+            write_replay_files(folder)
+            opened = self.client.post("/api/demo/replay/", {"manual_feed": False}, content_type="application/json").json()
+            state = opened["state"]
+
+            def step(action, **fields):
+                nonlocal state
+                response = self.client.post("/api/demo/command/", dict(session=opened["session"],
+                    revision=state["revision"], request_id=str(uuid4()), action=action, **fields),
+                    content_type="application/json")
+                self.assertEqual(response.status_code, 200)
+                state = response.json()["state"]
+
+            step("accept", order="101")
+            step("earnings_step")
+            step("arrive", order="101")
+            step("start", order="101")
+            notice = dict(shown_notice="102", shown_notice_deadline=state["orders"]["102"]["notification_expires_at_ms"])
+            step("earnings_step", **notice)
+            self.assertIsNone(state["earnings"]["offer"])
+            def configure(minimum):
+                nonlocal state
+                response = self.client.post("/api/voice/answer/", {
+                    "demo": dict(session=opened["session"], revision=state["revision"], request_id=str(uuid4())),
+                    "transcript": f"Откликайся сама от {minimum} рублей"}, content_type="application/json")
+                state = response.json()["state"]
+                self.assertTrue(state["earnings"]["enabled"])
+                self.assertEqual(state["earnings"]["min_fare"], minimum)
+
+            configure(900)
+            step("earnings_step", **notice)
+            self.assertIsNone(state["earnings"]["offer"])
+            configure(500)
+            step("earnings_step", smart_enabled=False, **notice)
+            self.assertIsNone(state["earnings"]["offer"])
+            step("earnings_step", **notice)
+            self.assertEqual(state["earnings"]["offer"], {"order": "102", "price": 525})
+            step("earnings_step")
+            self.assertTrue(state["earnings"]["offer"]["confirmed"])
+            self.assertEqual((state["stage"], state["order"]), ("trip", "101"))
+            step("finish", order="101")
+            step("skip_rating", order="101")
+            step("earnings_step")
+            self.assertEqual((state["stage"], state["order"]), ("pickup", "102"))
+
     def test_spoken_advice_needs_confirmation_for_the_claimed_order(self):
         with TemporaryDirectory() as folder:
             write_replay_files(folder)
@@ -858,7 +905,8 @@ class ReplayTests(TestCase):
     def test_overlapping_feed_and_notice_keep_the_terms_of_the_selected_card(self):
         with TemporaryDirectory() as folder, patch("voice.demo_api.time.time", return_value=10000) as clock:
             write_replay_files(folder)
-            for source in ("feed", "notice", "expired", "voice", "first", "advice", "automatic"):
+            for source in ("feed", "notice", "expired", "voice", "прими", "принять", "stale_voice", "first",
+                           "advice", "automatic", "automatic_shown"):
                 with self.subTest(source=source):
                     clock.return_value = 10000
                     files = {file.stem: SimpleUploadedFile(file.name, file.read_bytes().replace(
@@ -886,19 +934,27 @@ class ReplayTests(TestCase):
                                                  content_type="application/json").json()["claim"]
                         response = self.client.post("/api/voice/answer/", {"demo": {**context, "advice_claim": claim},
                                                     "transcript": "Да"}, content_type="application/json").json()
-                    elif source in ("voice", "first"):
+                    elif source in ("voice", "first", "прими", "принять", "stale_voice"):
                         heard = {}
                         if source == "voice":
                             heard = {"spoken_order": "101", "spoken_order_version": state["order_versions"]["101"]}
+                        elif source in ("прими", "stale_voice"):
+                            heard = {"spoken_order": "102", "spoken_order_version": state["order_versions"]["102"]}
+                        if source == "stale_voice":
+                            clock.return_value = deadline / 1000
                         response = self.client.post("/api/voice/answer/", {
                             "demo": {**context, **heard, "feed_order_ids": ["101"],
                                      "shown_notice": "101", "shown_notice_deadline": deadline},
-                            "transcript": "Бери" if source == "voice" else "Возьми первый"}, content_type="application/json").json()
-                    elif source == "automatic":
+                            "transcript": {"voice": "Бери", "first": "Возьми первый", "stale_voice": "Прими"}.get(source, source.capitalize() + "?")
+                        }, content_type="application/json").json()
+                    elif source in ("automatic", "automatic_shown"):
+                        minimum = 500 if source == "automatic_shown" else 560
+                        scope = dict(shown_notice="102", shown_notice_deadline=state["orders"]["102"]["notification_expires_at_ms"]
+                                     ) if source == "automatic_shown" else {"destination_zone": 29}
                         configured = self.client.post("/api/voice/answer/", {"demo": context,
-                            "transcript": "Откликайся сама от 560 рублей"}, content_type="application/json").json()
+                            "transcript": f"Откликайся сама от {minimum} рублей"}, content_type="application/json").json()
                         response = self.client.post("/api/demo/command/", {**context, "request_id": str(uuid4()),
-                            "revision": configured["state"]["revision"], "action": "earnings_step", "destination_zone": 29},
+                            "revision": configured["state"]["revision"], "action": "earnings_step", **scope},
                             content_type="application/json").json()
                     else:
                         if source == "expired":
@@ -908,10 +964,12 @@ class ReplayTests(TestCase):
                             "expected_fare": 450 if source == "feed" else 580, "order": "101"},
                             content_type="application/json").json()
                     offer = response["state"]["earnings"]["offer"]
-                    if source == "expired":
+                    if source in ("expired", "stale_voice"):
                         self.assertIn("101", response["state"]["feed_ids"])
                         self.assertIsNone(offer)
                         self.assertEqual(response["answer"], "Время отклика на уведомление истекло.")
+                    elif source == "automatic_shown":
+                        self.assertEqual(offer, {"order": "102", "price": 525})
                     else:
                         expected = 450 if source in ("feed", "first") else 580
                         self.assertEqual(offer, {"order": "101", "price": expected})
