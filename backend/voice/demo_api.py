@@ -7,6 +7,7 @@ from datetime import datetime
 from hashlib import sha256
 from uuid import uuid4
 
+from django.conf import settings
 from django.db import transaction
 from drf_spectacular.utils import extend_schema
 from rest_framework import serializers
@@ -198,7 +199,9 @@ class DemoCommandRequest(DemoContext):
 
 class DemoThrottle(AnonRateThrottle):
     scope = "demo_command"
-    rate = "120/min"
+
+    def get_rate(self):
+        return "120/min" if settings.VOICE_RATE_LIMITS_ENABLED else None
 
 
 def result(ride, answer, status="ok", speech=None, audio_url=None, *, end_conversation=False, log_details=None, smart_enabled=None):

@@ -18,7 +18,7 @@ from .rag.core import Document
 from .rag import embeddings
 
 
-@patch.dict("os.environ", {"DRIVEE_AI_LIVE_EGRESS": "1"})
+@patch.dict("os.environ", {"DRIVEE_AI_LIVE_EGRESS": "1", "DRIVEE_AI_UNMETERED": "0"})
 class AIRequestBudgetTests(TransactionTestCase):
     @patch.dict("os.environ", {"DJANGO_PRODUCTION": "1", "DRIVEE_AI_UNMETERED": "1",
                                "DRIVEE_AI_BUDGET_RUN": "", "DRIVEE_AI_BUDGET_REQUIRED": "0"})
@@ -36,11 +36,21 @@ class AIRequestBudgetTests(TransactionTestCase):
                 client.get(transcription.MODEL_URL)
             with self.assertRaises(BudgetDenied):
                 client.post("https://example.com/")
-            for variable, value in (("DRIVEE_AI_LIVE_EGRESS", "0"), ("DJANGO_PRODUCTION", "0"),
+            for variable, value in (("DRIVEE_AI_LIVE_EGRESS", "0"), ("DRIVEE_AI_UNMETERED", "0"),
                                     ("DRIVEE_AI_BUDGET_REQUIRED", "1")):
                 with patch.dict("os.environ", {variable: value}), self.assertRaises(BudgetDenied):
                     client.post(transcription.STT_URL)
         self.assertEqual(sent, ["api.groq.com"] * 61)
+
+    @patch.dict("os.environ", {"DJANGO_PRODUCTION": "0", "DRIVEE_AI_UNMETERED": "1",
+                               "DRIVEE_AI_BUDGET_RUN": "", "DRIVEE_AI_BUDGET_REQUIRED": "0"})
+    def test_unmetered_local_demo_allows_voice_warmup_and_respects_manual_qa(self):
+        with httpx.Client(transport=httpx.MockTransport(lambda _: httpx.Response(200)),
+                          event_hooks=hooks("stt")) as client:
+            self.assertEqual(client.get(transcription.MODEL_URL).status_code, 200)
+            self.assertEqual(client.post(transcription.STT_URL).status_code, 200)
+            with patch.dict("os.environ", {"DRIVEE_QA_MANUAL_VOICE": "1"}), self.assertRaises(BudgetDenied):
+                client.post(transcription.STT_URL)
 
     def opened(self, maximum, **limits):
         run = AIRequestBudget.objects.create(pk=uuid4(), maximum=maximum, limits=limits)

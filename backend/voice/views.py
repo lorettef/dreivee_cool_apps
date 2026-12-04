@@ -108,7 +108,9 @@ class VoiceTiming(serializers.Serializer):
 
 class TimingThrottle(AnonRateThrottle):
     scope = "voice_timing"
-    rate = "120/min"
+
+    def get_rate(self):
+        return "120/min" if settings.VOICE_RATE_LIMITS_ENABLED else None
 
 
 @extend_schema(exclude=True)
@@ -166,6 +168,12 @@ class VoiceUnavailable(APIException):
     status_code = status.HTTP_503_SERVICE_UNAVAILABLE
     default_detail = "Transcription is unavailable."
 
+    @classmethod
+    def from_transcription(cls, cause):
+        if isinstance(cause.__cause__, ai_budget.BudgetExhausted):
+            return cls({"code": "voice_budget_exhausted", "detail": "Voice request budget exhausted."})
+        return cls()
+
 
 class VoiceUpstreamError(APIException):
     status_code = status.HTTP_502_BAD_GATEWAY
@@ -189,8 +197,8 @@ def transcribe_upload(request):
     audio = validate_audio_upload(request)
     try:
         return transcribe(audio, audio.name)
-    except TranscriptionUnavailable:
-        raise VoiceUnavailable() from None
+    except TranscriptionUnavailable as cause:
+        raise VoiceUnavailable.from_transcription(cause) from None
     except TranscriptionError:
         raise VoiceUpstreamError() from None
 
@@ -257,11 +265,11 @@ async def transcribe_prepared_upload(prepared):
         elif can_confirm_early(result["transcript"]):
             result["fast_end"] = True
         return result
-    except TranscriptionUnavailable:
-        error = VoiceUnavailable()
+    except TranscriptionUnavailable as cause:
+        error = VoiceUnavailable.from_transcription(cause)
     except TranscriptionError:
         error = VoiceUpstreamError()
-    prepared.data = {"detail": error.detail}
+    prepared.data = error.detail if isinstance(error.detail, dict) else {"detail": error.detail}
     prepared.status_code = error.status_code
     return prepared
 

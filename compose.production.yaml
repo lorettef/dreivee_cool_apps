@@ -36,6 +36,7 @@ services:
       OPENAI_MODEL: !reset null
       DRIVEE_AI_BUDGET_RUN: !reset null
       DRIVEE_AI_BUDGET_REQUIRED: !reset null
+      DRIVEE_AI_UNMETERED: !reset null
       DRIVEE_AI_LIVE_EGRESS: !reset null
       DRIVEE_QA_MANUAL_VOICE: !reset null
       DRIVEE_DISABLE_VOICE_RATE_LIMITS: "0"

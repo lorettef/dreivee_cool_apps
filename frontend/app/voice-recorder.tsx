@@ -157,17 +157,35 @@ export function VoiceRecorder({ apiOrigin, replaySession, shiftPanel, startFree 
     retry: false,
     networkMode: "always",
     async mutationFn({ audio, recordingId }: { audio: File; recordingId?: string }) {
-      const signal = AbortSignal.timeout(15000);
-      if (!recordingId) return transcribeVoice({ audio }, { baseURL: apiOrigin, signal });
+      if (!recordingId) {
+        try {
+          return await transcribeVoice({ audio }, { baseURL: apiOrigin, signal: AbortSignal.timeout(15000) });
+        } catch (cause) {
+          const status = isAxiosError(cause) ? cause.response?.status : undefined;
+          if (!isAxiosError(cause) || (status !== undefined && status !== 502 && status !== 504)) throw cause;
+          return transcribeVoice({ audio }, { baseURL: apiOrigin, signal: AbortSignal.timeout(10000) });
+        }
+      }
       const body = new FormData();
       body.set("audio", audio);
       const response = await axios.post<VoiceTranscript>(apiOrigin + "/api/voice/transcribe/", body, {
-        withCredentials: true, signal,
+        withCredentials: true, signal: AbortSignal.timeout(15000),
         headers: { "X-Voice-Recording": recordingId, "X-Voice-Source": "manual" },
       });
       return response.data;
     },
   });
+  const response = isAxiosError(uploadError) ? uploadError.response : undefined;
+  const status = response?.status;
+  const budgetExhausted = response?.data?.code === "voice_budget_exhausted";
+  const coolingDown = status === 429 || status === 503;
+  useEffect(() => {
+    if (!coolingDown) return;
+    const retryAfter = Number(response?.headers["retry-after"]);
+    const seconds = retryAfter > 0 ? retryAfter : status === 429 ? 60 : 15;
+    const timer = window.setTimeout(reset, seconds * 1000);
+    return () => window.clearTimeout(timer);
+  }, [coolingDown, response, status, reset]);
   const prepared = replaySession?.state.replay?.started_at === null;
   const active = !prepared && view !== "chat";
   const listening = active && !muted && !endingConversation && !enrollingVoice;
@@ -361,7 +379,7 @@ export function VoiceRecorder({ apiOrigin, replaySession, shiftPanel, startFree 
     return conversation.send(text, claim ? context.then(value => ({ ...value, advice_claim: claim })) : context, timing, cautious);
   }
   const waitForInput = speaking ? !bargeIn : processing || preparingAdvice;
-  const input = useVoiceInput(listening && (bargeIn || !mobilePlayback), waitForInput, workspace, async (audio, speechEnd, source, sentManually, early, interruption, capture) => {
+  const input = useVoiceInput(listening && (bargeIn || !mobilePlayback), coolingDown || waitForInput, workspace, async (audio, speechEnd, source, sentManually, early, interruption, capture) => {
     driverTurn.current++;
     const epochOffset = ride.clock.epochOffset();
     const id = session.current;
@@ -545,7 +563,7 @@ export function VoiceRecorder({ apiOrigin, replaySession, shiftPanel, startFree 
     !choosingMode && !shiftChoice && !statusPending && !ride.workState &&
     !mode?.enabled && !mode?.configuring && !mode?.offer && ride.stage === "offer" &&
     !ride.replayEnded && ride.visibleOrders.length > 0;
-  const canSuggest = betweenConversations && !speaking;
+  const canSuggest = betweenConversations && !speaking && !coolingDown;
   const stillQuiet = useEffectEvent(() => canSuggest && !awaitingRouteDestination.current && !document.hidden && !input.capturingSpeech.current);
   const canAwaitReply = useEffectEvent(() => betweenConversations && !awaitingRouteDestination.current && !document.hidden);
   const orderStillVisible = useEffectEvent((id: string, deadline?: number) => {
@@ -607,10 +625,11 @@ export function VoiceRecorder({ apiOrigin, replaySession, shiftPanel, startFree 
     const timer = window.setInterval(() => void suggestOrder(), 1500);
     return () => window.clearInterval(timer);
   }, [canSuggest]);
-  const status = isAxiosError(uploadError) ? uploadError.response?.status : undefined;
   const message = error || (uploadError && status !== 429 && (
     !status ? "Связь прервалась. Проверьте сеть и повторите команду." :
     status === 413 ? "Запись слишком большая. Запишите фразу покороче." :
+    budgetExhausted ? "Лимит голосовых запросов исчерпан." :
+    status === 503 ? "Распознавание временно недоступно." :
     "Не удалось распознать запись. Попробуйте ещё раз."
   ));
   const voiceStatus = checkingVoice ? "Проверяю голос…" : transcribing ? "Распознаю речь…" : speaking ? "Отвечаю" : processing || preparingAdvice ? "Готовлю ответ" :
@@ -623,7 +642,7 @@ export function VoiceRecorder({ apiOrigin, replaySession, shiftPanel, startFree 
     voiceCheck.current?.abort();
     setSpeakerHint("");
     setError("");
-    if (uploadError) reset();
+    if (uploadError && !coolingDown) reset();
     setMuted(value => !value);
   }
 

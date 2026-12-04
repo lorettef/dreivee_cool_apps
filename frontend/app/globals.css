@@ -935,15 +935,15 @@
   right: 8px;
   display: grid;
   place-items: center;
-  width: 40px;
-  min-height: 40px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
   margin: 0;
   border-radius: 50%;
-  background: var(--surface);
-  box-shadow: 0 2px 8px #0002;
+  background: transparent;
   cursor: pointer;
 }
-.demo-order-fullscreen > .smart-order-voice[aria-pressed="true"] { background: var(--apple-green); }
+.smart-order-voice .voice-orb { filter: drop-shadow(0 2px 4px #0002); }
 .demo-device-screen > .demo-order-fullscreen > h2 {
   position: absolute;
   top: 10px;

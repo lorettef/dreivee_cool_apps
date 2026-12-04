@@ -19,13 +19,18 @@ class BudgetDenied(httpx.RequestError):
     pass
 
 
+class BudgetExhausted(BudgetDenied):
+    pass
+
+
 def controlled():
     return bool(os.getenv("DRIVEE_AI_BUDGET_RUN")) or os.getenv("DRIVEE_AI_BUDGET_REQUIRED", "0") != "0"
 
 
-def unmetered():
-    return (os.getenv("DJANGO_PRODUCTION") == "1" and os.getenv("DRIVEE_AI_UNMETERED") == "1"
-            and not controlled())
+def unmetered(category):
+    if controlled() or os.getenv("DRIVEE_AI_UNMETERED") != "1" or os.getenv("DRIVEE_QA_MANUAL_VOICE") == "1":
+        return False
+    return category in VOICE_KINDS if os.getenv("DJANGO_PRODUCTION") == "1" else category in KINDS
 
 
 def run_id():
@@ -71,11 +76,13 @@ def reserve(kind, request):
             raise BudgetDenied("AI budget admission is unavailable.", request=request)
         with transaction.atomic(durable=True):
             budget = AIRequestBudget.objects.select_for_update().filter(pk=experiment).first()
-            if budget is None or budget.closed or budget.used >= budget.maximum:
-                raise BudgetDenied("AI run budget is closed or exhausted.", request=request)
+            if budget is None or budget.closed:
+                raise BudgetDenied("AI run budget is unavailable.", request=request)
+            if budget.used >= budget.maximum:
+                raise BudgetExhausted("AI run budget is exhausted.", request=request)
             attempts = budget.attempts.get(kind, 0)
             if attempts >= budget.limits.get(kind, budget.maximum):
-                raise BudgetDenied("AI component budget is exhausted.", request=request)
+                raise BudgetExhausted("AI component budget is exhausted.", request=request)
             budget.attempts[kind] = attempts + 1
             budget.used += 1
             budget.save(update_fields=["attempts", "used"])
@@ -90,7 +97,7 @@ def hooks(kind):
             raise BudgetDenied("External AI requests are disabled.", request=request)
         if not allowed_destination(kind, request.url):
             raise BudgetDenied("AI destination is outside the allowed provider.", request=request)
-        if category not in VOICE_KINDS or not unmetered():
+        if not unmetered(category):
             reserve(category, request)
 
     return {"request": [before_request]}

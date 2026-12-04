@@ -134,10 +134,11 @@ def limit_public(*keys, limits):
 def issue_token(secret, subject, ws_url, scope):
     if not 0 < len(subject) <= 128:
         return JsonResponse({"error": "wake_unavailable"}, status=503)
-    try:
-        with Redis.from_url(settings.REDIS_URL, socket_connect_timeout=1, socket_timeout=1) as cache:
-            if not cache.set(f"drivee:wake:{scope}:token-rate:{subject}", "1", nx=True, ex=1):
-                return JsonResponse({"error": "rate_limited"}, status=429)
-    except RedisError:
-        return JsonResponse({"error": "wake_unavailable"}, status=503)
+    if settings.VOICE_RATE_LIMITS_ENABLED:
+        try:
+            with Redis.from_url(settings.REDIS_URL, socket_connect_timeout=1, socket_timeout=1) as cache:
+                if not cache.set(f"drivee:wake:{scope}:token-rate:{subject}", "1", nx=True, ex=1):
+                    return JsonResponse({"error": "rate_limited"}, status=429)
+        except RedisError:
+            return JsonResponse({"error": "wake_unavailable"}, status=503)
     return JsonResponse({"ws_url": ws_url, "token": issue(secret, subject), "expires_in": TTL})

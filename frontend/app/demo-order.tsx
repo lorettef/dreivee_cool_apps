@@ -810,7 +810,7 @@ function FeedCountdown({ deadline, startedAt, clock }: { deadline: number; start
 
 function OfferCard({ item, ride, sheetContainer, smart = false, smartVoice, openLocalDetails, closeLocalDetails, localDetailsOpen }: {
   item: Order; ride: Ride; sheetContainer?: HTMLElement | null; smart?: boolean;
-  smartVoice?: { active: boolean; toggle: () => void };
+  smartVoice?: { avatarState?: AvatarState; toggle: () => void };
   openLocalDetails?: () => void; closeLocalDetails?: () => void; localDetailsOpen?: boolean;
 }) {
   const waitingForPassenger = Boolean(ride.earnings?.offer);
@@ -874,7 +874,9 @@ function OfferCard({ item, ride, sheetContainer, smart = false, smartVoice, open
       }}><MapSheet className={`fare-picker demo-order-sheet ${fullscreen ? "demo-order-fullscreen" : ""} ${fareInput === null ? "" : "fare-manual"}`}>
       <Dialog.Title>{fareInput === null ? (smart ? "Новый заказ" : "Заказ") : "Своя цена"}</Dialog.Title>
       {smartVoice && fullscreen && <button type="button" className="smart-order-voice" aria-label="Голосовой помощник"
-        aria-pressed={smartVoice.active} onClick={smartVoice.toggle}><Mic size={17} aria-hidden="true" /></button>}
+        aria-pressed={smartVoice.avatarState !== undefined} onClick={smartVoice.toggle}>
+        <AssistantAvatar state={smartVoice.avatarState} />
+      </button>}
       {fullscreen ? <>
         <div className="demo-order-sheet-map"><OrderMap ride={ride} preview={item} embedded /></div>
         <div className="demo-order-sheet-summary">
@@ -1168,7 +1170,7 @@ export function DriverOrders({ ride, mapVoice, startVoice, startSmartVoice, endV
       {showSmart && (
         <SmartNotifications clock={ride.clock} items={smartOrder ? [smartOrder] : []} renderCard={item => (
           <OfferCard smart item={item} ride={ride} sheetContainer={sheetContainer}
-            smartVoice={{ active: Boolean(mapVoice), toggle: mapVoice ? endVoice : startSmartVoice }}
+            smartVoice={{ avatarState: mapVoice?.avatarState, toggle: mapVoice ? endVoice : startSmartVoice }}
             closeLocalDetails={() => drive ? void ride.dismiss(item.id, item.noticeDeadline) : ride.dismissSmartOrder(item)} />
         )} />
       )}
