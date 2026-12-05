@@ -31,6 +31,7 @@ from .models import DemoRide
 from .session_access import browser_owner
 from .synthesis import SpeechSynthesisError, SpeechSynthesisUnavailable, synthesize, warm_synthesis
 from .transcription import TranscriptionError, TranscriptionUnavailable, transcribe, transcribe_async, warm_transcription
+from .vad import inspect_upload as inspect_vad_upload
 
 
 MAX_AUDIO_BYTES = 10 * 1024 * 1024
@@ -85,6 +86,10 @@ class VoiceUpload(serializers.Serializer):
     audio = serializers.FileField()
 
 
+class VoiceTranscriptionUpload(VoiceUpload):
+    silero_vad = serializers.BooleanField(required=False, default=False)
+
+
 class VoiceTiming(serializers.Serializer):
     request_id = serializers.UUIDField()
     speech_end_at = serializers.DateTimeField(allow_null=True)
@@ -92,6 +97,10 @@ class VoiceTiming(serializers.Serializer):
     http_status = serializers.IntegerField(min_value=100, max_value=599, required=False)
     end_source = serializers.ChoiceField(choices=["vad", "manual"])
     outcome = serializers.ChoiceField(choices=["playing", "stt_error", "answer_error", "audio_error", "audio_blocked", "cancelled"])
+    cancel_reason = serializers.ChoiceField(choices=[
+        "session_changed", "playback_echo", "empty_transcript", "transcript_artifact",
+        "speaker_unverified", "wake_word_required", "answer_pending",
+    ], required=False)
     capture_ms = serializers.IntegerField(min_value=0)
     silence_ms = serializers.IntegerField(min_value=0, required=False)
     recorder_ms = serializers.IntegerField(min_value=0, required=False)
@@ -180,21 +189,21 @@ class VoiceUpstreamError(APIException):
     default_detail = "The audio could not be transcribed."
 
 
-def validate_audio_upload(request):
-    upload = VoiceUpload(data=request.data)
+def validate_audio_upload(request, upload_serializer=VoiceUpload):
+    upload = upload_serializer(data=request.data)
     if not upload.is_valid():
-        raise ValidationError({"detail": str(upload.errors["audio"][0])})
+        raise ValidationError({"detail": str(next(iter(upload.errors.values()))[0])})
 
     audio = upload.validated_data["audio"]
     if audio.size > MAX_AUDIO_BYTES:
         raise AudioTooLarge()
     if Path(audio.name).suffix.lower() not in AUDIO_EXTENSIONS:
         raise UnsupportedMediaType(audio.content_type, detail="Unsupported audio format.")
-    return audio
+    return upload.validated_data
 
 
 def transcribe_upload(request):
-    audio = validate_audio_upload(request)
+    audio = validate_audio_upload(request)["audio"]
     try:
         return transcribe(audio, audio.name)
     except TranscriptionUnavailable as cause:
@@ -206,7 +215,7 @@ def transcribe_upload(request):
 @extend_schema(
     operation_id="transcribeVoice",
     description="Transcribe one Russian audio recording, up to 10 MiB.",
-    request={"multipart/form-data": VoiceUpload},
+    request={"multipart/form-data": VoiceTranscriptionUpload},
     responses={
         200: VoiceTranscript, 400: VoiceError, 413: VoiceError, 415: VoiceError,
         429: VoiceError, 502: VoiceError, 503: VoiceError,
@@ -218,7 +227,7 @@ def transcribe_upload(request):
 @throttle_classes([VoiceTranscriptionThrottle])
 def prepare_transcription(request):
     if os.getenv("DRIVEE_QA_MANUAL_VOICE") != "1":
-        return prepare_audio_upload(request)
+        return prepare_audio_upload(request, VoiceTranscriptionUpload)
     run = ai_budget.run_id()
     owner = browser_owner(request)
     if not run or not ai_budget.remaining("stt"):
@@ -229,7 +238,7 @@ def prepare_transcription(request):
         raise ValidationError({"detail": "Manual recording ID required."}) from None
     if request.headers.get("X-Voice-Source") != "manual":
         raise ValidationError({"detail": "Manual recording source required."})
-    prepared = prepare_audio_upload(request)
+    prepared = prepare_audio_upload(request, VoiceTranscriptionUpload)
     with transaction.atomic():
         ride = DemoRide.objects.select_for_update().filter(pk=run, owner=owner).first()
         if ride is None:
@@ -247,9 +256,11 @@ def prepare_transcription(request):
     return prepared
 
 
-def prepare_audio_upload(request):
+def prepare_audio_upload(request, upload_serializer=VoiceUpload):
     response = Response()
-    response.voice_upload = validate_audio_upload(request)
+    upload = validate_audio_upload(request, upload_serializer)
+    response.voice_upload = upload["audio"]
+    response.silero_vad = upload.get("silero_vad", False)
     return response
 
 
@@ -258,7 +269,19 @@ async def transcribe_prepared_upload(prepared):
     if audio is None:
         return prepared
     try:
-        caution = await sync_to_async(upload_needs_caution, thread_sensitive=False)(audio)
+        if getattr(prepared, "silero_vad", False):
+            started = monotonic()
+            try:
+                has_speech, caution = await sync_to_async(inspect_vad_upload, thread_sensitive=False)(audio)
+            except ValueError:
+                raise TranscriptionError("Could not inspect the audio.") from None
+            except RuntimeError:
+                logging.getLogger(__name__).exception("Silero VAD unavailable")
+                raise TranscriptionUnavailable("Silero VAD unavailable.") from None
+            if not has_speech:
+                return {"model": "silero-vad", "transcript": "", "stt_latency_ms": round((monotonic() - started) * 1000, 1)}
+        else:
+            caution = await sync_to_async(upload_needs_caution, thread_sensitive=False)(audio)
         result = await transcribe_async(audio, audio.name)
         if caution:
             result["speech_overlap"] = True

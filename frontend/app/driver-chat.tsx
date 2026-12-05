@@ -50,7 +50,7 @@ export function useConversation(ride: Ride, apiOrigin: string, session: { curren
   }
   async function send(text: string, capturedContext = ride.context(), timing?: VoiceTiming, speechOverlap = false) {
     const question = text.trim();
-    if (!question || pending.current) return timing?.finish("cancelled");
+    if (!question || pending.current) return timing?.cancel(question ? "answer_pending" : "empty_transcript");
     let complete!: () => void;
     const request = { done: new Promise<void>(resolve => { complete = resolve; }), interrupted: false };
     pending.current = request;

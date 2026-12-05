@@ -21,6 +21,8 @@ from . import order_scoring, work_area
 
 NOTIFICATION_LIFETIME = 15
 SYNTHETIC_ARCHIVE_ID = 990000001
+DEMO_NOTIFICATION_LIFETIME = 20
+DEMO_FEED_INTERVAL = 30
 DEMO_ARRIVAL_NAMES = ("Алина", "Михаил", "Екатерина", "Роман", "Вера", "Илья", "Дарья", "Максим")
 
 
@@ -178,15 +180,17 @@ def final_slice(session):
     return metadata, orders, frames, [stamp for stamp, _ in frames], notices
 
 
-DEMO_GEOGRAPHY = json.loads((DATA_DIR / "yakutsk-demo-routes.json").read_text(encoding="utf-8"))
+DEMO_GEOGRAPHY = work_area.DEMO_GEOGRAPHY
+DEMO_DISTRICTS = {key: work_area.district_for_point(stop["point"]) for key, stop in DEMO_GEOGRAPHY["places"].items()}
 DEMO_FEED_ORDERS = {}
 
 
 def demo_places(route):
-    pickup, dropoff = (DEMO_GEOGRAPHY["places"][key] for key in route)
+    start, end = route
+    pickup, dropoff = (DEMO_GEOGRAPHY["places"][key] for key in (start, end))
     pickup_m = max(100, round(work_area.distance_km(work_area.DRIVER_START, pickup["point"]) * 20) * 50)
     return dict(pickup=pickup["name"], destination=dropoff["name"], meeting=pickup["meeting"],
-                pickup_area=pickup["area"], dropoff_area=dropoff["area"], pickup_m=pickup_m,
+                pickup_area=DEMO_DISTRICTS[start], dropoff_area=DEMO_DISTRICTS[end], pickup_m=pickup_m,
                 pickup_point=pickup["point"], dropoff_point=dropoff["point"])
 
 
@@ -217,8 +221,8 @@ for index, (passenger, pickup_minutes, trip_minutes, fare, counter_limit) in enu
 
 
 def demo_timeline(replay, elapsed):
-    tick = int(elapsed // 20)
-    cycle = tick * 20
+    tick = int(elapsed // DEMO_FEED_INTERVAL)
+    cycle = tick * DEMO_FEED_INTERVAL
     orders = {key: (0, {**item, "id": key, "suggested_fare": item["counter_limit"]})
               for key, item in (ORDERS | DEMO_FEED_ORDERS).items()}
     feed = [("market", 1200), ("theatre", 2400), *((key, item["pickup_m"]) for key, item in DEMO_FEED_ORDERS.items())]
@@ -237,17 +241,15 @@ def demo_timeline(replay, elapsed):
                  "pickup_minutes": max(2, ceil(stops["pickup_m"] / 333)),
                  "fare": fare, "suggested_fare": template["counter_limit"] + 30,
                  "counter_limit": template["counter_limit"] + 30}
-        orders[key] = (sequence * 20, order)
+        orders[key] = (sequence * DEMO_FEED_INTERVAL, order)
         arrivals.append((key, order["pickup_m"]))
     feed = (arrivals + feed)[:20]
-    arrival = 0 if not cycle else cycle + 5
     candidates = {key: {**orders[key][1], "pickup_m": distance} for key, distance in feed}
     ranked = order_scoring.ranked_offers(candidates, candidates, {}, work_area.DRIVER_START)
     eligible = {key for key, _, _ in ranked}
     newest = arrivals[0][0] if arrivals else None
     key = newest if newest in eligible else ranked[tick % len(ranked)][0]
-    notices = [(arrival, key, candidates[key]["pickup_m"], candidates[key]["fare"])]
-    # At a cycle boundary the previous notification has just expired.
+    notices = [(cycle, key, candidates[key]["pickup_m"], candidates[key]["fare"])]
     return replay, orders, [(cycle, feed)], [cycle], notices
 
 
@@ -336,6 +338,8 @@ def refresh(state, now=None):
     if not replay:
         return
     demo = replay["shift_id"] == 0
+    if not demo:
+        work_area.clear_named_area(state.get("earnings", {}))
     now = time.time() if now is None else now
     state["snapshot_at_ms"] = now * 1000
     if replay["started_at"] is None:
@@ -411,8 +415,9 @@ def refresh(state, now=None):
     if not ended:
         dismissed = state.get("dismissed_notices", {}) if replay.get("final_session") else {}
         suppressed = set()
+        lifetime = DEMO_NOTIFICATION_LIFETIME if demo else NOTIFICATION_LIFETIME
         for sent, key, distance, price in reversed(notices):
-            deadline = round((origin + sent + NOTIFICATION_LIFETIME) * 1000)
+            deadline = round((origin + sent + lifetime) * 1000)
             if sent <= elapsed and now * 1000 < deadline and key not in suppressed:
                 if dismissed.get(key) == deadline:
                     # The latest matching notice shadows any earlier overlapping copies.
@@ -500,6 +505,33 @@ def refresh(state, now=None):
         zones = metadata.get("frame_zones")
         mark_orders_on_way(details, state, zones[location_index] if zones and location_index >= 0 else None,
                            metadata.get("distances_m"))
+    hold = state.get("voice_recommendation_hold")
+    if hold:
+        key = hold["order"]
+        if ended or key in hidden or state["stage"] != "offer" or state["earnings"].get("offer"):
+            state.pop("voice_recommendation_hold", None)
+        elif now < hold["until"]:
+            details[key] = hold["item"]
+            if key not in visible:
+                visible.append(key)
+            if key not in feed_ids:
+                feed_ids.append(key)
+            if key in notification_ids:
+                notification_ids.remove(key)
+    route = state.get("route_destination")
+    if route:
+        zone = route.get("zone")
+        retained_orders = {state.get("order"), (state["earnings"].get("offer") or {}).get("order")}
+        eligible = {
+            key for key in visible
+            if key in retained_orders or (
+                order_scoring.matches_destination_zone(details[key], zone) if zone is not None else
+                work_area.matches_route(details[key], route)
+            )
+        }
+        visible = [key for key in visible if key in eligible]
+        notification_ids = [key for key in notification_ids if key in eligible]
+        feed_ids = [key for key in feed_ids if key in eligible]
     state.update(orders=details, visible=visible, notification_ids=notification_ids, feed_ids=feed_ids,
                  replay_ended=window_ended if replay.get("competition") else ended)
     if state["stage"] == "offer" and state.get("focus") not in visible:

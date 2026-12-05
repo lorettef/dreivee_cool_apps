@@ -46,3 +46,4 @@ groq-stt-result.json
 *.pyc
 *.pyo
 .pytest_cache/
+frontend/public/voice/rnnoise/

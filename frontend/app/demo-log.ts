@@ -109,10 +109,8 @@ export function startDemoLog(replay?: { session: string; start: string; started_
   }
 }
 
-export function resetHomeDemoLog(session: string | null) {
-  const log = readDemoLog(storageKey);
-  if (session && log?.entries.length) saveDemoLog(`${storageKey}-${session}`, log);
-  sessionStorage.removeItem(storageKey);
+export function clearHomeDemoLog() {
+  try { sessionStorage.removeItem(storageKey); } catch { /* Storage may be disabled. */ }
 }
 
 function saveDemoLog(key: string, log: DemoLog) {

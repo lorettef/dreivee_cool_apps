@@ -105,6 +105,7 @@ export default function ReplayDemo({ apiOrigin, shift, finalSession, fullArchive
   const [lastFinal, setLastFinal] = useState<string>();
   const pending = useRef(false);
   const finalRequest = useRef<string | null>(null);
+  const freshArchive = useRef(false);
   const isFinal = finalSession !== undefined;
   const prepared = replay?.state.replay?.started_at === null;
 
@@ -138,7 +139,7 @@ export default function ReplayDemo({ apiOrigin, shift, finalSession, fullArchive
           return;
         }
         if (!/^[1-9]\d*$/.test(shift)) throw new Error("Смена не найдена.");
-        const response = await fetch(withPreferenceProfile(url), { method: "POST", credentials: "include",
+        const response = await fetch(freshArchive.current ? url : withPreferenceProfile(url), { method: "POST", credentials: "include",
           headers: { "Content-Type": "application/json" }, signal: controller.signal,
           body: JSON.stringify({ shift_id: shift, session: crypto.randomUUID(), manual_feed: false, full_archive: fullArchive }) });
         if (!response.ok) throw new Error(response.status === 404 ? "Смена не найдена." : "Не удалось открыть смену.");
@@ -166,6 +167,7 @@ export default function ReplayDemo({ apiOrigin, shift, finalSession, fullArchive
       void startFinal(files);
       return;
     }
+    freshArchive.current = true;
     setLoading(true);
     setClock(createReplayClock());
     setEndedAt(undefined);
@@ -182,7 +184,9 @@ export default function ReplayDemo({ apiOrigin, shift, finalSession, fullArchive
     files.set("session", finalRequest.current);
     files.set("defer_start", "true");
     try {
-      const response = await fetch(withPreferenceProfile(`${apiOrigin}/api/demo/replay/final/`), { method: "POST", body: files, credentials: "include" });
+      const url = `${apiOrigin}/api/demo/replay/final/`;
+      const response = await fetch(files.has("source_session") ? url : withPreferenceProfile(url),
+        { method: "POST", body: files, credentials: "include" });
       const data = await response.json();
       if (!response.ok) {
         const message = Array.isArray(data) ? data[0] : data.detail;

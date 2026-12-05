@@ -1,6 +1,5 @@
 // Driving geometry from OSRM / OpenStreetMap, stored locally for the simulator.
 import demoGeography from "./shift/data/yakutsk-demo-routes.json";
-import districts from "./shift/data/yakutsk-districts.json";
 import { roadPath } from "./road-network";
 
 export type RidePoint = [longitude: number, latitude: number];
@@ -84,40 +83,16 @@ export const rideRoutes: Record<"market" | "theatre", Legs> = {
 
 export const driverStart = rideRoutes.market.pickup[0];
 
-const routeDestinations = [
-  ...Object.entries(districts).map(([name, district]) => ({ name, point: district.anchor as RidePoint })),
-  ...Object.values(demoGeography.places).map(place => ({ name: place.name, point: place.point as RidePoint })),
-  { name: "Площадь Ленина", point: rideRoutes.market.trip.at(-1)! },
-  { name: "Автовокзал", point: rideRoutes.theatre.trip.at(-1)! },
-];
-export type RouteDestination = (typeof routeDestinations)[number] | { name: string; zone: number };
+export type RouteDestination = {
+  name: string; point: RidePoint; osmAddress?: boolean; mode?: "pickup" | "dropoff" | "along";
+} | { name: string; zone: number };
 
+// The backend resolves Yakutsk addresses for both voice commands and manual input.
 export function findRouteDestination(text: string, byZone = false): RouteDestination | undefined {
-  const normalize = (value: string) => value.toLowerCase().replace(/ё/g, "е").replace(/[^а-яa-z0-9]+/gu, " ").trim();
-  if (byZone) {
-    const value = normalize(text).replace(/^зон[аеуы]\s+/u, "");
-    const zone = /^\d+$/u.test(value) ? Number(value) : spokenZone(value);
-    if (zone && Number.isSafeInteger(zone)) return { name: `Зона ${zone}`, zone };
-    return;
-  }
-  const name = normalize(text)
-    .replace(/^(?:г )?якутск\s+/u, "")
-    .replace(/^площади /u, "площадь ")
-    .replace(/^сайсар(?:ах)?$/u, "сайсары");
-  const exact = routeDestinations.find(place => normalize(place.name) === name);
-  if (exact) return exact;
-  const address = name.replace(/^(?:проспект|просп|пр|улица|ул)\s+/u, "").replace(/\s+(?:дом|д)\s+/u, " ");
-  if (address === "ленина 5 2") {
-    const museum = demoGeography.places.yaroslavsky;
-    return { name: "Проспект Ленина, 5/2", point: museum.point as RidePoint };
-  }
-  if (name.length < 4 || /\d/u.test(name)) return;
-  const words = name.split(" ");
-  const matches = routeDestinations.filter(place => {
-    const placeWords = normalize(place.name).split(" ");
-    return words.every(word => placeWords.includes(word));
-  });
-  if (matches.length === 1) return matches[0];
+  if (!byZone) return;
+  const value = text.toLowerCase().replace(/[^а-я0-9]+/gu, " ").trim().replace(/^зон[аеуы]\s+/u, "");
+  const zone = /^\d+$/u.test(value) ? Number(value) : spokenZone(value);
+  if (zone && Number.isSafeInteger(zone)) return { name: `Зона ${zone}`, zone };
 }
 
 function spokenZone(value: string) {

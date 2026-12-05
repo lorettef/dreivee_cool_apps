@@ -17,6 +17,7 @@ from rest_framework.response import Response
 
 from .transcription import TranscriptionError, TranscriptionUnavailable, transcribe
 from . import overlap
+from .vad import utterances
 from .views import VoiceTranscriptionThrottle
 
 RATE = 16000
@@ -32,25 +33,6 @@ model_lock = Lock()
 def extractor():
     config = sherpa_onnx.SpeakerEmbeddingExtractorConfig(model=f"{MODEL_DIR}/campplus.onnx", num_threads=1)
     return sherpa_onnx.SpeakerEmbeddingExtractor(config)
-
-
-def utterances(samples):
-    config = sherpa_onnx.VadModelConfig()
-    config.silero_vad.model = f"{MODEL_DIR}/silero_vad.onnx"
-    config.silero_vad.min_silence_duration = 0.35
-    config.silero_vad.min_speech_duration = 0.15
-    config.sample_rate = RATE
-    vad = sherpa_onnx.VoiceActivityDetector(config, buffer_size_in_seconds=60)
-    window = config.silero_vad.window_size
-    padded = np.pad(samples, (0, window - len(samples) % window))
-    for i in range(0, len(padded), window):
-        vad.accept_waveform(padded[i:i + window])
-    vad.flush()
-    parts = []
-    while not vad.empty():
-        parts.append(np.asarray(vad.front.samples, dtype=np.float32))
-        vad.pop()
-    return parts
 
 
 def embedding(samples):
@@ -113,6 +95,7 @@ def as_wav(parts):
 class SpeakerRequest(serializers.Serializer):
     audio = serializers.FileField()
     profile = serializers.CharField(required=False, max_length=4096)
+    verification_only = serializers.BooleanField(required=False, default=False)
 
 
 class SpeakerResult(serializers.Serializer):
@@ -149,7 +132,7 @@ def driver_voice(request):
         return Response({"detail": "Проверка голоса временно недоступна."}, status=503)
     if form.validated_data.get("profile") and result["decision"] != "invalid_profile" and overlap.needs_caution(samples):
         result["speech_overlap"] = True
-    if parts:
+    if parts and not form.validated_data["verification_only"]:
         try:
             recognized = transcribe(as_wav(parts), "command.wav")
         except TranscriptionUnavailable:

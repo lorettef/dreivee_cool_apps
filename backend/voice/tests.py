@@ -193,7 +193,7 @@ class DemoRideTests(TestCase):
         self.turn("Бери его")
         self.turn("Я на месте")
         self.assertEqual(self.turn("Отмени заказ")["trip_prompt"], "cancel")
-        state = self.turn("Сломалась машина")
+        state = self.turn("Машина сломалась.")
         self.assertEqual(state["stage"], "offer")
         self.assertEqual(DemoRide.objects.get(pk=self.session).state["cancellation_reasons"], {"market": "Сломалась машина"})
         self.assertNotIn("trip_prompt", state)

@@ -1,11 +1,6 @@
 let profile: string | undefined;
 const preferenceProfileKey = "drivee.preference-profile";
 
-export function resetPreferenceProfile() {
-  profile = crypto.randomUUID();
-  try { localStorage.setItem(preferenceProfileKey, profile); } catch { /* The current page can use its in-memory profile. */ }
-}
-
 export function withPreferenceProfile(url: string) {
   if (!profile) {
     profile = crypto.randomUUID();

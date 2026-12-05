@@ -18,11 +18,11 @@ export function repeatsPlayback(transcript: string, playback: string) {
 export function createCabinSpeechGate() {
   const levels: number[] = [];
   let next = 0;
-  return (db: number, speaking: boolean) => {
+  return (db: number, speaking: boolean, threshold = -42) => {
     levels[next] = db;
     next = (next + 1) % 50;
     const sorted = levels.slice().sort((a, b) => a - b);
     const background = sorted[Math.floor((sorted.length - 1) * 0.2)];
-    return db > Math.max(-42, background + (speaking ? 5 : 9));
+    return db > Math.max(threshold, background + (speaking ? 5 : 9));
   };
 }

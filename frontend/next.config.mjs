@@ -6,7 +6,7 @@ export default {
       source: "/voice/:name([a-f0-9]{24}).mp3",
       headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
     }, {
-      source: "/scenarios/21school-faststart-v1.mp4",
+      source: "/scenarios/:video(21school-faststart-v1|kvartal-truda-faststart-v1).mp4",
       headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
     }, {
       source: "/shortcuts/drivee.shortcut",

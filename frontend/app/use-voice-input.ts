@@ -6,6 +6,8 @@ import { createEarlyTranscription, earlyPauseMs } from "./early-transcription";
 import { endsConversation } from "./conversation-end";
 import { withWebmDuration } from "./webm-duration";
 import { createCabinSpeechGate } from "./cabin-noise";
+import { drawMicrophoneLevel } from "./microphone-settings";
+import { createRnnoiseNode } from "./rnnoise";
 
 const formats = ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg;codecs=opus"];
 const vadPollMs = 20;
@@ -19,9 +21,17 @@ export function useVoiceInput(enabled: boolean, waiting: boolean, workspaceRef: 
     early: EarlyResult | undefined, interruption: Interruption | undefined, capture: CaptureTiming) => void,
   onFailure: (message: string) => void,
   onEarlyAudio: (audio: File, signal: AbortSignal) => Promise<VoiceTranscript>,
-  sharedAudioContext: RefObject<AudioContext | null>, noisyCabin: boolean, verifySpeaker: boolean,
-  playingText: RefObject<string>, onInterrupt: () => Promise<void> | undefined) {
-  const [stream, setStream] = useState<MediaStream | null>(null);
+  sharedAudioContext: RefObject<AudioContext | null>, microphone: {
+    threshold: number; preview: boolean; calibrating: boolean; meter: RefObject<HTMLCanvasElement | null>;
+  },
+  playingText: RefObject<string>, onInterrupt: () => Promise<void> | undefined, onSpeechStart: () => void) {
+  const [capture, setCapture] = useState<{ microphone: MediaStream; audio: MediaStream } | null>(null);
+  const [previewAboveThreshold, setPreviewAboveThreshold] = useState(false);
+  const calibrating = microphone.calibrating;
+  const gateParameter = useRef<AudioParam | null>(null);
+  const threshold = useEffectEvent(() => microphone.threshold);
+  const meterCanvas = microphone.meter;
+  const deviceEnabled = enabled || microphone.preview;
   const [manual, setManual] = useState(false);
   const [recording, setRecording] = useState(false);
   const [recordingCycle, setRecordingCycle] = useState(0);
@@ -32,8 +42,13 @@ export function useVoiceInput(enabled: boolean, waiting: boolean, workspaceRef: 
   const submit = useEffectEvent(onAudio);
   const requestEarly = useEffectEvent(onEarlyAudio);
   const interrupt = useEffectEvent(onInterrupt);
+  const startUtterance = useEffectEvent(onSpeechStart);
   const [interrupting, setInterrupting] = useState(false);
   const suspended = waiting && !interrupting;
+
+  useEffect(() => {
+    if (gateParameter.current) gateParameter.current.value = microphone.threshold;
+  }, [microphone.threshold]);
 
   useEffect(() => {
     const update = () => setVisible(!document.hidden);
@@ -44,11 +59,85 @@ export function useVoiceInput(enabled: boolean, waiting: boolean, workspaceRef: 
 
   // Own the device for the session. Each utterance gets a recorder on the same track.
   useEffect(() => {
-    if (!enabled || !visible || document.hidden) return;
+    if (!deviceEnabled || !visible || document.hidden) return;
     let closed = false;
     let acquired: MediaStream | undefined;
+    let context: AudioContext | undefined;
+    let filter: Awaited<ReturnType<typeof createRnnoiseNode>> | undefined;
+    let gate: AudioWorkletNode | undefined;
+    let output: MediaStreamAudioDestinationNode | undefined;
+    let meterTimer: number | undefined;
+    let resumeTimer: number | undefined;
     const disconnected = () => fail("Микрофон отключён. Подключите его и включите запись.");
     let retryTimer: number | undefined;
+    function releaseProcessing() {
+      gateParameter.current = null;
+      gate?.disconnect();
+      filter?.disconnect();
+      filter?.destroy();
+      filter = undefined;
+      output?.stream.getTracks().forEach(track => track.stop());
+      output = undefined;
+    }
+    async function processMicrophone(microphoneStream: MediaStream) {
+      try {
+        context = new AudioContext({ sampleRate: 48000 });
+        const audioContext = context;
+        await Promise.race([audioContext.resume(), new Promise<void>((_, reject) => {
+          resumeTimer = window.setTimeout(() => reject(new Error("Microphone audio context is suspended")), 1000);
+        })]);
+        if (closed) return;
+        const source = audioContext.createMediaStreamSource(microphoneStream);
+        const analyser = audioContext.createAnalyser();
+        analyser.fftSize = 1024;
+        const samples = new Float32Array(analyser.fftSize);
+        const levels: number[] = [];
+        source.connect(analyser);
+        meterTimer = window.setInterval(() => {
+          const canvas = meterCanvas.current;
+          if (!canvas) return;
+          analyser.getFloatTimeDomainData(samples);
+          const db = signalLevel(samples);
+          setPreviewAboveThreshold(db > threshold());
+          levels.push(db);
+          if (levels.length > 120) levels.shift();
+          drawMicrophoneLevel(canvas, levels);
+        }, 50);
+
+        await audioContext.audioWorklet.addModule("/voice/level-gate.js");
+        if (closed) return;
+        gate = new AudioWorkletNode(audioContext, "level-gate", {
+          channelCount: 1, channelCountMode: "explicit", outputChannelCount: [1],
+          parameterData: { threshold: threshold() },
+          processorOptions: { meter: false },
+        });
+        gateParameter.current = gate.parameters.get("threshold") ?? null;
+        source.connect(gate);
+        try {
+          const node = await createRnnoiseNode(audioContext);
+          if (closed) { node.destroy(); return; }
+          filter = node;
+        } catch {
+          if (closed) return;
+        }
+        output = audioContext.createMediaStreamDestination();
+        output.channelCount = 1;
+        if (filter) {
+          gate.connect(filter).connect(output);
+          filter.onprocessorerror = () => {
+            filter?.disconnect();
+            filter?.destroy();
+            filter = undefined;
+            if (!closed && gate && output) gate.connect(output);
+          };
+        } else gate.connect(output);
+      } catch {
+        if (!closed) releaseProcessing();
+      } finally {
+        window.clearTimeout(resumeTimer);
+      }
+      if (!closed) setCapture({ microphone: microphoneStream, audio: output?.stream ?? microphoneStream });
+    }
     async function connect(retried = false) {
       if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
         fail("Запись недоступна. Откройте демо по HTTPS или используйте текст.");
@@ -61,7 +150,7 @@ export function useVoiceInput(enabled: boolean, waiting: boolean, workspaceRef: 
           return;
         }
         acquired.getAudioTracks().forEach(track => track.addEventListener("ended", disconnected));
-        setStream(acquired);
+        await processMicrophone(acquired);
       } catch (error) {
         if (closed) return;
         if (!retried && error instanceof DOMException && error.name === "NotReadableError") {
@@ -77,16 +166,20 @@ export function useVoiceInput(enabled: boolean, waiting: boolean, workspaceRef: 
       closed = true;
       window.clearTimeout(timer);
       window.clearTimeout(retryTimer);
+      window.clearTimeout(resumeTimer);
+      window.clearInterval(meterTimer);
+      releaseProcessing();
       acquired?.getTracks().forEach(track => {
         track.removeEventListener("ended", disconnected);
         track.stop();
       });
-      setStream(null);
+      if (context && context.state !== "closed") void context.close().catch(() => {});
+      setCapture(null);
     };
-  }, [enabled, visible]);
+  }, [deviceEnabled, visible, meterCanvas]);
 
   useEffect(() => {
-    if (!enabled || !visible || !stream?.active || suspended) return;
+    if (!enabled || !visible || !capture?.audio.active || suspended) return;
     const mimeType = formats.find(format => MediaRecorder.isTypeSupported(format));
     if (!mimeType) {
       fail("Браузер не поддерживает формат записи. Попробуйте другой браузер.");
@@ -103,7 +196,7 @@ export function useVoiceInput(enabled: boolean, waiting: boolean, workspaceRef: 
     let stopRequestedAt = 0;
     let started = performance.now();
     const manualQA = new URLSearchParams(location.search).get("qa_manual_voice") === "1";
-    const earlyDelay = verifySpeaker || manualQA ? undefined : earlyPauseMs(mimeType, window.location.search);
+    const earlyDelay = calibrating || manualQA ? undefined : earlyPauseMs(mimeType, window.location.search);
     const early = createEarlyTranscription<EarlyResult>();
     let requestedEarly = false;
     let flushAt: number | undefined;
@@ -116,7 +209,7 @@ export function useVoiceInput(enabled: boolean, waiting: boolean, workspaceRef: 
       recorder.stop();
     };
     try {
-      recorder = new MediaRecorder(stream, { mimeType });
+      recorder = new MediaRecorder(capture.audio, { mimeType });
       recorder.ondataavailable = event => {
         if (event.data.size) chunks.push(event.data);
         if (flushAt === undefined) return;
@@ -175,6 +268,7 @@ export function useVoiceInput(enabled: boolean, waiting: boolean, workspaceRef: 
     }
     finish.current = () => {
       if (recorder.state !== "recording") return;
+      if (!hasSpeech) startUtterance();
       hasSpeech = true;
       manualEnd = performance.now();
       early.cancel();
@@ -192,7 +286,7 @@ export function useVoiceInput(enabled: boolean, waiting: boolean, workspaceRef: 
       const meter = audioContext.createAnalyser();
       analyser = meter;
       meter.fftSize = 1024;
-      source = audioContext.createMediaStreamSource(stream);
+      source = audioContext.createMediaStreamSource(capture.microphone);
       source.connect(meter);
       const samples = new Float32Array(meter.fftSize);
       const updateDetection = () => setManual(manualQA || audioContext.state !== "running");
@@ -205,20 +299,20 @@ export function useVoiceInput(enabled: boolean, waiting: boolean, workspaceRef: 
       timer = window.setInterval(() => {
         if (recorder.state !== "recording" || audioContext.state !== "running") return;
         meter.getFloatTimeDomainData(samples);
-        let energy = 0;
-        for (const sample of samples) energy += sample * sample;
-        const db = 10 * Math.log10(Math.max(energy / samples.length, 1e-6));
+        const db = signalLevel(samples);
         const now = performance.now();
         if (now - lastMeterPaint >= 80) {
           workspace?.style.setProperty("--voice-level", String(Math.min(1, Math.max(0, (db + 60) / 54))));
           lastMeterPaint = now;
         }
-        const playback = playingText.current;
-        const exceedsBackground = aboveBackground(db, hasSpeech);
-        const loud = noisyCabin || playback ? exceedsBackground : db > -42;
+        const playback = calibrating ? "" : playingText.current;
+        const levelThreshold = threshold();
+        const exceedsBackground = aboveBackground(db, hasSpeech, levelThreshold);
+        const loud = playback ? exceedsBackground : db > levelThreshold;
         loudSince = loud ? loudSince ?? now : undefined;
         capturingSpeech.current = hasSpeech || loudSince !== undefined;
         if (loudSince !== undefined && (hasSpeech || now - loudSince >= (playback ? 160 : speechOnsetMs))) {
+          if (!hasSpeech) startUtterance();
           if (playback && !interruption) {
             setInterrupting(true);
             interruption = { text: playback, done: interrupt() };
@@ -269,9 +363,15 @@ export function useVoiceInput(enabled: boolean, waiting: boolean, workspaceRef: 
         if (context !== sharedAudioContext?.current) void context.close().catch(() => {});
       }
     };
-  }, [enabled, visible, stream, suspended, workspaceRef, sharedAudioContext, noisyCabin, verifySpeaker, recordingCycle, playingText]);
+  }, [enabled, visible, capture, suspended, workspaceRef, sharedAudioContext, recordingCycle, playingText, calibrating]);
 
-  const ready = recording && enabled && !waiting && visible && Boolean(stream?.active);
-  return { connected: Boolean(stream?.active), ready, capturingSpeech, manual: manual && ready,
+  const ready = recording && enabled && !waiting && visible && Boolean(capture?.audio.active);
+  return { connected: Boolean(capture?.audio.active), ready, capturingSpeech, previewAboveThreshold, manual: manual && ready,
     listenAgain: () => setRecordingCycle(cycle => cycle + 1), finishPhrase: () => finish.current?.() };
+}
+
+function signalLevel(samples: Float32Array) {
+  let energy = 0;
+  for (const sample of samples) energy += sample * sample;
+  return 10 * Math.log10(Math.max(energy / samples.length, 1e-8));
 }

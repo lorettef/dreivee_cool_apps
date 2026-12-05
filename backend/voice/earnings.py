@@ -151,7 +151,7 @@ def configure(mode, cmd, available, origin):
             return "Минимум по цене снят."
         mode["city_only"] = cmd["city_only"]
         mode.get("pending_preferences", {}).pop("city_only", None)
-        return "Только поездки с высадкой в городе." if mode["city_only"] else "Поездки в область снова подходят."
+        return "Только поездки с высадкой в городе." if mode["city_only"] else "Снова учитываю поездки за пределы города."
     limits = {**mode.get("pending_preferences", {}),
               **{key: cmd[key] for key in PREFERENCE_FIELDS if key in cmd}}
     if "work_area" in cmd or "home_direction" in cmd:

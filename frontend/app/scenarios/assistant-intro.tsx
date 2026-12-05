@@ -64,10 +64,19 @@ export function AssistantIntro({ homeUrl, qrSrc }: { homeUrl: string; qrSrc: str
     <div className={styles.assistantIntroCopy}>
       <h2 id="assistant-intro-title">Знакомьтесь, Драйви</h2>
       <p>Подбирает заказы, принимает голосовые команды и помогает до конца смены.</p>
-      <a className={styles.introQr} href={homeUrl} target="_blank" rel="noopener noreferrer" aria-label="Попробуйте на телефоне — открыть сайт Драйви">
-        <span>Попробуйте на телефоне</span>
-        <Image src={qrSrc} width={165} height={165} unoptimized alt="" />
-      </a>
+      <div className={styles.introQrGroup} role="group" aria-labelledby="intro-qr-title">
+        <span id="intro-qr-title">Попробуйте на телефоне</span>
+        <div className={styles.introQrLinks}>
+          <a className={styles.introQr} href={homeUrl} target="_blank" rel="noopener noreferrer">
+            <Image src={qrSrc} width={165} height={165} unoptimized alt="" />
+            <span>Открыть демо</span>
+          </a>
+          <a className={styles.introQr} href="https://drive-assist.ru/" target="_blank" rel="noopener noreferrer">
+            <Image src="/drive-assist-qr.png" width={165} height={165} unoptimized alt="" />
+            <span>Резервный адрес</span>
+          </a>
+        </div>
+      </div>
       <a className={`${styles.next} ${styles.mobileDemoLink}`} href="#demo">Открыть демо</a>
     </div>
     <div className={styles.introStage} aria-hidden="true">

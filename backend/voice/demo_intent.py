@@ -53,7 +53,7 @@ PHRASES = {
 EXACT = {phrase: action for action, phrases in PHRASES.items() for phrase in phrases}
 RECOMMEND = re.compile(
     r"(?:(?:можешь |можно )?(?:найди|найти|подбери|подобрать|посоветуй|порекомендуй)(?: мне)? "
-    r"(?:самый )?(?:выгодный |лучший )?(?:заказ|заявку)|какой заказ (?:выгоднее|лучше|взять))\b"
+    r"(?:самый )?(?:выгодный |лучший )?(?:заказ|заявку)|какой заказ (?:(?:выгоднее|лучше)(?: взять)?|взять))\b"
 )
 STANDARD_DIRECTION = re.compile(r"по пути(?: домой)?(?: в \w+)?")
 NUMBERS = {"одну": 1, "один": 1, "две": 2, "два": 2, "три": 3, "четыре": 4, "пять": 5,
@@ -222,7 +222,7 @@ def spoken_bid_amount(text, *, awaiting_bid=False):
 def can_confirm_early(text):
     # Match complete phrases. The normal endpoint still validates the trip state and revision.
     phrase = normalize(text)
-    if phrase in PHRASES["arrive"]:
+    if phrase in PHRASES["arrive"] or phrase in {"убери фильтры", "убери фильтр", "убери фильтры пожалуйста"}:
         return True
     if RECOMMEND.fullmatch(phrase) or phrase in PHRASES["recommend"]:
         return True
@@ -245,23 +245,47 @@ def local_intent(text, state):
     stage = state["stage"]
     request = REQUEST_PREFIX.sub("", phrase)
     prompt = state.get("trip_prompt")
+    if re.fullmatch(
+        r"(?:убери|убрать|сбрось|сбросить|отмени|отменить|выключи|отключи|сними|останови) "
+        r"(?:(?:этот |все )?фильтры?(?: по пути)?|(?:поиск )?заказы? по пути|поиск по пути)(?: пожалуйста)?",
+        request,
+    ):
+        return {"action": "route_clear"}
+    if not state.get("replay", {}).get("shift_id"):
+        place_filter = work_area.place_filter_intent(request)
+        if place_filter:
+            return place_filter
+    route = re.fullmatch(
+        r"(?:(?:найди|найти|поищи|ищи|подбери|покажи|сделай|сделать|включи)(?: мне)? (?:поиск )?)?"
+        r"заказ(?:ы|ов)? по пути(?: (.+?))?(?: пожалуйста)?",
+        request,
+    )
+    if route and not state.get("replay", {}).get("shift_id"):
+        return {"action": "route_lookup", "text": route[1] or ""}
     cancel_command = r"отмен(?:и|ить) (?:поездку|заказ)"
     cancel_reasons = {"отказываюсь выполнить заказ", "ложный вызов", "сломалась машина", "неверный адрес",
                       "пассажир не вышел", "пассажир не отвечает", "пассажир не пришел"}
+    address_reasons = {"адрес неверный", "адрес неправильный", "неправильный адрес", "указан неверный адрес"}
+    reason_aliases = {reason: "Неверный адрес" for reason in address_reasons}
+    reason_aliases.update(dict.fromkeys(("машина сломалась", "у меня машина сломалась", "у меня сломалась машина",
+                                         "сломалась машина", "машина сломалась у меня"), "Сломалась машина"))
     if stage in {"pickup", "waiting", "trip"} and "?" not in text:
-        explicit_reason = re.fullmatch(rf"\s*{cancel_command}(?:\s*[.,:;—-]\s*|\s+(?:потому что|причина(?: отмены)?)\s*[:,—-]?\s+)(.+?)\s*", text, re.I | re.S)
-        bare_reason = re.fullmatch(rf"{cancel_command} (.+)", request)
-        reason = explicit_reason[1] if explicit_reason else bare_reason[1].capitalize() if bare_reason and bare_reason[1] in cancel_reasons else ""
-        if 0 < len(reason) <= 500 and normalize(reason) not in {"", "отмена", "нет", "не надо", "не отменяй", "передумал", "передумала"}:
-            return {"action": "cancel_trip", "order": state["order"], "text": reason}
+        explicit_reason = re.fullmatch(rf"{cancel_command}(?: пожалуйста)? (.+)", request)
+        if explicit_reason:
+            reason = re.sub(r"^(?:потому что|причина(?: отмены)?)\s+", "", explicit_reason[1])
+            if (0 < len(reason) <= 500 and reason not in {"пожалуйста", "причина", "причина отмены", "потому что", "отмена", "нет"}
+                    and not re.match(r"^(?:не надо|не отменяй|передумал[аи]?|как|почему|можно ли)\b", reason)):
+                return {"action": "cancel_trip", "order": state["order"],
+                        "text": reason_aliases.get(reason, reason.capitalize())}
     if prompt and "?" not in text:
         if request in {"нет", "отмена", "не отменяй", "продолжить поездку", "продолжаем поездку"}:
             return {"action": "dismiss_trip_prompt"}
         if prompt == "finish" and request in {"да", "подтверждаю", "да выполнил", "заказ выполнен"}:
             return {"action": "confirm_finish"}
         if prompt == "cancel":
-            if request in cancel_reasons:
-                return {"action": "cancel_trip", "order": state["order"], "text": request.capitalize()}
+            if request in cancel_reasons or request in reason_aliases:
+                return {"action": "cancel_trip", "order": state["order"],
+                        "text": reason_aliases.get(request, request.capitalize())}
             reason = re.fullmatch(r"\s*причина(?: отмены)?\s*[:,—-]?\s+(.+?)\s*", text, re.I)
             if reason and phrase not in {"причина", "причина отмены"} and len(reason[1].strip()) <= 500:
                 return {"action": "cancel_trip", "order": state["order"], "text": reason[1]}
@@ -321,7 +345,10 @@ def local_intent(text, state):
         return {"action": "shift_income"}
     if not state["draft"]:
         if stage in ("offer", "trip") and state.get("shown_notice") and request in {
-                "прими", "принять", "прими заказ", "принять заказ"}:
+                "пропусти", "пропустить", "пропусти заказ", "пропустить заказ"}:
+            return {"action": "notice_skip", "order": state["shown_notice"]}
+        if stage in ("offer", "trip") and state.get("shown_notice") and request in {
+                "бери", "бери заказ", "прими", "принять", "прими заказ", "принять заказ"}:
             return {"action": "accept", "order": state["shown_notice"]}
         if stage == "offer" and state.get("proactive_offer") and "?" not in text:
             if request in {"ставь", "поставь", "ставь эту ставку", "поставь эту ставку"}:
@@ -496,6 +523,27 @@ def stream_reply(client, options, request_id=None, profile=prompt_profiles.FULL_
         log_model_usage(completed, request_id, profile, ttft, phrase_ready)
         return completed
     raise AssistantUnavailable()
+
+
+def extract_route_destination(text):
+    model = configured_model()
+    if not model:
+        return ""
+    try:
+        response = get_openai_client().responses.create(
+            model=model, store=False, max_output_tokens=350, input=text,
+            instructions=("Извлеки пункт назначения поездки. Верни адрес, ориентир, район Якутска "
+                          "или номер зоны. Переведи номер дома из слов в цифры. "
+                          "Если пункт не указан, верни пустую строку. Не придумывай адрес."),
+            text={"format": {"type": "json_schema", "name": "route_destination", "strict": True,
+                "schema": {"type": "object", "properties": {"destination": {"type": "string"}},
+                           "required": ["destination"], "additionalProperties": False}}},
+            **reasoning_options(model),
+        )
+        return json.loads(response.output_text)["destination"].strip()[:200]
+    except Exception:
+        logging.getLogger(__name__).warning("Could not extract route destination")
+        return ""
 
 
 def prepare_recommendation(text, state, *, use_model, request_id, streaming=False):
